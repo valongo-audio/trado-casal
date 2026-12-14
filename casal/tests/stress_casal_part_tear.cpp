@@ -87,6 +87,7 @@ Counts runStress (Writer mode)
     const auto& shapes = casal::factoryShapes();
 
     std::atomic<bool> done { false };
+    std::atomic<long long> writes { 0 };
     Counts c;
 
     std::thread writer ([&]
@@ -96,6 +97,7 @@ Counts runStress (Writer mode)
         {
             live->load ((n & 1) == 0 ? b : a);
             ++n;
+            writes.store (n, std::memory_order_release);
             if (mode == Writer::paced)
                 std::this_thread::sleep_for (std::chrono::milliseconds (1));
         }
@@ -107,7 +109,7 @@ Counts runStress (Writer mode)
         auto engines = std::make_unique<std::array<casal::Engine, 3>>();
         auto events = std::make_unique<std::array<std::array<casal::Event, casal::Engine::kMaxEvents>, 3>>();
         const double ppqPerBlock = kBlock * kBpm / 60.0 / kSampleRate;
-        for (long long blk = 0; blk < kBlocks; ++blk)
+        for (long long blk = 0; blk < kBlocks || (mode == Writer::paced && writes.load (std::memory_order_acquire) <= 100 && blk < kBlocks * 10); ++blk)
         {
             const casal::Transport t { true, (double) blk * ppqPerBlock, kBpm };
             auto& ev = *events;

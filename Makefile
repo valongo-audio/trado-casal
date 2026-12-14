@@ -4,7 +4,7 @@ PLUGIN_AU := $(HOME)/Library/Audio/Plug-Ins/Components/Trado MIDI.component
 PLUGINVAL := /Applications/pluginval.app/Contents/MacOS/pluginval
 VALONGO_BIN := $(HOME)/Library/Application Support/Valongo Audio/bin
 
-.PHONY: all build build-universal package-trado-beta test validate snapshot sound-env vital-presets clean
+.PHONY: all build build-universal package-trado-beta package-trado-pkg test validate snapshot sound-env vital-presets clean
 
 all: build
 
@@ -41,6 +41,10 @@ build-universal:
 # Package Universal Trado plug-ins, Pazo helpers, and install.sh into dist/Trado-macOS-beta1.zip.
 package-trado-beta: build-universal
 	bash tools/package-trado-macos.sh "$(UNI_DIR)" "$(BUILD_TYPE)" dist --require-universal
+
+# Package Universal Trado macOS installer (.pkg) into dist/ (set CODESIGN_IDENTITY, INSTALLER_SIGN_IDENTITY, and NOTARY_* to sign/notarize).
+package-trado-pkg: build-universal
+	bash tools/package-trado-macos-pkg.sh "$(UNI_DIR)" "$(BUILD_TYPE)" dist --require-universal
 
 # Unit tests (do not build or install the plugin)
 TEST_BUILD_DIR ?= build

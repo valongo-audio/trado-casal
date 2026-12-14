@@ -1,0 +1,467 @@
+#!/usr/bin/env bash
+# Build, optionally sign (Developer ID + Hardened Runtime), and optionally notarize/staple
+# the Universal macOS .pkg installer for Trado (VST3, AU MIDI FX, and Pazo local helpers).
+set -euo pipefail
+
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+PKG_ASSETS="$REPO_ROOT/tools/macos-pkg"
+
+BUILD_DIR="build-universal"
+BUILD_TYPE="Release"
+OUT_DIR="dist"
+POS_INDEX=0
+
+REQUIRE_UNIVERSAL=0
+REQUIRE_SIGNED=0
+DO_NOTARIZE=0
+PACKAGE_NAME="${TRADO_PKG_NAME:-Trado-macOS-beta2}"
+PKG_VERSION="${TRADO_PKG_VERSION:-}"
+DISPLAY_VERSION="${TRADO_DISPLAY_VERSION:-}"
+CODESIGN_IDENTITY="${CODESIGN_IDENTITY:-}"
+INSTALLER_SIGN_IDENTITY="${INSTALLER_SIGN_IDENTITY:-}"
+SIGN_KEYCHAIN="${SIGN_KEYCHAIN:-}"
+NOTARY_KEYCHAIN_PROFILE="${NOTARY_KEYCHAIN_PROFILE:-}"
+NOTARY_KEY_PATH="${NOTARY_KEY_PATH:-}"
+NOTARY_KEY_ID="${NOTARY_KEY_ID:-}"
+NOTARY_ISSUER_ID="${NOTARY_ISSUER_ID:-}"
+NOTARY_APPLE_ID="${NOTARY_APPLE_ID:-}"
+NOTARY_TEAM_ID="${NOTARY_TEAM_ID:-}"
+NOTARY_PASSWORD="${NOTARY_PASSWORD:-}"
+
+usage() {
+  cat <<'EOF'
+Usage:
+  bash tools/package-trado-macos-pkg.sh [BUILD_DIR] [BUILD_TYPE] [OUT_DIR] [options]
+
+Options:
+  --name <name>                 Output package basename without .pkg (default: Trado-macOS-beta2)
+  --pkg-version <x.y.z>         Numeric pkgbuild version (default: CMake project VERSION)
+  --display-version <label>     Display version shown in Installer UI (default: derived from --name / --pkg-version)
+  --require-universal           Fail unless every binary includes both x86_64 and arm64
+  --sign-app <identity>         Developer ID Application signing identity (or set CODESIGN_IDENTITY)
+  --sign-installer <identity>   Developer ID Installer signing identity (or set INSTALLER_SIGN_IDENTITY)
+  --require-signed              Fail unless both Developer ID identities are provided
+  --notarize                    Submit signed .pkg to Apple Notary Service, staple, and verify with spctl
+  -h, --help                    Show this help message
+
+Notarization authentication (set one method when using --notarize):
+  1. Keychain profile:          NOTARY_KEYCHAIN_PROFILE
+  2. App Store Connect API Key: NOTARY_KEY_PATH, NOTARY_KEY_ID, NOTARY_ISSUER_ID
+  3. Apple ID:                  NOTARY_APPLE_ID, NOTARY_TEAM_ID, NOTARY_PASSWORD
+EOF
+}
+
+while [ "$#" -gt 0 ]; do
+  case "$1" in
+    --name)
+      [ "$#" -ge 2 ] || { echo "Error: --name requires an argument" >&2; exit 1; }
+      PACKAGE_NAME="$2"
+      shift 2
+      ;;
+    --pkg-version)
+      [ "$#" -ge 2 ] || { echo "Error: --pkg-version requires an argument" >&2; exit 1; }
+      PKG_VERSION="$2"
+      shift 2
+      ;;
+    --display-version)
+      [ "$#" -ge 2 ] || { echo "Error: --display-version requires an argument" >&2; exit 1; }
+      DISPLAY_VERSION="$2"
+      shift 2
+      ;;
+    --require-universal)
+      REQUIRE_UNIVERSAL=1
+      shift
+      ;;
+    --sign-app)
+      [ "$#" -ge 2 ] || { echo "Error: --sign-app requires an argument" >&2; exit 1; }
+      CODESIGN_IDENTITY="$2"
+      shift 2
+      ;;
+    --sign-installer)
+      [ "$#" -ge 2 ] || { echo "Error: --sign-installer requires an argument" >&2; exit 1; }
+      INSTALLER_SIGN_IDENTITY="$2"
+      shift 2
+      ;;
+    --require-signed)
+      REQUIRE_SIGNED=1
+      shift
+      ;;
+    --notarize)
+      DO_NOTARIZE=1
+      REQUIRE_SIGNED=1
+      shift
+      ;;
+    -h|--help)
+      usage
+      exit 0
+      ;;
+    -*)
+      echo "Unknown option: $1" >&2
+      usage >&2
+      exit 1
+      ;;
+    *)
+      case "$POS_INDEX" in
+        0) BUILD_DIR="$1" ;;
+        1) BUILD_TYPE="$1" ;;
+        2) OUT_DIR="$1" ;;
+        *)
+          echo "Unexpected positional argument: $1" >&2
+          usage >&2
+          exit 1
+          ;;
+      esac
+      POS_INDEX=$((POS_INDEX + 1))
+      shift
+      ;;
+  esac
+done
+
+case "$BUILD_DIR" in
+  /*) ;;
+  *) BUILD_DIR="$REPO_ROOT/$BUILD_DIR" ;;
+esac
+
+case "$OUT_DIR" in
+  /*) ;;
+  *) OUT_DIR="$REPO_ROOT/$OUT_DIR" ;;
+esac
+
+if [ -z "$PKG_VERSION" ]; then
+  PKG_VERSION="$(python3 -c '
+import pathlib, re, sys
+text = pathlib.Path(sys.argv[1]).read_text(encoding="utf-8")
+m = re.search(r"project\s*\(\s*Trado\s+VERSION\s+([0-9]+(?:\.[0-9]+)*)", text)
+print(m.group(1) if m else "1.0.0")
+' "$REPO_ROOT/CMakeLists.txt")"
+fi
+
+if ! printf '%s\n' "$PKG_VERSION" | grep -Eq '^[0-9]+(\.[0-9]+)*$'; then
+  echo "Error: --pkg-version must be dot-separated integers (got: $PKG_VERSION)" >&2
+  exit 1
+fi
+
+if [ -z "$DISPLAY_VERSION" ]; then
+  case "$PACKAGE_NAME" in
+    *beta*)
+      BETA_NUM="${PACKAGE_NAME##*beta}"
+      BETA_NUM="${BETA_NUM#.}"
+      DISPLAY_VERSION="${PKG_VERSION} Beta ${BETA_NUM}"
+      ;;
+    *)
+      DISPLAY_VERSION="$PKG_VERSION"
+      ;;
+  esac
+fi
+
+if [ -n "$CODESIGN_IDENTITY" ] && [ -z "$INSTALLER_SIGN_IDENTITY" ]; then
+  echo "Error: CODESIGN_IDENTITY is set but INSTALLER_SIGN_IDENTITY is empty." >&2
+  exit 1
+fi
+if [ -z "$CODESIGN_IDENTITY" ] && [ -n "$INSTALLER_SIGN_IDENTITY" ]; then
+  echo "Error: INSTALLER_SIGN_IDENTITY is set but CODESIGN_IDENTITY is empty." >&2
+  exit 1
+fi
+
+SIGNED_MODE=0
+if [ -n "$CODESIGN_IDENTITY" ] && [ -n "$INSTALLER_SIGN_IDENTITY" ]; then
+  SIGNED_MODE=1
+elif [ "$REQUIRE_SIGNED" -eq 1 ]; then
+  echo "Error: --require-signed / --notarize requires both CODESIGN_IDENTITY (--sign-app) and INSTALLER_SIGN_IDENTITY (--sign-installer)." >&2
+  exit 1
+fi
+
+NOTARY_ARGS=()
+if [ "$DO_NOTARIZE" -eq 1 ]; then
+  if [ -n "$NOTARY_KEYCHAIN_PROFILE" ]; then
+    NOTARY_ARGS=(--keychain-profile "$NOTARY_KEYCHAIN_PROFILE")
+  elif [ -n "$NOTARY_KEY_PATH" ] && [ -n "$NOTARY_KEY_ID" ] && [ -n "$NOTARY_ISSUER_ID" ]; then
+    if [ ! -f "$NOTARY_KEY_PATH" ]; then
+      echo "Error: NOTARY_KEY_PATH does not exist: $NOTARY_KEY_PATH" >&2
+      exit 1
+    fi
+    NOTARY_ARGS=(--key "$NOTARY_KEY_PATH" --key-id "$NOTARY_KEY_ID" --issuer "$NOTARY_ISSUER_ID")
+  elif [ -n "$NOTARY_APPLE_ID" ] && [ -n "$NOTARY_TEAM_ID" ] && [ -n "$NOTARY_PASSWORD" ]; then
+    NOTARY_ARGS=(--apple-id "$NOTARY_APPLE_ID" --team-id "$NOTARY_TEAM_ID" --password "$NOTARY_PASSWORD")
+  else
+    echo "Error: --notarize requires NOTARY_KEYCHAIN_PROFILE, App Store Connect API key vars (NOTARY_KEY_PATH/ID/ISSUER_ID), or Apple ID vars." >&2
+    exit 1
+  fi
+fi
+
+VST3_SRC="$BUILD_DIR/Trado_artefacts/$BUILD_TYPE/VST3/Trado.vst3"
+AU_SRC="$BUILD_DIR/TradoMIDI_artefacts/$BUILD_TYPE/AU/Trado MIDI.component"
+LINK_SRC="$BUILD_DIR/pazo-link"
+MIDI_SRC="$BUILD_DIR/pazo-midi"
+
+for required in \
+  "$VST3_SRC" \
+  "$AU_SRC" \
+  "$LINK_SRC" \
+  "$MIDI_SRC" \
+  "$PKG_ASSETS/Distribution.xml.in" \
+  "$PKG_ASSETS/welcome.html" \
+  "$PKG_ASSETS/conclusion.html" \
+  "$PKG_ASSETS/au-scripts/postinstall" \
+  "$PKG_ASSETS/uninstall-trado-macos.sh" \
+  "$REPO_ROOT/LICENSE" \
+  "$REPO_ROOT/NOTICE.md" \
+  "$REPO_ROOT/TRADEMARK.md" \
+  "$REPO_ROOT/docs/QUICKSTART-TRADO.md"; do
+  if [ ! -e "$required" ]; then
+    echo "Error: missing required file or build artefact: $required" >&2
+    exit 1
+  fi
+done
+
+if [ "$REQUIRE_UNIVERSAL" -eq 1 ]; then
+  for bin in \
+    "$VST3_SRC/Contents/MacOS/Trado" \
+    "$AU_SRC/Contents/MacOS/Trado MIDI" \
+    "$LINK_SRC" \
+    "$MIDI_SRC"; do
+    lipo "$bin" -verify_arch x86_64 arm64 || {
+      echo "Error: binary is not universal (x86_64 + arm64): $bin" >&2
+      exit 1
+    }
+  done
+fi
+
+mkdir -p "$OUT_DIR"
+WORK_DIR="$(mktemp -d "${TMPDIR:-/tmp}/trado-pkg.XXXXXX")"
+trap 'rm -rf "$WORK_DIR"' EXIT
+
+STAGE_VST3="$WORK_DIR/root-vst3"
+STAGE_AU="$WORK_DIR/root-au"
+STAGE_HELPERS="$WORK_DIR/root-helpers"
+STAGE_AU_SCRIPTS="$WORK_DIR/au-scripts"
+STAGE_RES="$WORK_DIR/resources"
+STAGE_PKGS="$WORK_DIR/pkgs"
+
+mkdir -p \
+  "$STAGE_VST3/Library/Audio/Plug-Ins/VST3" \
+  "$STAGE_AU/Library/Audio/Plug-Ins/Components" \
+  "$STAGE_HELPERS/Library/Application Support/Valongo Audio/bin" \
+  "$STAGE_HELPERS/Library/Application Support/Valongo Audio/Trado" \
+  "$STAGE_AU_SCRIPTS" \
+  "$STAGE_RES" \
+  "$STAGE_PKGS"
+
+VST3_STAGED="$STAGE_VST3/Library/Audio/Plug-Ins/VST3/Trado.vst3"
+AU_STAGED="$STAGE_AU/Library/Audio/Plug-Ins/Components/Trado MIDI.component"
+LINK_STAGED="$STAGE_HELPERS/Library/Application Support/Valongo Audio/bin/pazo-link"
+MIDI_STAGED="$STAGE_HELPERS/Library/Application Support/Valongo Audio/bin/pazo-midi"
+DOCS_STAGED="$STAGE_HELPERS/Library/Application Support/Valongo Audio/Trado"
+
+# Copy clean payloads without Finder metadata / resource forks.
+ditto --norsrc "$VST3_SRC" "$VST3_STAGED"
+ditto --norsrc "$AU_SRC" "$AU_STAGED"
+cp "$LINK_SRC" "$LINK_STAGED"
+cp "$MIDI_SRC" "$MIDI_STAGED"
+chmod 0755 "$LINK_STAGED" "$MIDI_STAGED"
+
+cp "$REPO_ROOT/LICENSE" "$DOCS_STAGED/LICENSE"
+cp "$REPO_ROOT/NOTICE.md" "$DOCS_STAGED/NOTICE.md"
+cp "$REPO_ROOT/TRADEMARK.md" "$DOCS_STAGED/TRADEMARK.md"
+cp "$REPO_ROOT/docs/QUICKSTART-TRADO.md" "$DOCS_STAGED/QUICKSTART-TRADO.md"
+cp "$PKG_ASSETS/uninstall-trado-macos.sh" "$DOCS_STAGED/uninstall-trado.sh"
+chmod 0644 "$DOCS_STAGED/LICENSE" "$DOCS_STAGED/NOTICE.md" "$DOCS_STAGED/TRADEMARK.md" "$DOCS_STAGED/QUICKSTART-TRADO.md"
+chmod 0755 "$DOCS_STAGED/uninstall-trado.sh"
+
+cp "$PKG_ASSETS/au-scripts/postinstall" "$STAGE_AU_SCRIPTS/postinstall"
+chmod 0755 "$STAGE_AU_SCRIPTS/postinstall"
+
+# Strip any extended attributes that would break codesign or leave detritus.
+xattr -cr "$STAGE_VST3" "$STAGE_AU" "$STAGE_HELPERS" 2>/dev/null || true
+
+sign_item() {
+  local target="$1"
+  if [ "$SIGNED_MODE" -eq 1 ]; then
+    local cs_args=(--force --options runtime --timestamp --sign "$CODESIGN_IDENTITY")
+    if [ -n "$SIGN_KEYCHAIN" ]; then
+      cs_args+=(--keychain "$SIGN_KEYCHAIN")
+    fi
+    codesign "${cs_args[@]}" "$target"
+    codesign --verify --deep --strict --verbose=2 "$target"
+  else
+    # Seal bundles/helpers with ad-hoc signature if unsigned or invalid (e.g. JUCE moduleinfo.json).
+    if ! codesign --verify --strict "$target" 2>/dev/null; then
+      codesign --force --sign - "$target"
+    fi
+    codesign --verify --strict "$target"
+  fi
+}
+
+echo "Signing payloads (signed_mode=$SIGNED_MODE)..."
+sign_item "$VST3_STAGED"
+sign_item "$AU_STAGED"
+sign_item "$LINK_STAGED"
+sign_item "$MIDI_STAGED"
+
+# Prevent macOS Installer from relocating plug-in bundles to existing dev/user copies.
+make_non_relocatable_plist() {
+  local root_dir="$1"
+  local plist_out="$2"
+  pkgbuild --analyze --root "$root_dir" "$plist_out" >/dev/null
+  python3 -c '
+import plistlib, sys
+p = sys.argv[1]
+with open(p, "rb") as f:
+    entries = plistlib.load(f)
+if not entries:
+    raise SystemExit(f"No bundle entries found in {p}")
+for entry in entries:
+    entry["BundleIsRelocatable"] = False
+    entry["BundleIsVersionChecked"] = False
+    entry["BundleHasStrictIdentifier"] = True
+    entry["BundleOverwriteAction"] = "upgrade"
+with open(p, "wb") as f:
+    plistlib.dump(entries, f)
+' "$plist_out"
+}
+
+PLIST_VST3="$WORK_DIR/vst3-components.plist"
+PLIST_AU="$WORK_DIR/au-components.plist"
+make_non_relocatable_plist "$STAGE_VST3" "$PLIST_VST3"
+make_non_relocatable_plist "$STAGE_AU" "$PLIST_AU"
+
+echo "Building component packages (version=$PKG_VERSION)..."
+pkgbuild \
+  --root "$STAGE_VST3" \
+  --component-plist "$PLIST_VST3" \
+  --identifier com.valongoaudio.trado.vst3.pkg \
+  --version "$PKG_VERSION" \
+  --install-location / \
+  --ownership recommended \
+  "$STAGE_PKGS/trado-vst3.pkg"
+
+pkgbuild \
+  --root "$STAGE_AU" \
+  --component-plist "$PLIST_AU" \
+  --scripts "$STAGE_AU_SCRIPTS" \
+  --identifier com.valongoaudio.trado.au.pkg \
+  --version "$PKG_VERSION" \
+  --install-location / \
+  --ownership recommended \
+  "$STAGE_PKGS/trado-au.pkg"
+
+pkgbuild \
+  --root "$STAGE_HELPERS" \
+  --identifier com.valongoaudio.trado.pazo-helpers.pkg \
+  --version "$PKG_VERSION" \
+  --install-location / \
+  --ownership recommended \
+  "$STAGE_PKGS/trado-pazo-helpers.pkg"
+
+# Render Installer UI resources.
+render_template() {
+  local src="$1"
+  local dst="$2"
+  python3 -c '
+import pathlib, sys
+text = pathlib.Path(sys.argv[1]).read_text(encoding="utf-8")
+repls = dict(arg.split("=", 1) for arg in sys.argv[3:])
+for k, v in repls.items():
+    text = text.replace(k, v)
+pathlib.Path(sys.argv[2]).write_text(text, encoding="utf-8")
+' "$src" "$dst" "${@:3}"
+}
+
+VST3_KBYTES="$(du -sk "$STAGE_VST3" | awk '{print $1}')"
+AU_KBYTES="$(du -sk "$STAGE_AU" | awk '{print $1}')"
+HELPERS_KBYTES="$(du -sk "$STAGE_HELPERS" | awk '{print $1}')"
+
+render_template "$PKG_ASSETS/welcome.html" "$STAGE_RES/welcome.html" \
+  "__DISPLAY_VERSION__=$DISPLAY_VERSION"
+
+render_template "$PKG_ASSETS/conclusion.html" "$STAGE_RES/conclusion.html" \
+  "__DISPLAY_VERSION__=$DISPLAY_VERSION"
+
+{
+  printf 'Trado %s — Valongo Audio\n' "$DISPLAY_VERSION"
+  printf '========================================================================\n\n'
+  printf 'Software License: GNU Affero General Public License v3.0 or later (AGPL-3.0-or-later)\n'
+  printf 'Factory Catalog:  Creative Commons Attribution 4.0 (CC-BY-4.0)\n'
+  printf 'Public Schemas:   MIT License\n'
+  printf 'Trademarks:       "Valongo Audio" and "Trado" are trademarks of Valongo Audio (see TRADEMARK.md).\n\n'
+  printf 'Your Music & Presets:\n'
+  printf '  MIDI files, songs, styles, note maps, audio, and projects you create with Trado\n'
+  printf '  are 100%% yours (personal or commercial, royalty-free, no copyleft obligation).\n\n'
+  printf '========================================================================\n\n'
+  cat "$REPO_ROOT/LICENSE"
+} > "$STAGE_RES/LICENSE.txt"
+
+DIST_XML="$WORK_DIR/Distribution.xml"
+render_template "$PKG_ASSETS/Distribution.xml.in" "$DIST_XML" \
+  "__DISPLAY_VERSION__=$DISPLAY_VERSION" \
+  "__PKG_VERSION__=$PKG_VERSION" \
+  "__VST3_KBYTES__=$VST3_KBYTES" \
+  "__AU_KBYTES__=$AU_KBYTES" \
+  "__HELPERS_KBYTES__=$HELPERS_KBYTES"
+
+PKG_PATH="$OUT_DIR/$PACKAGE_NAME.pkg"
+SHA_PATH="$PKG_PATH.sha256"
+rm -f "$PKG_PATH" "$SHA_PATH"
+
+PRODUCTBUILD_ARGS=(
+  --distribution "$DIST_XML"
+  --resources "$STAGE_RES"
+  --package-path "$STAGE_PKGS"
+)
+
+if [ "$SIGNED_MODE" -eq 1 ]; then
+  PRODUCTBUILD_ARGS+=(--sign "$INSTALLER_SIGN_IDENTITY" --timestamp)
+  if [ -n "$SIGN_KEYCHAIN" ]; then
+    PRODUCTBUILD_ARGS+=(--keychain "$SIGN_KEYCHAIN")
+  fi
+fi
+
+echo "Building product archive: $PKG_PATH"
+productbuild "${PRODUCTBUILD_ARGS[@]}" "$PKG_PATH"
+
+if [ "$SIGNED_MODE" -eq 1 ]; then
+  echo "Verifying .pkg signature..."
+  pkgutil --check-signature "$PKG_PATH"
+fi
+
+if [ "$DO_NOTARIZE" -eq 1 ]; then
+  echo "Submitting $PKG_PATH to Apple Notary Service..."
+  NOTARY_JSON="$WORK_DIR/notary-result.json"
+  if ! xcrun notarytool submit "$PKG_PATH" "${NOTARY_ARGS[@]}" --wait --output-format json > "$NOTARY_JSON"; then
+    cat "$NOTARY_JSON" >&2 || true
+    SUBMISSION_ID="$(python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); print(d.get("id",""))' "$NOTARY_JSON" 2>/dev/null || true)"
+    if [ -n "$SUBMISSION_ID" ]; then
+      echo "Fetching notarization log for submission $SUBMISSION_ID..." >&2
+      xcrun notarytool log "$SUBMISSION_ID" "${NOTARY_ARGS[@]}" >&2 || true
+    fi
+    exit 1
+  fi
+
+  NOTARY_STATUS="$(python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); print(d.get("status",""))' "$NOTARY_JSON")"
+  SUBMISSION_ID="$(python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); print(d.get("id",""))' "$NOTARY_JSON")"
+  echo "Notarization status: $NOTARY_STATUS (id=$SUBMISSION_ID)"
+  if [ "$NOTARY_STATUS" != "Accepted" ]; then
+    xcrun notarytool log "$SUBMISSION_ID" "${NOTARY_ARGS[@]}" >&2 || true
+    echo "Error: notarization did not succeed (status=$NOTARY_STATUS)." >&2
+    exit 1
+  fi
+
+  echo "Stapling notarization ticket..."
+  xcrun stapler staple "$PKG_PATH"
+  xcrun stapler validate "$PKG_PATH"
+
+  echo "Checking Gatekeeper assessment..."
+  spctl -a -vv -t install "$PKG_PATH"
+fi
+
+(cd "$OUT_DIR" && shasum -a 256 "$(basename "$PKG_PATH")" > "$(basename "$SHA_PATH")")
+
+if [ "$SIGNED_MODE" -eq 0 ]; then
+  echo ""
+  echo "WARNING: $PKG_PATH is UNSIGNED and NOT notarized (local/CI build)."
+  echo "         For release distribution, pass --sign-app, --sign-installer, and --notarize."
+fi
+
+echo ""
+echo "Packaged: $PKG_PATH"
+cat "$SHA_PATH"

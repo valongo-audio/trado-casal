@@ -41,12 +41,13 @@ Trado makes no sound of its own — it is the hands, and your drum instrument is
 
 ## macOS and DAW setup
 
-For a manual install, copy the bundle into the matching user plug-in folder and rescan plug-ins in your DAW. (If you downloaded the beta archive, running its bundled `install.sh` handles both plug-ins and the local Pazo helper automatically.)
+Run the signed and notarized macOS `.pkg` installer to install both plug-ins and the local Pazo helpers system-wide (Universal `arm64` + `x86_64`, macOS 10.15+), then restart and rescan plug-ins in your DAW. For a manual build from source, copy the bundles into the matching user plug-in folders.
 
-| Bundle | Folder |
-| --- | --- |
-| `Trado.vst3` | `~/Library/Audio/Plug-Ins/VST3` |
-| `Trado MIDI.component` | `~/Library/Audio/Plug-Ins/Components` |
+| Bundle | System installer (`.pkg`) | Manual / source install |
+| --- | --- | --- |
+| `Trado.vst3` | `/Library/Audio/Plug-Ins/VST3` | `~/Library/Audio/Plug-Ins/VST3` |
+| `Trado MIDI.component` | `/Library/Audio/Plug-Ins/Components` | `~/Library/Audio/Plug-Ins/Components` |
+| `pazo-link`, `pazo-midi` | `/Library/Application Support/Valongo Audio/bin` | `~/Library/Application Support/Valongo Audio/bin` |
 
 ### Logic Pro
 
@@ -508,7 +509,7 @@ Trado exposes **37 automatable parameters** to your DAW:
 
 Connect your AI assistant to **Pazo**, the local MCP server and CLI, to turn a prompt into a multi-part `.tradosong`, author a custom Drummer style, map a drum kit, or edit Trado in an open DAW. Your assistant can use a cloud-hosted or local language model. Follow the [Pazo installation guide](https://valongoaudio.com/docs/pazo/#requirements-and-install) and [connect your MCP client](https://valongoaudio.com/docs/pazo/#connect-your-mcp-client).
 
-1. Install Trado with its bundled `install.sh` script (installs both plug-ins and the local Pazo bridge automatically).
+1. Install Trado with the macOS `.pkg` installer (installs both plug-ins and the local Pazo bridge automatically).
 2. Run `pazo setup --profile trado` (or append `--profile trado` after `pazo-mcp` in your client config) and verify with `pazo --profile trado doctor`.
 3. Load generated songs via **File (≡) → Import song from file…** or **File (≡) → Import song from clipboard**.
 

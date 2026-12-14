@@ -23,19 +23,18 @@ Trado does not lock you into a built-in sample library or sound engine. It emits
 
 ---
 
-## How to get started (macOS Beta 1)
+## How to get started (macOS Beta 2)
 
 ### 1. Download & install
 
-1. Download **`Trado-macOS-beta1.zip`** from the [v1.0.0-beta.1 release](https://github.com/valongo-audio/trado-casal/releases/tag/v1.0.0-beta.1) (or from [valongoaudio.com/trado](https://valongoaudio.com/trado/)).
-2. Unzip the archive, open Terminal in the extracted `Trado-macOS-beta1/` folder, and run:
+1. Download **`Trado-macOS-beta2.pkg`** from the [v1.0.0-beta.2 release](https://github.com/valongo-audio/trado-casal/releases/tag/v1.0.0-beta.2) (or from [valongoaudio.com/trado](https://valongoaudio.com/trado/)).
+2. Double-click **`Trado-macOS-beta2.pkg`** and follow the macOS Installer. It is **signed with an Apple Developer ID and notarized by Apple** (Universal `arm64` + `x86_64`, macOS 10.15+) and installs:
+   - **Trado** (`VST3`) → `/Library/Audio/Plug-Ins/VST3/Trado.vst3`
+   - **Trado MIDI** (`AU MIDI FX`) → `/Library/Audio/Plug-Ins/Components/Trado MIDI.component`
+   - **Pazo local bridge & docs** → `/Library/Application Support/Valongo Audio/`
+3. Restart your DAW (rescan plug-ins if needed). If you installed the earlier `beta1` ZIP in your home folder, remove it first with `bash ./install.sh --uninstall` so your DAW loads the signed system plug-ins.
 
-   ```sh
-   bash ./install.sh
-   ```
-
-   This installs the Universal (`arm64` + `x86_64`) **VST3**, **AU MIDI FX**, and local Pazo helpers into your user folders (no administrator password required). During the public beta, the macOS plug-ins are not yet notarized with an Apple Developer ID — `install.sh` clears Gatekeeper quarantine in one step. Notarized `.pkg` installers are planned before v1.0.
-3. Restart your DAW (rescan plug-ins if needed).
+To uninstall later, run `sudo "/Library/Application Support/Valongo Audio/Trado/uninstall-trado.sh"` (your presets, styles, and songs in `~/Library/Application Support/Valongo Audio` are never touched).
 
 ### 2. Route Trado to your drum instrument
 
@@ -55,7 +54,7 @@ Requires Xcode (with license accepted), CMake, and Ninja (`brew install cmake ni
 ```sh
 cmake -S . -B build-universal -G Ninja -DCMAKE_BUILD_TYPE=Release "-DCMAKE_OSX_ARCHITECTURES=x86_64;arm64"
 cmake --build build-universal --target Trado_All TradoMIDI_All pazo_link pazo_midi
-bash tools/package-trado-macos.sh build-universal Release dist --require-universal
+bash tools/package-trado-macos-pkg.sh build-universal Release dist --require-universal
 ```
 
 Run `make test` to execute the automated test suite.

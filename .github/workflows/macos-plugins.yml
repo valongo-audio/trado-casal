@@ -97,3 +97,37 @@ jobs:
             dist/Trado-macOS-beta1.zip
             dist/Trado-macOS-beta1.zip.sha256
           if-no-files-found: error
+
+      - name: Build and verify Trado macOS .pkg installer (unsigned CI check)
+        run: |
+          bash tools/package-trado-macos-pkg.sh build-universal Release dist --require-universal
+          pkg_check="$RUNNER_TEMP/trado-pkg-check"
+          rm -rf "$pkg_check"
+          pkgutil --expand-full dist/Trado-macOS-beta2.pkg "$pkg_check"
+          grep -q 'hostArchitectures="x86_64,arm64"' "$pkg_check/Distribution"
+          grep -q 'os-version min="10.15"' "$pkg_check/Distribution"
+          ! grep -q '<relocate>' "$pkg_check/trado-vst3.pkg/PackageInfo"
+          ! grep -q '<relocate>' "$pkg_check/trado-au.pkg/PackageInfo"
+          vst3="$pkg_check/trado-vst3.pkg/Payload/Library/Audio/Plug-Ins/VST3/Trado.vst3"
+          au="$pkg_check/trado-au.pkg/Payload/Library/Audio/Plug-Ins/Components/Trado MIDI.component"
+          bin_dir="$pkg_check/trado-pazo-helpers.pkg/Payload/Library/Application Support/Valongo Audio/bin"
+          docs_dir="$pkg_check/trado-pazo-helpers.pkg/Payload/Library/Application Support/Valongo Audio/Trado"
+          codesign --verify --strict "$vst3"
+          codesign --verify --strict "$au"
+          lipo "$vst3/Contents/MacOS/Trado" -verify_arch x86_64 arm64
+          lipo "$au/Contents/MacOS/Trado MIDI" -verify_arch x86_64 arm64
+          lipo "$bin_dir/pazo-link" -verify_arch x86_64 arm64
+          lipo "$bin_dir/pazo-midi" -verify_arch x86_64 arm64
+          test -x "$docs_dir/uninstall-trado.sh"
+          test -f "$docs_dir/LICENSE"
+          test -f "$docs_dir/TRADEMARK.md"
+          test -x "$pkg_check/trado-au.pkg/Scripts/postinstall"
+
+      - name: Upload Trado macOS .pkg installer (unsigned)
+        uses: actions/upload-artifact@v4
+        with:
+          name: Trado-macOS-beta2-pkg-unsigned
+          path: |
+            dist/Trado-macOS-beta2.pkg
+            dist/Trado-macOS-beta2.pkg.sha256
+          if-no-files-found: error

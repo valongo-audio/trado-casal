@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Refresh macOS Audio Unit registry after installing Trado MIDI.component on the system volume.
+set -euo pipefail
+
+TARGET_VOLUME="${3:-/}"
+if [ "$TARGET_VOLUME" = "/" ]; then
+  killall -9 AudioComponentRegistrar 2>/dev/null || true
+fi
+
+exit 0

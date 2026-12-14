@@ -94,6 +94,7 @@ Counts runStress (Writer mode)
     copyCells (b, *refB);
 
     std::atomic<bool> done { false };
+    std::atomic<long long> writes { 0 };
     Counts c;
 
     std::thread writer ([&]
@@ -105,6 +106,7 @@ Counts runStress (Writer mode)
             // The clock moves a whole second each time, so the 30 Hz limiter never holds a write back: every call writes.
             svc.applyPadAutomation (*live, ds, 0, toB ? kXB : kXA, toB ? kYB : kYA, now += 1.0);
             ++n;
+            writes.store (n, std::memory_order_release);
             if (mode == Writer::paced)
                 std::this_thread::sleep_for (std::chrono::milliseconds (1));
         }
@@ -119,7 +121,7 @@ Counts runStress (Writer mode)
             s.prepare (kSampleRate);
         const double ppqPerBlock = kBlock * kBpm / 60.0 / kSampleRate;
         auto& ls = *lists;
-        for (long long blk = 0; blk < kBlocks; ++blk)
+        for (long long blk = 0; blk < kBlocks || (mode == Writer::paced && writes.load (std::memory_order_acquire) <= 100 && blk < kBlocks * 10); ++blk)
         {
             const Transport t { true, (double) blk * ppqPerBlock, kBpm };
             (*scheds)[0].process (*live, t, kBlock, ls[0]);
