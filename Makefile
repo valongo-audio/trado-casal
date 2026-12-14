@@ -38,7 +38,7 @@ build-universal:
 	cp "$(UNI_DIR)/pazo-midi" "$(VALONGO_BIN)/pazo-midi.new"
 	mv -f "$(VALONGO_BIN)/pazo-midi.new" "$(VALONGO_BIN)/pazo-midi"
 
-# Package Universal Trado plug-ins, Pazo helpers, and install.sh into dist/Trado-macOS-beta.zip.
+# Package Universal Trado plug-ins, Pazo helpers, and install.sh into dist/Trado-macOS-beta1.zip.
 package-trado-beta: build-universal
 	bash tools/package-trado-macos.sh "$(UNI_DIR)" "$(BUILD_TYPE)" dist --require-universal
 

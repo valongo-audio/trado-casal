@@ -80,8 +80,8 @@ jobs:
           smoke_home="$RUNNER_TEMP/trado-beta-home"
           rm -rf "$smoke_unpack" "$smoke_home"
           mkdir -p "$smoke_unpack" "$smoke_home"
-          ditto -x -k dist/Trado-macOS-beta.zip "$smoke_unpack"
-          bash "$smoke_unpack/Trado-macOS-beta/install.sh" --prefix-home "$smoke_home"
+          ditto -x -k dist/Trado-macOS-beta1.zip "$smoke_unpack"
+          bash "$smoke_unpack/Trado-macOS-beta1/install.sh" --prefix-home "$smoke_home"
           codesign --verify --strict "$smoke_home/Library/Audio/Plug-Ins/VST3/Trado.vst3"
           codesign --verify --strict "$smoke_home/Library/Audio/Plug-Ins/Components/Trado MIDI.component"
           lipo "$smoke_home/Library/Audio/Plug-Ins/VST3/Trado.vst3/Contents/MacOS/Trado" -verify_arch x86_64 arm64
@@ -92,8 +92,8 @@ jobs:
       - name: Upload Trado macOS beta package
         uses: actions/upload-artifact@v4
         with:
-          name: Trado-macOS-beta
+          name: Trado-macOS-beta1
           path: |
-            dist/Trado-macOS-beta.zip
-            dist/Trado-macOS-beta.zip.sha256
+            dist/Trado-macOS-beta1.zip
+            dist/Trado-macOS-beta1.zip.sha256
           if-no-files-found: error

@@ -1,30 +1,56 @@
 # Trado by Valongo Audio
 
-Trado is a macOS step sequencer for the drum instrument you already use. Draw beats on a TR-style grid, or let the built-in Drummer write a groove you can edit step by step. Trado sends MIDI to your instrument, which provides the sound. The VST3 passes any incoming audio through unchanged.
+**A free, open-source drum step sequencer and Drummer plug-in for macOS — built for the drum instrument you already love.**
 
-[Trado quick start](docs/QUICKSTART-TRADO.md) · [Trado user guide](docs/USER-GUIDE-TRADO.md) · [Pazo user guide](https://valongoaudio.com/docs/pazo/)
+Trado does not lock you into a built-in sample library or sound engine. It emits MIDI only, driving whichever drum plug-in or hardware kit is already on your track: Superior Drummer, Addictive Drums, Groove Agent, BFD, Drum Rack, Kontakt, or your favorite synth drums.
 
-## Install Trado 1.0 Beta 1
+- **Website & downloads:** [valongoaudio.com/trado](https://valongoaudio.com/trado/)
+- **Documentation:** [Trado User Guide](https://valongoaudio.com/docs/trado/) · [Quick Start (repo)](docs/QUICKSTART-TRADO.md) · [User Guide (repo)](docs/USER-GUIDE-TRADO.md)
+- **Deep dives:** [Why Trado emits MIDI only](https://valongoaudio.com/blog/why-trado-emits-midi-only/) · [Polyrhythms, locks & repeatable chance](https://valongoaudio.com/blog/polyrhythms-locks-and-repeatable-chance/) · [Five drum workflows with Trado & Pazo](https://valongoaudio.com/blog/five-drum-workflows-with-trado-and-pazo/)
 
-Download and unzip [Trado for macOS](https://github.com/valongo-audio/trado-casal/releases/tag/v1.0.0-beta.1). In Terminal, open the extracted folder and run `bash install.sh`. The ZIP includes the VST3, AU MIDI FX and local Pazo helpers for Intel and Apple silicon Macs. Rescan plug-ins in your DAW if needed.
+---
 
-## Get playing
+## What is Trado?
 
-| Plug-in | Where to use it |
+- **TR-style grid with real musical feel:** up to 32 tracks and 64 steps, with per-step velocity, probability, repeats, flams, millisecond timing offsets, and polymetric track lengths.
+- **Built-in Drummer with XY pad:** start from **80 original factory styles** or **30 factory songs**, shape complexity and intensity live on the XY pad, then edit any generated hit straight on the grid.
+- **Song Mode & MIDI drag:** arrange up to 32 parts in sequence, or drag a single part or the entire song straight onto your DAW timeline as editable MIDI.
+- **Plays any drum kit via note maps:** Trado thinks in musical roles (*kick, snare, hat, tom, ride…*), so your grooves translate cleanly to General MIDI or any custom drum plug-in via XML note maps.
+- **Optional AI copilot ([Pazo](https://github.com/valongo-audio/pazo)):** connect your own AI assistant locally to write full multi-part `.tradosong` arrangements, custom Drummer styles, kit note maps, and live DAW edits — with zero subscriptions and zero black-box audio.
+- **100% offline & private:** no account, no activation, no DRM, no telemetry.
+
+> *Note:* This repository also contains the source code for **Casal** (Valongo Audio's polyrhythmic chord and arpeggio plug-in, planned for a future wave). Wave 1 Beta distributes **Trado**.
+
+---
+
+## How to get started (macOS Beta 1)
+
+### 1. Download & install
+
+1. Download **`Trado-macOS-beta1.zip`** from the [v1.0.0-beta.1 release](https://github.com/valongo-audio/trado-casal/releases/tag/v1.0.0-beta.1) (or from [valongoaudio.com/trado](https://valongoaudio.com/trado/)).
+2. Unzip the archive, open Terminal in the extracted `Trado-macOS-beta1/` folder, and run:
+
+   ```sh
+   bash ./install.sh
+   ```
+
+   This installs the Universal (`arm64` + `x86_64`) **VST3**, **AU MIDI FX**, and local Pazo helpers into your user folders (no administrator password required). During the public beta, the macOS plug-ins are not yet notarized with an Apple Developer ID — `install.sh` clears Gatekeeper quarantine in one step. Notarized `.pkg` installers are planned before v1.0.
+3. Restart your DAW (rescan plug-ins if needed).
+
+### 2. Route Trado to your drum instrument
+
+| Plug-in format | Where to insert it |
 | --- | --- |
-| **Trado** (VST3 effect with MIDI output) | Bitwig Studio, REAPER, MorningDAW, Cubase, Fender Studio Pro 8 and Ableton Live 12 |
-| **Trado MIDI** (AU MIDI FX) | The **MIDI FX** slot above your drum instrument in Logic Pro and UA LUNA |
+| **Trado** (VST3 effect with MIDI output) | On the same track before your drum instrument in **Bitwig Studio**, **REAPER**, **MorningDAW**, **Cubase**, **Fender Studio Pro 8**, or routed via MIDI From in **Ableton Live 12** |
+| **Trado MIDI** (AU MIDI FX) | In the **MIDI FX** slot above your drum instrument in **Logic Pro** and **UA LUNA** |
 
-- Build grooves on a grid with up to 32 tracks and 64 steps. Shape individual hits with velocity, chance, repeats, flams and timing offsets.
-- Start with one of 80 factory Drummer styles or 30 factory songs. Use the Drummer's XY pad to change the complexity and intensity, then edit the generated steps on the grid.
-- Arrange up to 32 parts and let Song Mode play them in sequence. Drag a part or the whole song into your DAW as editable MIDI.
-- Pair Trado with [Pazo](https://valongoaudio.com/pazo/) — its local AI compositional brain — to write full Song Mode arrangements, custom Drummer styles, and live DAW edits, or import song JSON directly via **File → Import song from clipboard**.
+See the [Trado User Guide](https://valongoaudio.com/docs/trado/) and [Quick Start](docs/QUICKSTART-TRADO.md) for DAW-by-DAW routing steps, kit maps, and using Trado with [Pazo](https://valongoaudio.com/pazo/).
 
-## Build and test from source
+---
 
-You need Xcode with its licence accepted, CMake and Ninja (`brew install cmake ninja`). CMake fetches JUCE at tag `8.0.16-security` on first configuration.
+## Build and test from source (developers)
 
-To build the Universal Trado plug-ins and make the beta ZIP:
+Requires Xcode (with license accepted), CMake, and Ninja (`brew install cmake ninja`). CMake fetches JUCE (`8.0.16-security`) automatically on first configuration.
 
 ```sh
 cmake -S . -B build-universal -G Ninja -DCMAKE_BUILD_TYPE=Release "-DCMAKE_OSX_ARCHITECTURES=x86_64;arm64"
@@ -32,17 +58,19 @@ cmake --build build-universal --target Trado_All TradoMIDI_All pazo_link pazo_mi
 bash tools/package-trado-macos.sh build-universal Release dist --require-universal
 ```
 
-Run `make test` for the repository's automated tests.
+Run `make test` to execute the automated test suite.
 
-## Licence
+---
 
-- **Code and documentation** are licensed under [GNU AGPL-3.0-or-later](LICENSE).
-- **Original factory musical data** (`styles/` and `songs/factory/`) is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (`CC-BY-4.0`).
-- **Public schemas** (`docs/*.schema.json`) are licensed under [MIT](https://opensource.org/licenses/MIT).
-- **Third-party kit maps** (`kits/`) are excluded from these licences; see [NOTICE.md](NOTICE.md) and [kits/NOTICE.md](kits/NOTICE.md).
-- **Your music** is 100% royalty-free from Valongo Audio, including for commercial use.
-- **Trademarks & contributions:** Valongo Audio, Trado, and Casal marks are reserved — see [TRADEMARK.md](TRADEMARK.md). External pull requests require the Valongo Audio CLA — see [CONTRIBUTING.md](CONTRIBUTING.md).
+## License, trademarks & contributions
+
+- **Source code and documentation:** [GNU AGPL-3.0-or-later](LICENSE).
+- **Original factory catalog** (`styles/` and `songs/factory/`): [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (`CC-BY-4.0`).
+- **Public schemas** (`docs/*.schema.json`): [MIT](https://opensource.org/licenses/MIT).
+- **Third-party kit note maps** (`kits/`): excluded from the grants above; see [NOTICE.md](NOTICE.md) and [kits/NOTICE.md](kits/NOTICE.md).
+- **Your music:** 100% yours and royalty-free from Valongo Audio, including for commercial use.
+- **Trademarks & PRs:** Valongo Audio, Trado, and Casal marks are reserved — see [TRADEMARK.md](TRADEMARK.md). External pull requests require the Valongo Audio CLA — see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Support and warranty
 
-Bug reports and feedback are welcome on [GitHub Issues](https://github.com/valongo-audio/trado-casal/issues) and are handled on a best-effort basis; commercial support is limited and not guaranteed. As stated in the [GNU AGPL-3.0-or-later](LICENSE) licence, this software is provided "as is", without warranty of any kind, and Valongo Audio assumes no liability for any damages or loss arising from its use.
+Bug reports and feedback are welcome on [GitHub Issues](https://github.com/valongo-audio/trado-casal/issues) and are handled on a best-effort basis; commercial support is limited and not guaranteed. As stated in the [GNU AGPL-3.0-or-later](LICENSE) license, this software is provided "as is", without warranty of any kind, and Valongo Audio assumes no liability for any damages or loss arising from its use.

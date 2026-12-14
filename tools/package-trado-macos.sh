@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Assemble Trado-macOS-beta.zip (plug-ins + Pazo helpers + install.sh) from a CMake build dir.
+# Assemble Trado-macOS-beta1.zip (plug-ins + Pazo helpers + install.sh) from a CMake build dir.
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -58,8 +58,9 @@ if [ "$REQUIRE_UNIVERSAL" -eq 1 ]; then
   done
 fi
 
-STAGE_ROOT="$OUT_DIR/Trado-macOS-beta"
-ZIP_PATH="$OUT_DIR/Trado-macOS-beta.zip"
+PACKAGE_NAME="${TRADO_PACKAGE_NAME:-Trado-macOS-beta1}"
+STAGE_ROOT="$OUT_DIR/$PACKAGE_NAME"
+ZIP_PATH="$OUT_DIR/$PACKAGE_NAME.zip"
 SHA_PATH="$ZIP_PATH.sha256"
 
 rm -rf "$STAGE_ROOT" "$ZIP_PATH" "$SHA_PATH"
