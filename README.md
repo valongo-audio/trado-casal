@@ -32,7 +32,7 @@ Trado does not lock you into a built-in sample library or sound engine. It emits
    - **Trado** (`VST3`) → `/Library/Audio/Plug-Ins/VST3/Trado.vst3`
    - **Trado MIDI** (`AU MIDI FX`) → `/Library/Audio/Plug-Ins/Components/Trado MIDI.component`
    - **Pazo local bridge & docs** → `/Library/Application Support/Valongo Audio/`
-3. Restart your DAW (rescan plug-ins if needed). If you installed the earlier `beta1` ZIP in your home folder, remove it first with `bash ./install.sh --uninstall` so your DAW loads the signed system plug-ins.
+3. Restart your DAW (rescan plug-ins if needed).
 
 To uninstall later, run `sudo "/Library/Application Support/Valongo Audio/Trado/uninstall-trado.sh"` (your presets, styles, and songs in `~/Library/Application Support/Valongo Audio` are never touched).
 
