@@ -1,0 +1,124 @@
+{
+  "schema": 1,
+  "type": "style",
+  "id": "country-folk-brush-92",
+  "name": "Country · Folk Brush (92)",
+  "description": "Warm acoustic Americana and folk pocket with a gently laid-back feel: snare, cross-stick and brush-like ghosts relax behind the beat. Complexity moves from porch boom-chick to lively acoustic bounce with floor-tom pulses; intensity opens hats and warms up the ride. 84-100 BPM.",
+  "tags": ["country", "mid", "laid-back", "layers"],
+
+  "start": {"x": 0.35, "y": 0.4, "pieces": ["kick", "snare", "rim", "hihat", "ride", "toms", "perc"]},
+  "suggested": {"swing": 54, "humanize_velocity": 10, "humanize_timing_ms": 5},
+
+  "feel": {
+    "default": {"ghost": 5},
+    "roles": {
+      "kick":      {"accent": 1, "normal": 2},
+      "snare":     {"accent": 5, "normal": 5, "ghost": 7},
+      "snare_alt": {"accent": 5, "normal": 5, "ghost": 7},
+      "rim":       {"accent": 5, "normal": 5, "ghost": 7},
+      "hat":       {"accent": 1, "normal": 2, "ghost": 3},
+      "hat_open":  {"accent": 1, "normal": 2, "ghost": 3},
+      "ride":      {"accent": 2, "normal": 3}
+    }
+  },
+  "repeat": {"roles": {"snare": {"ghost": 2}}},
+  "chance": {"default": {"ghost": 75}},
+  "choke": [["hat", "hat_open"]],
+
+  "dynamics": {
+    "y_scale": [0.64, 1.0],
+    "default": {"accent": [90, 112], "normal": [66, 86], "ghost": [22, 38]},
+    "roles": {
+      "kick":      {"accent": [94, 114], "normal": [74, 92], "ghost": [48, 64]},
+      "snare":     {"accent": [92, 112], "normal": [68, 86], "ghost": [20, 36]},
+      "snare_alt": {"accent": [82, 98],  "normal": [56, 72], "ghost": [24, 38]},
+      "rim":       {"accent": [86, 104], "normal": [66, 82], "ghost": [28, 44]},
+      "hat":       {"accent": [70, 88],  "normal": [50, 66], "ghost": [24, 38]},
+      "hat_open":  {"accent": [78, 96],  "normal": [62, 78]},
+      "ride":      {"accent": [80, 98],  "normal": [58, 76]},
+      "crash":     {"accent": [90, 108], "normal": [74, 92]},
+      "tom4":      {"accent": [84, 102], "normal": [64, 82]},
+      "tom5":      {"accent": [88, 108], "normal": [68, 86]},
+      "shaker":    {"accent": [56, 72],  "normal": [42, 58], "ghost": [24, 38]},
+      "perc":      {"accent": [62, 80],  "normal": [46, 64], "ghost": [28, 42]}
+    }
+  },
+
+  "anchor": [
+    { "id": "porch-folk", "x": [0, 0.35],
+      "pattern": {
+        "kick":  "|O--- ---- O--- ----|",
+        "snare": "|---- O--- ---- O---|"
+      } },
+    { "id": "campfire", "x": [0.35, 0.7],
+      "pattern": {
+        "kick":  "|O--- --o- O--- ----|O--- --o- O--g ----|",
+        "snare": "|--g- O--g --g- O---|--g- O--g -g-g O--g|"
+      } },
+    { "id": "barn-lift", "x": [0.7, 1],
+      "pattern": {
+        "kick":  "|O--g --o- O-o- ----|O--g --o- O-o- --o-|",
+        "snare": "|--g- O--g --g- O--g|-gg- O--g --g- O-g-|"
+      } }
+  ],
+
+  "roles": {
+    "snare_alt": [
+      {"x": [0, 0.35], "y": [0.25, 1], "pattern": "|---g ---- ---g ----|"},
+      {"x": [0.35, 1], "y": [0.25, 1], "pattern": "|---g ---- ---g ----|---g ---- ---g ----|"}
+    ],
+    "shaker": [
+      {"x": [0, 0.5],  "pattern": "|x-x- x-x- x-x- x-x-|"},
+      {"x": [0.5, 1],  "pattern": "|xgxg xgxg xgxg xgxg|"}
+    ],
+    "perc": [
+      {"x": [0.35, 1], "euclid": {"hits": 3, "steps": 16, "rotation": 2}, "hit": "ghost"}
+    ],
+    "rim": [
+      {"x": [0, 0.55], "y": [0, 0.5], "pattern": "|---- O--- ---- O---|"},
+      {"x": [0.55, 1], "y": [0, 0.5], "pattern": "|---- O--- ---g O---|"}
+    ],
+    "hat": [
+      {"x": [0, 0.35], "y": [0, 0.45],    "pattern": "|X-x- x-x- X-x- x-x-|"},
+      {"x": [0.35, 1], "y": [0, 0.45],    "pattern": "|X-xg x-xg X-xg x-xg|"},
+      {"x": [0, 0.35], "y": [0.45, 0.58], "pattern": "|X-x- x-x- X-x- x---|"},
+      {"x": [0.35, 1], "y": [0.45, 0.58], "pattern": "|X-xg x-x- X-xg x---|"}
+    ],
+    "hat_open": [
+      {"x": [0, 1], "y": [0.45, 0.58], "pattern": "|---- ---- ---- --x-|"}
+    ],
+    "ride": [
+      {"x": [0, 0.4], "y": [0.58, 1], "pattern": "|X--- X--- X--- X---|"},
+      {"x": [0.4, 1], "y": [0.58, 1], "pattern": "|X-x- x-x- X-x- x-x-|"}
+    ],
+    "crash": [
+      {"x": [0, 1], "y": [0.82, 1], "pattern": "|X--- ---- ---- ----|---- ---- ---- ----|"}
+    ],
+    "tom5": [
+      {"x": [0.45, 1], "y": [0.45, 1], "pattern": "|o--- ---- o--- ----|o--- ---- o--- o---|"}
+    ]
+  },
+
+  "fills": {
+    "beat": [
+      { "id": "folk-brush-beat", "x": [0, 1], "weight": 2,
+        "pattern": {"kick": "|O---|", "snare": "|g-oO|"} },
+      { "id": "floor-step-beat", "x": [0.4, 1],
+        "pattern": {"tom4": "|o-o-|", "tom5": "|---O|"} }
+    ],
+    "half": [
+      { "id": "porch-roll-half", "x": [0, 1], "weight": 2,
+        "pattern": {"kick": "|O--- O---|", "snare": "|g-o- o-oO|"} },
+      { "id": "americana-toms-half", "x": [0.35, 1],
+        "pattern": {"kick": "|O--- ----|", "snare": "|o-o- ----|", "tom4": "|---- o-o-|", "tom5": "|---- ---O|"} }
+    ],
+    "bar": [
+      { "id": "hillside-turn-hat", "x": [0, 1], "y": [0, 0.58], "weight": 2,
+        "pattern": {"kick": "|O--- --o- O--- O---|", "snare": "|---- O--- g-o- o-oO|", "hat": "|X-x- x-x- ---- ----|"} },
+      { "id": "hillside-turn-ride", "x": [0, 1], "y": [0.58, 1], "weight": 2,
+        "pattern": {"kick": "|O--- --o- O--- O---|", "snare": "|---- O--- g-o- o-oO|", "ride": "|X-x- x-x- ---- ----|"} },
+      { "id": "floor-march-bar", "x": [0.45, 1],
+        "pattern": {"kick": "|O--- O--- O--- O---|", "tom4": "|---- ---- o-o- ----|", "tom5": "|o--- o--- ---- o-oO|"} }
+    ]
+  }
+}

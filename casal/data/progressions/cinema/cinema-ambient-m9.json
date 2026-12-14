@@ -1,0 +1,24 @@
+{
+ "id": "cinema-ambient-m9",
+ "name": "im9-bVImaj9 (ambient drama)",
+ "tags": [
+  "cinema",
+  "ambient",
+  "ninths",
+  "minor",
+  "pad"
+ ],
+ "scale": "Natural minor",
+ "stepsPerChord": 32,
+ "chords": [
+  {
+   "degree": 0,
+   "quality": "m9"
+  },
+  {
+   "degree": 5,
+   "quality": "maj9"
+  }
+ ],
+ "rank": 8
+}

@@ -1,0 +1,21 @@
+{
+ "id": "rock-two-chords",
+ "name": "I-bVII (two chords)",
+ "tags": [
+  "mixolydian",
+  "vamp",
+  "simple",
+  "driving"
+ ],
+ "scale": "Mixolydian",
+ "stepsPerChord": 16,
+ "chords": [
+  {
+   "degree": 0
+  },
+  {
+   "degree": 6
+  }
+ ],
+ "rank": 15
+}

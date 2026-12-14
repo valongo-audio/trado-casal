@@ -1,0 +1,27 @@
+{
+ "id": "pop-i-vi-iv-v",
+ "name": "I-vi-IV-V",
+ "tags": [
+  "major",
+  "fifties",
+  "loop",
+  "sweet"
+ ],
+ "scale": "Major",
+ "stepsPerChord": 16,
+ "chords": [
+  {
+   "degree": 0
+  },
+  {
+   "degree": 5
+  },
+  {
+   "degree": 3
+  },
+  {
+   "degree": 4
+  }
+ ],
+ "rank": 2
+}

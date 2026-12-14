@@ -1,0 +1,135 @@
+{
+  "schema": 1,
+  "type": "style",
+  "id": "latin-bossa-pulse-104",
+  "name": "Latin · Bossa Pulse (104)",
+  "description": "Smooth modern Latin-pop and bossa groove with a gently laid-back feel: cross-stick rim and shaker relax behind a warm syncopated kick while soft snare ghosts add motion. Complexity enriches bossa clave syncopations and low toms; intensity opens hats and moves to bright ride. 96-114 BPM.",
+  "tags": ["latin", "mid", "laid-back", "layers"],
+
+  "start": {"x": 0.35, "y": 0.45, "pieces": ["kick", "snare", "rim", "hihat", "ride", "toms", "perc"]},
+  "suggested": {"swing": 50, "humanize_velocity": 8, "humanize_timing_ms": 4},
+
+  "feel": {
+    "default": {"ghost": 4},
+    "roles": {
+      "kick":      {"accent": 0, "normal": 1},
+      "kick_sub":  {"accent": 0, "normal": 1},
+      "rim":       {"accent": 4, "normal": 4, "ghost": 6},
+      "snare":     {"accent": 4, "normal": 4, "ghost": 6},
+      "snare_alt": {"accent": 4, "normal": 4, "ghost": 6},
+      "hat":       {"accent": 1, "normal": 2, "ghost": 3},
+      "hat_open":  {"accent": 1, "normal": 2, "ghost": 3},
+      "ride":      {"accent": 2, "normal": 2},
+      "shaker":    {"accent": 2, "normal": 3, "ghost": 4}
+    }
+  },
+  "chance": {"default": {"ghost": 78}},
+  "choke": [["hat", "hat_open"]],
+
+  "dynamics": {
+    "y_scale": [0.68, 1.0],
+    "default": {"accent": [92, 112], "normal": [68, 88], "ghost": [24, 40]},
+    "roles": {
+      "kick":      {"accent": [98, 116], "normal": [78, 94], "ghost": [52, 68]},
+      "kick_sub":  {"accent": [92, 112], "normal": [78, 96], "ghost": [52, 68]},
+      "rim":       {"accent": [94, 112], "normal": [72, 90], "ghost": [34, 50]},
+      "snare":     {"accent": [96, 114], "normal": [72, 90], "ghost": [22, 38]},
+      "snare_alt": {"accent": [82, 100], "normal": [56, 72], "ghost": [24, 38]},
+      "hat":       {"accent": [76, 92],  "normal": [54, 70], "ghost": [26, 40]},
+      "hat_open":  {"accent": [84, 100], "normal": [66, 82]},
+      "ride":      {"accent": [84, 102], "normal": [62, 80]},
+      "crash":     {"accent": [94, 112], "normal": [78, 96]},
+      "tom3":      {"accent": [88, 106], "normal": [68, 86]},
+      "tom5":      {"accent": [92, 110], "normal": [72, 90]},
+      "shaker":    {"accent": [60, 76],  "normal": [46, 60], "ghost": [26, 40]},
+      "perc":      {"accent": [68, 86],  "normal": [52, 70], "ghost": [30, 46]}
+    }
+  },
+
+  "anchor": [
+    { "id": "bossa-pulse", "x": [0, 0.3],
+      "pattern": {
+        "kick": "|O--o O--o O--o O--o|O--o O--o O--o O--o|",
+        "rim":  "|O--O --O- ---- O---|--O- --O- ---- O---|"
+      } },
+    { "id": "warm-sway", "x": [0.3, 0.6],
+      "pattern": {
+        "kick": "|O--o O--o O--o O--o|O--o O--o O--o O-go|",
+        "rim":  "|O--O --O- --g- O---|--O- --O- --g- O--g|"
+      } },
+    { "id": "latin-pop", "x": [0.6, 0.85],
+      "pattern": {
+        "kick": "|O--o --o- O--o --o-|O--o --o- O--o -oo-|",
+        "rim":  "|O--O --O- --o- O---|--O- --O- --o- O--g|"
+      } },
+    { "id": "rio-lift", "x": [0.85, 1],
+      "pattern": {
+        "kick": "|O--o -go- O--o -go-|O--o --o- O-oo --o-|",
+        "rim":  "|O--O -gO- --o- O--g|--O- -gO- --o- O-o-|"
+      } }
+  ],
+
+  "roles": {
+    "kick_sub": [
+      {"x": [0, 0.6], "pattern": "|O--- O--- O--- O---|O--- O--- O--- O---|"},
+      {"x": [0.6, 1], "pattern": "|O--- ---- O--- ----|O--- ---- O--- ----|"}
+    ],
+    "snare": [
+      {"x": [0, 0.55], "y": [0.25, 1], "pattern": "|--g- --g- --g- --g-|"},
+      {"x": [0.55, 1], "y": [0.25, 1], "pattern": "|---- O--g ---- O--g|"}
+    ],
+    "snare_alt": [
+      {"x": [0.25, 1], "y": [0.25, 1], "pattern": "|---g ---- ---g ----|"}
+    ],
+    "shaker": [
+      {"x": [0, 0.4], "pattern": "|x-x- x-x- x-x- x-x-|"},
+      {"x": [0.4, 1], "pattern": "|xgxg xgxg xgxg xgxg|"}
+    ],
+    "perc": [
+      {"x": [0.25, 1], "euclid": {"hits": 5, "steps": 16, "rotation": 6}, "hit": "ghost"}
+    ],
+    "hat": [
+      {"x": [0, 0.3],  "y": [0, 0.45],    "pattern": "|X-x- X-x- X-x- X-x-|"},
+      {"x": [0.3, 1],  "y": [0, 0.45],    "pattern": "|Xgxg Xgxg Xgxg Xgxg|"},
+      {"x": [0, 0.6],  "y": [0.45, 0.62], "pattern": "|X-x- X-x- X-x- X---|"},
+      {"x": [0.6, 1],  "y": [0.45, 0.62], "pattern": "|Xgxg Xg-g Xgxg Xg-g|"}
+    ],
+    "hat_open": [
+      {"x": [0, 0.6], "y": [0.45, 0.62], "pattern": "|---- ---- ---- --x-|"},
+      {"x": [0.6, 1], "y": [0.45, 0.62], "pattern": "|---- --x- ---- --X-|"}
+    ],
+    "ride": [
+      {"x": [0, 0.45], "y": [0.62, 1], "pattern": "|X-x- X-x- X-x- X-x-|"},
+      {"x": [0.45, 1], "y": [0.62, 1], "pattern": "|X-xg X-x- X-xg X-xX|"}
+    ],
+    "crash": [
+      {"x": [0.3, 1], "y": [0.84, 1], "pattern": "|X--- ---- ---- ----|---- ---- ---- ----|"}
+    ],
+    "tom5": [
+      {"x": [0.45, 1], "pattern": "|---- ---- ---- --o-|---- ---- ---- -oo-|"}
+    ]
+  },
+
+  "fills": {
+    "beat": [
+      { "id": "bossa-pulse-beat", "x": [0, 1], "weight": 2,
+        "pattern": {"kick": "|O--o|", "rim": "|o-oO|"} },
+      { "id": "warm-tom-beat", "x": [0.4, 1],
+        "pattern": {"tom3": "|o-o-|", "tom5": "|---O|"} }
+    ],
+    "half": [
+      { "id": "pulse-turn-half", "x": [0, 1], "weight": 2,
+        "pattern": {"kick": "|O--o O--o|", "rim": "|O--O --oO|", "snare": "|---- o-oO|"} },
+      { "id": "bossa-toms-half", "x": [0.35, 1],
+        "pattern": {"kick": "|O--o ----|", "tom3": "|o-o- o---|", "tom5": "|---- -ooO|"} }
+    ],
+    "bar": [
+      { "id": "rio-break-hat", "x": [0, 1], "y": [0, 0.62], "weight": 2,
+        "pattern": {"kick": "|O--o O--o O--o O---|", "rim": "|O--O --O- ---- ----|", "snare": "|---- ---- o-o- oooO|", "hat": "|X-x- X-x- ---- ----|"} },
+      { "id": "rio-break-ride", "x": [0, 1], "y": [0.62, 1], "weight": 2,
+        "pattern": {"kick": "|O--o O--o O--o O---|", "rim": "|O--O --O- ---- ----|", "snare": "|---- ---- o-o- oooO|", "ride": "|X-x- X-x- ---- ----|"} },
+      { "id": "tom-sway-bar", "x": [0.45, 1],
+        "pattern": {"kick": "|O--o O--o O--- O---|", "rim": "|O--O --O- ---- ---O|", "tom3": "|---- ---- oo-- ----|", "tom5": "|---- ---- --oo o-oO|"} }
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+ "id": "blues-mixolydian-vamp",
+ "name": "I7-bVII vamp (blues rock)",
+ "tags": [
+  "blues-rock",
+  "mixolydian",
+  "vamp",
+  "drive"
+ ],
+ "scale": "Mixolydian",
+ "stepsPerChord": 16,
+ "chords": [
+  {
+   "degree": 0,
+   "quality": "7"
+  },
+  {
+   "degree": 6,
+   "quality": "maj"
+  }
+ ],
+ "rank": 6
+}

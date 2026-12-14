@@ -1,0 +1,27 @@
+{
+ "id": "metal-i-bvii-bvi-v",
+ "name": "i-bVII-bVI-V",
+ "tags": [
+  "harmonic-minor",
+  "power",
+  "descending",
+  "epic"
+ ],
+ "scale": "Harmonic minor",
+ "stepsPerChord": 16,
+ "chords": [
+  {
+   "degree": 0
+  },
+  {
+   "degree": 6
+  },
+  {
+   "degree": 5
+  },
+  {
+   "degree": 4
+  }
+ ],
+ "rank": 10
+}

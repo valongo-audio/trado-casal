@@ -1,0 +1,2185 @@
+{
+ "format": "casal-song",
+ "version": 1,
+ "id": "concrete-loop",
+ "name": "Concrete loop",
+ "tags": [
+  "hiphop",
+  "boom-bap",
+  "dark",
+  "minor",
+  "808"
+ ],
+ "description": "A dark boom-bap loop in A minor: dusty keys, a piano figure that loops, a cold bell and a sliding 808 under them. Leave the drums to the beat.",
+ "bpm": 88,
+ "use": "live",
+ "energy": 3,
+ "key": {
+  "root": "A",
+  "scale": "Natural minor"
+ },
+ "parts": [
+  {
+   "name": "Intro",
+   "chord": {
+    "harmonize": "diatonic",
+    "shape": "maj",
+    "stepsPerChord": 8,
+    "cells": [
+     {
+      "degree": 0,
+      "quality": "m7"
+     },
+     {
+      "degree": 6,
+      "quality": "maj7"
+     },
+     {
+      "degree": 5,
+      "quality": "maj7"
+     },
+     {
+      "degree": 6,
+      "quality": "maj7"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Verse",
+   "chord": {
+    "harmonize": "diatonic",
+    "shape": "maj",
+    "stepsPerChord": 8,
+    "cells": [
+     {
+      "degree": 0,
+      "quality": "m7"
+     },
+     {
+      "degree": 5,
+      "quality": "maj7"
+     },
+     {
+      "degree": 2,
+      "quality": "maj7"
+     },
+     {
+      "degree": 6,
+      "quality": "7"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Hook",
+   "chord": {
+    "harmonize": "diatonic",
+    "shape": "maj",
+    "stepsPerChord": 8,
+    "cells": [
+     {
+      "degree": 0
+     },
+     {
+      "degree": 5
+     },
+     {
+      "degree": 2
+     },
+     {
+      "degree": 6
+     }
+    ]
+   }
+  },
+  {
+   "name": "Break",
+   "chord": {
+    "harmonize": "diatonic",
+    "shape": "maj",
+    "stepsPerChord": 8,
+    "cells": [
+     {
+      "degree": 5
+     },
+     {
+      "degree": 6
+     },
+     {
+      "degree": 0
+     },
+     {
+      "degree": 0,
+      "steps": 32
+     }
+    ]
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "name": "Chords",
+   "styles": [
+    {
+     "id": "hiphop-rhodes-chords",
+     "name": "Hip-hop keys chords",
+     "rate": "1/8",
+     "kind": "chords",
+     "energy": 3,
+     "tags": [
+      "hiphop",
+      "keys",
+      "boom-bap",
+      "chords",
+      "dusty"
+     ],
+     "description": "Dusty keys that hit on a few beats and let the drums talk: a boom-bap chord part. The lazy strum drags the notes of each chord a little.",
+     "variants": [
+      {
+       "name": "Two hits",
+       "voice": "chord",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+         ],
+         "weights": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0,
+          100,
+          0,
+          0,
+          0,
+          0,
+          0,
+          100,
+          0,
+          0,
+          0
+         ]
+        },
+        "velocity": {
+         "length": 16,
+         "steps": [
+          90,
+          60,
+          60,
+          60,
+          60,
+          60,
+          84,
+          60,
+          60,
+          60,
+          60,
+          60,
+          88,
+          60,
+          60,
+          60
+         ]
+        },
+        "length": {
+         "length": 16,
+         "steps": [
+          90,
+          60,
+          60,
+          60,
+          60,
+          60,
+          80,
+          60,
+          60,
+          60,
+          60,
+          60,
+          90,
+          60,
+          60,
+          60
+         ]
+        }
+       }
+      },
+      {
+       "name": "Push",
+       "voice": "chord",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0
+         ],
+         "weights": [
+          100,
+          0,
+          0,
+          70,
+          0,
+          0,
+          0,
+          0,
+          100,
+          0,
+          0,
+          70,
+          0,
+          0,
+          60,
+          0
+         ]
+        },
+        "velocity": {
+         "length": 16,
+         "steps": [
+          90,
+          60,
+          60,
+          74,
+          60,
+          60,
+          60,
+          60,
+          88,
+          60,
+          60,
+          74,
+          60,
+          60,
+          80,
+          60
+         ]
+        },
+        "length": {
+         "length": 16,
+         "steps": [
+          85,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          85,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60
+         ]
+        }
+       }
+      },
+      {
+       "name": "Long chords",
+       "voice": "chord",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ],
+         "weights": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          100,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ]
+        },
+        "velocity": {
+         "length": 16,
+         "steps": [
+          88,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          86,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60
+         ]
+        },
+        "length": {
+         "length": 16,
+         "steps": [
+          100,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          100,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60
+         ]
+        },
+        "hold": {
+         "length": 16,
+         "steps": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+         ]
+        }
+       }
+      }
+     ],
+     "voicing": {
+      "name": "Rootless ninth (3-5-7-9)",
+      "indices": [
+       1,
+       2,
+       3,
+       4
+      ]
+     },
+     "strum": {
+      "name": "Lo-fi lazy (random order)",
+      "order": "random",
+      "offsetsMs": [
+       0,
+       14,
+       30,
+       46,
+       64,
+       82,
+       100,
+       120
+      ],
+      "velocity": [
+       6,
+       0,
+       -4,
+       -6,
+       -4,
+       -2,
+       0,
+       2
+      ]
+     },
+     "voiceLeading": true,
+     "suggested": {
+      "swing": 58,
+      "humanize_velocity": 8,
+      "humanize_timing_ms": 8,
+      "register": [
+       48,
+       76
+      ]
+     }
+    }
+   ],
+   "patterns": [
+    {
+     "recipe": {
+      "style": "hiphop-rhodes-chords",
+      "seed": 1,
+      "x": 28,
+      "y": 28
+     },
+     "swing": 50,
+     "humanizeTime": 8,
+     "humanizeVelocity": 8,
+     "voice": {
+      "registerLow": 56,
+      "registerHigh": 70
+     }
+    },
+    {
+     "recipe": {
+      "style": "hiphop-rhodes-chords",
+      "seed": 2,
+      "x": 45,
+      "y": 40
+     },
+     "swing": 50,
+     "humanizeTime": 8,
+     "humanizeVelocity": 8,
+     "voice": {
+      "registerLow": 56,
+      "registerHigh": 70
+     }
+    },
+    {
+     "recipe": {
+      "style": "hiphop-rhodes-chords",
+      "seed": 3,
+      "x": 72,
+      "y": 65
+     },
+     "swing": 50,
+     "humanizeTime": 8,
+     "humanizeVelocity": 8,
+     "voice": {
+      "registerLow": 56,
+      "registerHigh": 70
+     }
+    },
+    {
+     "recipe": {
+      "style": "hiphop-rhodes-chords",
+      "seed": 1,
+      "x": 34,
+      "y": 45
+     },
+     "swing": 50,
+     "humanizeTime": 8,
+     "humanizeVelocity": 8,
+     "voice": {
+      "registerLow": 56,
+      "registerHigh": 70
+     }
+    }
+   ]
+  },
+  {
+   "name": "Loop",
+   "styles": [
+    {
+     "id": "hiphop-piano-loop",
+     "name": "Hip-hop piano loop",
+     "rate": "1/8",
+     "kind": "arpeggio",
+     "energy": 3,
+     "tags": [
+      "hiphop",
+      "piano",
+      "loop",
+      "minor",
+      "sample"
+     ],
+     "description": "A short, repeating piano figure like a sampled loop: the chord tones in a four-note pattern that ends on an open note. It loops every bar, so it builds the hook.",
+     "variants": [
+      {
+       "name": "Minor figure",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+         ],
+         "weights": [
+          100,
+          0,
+          100,
+          100,
+          100,
+          0,
+          0,
+          0,
+          100,
+          0,
+          100,
+          100,
+          100,
+          0,
+          0,
+          0
+         ]
+        },
+        "pitchA": {
+         "length": 16,
+         "steps": [
+          0,
+          0,
+          1,
+          2,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          3,
+          2,
+          0,
+          0,
+          0
+         ]
+        },
+        "velocity": {
+         "length": 16,
+         "steps": [
+          92,
+          64,
+          78,
+          82,
+          76,
+          64,
+          64,
+          64,
+          90,
+          64,
+          78,
+          82,
+          78,
+          64,
+          64,
+          64
+         ]
+        },
+        "length": {
+         "length": 16,
+         "steps": [
+          80,
+          80,
+          60,
+          60,
+          60,
+          80,
+          80,
+          80,
+          80,
+          80,
+          60,
+          60,
+          100,
+          80,
+          80,
+          80
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          3
+         ]
+        }
+       }
+      },
+      {
+       "name": "Descending",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0
+         ],
+         "weights": [
+          100,
+          0,
+          100,
+          0,
+          100,
+          0,
+          100,
+          0,
+          100,
+          0,
+          100,
+          0,
+          100,
+          0,
+          0,
+          0
+         ]
+        },
+        "pitchA": {
+         "length": 16,
+         "steps": [
+          4,
+          0,
+          3,
+          0,
+          2,
+          0,
+          1,
+          0,
+          4,
+          0,
+          3,
+          0,
+          2,
+          0,
+          0,
+          0
+         ]
+        },
+        "velocity": {
+         "length": 16,
+         "steps": [
+          94,
+          64,
+          80,
+          64,
+          84,
+          64,
+          76,
+          64,
+          90,
+          64,
+          78,
+          64,
+          86,
+          64,
+          64,
+          64
+         ]
+        },
+        "length": {
+         "length": 16,
+         "steps": [
+          80,
+          80,
+          60,
+          80,
+          70,
+          80,
+          60,
+          80,
+          80,
+          80,
+          60,
+          80,
+          100,
+          80,
+          80,
+          80
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          3
+         ]
+        }
+       }
+      },
+      {
+       "name": "Stabbed",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0
+         ],
+         "weights": [
+          100,
+          0,
+          0,
+          100,
+          0,
+          0,
+          100,
+          0,
+          100,
+          0,
+          0,
+          100,
+          0,
+          0,
+          100,
+          0
+         ]
+        },
+        "pitchA": {
+         "length": 16,
+         "steps": [
+          2,
+          0,
+          0,
+          2,
+          0,
+          0,
+          1,
+          0,
+          2,
+          0,
+          0,
+          4,
+          0,
+          0,
+          3,
+          0
+         ]
+        },
+        "velocity": {
+         "length": 16,
+         "steps": [
+          96,
+          64,
+          64,
+          84,
+          64,
+          64,
+          90,
+          64,
+          96,
+          64,
+          64,
+          84,
+          64,
+          64,
+          90,
+          64
+         ]
+        },
+        "length": {
+         "length": 16,
+         "steps": [
+          70,
+          80,
+          80,
+          50,
+          80,
+          80,
+          70,
+          80,
+          70,
+          80,
+          80,
+          50,
+          80,
+          80,
+          100,
+          80
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          3
+         ]
+        }
+       }
+      }
+     ],
+     "suggested": {
+      "swing": 56,
+      "register": [
+       52,
+       80
+      ],
+      "humanize_velocity": 8,
+      "humanize_timing_ms": 6
+     }
+    }
+   ],
+   "patterns": [
+    {
+     "recipe": {
+      "style": "hiphop-piano-loop",
+      "seed": 2,
+      "x": 28,
+      "y": 28
+     },
+     "swing": 50,
+     "humanizeTime": 6,
+     "humanizeVelocity": 8
+    },
+    {
+     "recipe": {
+      "style": "hiphop-piano-loop",
+      "seed": 3,
+      "x": 45,
+      "y": 40
+     },
+     "swing": 50,
+     "humanizeTime": 6,
+     "humanizeVelocity": 8
+    },
+    {
+     "recipe": {
+      "style": "hiphop-piano-loop",
+      "seed": 1,
+      "x": 72,
+      "y": 65
+     },
+     "swing": 50,
+     "humanizeTime": 6,
+     "humanizeVelocity": 8
+    },
+    {
+     "recipe": {
+      "style": "hiphop-piano-loop",
+      "seed": 2,
+      "x": 34,
+      "y": 45
+     },
+     "swing": 50,
+     "humanizeTime": 6,
+     "humanizeVelocity": 8
+    }
+   ]
+  },
+  {
+   "name": "Bell",
+   "styles": [
+    {
+     "id": "hiphop-bell-melody",
+     "name": "Hip-hop bell melody",
+     "rate": "1/8",
+     "kind": "melody",
+     "energy": 3,
+     "tags": [
+      "hiphop",
+      "bell",
+      "melody",
+      "dark",
+      "trap"
+     ],
+     "description": "A cold, high bell that plays two or three notes over the beat: a hook that stays out of the way of the vocal. Two octaves above the chord.",
+     "variants": [
+      {
+       "name": "Two-note bell",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+         ],
+         "weights": [
+          100,
+          0,
+          0,
+          100,
+          0,
+          0,
+          0,
+          0,
+          100,
+          0,
+          0,
+          70,
+          0,
+          0,
+          0,
+          0
+         ]
+        },
+        "pitchA": {
+         "length": 16,
+         "steps": [
+          2,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+         ]
+        },
+        "velocity": {
+         "length": 16,
+         "steps": [
+          86,
+          64,
+          64,
+          78,
+          64,
+          64,
+          64,
+          64,
+          84,
+          64,
+          64,
+          72,
+          64,
+          64,
+          64,
+          64
+         ]
+        },
+        "length": {
+         "length": 16,
+         "steps": [
+          100,
+          80,
+          80,
+          100,
+          80,
+          80,
+          80,
+          80,
+          100,
+          80,
+          80,
+          100,
+          80,
+          80,
+          80,
+          80
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          4
+         ]
+        }
+       }
+      },
+      {
+       "name": "Falling bell",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+         ],
+         "weights": [
+          100,
+          0,
+          100,
+          0,
+          100,
+          0,
+          0,
+          0,
+          100,
+          0,
+          0,
+          0,
+          70,
+          0,
+          0,
+          0
+         ]
+        },
+        "pitchA": {
+         "length": 16,
+         "steps": [
+          4,
+          0,
+          3,
+          0,
+          2,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0
+         ]
+        },
+        "velocity": {
+         "length": 16,
+         "steps": [
+          88,
+          64,
+          78,
+          64,
+          82,
+          64,
+          64,
+          64,
+          86,
+          64,
+          64,
+          64,
+          76,
+          64,
+          64,
+          64
+         ]
+        },
+        "length": {
+         "length": 16,
+         "steps": [
+          100,
+          80,
+          100,
+          80,
+          100,
+          80,
+          80,
+          80,
+          100,
+          80,
+          80,
+          80,
+          100,
+          80,
+          80,
+          80
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          4
+         ]
+        }
+       }
+      },
+      {
+       "name": "Triplet feel",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0
+         ],
+         "weights": [
+          100,
+          0,
+          0,
+          100,
+          0,
+          0,
+          100,
+          0,
+          100,
+          0,
+          0,
+          100,
+          0,
+          0,
+          100,
+          0
+         ]
+        },
+        "pitchA": {
+         "length": 16,
+         "steps": [
+          2,
+          0,
+          0,
+          2,
+          0,
+          0,
+          1,
+          0,
+          2,
+          0,
+          0,
+          2,
+          0,
+          0,
+          3,
+          0
+         ]
+        },
+        "velocity": {
+         "length": 16,
+         "steps": [
+          86,
+          64,
+          64,
+          74,
+          64,
+          64,
+          80,
+          64,
+          84,
+          64,
+          64,
+          72,
+          64,
+          64,
+          78,
+          64
+         ]
+        },
+        "length": {
+         "length": 16,
+         "steps": [
+          100,
+          80,
+          80,
+          80,
+          80,
+          80,
+          100,
+          80,
+          100,
+          80,
+          80,
+          80,
+          80,
+          80,
+          100,
+          80
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          4
+         ]
+        }
+       }
+      }
+     ],
+     "suggested": {
+      "swing": 54,
+      "register": [
+       72,
+       96
+      ],
+      "humanize_velocity": 6
+     }
+    }
+   ],
+   "patterns": [
+    {
+     "recipe": {
+      "style": "hiphop-bell-melody",
+      "seed": 3,
+      "x": 10,
+      "y": 15
+     },
+     "swing": 50,
+     "humanizeVelocity": 6
+    },
+    {
+     "recipe": {
+      "style": "hiphop-bell-melody",
+      "seed": 1,
+      "x": 45,
+      "y": 40
+     },
+     "swing": 50,
+     "humanizeVelocity": 6
+    },
+    {
+     "recipe": {
+      "style": "hiphop-bell-melody",
+      "seed": 2,
+      "x": 72,
+      "y": 65
+     },
+     "swing": 50,
+     "humanizeVelocity": 6
+    },
+    {
+     "recipe": {
+      "style": "hiphop-bell-melody",
+      "seed": 3,
+      "x": 34,
+      "y": 45
+     },
+     "swing": 50,
+     "humanizeVelocity": 6
+    }
+   ]
+  },
+  {
+   "name": "808",
+   "ownHarmony": true,
+   "styles": [
+    {
+     "id": "hiphop-808-bass",
+     "name": "Hip-hop 808 bass",
+     "rate": "1/16",
+     "kind": "bass",
+     "energy": 4,
+     "tags": [
+      "hiphop",
+      "808",
+      "sub",
+      "slide",
+      "trap"
+     ],
+     "description": "A long sub bass on the root that slides to the next note: boom bap with a few hits, trap with space and one roll, or a rolling pattern. Slide needs a synth with the pitch bend range set in Casal Settings.",
+     "variants": [
+      {
+       "name": "Boom bap",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 32,
+         "steps": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0
+         ],
+         "weights": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0,
+          100,
+          0,
+          0,
+          0,
+          100,
+          0,
+          0,
+          0,
+          0,
+          0,
+          100,
+          0,
+          0,
+          0,
+          0,
+          0,
+          100,
+          0,
+          0,
+          0,
+          100,
+          0,
+          0,
+          0,
+          50,
+          0
+         ]
+        },
+        "pitchA": {
+         "length": 32,
+         "steps": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+         ]
+        },
+        "velocity": {
+         "length": 32,
+         "steps": [
+          112,
+          64,
+          64,
+          64,
+          64,
+          64,
+          92,
+          64,
+          64,
+          64,
+          98,
+          64,
+          64,
+          64,
+          64,
+          64,
+          112,
+          64,
+          64,
+          64,
+          64,
+          64,
+          90,
+          64,
+          64,
+          64,
+          94,
+          64,
+          64,
+          64,
+          80,
+          64
+         ]
+        },
+        "length": {
+         "length": 32,
+         "steps": [
+          92,
+          80,
+          80,
+          80,
+          80,
+          80,
+          50,
+          80,
+          80,
+          80,
+          70,
+          80,
+          80,
+          80,
+          80,
+          80,
+          92,
+          80,
+          80,
+          80,
+          80,
+          80,
+          50,
+          80,
+          80,
+          80,
+          70,
+          80,
+          80,
+          80,
+          40,
+          80
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          1
+         ]
+        },
+        "slide": {
+         "length": 32,
+         "steps": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+         ]
+        }
+       }
+      },
+      {
+       "name": "Trap sparse",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 32,
+         "steps": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0
+         ],
+         "weights": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          100,
+          0,
+          0,
+          0,
+          0,
+          100,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          100,
+          0,
+          0,
+          70,
+          0
+         ]
+        },
+        "pitchA": {
+         "length": 32,
+         "steps": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0
+         ]
+        },
+        "velocity": {
+         "length": 32,
+         "steps": [
+          114,
+          64,
+          64,
+          64,
+          64,
+          64,
+          64,
+          64,
+          64,
+          64,
+          64,
+          94,
+          64,
+          64,
+          64,
+          64,
+          114,
+          64,
+          64,
+          64,
+          64,
+          64,
+          64,
+          64,
+          64,
+          64,
+          64,
+          98,
+          64,
+          64,
+          92,
+          64
+         ]
+        },
+        "length": {
+         "length": 32,
+         "steps": [
+          100,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          60,
+          80,
+          80,
+          80,
+          80,
+          100,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          50,
+          80,
+          80,
+          40,
+          80
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          1
+         ]
+        },
+        "slide": {
+         "length": 32,
+         "steps": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+         ]
+        }
+       }
+      },
+      {
+       "name": "Rolling",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 32,
+         "steps": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+         ],
+         "weights": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          100,
+          0,
+          0,
+          0,
+          0,
+          0,
+          70,
+          70,
+          100,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          100,
+          0,
+          0,
+          0,
+          70,
+          70,
+          70,
+          70
+         ]
+        },
+        "pitchA": {
+         "length": 32,
+         "steps": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ]
+        },
+        "velocity": {
+         "length": 32,
+         "steps": [
+          112,
+          64,
+          64,
+          64,
+          64,
+          64,
+          64,
+          64,
+          96,
+          64,
+          64,
+          64,
+          64,
+          64,
+          78,
+          86,
+          112,
+          64,
+          64,
+          64,
+          64,
+          64,
+          64,
+          64,
+          96,
+          64,
+          64,
+          64,
+          80,
+          84,
+          90,
+          96
+         ]
+        },
+        "length": {
+         "length": 32,
+         "steps": [
+          90,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          60,
+          80,
+          80,
+          80,
+          80,
+          80,
+          30,
+          30,
+          90,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          60,
+          80,
+          80,
+          80,
+          30,
+          30,
+          30,
+          30
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          1
+         ]
+        }
+       }
+      }
+     ],
+     "suggested": {
+      "register": [
+       24,
+       48
+      ],
+      "humanize_velocity": 4
+     }
+    }
+   ],
+   "patterns": [
+    {
+     "recipe": {
+      "style": "hiphop-808-bass",
+      "seed": 1,
+      "x": 15,
+      "y": 25
+     },
+     "humanizeVelocity": 4,
+     "chord": {
+      "harmonize": "diatonic",
+      "shape": "maj",
+      "stepsPerChord": 16,
+      "cells": [
+       {
+        "degree": 0,
+        "quality": "m7"
+       },
+       {
+        "degree": 6,
+        "quality": "maj7"
+       },
+       {
+        "degree": 5,
+        "quality": "maj7"
+       },
+       {
+        "degree": 6,
+        "quality": "maj7"
+       }
+      ]
+     }
+    },
+    {
+     "recipe": {
+      "style": "hiphop-808-bass",
+      "seed": 2,
+      "x": 45,
+      "y": 40
+     },
+     "humanizeVelocity": 4,
+     "chord": {
+      "harmonize": "diatonic",
+      "shape": "maj",
+      "stepsPerChord": 16,
+      "cells": [
+       {
+        "degree": 0,
+        "quality": "m7"
+       },
+       {
+        "degree": 5,
+        "quality": "maj7"
+       },
+       {
+        "degree": 2,
+        "quality": "maj7"
+       },
+       {
+        "degree": 6,
+        "quality": "7"
+       }
+      ]
+     }
+    },
+    {
+     "recipe": {
+      "style": "hiphop-808-bass",
+      "seed": 3,
+      "x": 72,
+      "y": 65
+     },
+     "humanizeVelocity": 4,
+     "chord": {
+      "harmonize": "diatonic",
+      "shape": "maj",
+      "stepsPerChord": 16,
+      "cells": [
+       {
+        "degree": 0
+       },
+       {
+        "degree": 5
+       },
+       {
+        "degree": 2
+       },
+       {
+        "degree": 6
+       }
+      ]
+     }
+    },
+    {
+     "recipe": {
+      "style": "hiphop-808-bass",
+      "seed": 1,
+      "x": 34,
+      "y": 45
+     },
+     "humanizeVelocity": 4,
+     "chord": {
+      "harmonize": "diatonic",
+      "shape": "maj",
+      "stepsPerChord": 16,
+      "cells": [
+       {
+        "degree": 5
+       },
+       {
+        "degree": 6
+       },
+       {
+        "degree": 0
+       },
+       {
+        "degree": 0,
+        "steps": 32
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

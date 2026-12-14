@@ -1,0 +1,27 @@
+{
+ "id": "metal-i-iv-bvi-v",
+ "name": "i-iv-bVI-V",
+ "tags": [
+  "harmonic-minor",
+  "power",
+  "drama",
+  "chorus"
+ ],
+ "scale": "Harmonic minor",
+ "stepsPerChord": 16,
+ "chords": [
+  {
+   "degree": 0
+  },
+  {
+   "degree": 3
+  },
+  {
+   "degree": 5
+  },
+  {
+   "degree": 4
+  }
+ ],
+ "rank": 9
+}

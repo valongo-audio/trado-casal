@@ -1,0 +1,195 @@
+{
+ "id": "synth-pad-swell",
+ "name": "Synth pad swell",
+ "rate": "1/4",
+ "kind": "pad",
+ "energy": 1,
+ "tags": [
+  "pad",
+  "ambient",
+  "swell",
+  "sustain"
+ ],
+ "description": "Long synth chords that swell and release: whole notes with a velocity ramp, or half notes breathing in turn. For an intro or a break.",
+ "variants": [
+  {
+   "name": "Whole, swell",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 4,
+     "steps": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "weights": [
+      100,
+      100,
+      100,
+      100
+     ]
+    },
+    "velocity": {
+     "length": 4,
+     "steps": [
+      56,
+      66,
+      76,
+      86
+     ]
+    },
+    "length": {
+     "length": 1,
+     "steps": [
+      100
+     ]
+    },
+    "hold": {
+     "length": 4,
+     "steps": [
+      1,
+      1,
+      1,
+      0
+     ]
+    }
+   },
+   "voice": "chord"
+  },
+  {
+   "name": "Whole, fade",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 4,
+     "steps": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "weights": [
+      100,
+      100,
+      100,
+      100
+     ]
+    },
+    "velocity": {
+     "length": 4,
+     "steps": [
+      86,
+      76,
+      66,
+      56
+     ]
+    },
+    "length": {
+     "length": 1,
+     "steps": [
+      100
+     ]
+    },
+    "hold": {
+     "length": 4,
+     "steps": [
+      1,
+      1,
+      1,
+      0
+     ]
+    }
+   },
+   "voice": "chord"
+  },
+  {
+   "name": "Halves, breathing",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 4,
+     "steps": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "weights": [
+      100,
+      100,
+      100,
+      100
+     ]
+    },
+    "velocity": {
+     "length": 4,
+     "steps": [
+      84,
+      60,
+      74,
+      60
+     ]
+    },
+    "length": {
+     "length": 1,
+     "steps": [
+      100
+     ]
+    },
+    "hold": {
+     "length": 4,
+     "steps": [
+      1,
+      0,
+      1,
+      0
+     ]
+    }
+   },
+   "voice": "chord"
+  }
+ ],
+ "voicing": {
+  "name": "Open",
+  "indices": [
+   0,
+   2,
+   4,
+   6
+  ]
+ },
+ "strum": {
+  "name": "Fast down (top first)",
+  "order": "down",
+  "offsetsMs": [
+   0,
+   8,
+   16,
+   24,
+   32,
+   40,
+   48,
+   56
+  ],
+  "velocity": [
+   8,
+   5,
+   2,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "voiceLeading": true,
+ "suggested": {
+  "humanize_velocity": 4,
+  "register": [
+   44,
+   76
+  ]
+ }
+}

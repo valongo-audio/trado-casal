@@ -1,0 +1,27 @@
+{
+ "id": "metal-i-biii-iv-bvii",
+ "name": "i-bIII-iv-bVII",
+ "tags": [
+  "minor",
+  "power",
+  "classic",
+  "groove"
+ ],
+ "scale": "Natural minor",
+ "stepsPerChord": 16,
+ "chords": [
+  {
+   "degree": 0
+  },
+  {
+   "degree": 2
+  },
+  {
+   "degree": 3
+  },
+  {
+   "degree": 6
+  }
+ ],
+ "rank": 14
+}

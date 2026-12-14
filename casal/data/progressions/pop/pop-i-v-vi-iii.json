@@ -1,0 +1,26 @@
+{
+ "id": "pop-i-v-vi-iii",
+ "name": "I-V-vi-iii",
+ "tags": [
+  "major",
+  "loop",
+  "wistful"
+ ],
+ "scale": "Major",
+ "stepsPerChord": 16,
+ "chords": [
+  {
+   "degree": 0
+  },
+  {
+   "degree": 4
+  },
+  {
+   "degree": 5
+  },
+  {
+   "degree": 2
+  }
+ ],
+ "rank": 10
+}

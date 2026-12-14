@@ -1,0 +1,290 @@
+{
+ "id": "country-two-step-bass",
+ "name": "Country two-step bass",
+ "rate": "1/8",
+ "kind": "bass",
+ "energy": 3,
+ "tags": [
+  "country",
+  "bass",
+  "two-step",
+  "root-fifth",
+  "walking"
+ ],
+ "description": "The root on the beat and the fifth on the next: the oom-pah of a country bass. One variant dips to the low fifth before the next bar.",
+ "variants": [
+  {
+   "name": "Root and fifth",
+   "voice": "mono",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 8,
+     "steps": [
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0
+     ],
+     "weights": [
+      100,
+      0,
+      100,
+      0,
+      100,
+      0,
+      100,
+      0
+     ]
+    },
+    "pitchA": {
+     "length": 8,
+     "steps": [
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      2,
+      0
+     ]
+    },
+    "velocity": {
+     "length": 8,
+     "steps": [
+      98,
+      64,
+      88,
+      64,
+      96,
+      64,
+      86,
+      64
+     ]
+    },
+    "length": {
+     "length": 8,
+     "steps": [
+      90,
+      80,
+      90,
+      80,
+      90,
+      80,
+      90,
+      80
+     ]
+    },
+    "octave": {
+     "length": 1,
+     "steps": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "name": "Walking to the change",
+   "voice": "mono",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0
+     ],
+     "weights": [
+      100,
+      0,
+      100,
+      0,
+      100,
+      0,
+      100,
+      0,
+      100,
+      0,
+      100,
+      0,
+      100,
+      0,
+      100,
+      0
+     ]
+    },
+    "pitchA": {
+     "length": 16,
+     "steps": [
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      1,
+      0
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      98,
+      64,
+      88,
+      64,
+      96,
+      64,
+      86,
+      64,
+      98,
+      64,
+      88,
+      64,
+      96,
+      64,
+      84,
+      64
+     ]
+    },
+    "length": {
+     "length": 16,
+     "steps": [
+      90,
+      80,
+      90,
+      80,
+      90,
+      80,
+      90,
+      80,
+      90,
+      80,
+      90,
+      80,
+      90,
+      80,
+      70,
+      80
+     ]
+    },
+    "octave": {
+     "length": 1,
+     "steps": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "name": "Half-time",
+   "voice": "mono",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 8,
+     "steps": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0
+     ],
+     "weights": [
+      100,
+      0,
+      0,
+      0,
+      100,
+      0,
+      60,
+      0
+     ]
+    },
+    "pitchA": {
+     "length": 8,
+     "steps": [
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      1,
+      0
+     ]
+    },
+    "velocity": {
+     "length": 8,
+     "steps": [
+      98,
+      64,
+      64,
+      64,
+      90,
+      64,
+      76,
+      64
+     ]
+    },
+    "length": {
+     "length": 8,
+     "steps": [
+      100,
+      80,
+      80,
+      80,
+      100,
+      80,
+      80,
+      80
+     ]
+    },
+    "octave": {
+     "length": 1,
+     "steps": [
+      1
+     ]
+    }
+   }
+  }
+ ],
+ "suggested": {
+  "register": [
+   28,
+   52
+  ],
+  "humanize_velocity": 6,
+  "humanize_timing_ms": 5
+ }
+}

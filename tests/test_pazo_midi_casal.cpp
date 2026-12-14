@@ -1,0 +1,196 @@
+// pazo-midi for Casal: the built binary against the factory songs, the editor's export and the processor itself.
+#include "check.h"
+
+#include "CasalExport.h"
+#include "CasalProcessor.h"
+#include "CasalSong.h"
+#include "CasalState.h"
+#include "HostSim.h"
+#include "pazo_link.h"
+#include "pazo_midi_run.h"
+
+#include <algorithm>
+#include <cmath>
+#include <memory>
+#include <tuple>
+#include <vector>
+
+namespace
+{
+using namespace pazorun;
+constexpr double kBar = 4 * 960.0;
+
+juce::Array<juce::File> casalSongs()
+{
+    auto songs = juce::File (PAZO_CASAL_SONGS_DIR).findChildFiles (juce::File::findFiles, true, "*.json");
+    songs.sort();
+    return songs;
+}
+
+using Notes = std::vector<std::tuple<double, int, int>>; // tick at 960 ppq, note, velocity
+
+Notes notesBefore (const juce::MidiMessageSequence& track, double end, double tickScale)
+{
+    Notes notes;
+    for (const auto* e : track)
+        if (e->message.isNoteOn() && e->message.getTimeStamp() * tickScale < end)
+            notes.emplace_back (e->message.getTimeStamp() * tickScale, e->message.getNoteNumber(), (int) e->message.getVelocity());
+    std::sort (notes.begin(), notes.end(), [] (const auto& a, const auto& b)
+    {
+        return std::make_pair (std::get<1> (a), std::get<0> (a)) < std::make_pair (std::get<1> (b), std::get<0> (b));
+    });
+    return notes;
+}
+
+// The export is at 480 ppq and rounds on its own: two ticks of 960 apart is the same place.
+bool sameNotes (const Notes& a, const Notes& b)
+{
+    if (a.size() != b.size())
+        return false;
+    for (size_t i = 0; i < a.size(); ++i)
+        if (std::get<1> (a[i]) != std::get<1> (b[i]) || std::get<2> (a[i]) != std::get<2> (b[i]) || std::abs (std::get<0> (a[i]) - std::get<0> (b[i])) > 2.0)
+            return false;
+    return true;
+}
+
+// Two parts of one bar: the second starts at step 16, not a multiple of the 12 steps of Pitch B.
+casal::BankSnapshot twoBarSong()
+{
+    casal::PatternBank bank;
+    for (int part = 0; part < 2; ++part)
+    {
+        bank.slot (part).load (casal::Pattern::defaultSnapshot());
+        bank.slot (part).setLaneOn (casal::Cc1, true);
+        bank.slot (part).setCcNumber (casal::Cc1, 74);
+        for (int i = 0; i < 16; ++i)
+            bank.slot (part).setStep (casal::Cc1, i, 8 * i);
+        bank.setPartBars (part, 1);
+        bank.setPartName (part, part == 0 ? "A" : "B");
+    }
+    bank.setSongMode (true);
+    return bank.snapshot();
+}
+} // namespace
+
+TEST (pazo_midi_casal_part_1_of_every_factory_track_is_the_editor_export)
+{
+    TempDir tmp;
+    const auto songs = casalSongs();
+    CHECK (songs.size() >= 42);
+    int tracks = 0;
+
+    for (const auto& file : songs)
+    {
+        const auto song = casal::readSongFile (file.loadFileAsString());
+        CHECK (song.has_value());
+        if (! song)
+            continue;
+
+        for (int t = 0; t < (int) song->tracks.size(); ++t, ++tracks)
+        {
+            const auto out = tmp ("c.mid");
+            const auto r = run ({ "render", "--plugin", "casal", "--song", file.getFullPathName(), "--track", juce::String (t + 1),
+                                  "--out", out.getFullPathName() });
+            const auto smf = readSmf (out);
+            const bool read = r.exit == 0 && smf.ok && smf.format == 0 && smf.ticksPerQuarter == 960 && smf.paired();
+            CHECK (read);
+            if (! read)
+                continue;
+
+            const auto exported = casal::exportSongTrackMidi (*song, t);
+            const auto markers = smf.markers();
+            const double partEnd = (int) r.json["parts"][0]["bars"] * kBar;
+            // What a groove pulls ahead of the bar line belongs to part 2, which the two render differently.
+            const bool same = sameNotes (notesBefore (smf.track, partEnd - 120.0, 1.0), notesBefore (*exported.getTrack (0), partEnd - 120.0, 2.0));
+            CHECK (same);
+            CHECK (! markers.empty() && markers[0].first <= 0.0);
+            CHECK ((int) markers.size() == r.json["parts"].size());
+            if (! same || (int) markers.size() != r.json["parts"].size())
+                std::printf ("    song: %s track %d\n", file.getFileName().toRawUTF8(), t + 1);
+        }
+    }
+    CHECK (tracks > 100);
+}
+
+TEST (pazo_midi_casal_slide_comes_out_as_pitch_bend)
+{
+    TempDir tmp;
+    const auto file = juce::File (PAZO_CASAL_SONGS_DIR).getChildFile ("electronic/acid-rain.json");
+    const auto song = casal::readSongFile (file.loadFileAsString());
+    CHECK (song.has_value());
+    int bends = 0;
+
+    for (int t = 0; song && t < (int) song->tracks.size(); ++t)
+    {
+        const auto out = tmp ("acid.mid");
+        const auto name = juce::String::fromUTF8 (song->tracks[(size_t) t].name.c_str());
+        CHECK (run ({ "render", "--plugin", "casal", "--song", file.getFullPathName(), "--track", name, "--out", out.getFullPathName() }).exit == 0);
+        for (const auto* e : readSmf (out).track)
+            bends += e->message.isPitchWheel() ? 1 : 0;
+    }
+    CHECK (bends > 0);
+
+    CHECK (run ({ "render", "--plugin", "casal", "--song", file.getFullPathName(), "--track", "Nobody", "--out", tmp ("n.mid").getFullPathName() }).exit == 1);
+}
+
+// The phase of Song mode: the lanes go on with the global step, so part 2 is not the pattern played from its step 0.
+TEST (pazo_midi_casal_keeps_the_phase_of_song_mode_as_the_processor_plays_it)
+{
+    TempDir tmp;
+    const auto state = tmp ("two.xml"), out = tmp ("two.mid"), events = tmp ("two.json");
+    const auto bank = twoBarSong();
+    state.replaceWithText (casal::writeState (bank)->toString());
+
+    const auto r = run ({ "render", "--state", state.getFullPathName(), "--out", out.getFullPathName(), "--events-json", events.getFullPathName() });
+    CHECK (r.exit == 0 && (int) r.json["bars"] == 2);
+    const auto smf = readSmf (out);
+    const auto markers = smf.markers();
+    CHECK (markers.size() == 2 && markers[1].second == "B" && std::abs (markers[1].first - kBar) <= 1.0);
+    int ccs = 0;
+    for (const auto* e : smf.track)
+        ccs += e->message.isController() && e->message.getControllerNumber() == 74 ? 1 : 0;
+    CHECK (ccs > 8);
+
+    // The processor itself, in a host of its own with another block size.
+    auto sim = std::make_unique<hostsim::HostSimulator<CasalProcessor>> (48000.0);
+    juce::MemoryBlock block;
+    juce::AudioProcessor::copyXmlToBinary (*casal::writeState (bank), block);
+    sim->processor.setStateInformation (block.getData(), (int) block.getSize());
+    sim->processor.followSongMode();
+    sim->playHead.playing = true;
+
+    juce::MidiMessageSequence live;
+    for (int done = 0; done < 192000; done += 256) // two bars at 120 bpm
+    {
+        sim->playHead.ppq = done / 24000.0;
+        sim->runBlock (256, [&live] (std::int64_t sample, const std::uint8_t* data, int size)
+        {
+            live.addEvent (juce::MidiMessage (data, size, 0.0), std::round ((double) sample / 25.0));
+        });
+    }
+    CHECK (sameNotes (notesBefore (smf.track, 2 * kBar, 1.0), notesBefore (live, 2 * kBar, 1.0)));
+
+    // The same two patterns exported part by part from their step 0 differ in part 2.
+    casal::PatternBank patterns;
+    patterns.load (bank);
+    juce::MidiMessageSequence restarted;
+    for (int part = 0; part < 2; ++part)
+        casal::detail::renderPatternInto (patterns.slot (part), casal::factoryShapes(), 1, 4, 120.0, casal::PlaySettings::of (bank), part * 1920.0, restarted);
+
+    const auto played = notesBefore (smf.track, 2 * kBar, 1.0), exported = notesBefore (restarted, 2 * kBar, 2.0);
+    CHECK (sameNotes (notesBefore (smf.track, kBar - 120.0, 1.0), notesBefore (restarted, kBar - 120.0, 2.0)));
+    CHECK (! sameNotes (played, exported));
+}
+
+TEST (pazo_midi_casal_never_joins_the_link_bus)
+{
+    char segment[linkbus::kMaxSegmentName + 1];
+    CHECK (linkbus::defaultSegmentName (segment));
+    linkbus::Bus bus;
+    CHECK (bus.open (segment, linkbus::nowMs()) != linkbus::OpenState::unavailable);
+    const auto before = pazolink::liveInstances (bus).size();
+
+    TempDir tmp;
+    CHECK (run ({ "render", "--plugin", "casal", "--song", casalSongs()[0].getFullPathName(), "--out", tmp ("p.mid").getFullPathName() }).exit == 0);
+    CHECK (pazolink::liveInstances (bus).size() <= before);
+}

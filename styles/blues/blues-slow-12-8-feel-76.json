@@ -1,0 +1,123 @@
+{
+  "schema": 1,
+  "type": "style",
+  "id": "blues-slow-12-8-feel-76",
+  "name": "Blues · Slow 12/8 Feel (76)",
+  "description": "Deep slow blues with a heavy behind-the-beat sway: flammed snare drags far back while swung ride and hats lean into the pocket. Complexity builds expressive snare ghosts and double-kick pickups; intensity shifts to shimmering ride and dramatic turnaround fills. 64-82 BPM.",
+  "tags": ["blues", "slow", "swing", "laid-back", "layers"],
+
+  "start": {"x": 0.35, "y": 0.5, "pieces": ["kick", "snare", "hihat", "ride", "crash", "toms", "perc"]},
+  "suggested": {"swing": 67, "humanize_velocity": 10, "humanize_timing_ms": 6},
+
+  "feel": {
+    "default": {"ghost": 9},
+    "roles": {
+      "kick":      {"accent": 2,  "normal": 3},
+      "kick_sub":  {"accent": 2,  "normal": 3},
+      "snare":     {"accent": 12, "normal": 11, "ghost": 15},
+      "snare_alt": {"accent": 12, "normal": 11, "ghost": 15},
+      "hat":       {"accent": 2,  "normal": 3,  "ghost": 5},
+      "hat_open":  {"accent": 2,  "normal": 3,  "ghost": 5},
+      "ride":      {"accent": 4,  "normal": 5},
+      "crash":     {"accent": 7,  "normal": 7},
+      "tom4":      {"accent": 9,  "normal": 9},
+      "tom6":      {"accent": 11, "normal": 11}
+    }
+  },
+  "flam": {"roles": {"snare": {"accent": true}, "tom6": {"accent": true}}},
+  "chance": {"default": {"ghost": 74}},
+  "choke": [["hat", "hat_open"]],
+
+  "dynamics": {
+    "y_scale": [0.62, 1.0],
+    "default": {"accent": [96, 118], "normal": [70, 92], "ghost": [22, 40]},
+    "roles": {
+      "kick":      {"accent": [102, 122], "normal": [80, 98],  "ghost": [54, 70]},
+      "kick_sub":  {"accent": [94, 114],  "normal": [78, 96],  "ghost": [52, 68]},
+      "snare":     {"accent": [104, 124], "normal": [78, 98],  "ghost": [20, 36]},
+      "snare_alt": {"accent": [86, 104],  "normal": [58, 76],  "ghost": [26, 40]},
+      "hat":       {"accent": [74, 92],   "normal": [52, 70],  "ghost": [24, 38]},
+      "hat_open":  {"accent": [84, 102],  "normal": [66, 84]},
+      "ride":      {"accent": [84, 104],  "normal": [62, 80]},
+      "crash":     {"accent": [100, 120], "normal": [84, 102]},
+      "tom4":      {"accent": [90, 110],  "normal": [70, 88]},
+      "tom6":      {"accent": [96, 116],  "normal": [74, 94]},
+      "perc":      {"accent": [64, 82],   "normal": [48, 66],  "ghost": [28, 44]}
+    }
+  },
+
+  "anchor": [
+    { "id": "slow-burn", "x": [0, 0.35],
+      "pattern": {
+        "kick":  "|O--- ---- O--- ----|",
+        "snare": "|---- O--- ---- O---|"
+      } },
+    { "id": "cry", "x": [0.35, 0.7],
+      "pattern": {
+        "kick":  "|O--- ---g O--g ----|O--- ---g O--- --o-|",
+        "snare": "|---g O--g ---g O---|---g O--g -g-g O--g|"
+      } },
+    { "id": "storm", "x": [0.7, 1],
+      "pattern": {
+        "kick":  "|O--o ---g O--o --g-|O--o --g- O--o -oo-|",
+        "snare": "|---g O--g -g-g O--g|---g O--g -gg- O-g-|"
+      } }
+  ],
+
+  "roles": {
+    "kick_sub": [
+      {"x": [0, 0.35], "pattern": "|O--- ---- O--- ----|"},
+      {"x": [0.35, 1], "pattern": "|O--- ---- O--- ----|O--- ---- O--- --o-|"}
+    ],
+    "snare_alt": [
+      {"x": [0, 0.35], "y": [0.25, 1], "pattern": "|---g ---- ---g ----|"},
+      {"x": [0.35, 1], "y": [0.25, 1], "pattern": "|---g ---- ---g ----|---g ---- ---g ----|"}
+    ],
+    "perc": [
+      {"x": [0.35, 1], "euclid": {"hits": 3, "steps": 16, "rotation": 5}, "hit": "ghost"}
+    ],
+    "hat": [
+      {"x": [0, 0.35], "y": [0, 0.42],    "pattern": "|X--x X--x X--x X--x|"},
+      {"x": [0.35, 1], "y": [0, 0.42],    "pattern": "|X-gx X-gx X-gx X-gx|"},
+      {"x": [0, 0.35], "y": [0.42, 0.56], "pattern": "|X--x X--x X--x X---|"},
+      {"x": [0.35, 1], "y": [0.42, 0.56], "pattern": "|X-gx X-gx X-gx X-g-|"}
+    ],
+    "hat_open": [
+      {"x": [0, 1], "y": [0.42, 0.56], "pattern": "|---- ---- ---- ---x|"}
+    ],
+    "ride": [
+      {"x": [0, 0.35], "y": [0.56, 1], "pattern": "|X--x X--x X--x X--x|"},
+      {"x": [0.35, 0.7], "y": [0.56, 1], "pattern": "|X-gx X-gx X-gx X-gx|"},
+      {"x": [0.7, 1],  "y": [0.56, 1], "pattern": "|X-gx X-gx X-gx X-gX|"}
+    ],
+    "crash": [
+      {"x": [0, 1], "y": [0.78, 1], "pattern": "|X--- ---- ---- ----|---- ---- ---- ----|"}
+    ],
+    "tom6": [
+      {"x": [0.45, 1], "y": [0.55, 1], "pattern": "|---- ---- ---- ----|---- ---- ---- --o-|"}
+    ]
+  },
+
+  "fills": {
+    "beat": [
+      { "id": "slow-cry-beat", "x": [0, 1], "weight": 2,
+        "pattern": {"kick": "|O---|", "snare": "|g-oO|"} },
+      { "id": "floor-drop-beat", "x": [0.4, 1],
+        "pattern": {"tom4": "|o---|", "tom6": "|--oO|"} }
+    ],
+    "half": [
+      { "id": "slow-roll-half", "x": [0, 1], "weight": 2,
+        "pattern": {"kick": "|O--- ----|", "snare": "|o--o o-oO|"} },
+      { "id": "rumble-toms-half", "x": [0.35, 1],
+        "pattern": {"kick": "|O--- O---|", "snare": "|o--- ----|", "tom4": "|-o-o ----|", "tom6": "|---- o-oO|"} }
+    ],
+    "bar": [
+      { "id": "slow-turnaround-hat", "x": [0, 1], "y": [0, 0.56], "weight": 2,
+        "pattern": {"kick": "|O--- ---- O--- ----|", "snare": "|---- O--- g-oo o-oO|", "hat": "|X--x X--x ---- ----|"} },
+      { "id": "slow-turnaround-ride", "x": [0, 1], "y": [0.56, 1], "weight": 2,
+        "pattern": {"kick": "|O--- ---- O--- ----|", "snare": "|---- O--- g-oo o-oO|", "ride": "|X--x X--x ---- ----|"} },
+      { "id": "deep-tom-roll-bar", "x": [0.45, 1],
+        "pattern": {"kick": "|O--- ---- O--- O---|", "snare": "|---- O--- ---- ----|", "tom4": "|---- ---- o--o ----|", "tom6": "|---- ---- ---- o-oO|"} }
+    ]
+  }
+}

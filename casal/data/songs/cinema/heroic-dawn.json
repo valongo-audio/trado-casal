@@ -1,0 +1,2387 @@
+{
+ "format": "casal-song",
+ "version": 1,
+ "id": "heroic-dawn",
+ "name": "Heroic dawn",
+ "tags": [
+  "cinema",
+  "heroic",
+  "major",
+  "anthem",
+  "score"
+ ],
+ "description": "A cinematic anthem in E major that rises: a string pad, a rising ostinato, a low pulse, brass fanfares and a piano theme. For a sunrise, a title or a victory.",
+ "bpm": 90,
+ "use": "video",
+ "energy": 4,
+ "key": {
+  "root": "E",
+  "scale": "Major"
+ },
+ "parts": [
+  {
+   "name": "Dawn",
+   "chord": {
+    "harmonize": "diatonic",
+    "shape": "maj",
+    "stepsPerChord": 4,
+    "cells": [
+     {
+      "degree": 3,
+      "quality": "maj"
+     },
+     {
+      "degree": 4,
+      "quality": "maj"
+     },
+     {
+      "degree": 5,
+      "quality": "min"
+     },
+     {
+      "degree": 5,
+      "quality": "min"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Climb",
+   "chord": {
+    "harmonize": "diatonic",
+    "shape": "maj",
+    "stepsPerChord": 4,
+    "cells": [
+     {
+      "degree": 0,
+      "quality": "maj"
+     },
+     {
+      "degree": 4,
+      "quality": "maj"
+     },
+     {
+      "degree": 5,
+      "quality": "min"
+     },
+     {
+      "degree": 3,
+      "quality": "maj"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Anthem",
+   "chord": {
+    "harmonize": "diatonic",
+    "shape": "maj",
+    "stepsPerChord": 4,
+    "cells": [
+     {
+      "degree": 0
+     },
+     {
+      "degree": 4
+     },
+     {
+      "degree": 5
+     },
+     {
+      "degree": 3
+     }
+    ]
+   }
+  },
+  {
+   "name": "Calm",
+   "chord": {
+    "harmonize": "diatonic",
+    "shape": "maj",
+    "stepsPerChord": 4,
+    "cells": [
+     {
+      "degree": 0,
+      "quality": "maj"
+     },
+     {
+      "degree": 4,
+      "quality": "maj"
+     },
+     {
+      "degree": 5,
+      "quality": "min"
+     },
+     {
+      "degree": 3,
+      "quality": "maj"
+     }
+    ]
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "name": "Chords",
+   "styles": [
+    {
+     "id": "cinema-strings-sustain",
+     "name": "Cinematic strings",
+     "rate": "1/4",
+     "kind": "pad",
+     "energy": 2,
+     "tags": [
+      "cinema",
+      "strings",
+      "sustain",
+      "legato",
+      "score"
+     ],
+     "description": "A wide string section holding the chord, with the cinematic roll bringing the notes in from the bottom. For an emotional scene.",
+     "variants": [
+      {
+       "name": "Long bar",
+       "voice": "chord",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 4,
+         "steps": [
+          1,
+          1,
+          1,
+          1
+         ],
+         "weights": [
+          100,
+          100,
+          100,
+          100
+         ]
+        },
+        "velocity": {
+         "length": 4,
+         "steps": [
+          58,
+          64,
+          70,
+          76
+         ]
+        },
+        "length": {
+         "length": 4,
+         "steps": [
+          100,
+          100,
+          100,
+          100
+         ]
+        },
+        "hold": {
+         "length": 4,
+         "steps": [
+          1,
+          1,
+          1,
+          0
+         ]
+        }
+       }
+      },
+      {
+       "name": "Two-bar arc",
+       "voice": "chord",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 8,
+         "steps": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+         ],
+         "weights": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100
+         ]
+        },
+        "velocity": {
+         "length": 8,
+         "steps": [
+          48,
+          56,
+          64,
+          72,
+          80,
+          72,
+          62,
+          52
+         ]
+        },
+        "length": {
+         "length": 8,
+         "steps": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100
+         ]
+        },
+        "hold": {
+         "length": 8,
+         "steps": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+         ]
+        }
+       }
+      },
+      {
+       "name": "Re-struck bar",
+       "voice": "chord",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 4,
+         "steps": [
+          1,
+          1,
+          1,
+          1
+         ],
+         "weights": [
+          100,
+          100,
+          100,
+          100
+         ]
+        },
+        "velocity": {
+         "length": 4,
+         "steps": [
+          78,
+          60,
+          72,
+          60
+         ]
+        },
+        "length": {
+         "length": 4,
+         "steps": [
+          100,
+          100,
+          100,
+          100
+         ]
+        },
+        "hold": {
+         "length": 4,
+         "steps": [
+          1,
+          0,
+          1,
+          0
+         ]
+        }
+       }
+      }
+     ],
+     "voicing": {
+      "name": "Spread",
+      "indices": [
+       -3,
+       0,
+       2,
+       4,
+       5
+      ]
+     },
+     "strum": {
+      "name": "Cinematic roll (bass first)",
+      "order": "up",
+      "offsetsMs": [
+       0,
+       35,
+       70,
+       105,
+       140,
+       175,
+       210,
+       245
+      ],
+      "velocity": [
+       -16,
+       -12,
+       -8,
+       -4,
+       0,
+       4,
+       8,
+       12
+      ]
+     },
+     "voiceLeading": true,
+     "suggested": {
+      "humanize_velocity": 4,
+      "register": [
+       40,
+       80
+      ]
+     }
+    }
+   ],
+   "patterns": [
+    {
+     "recipe": {
+      "style": "cinema-strings-sustain",
+      "seed": 1,
+      "x": 28,
+      "y": 28
+     },
+     "humanizeVelocity": 4,
+     "voice": {
+      "registerLow": 54,
+      "registerHigh": 70
+     }
+    },
+    {
+     "recipe": {
+      "style": "cinema-strings-sustain",
+      "seed": 2,
+      "x": 55,
+      "y": 52
+     },
+     "humanizeVelocity": 4,
+     "voice": {
+      "registerLow": 54,
+      "registerHigh": 70
+     }
+    },
+    {
+     "recipe": {
+      "style": "cinema-strings-sustain",
+      "seed": 3,
+      "x": 72,
+      "y": 65
+     },
+     "humanizeVelocity": 4,
+     "voice": {
+      "registerLow": 54,
+      "registerHigh": 70
+     }
+    },
+    {
+     "recipe": {
+      "style": "cinema-strings-sustain",
+      "seed": 1,
+      "x": 30,
+      "y": 30
+     },
+     "humanizeVelocity": 4,
+     "voice": {
+      "registerLow": 54,
+      "registerHigh": 70
+     }
+    }
+   ]
+  },
+  {
+   "name": "Pulse",
+   "ownHarmony": true,
+   "styles": [
+    {
+     "id": "cinema-bass-pulse",
+     "name": "Cinematic bass pulse",
+     "rate": "1/8",
+     "kind": "bass",
+     "energy": 3,
+     "tags": [
+      "cinema",
+      "bass",
+      "pulse",
+      "low",
+      "score"
+     ],
+     "description": "A cinematic bass line that moves through the chord: sustained swells with bar-end steps, a moving half-and-quarter line, and a driving eighth-note pulse.",
+     "variants": [
+      {
+       "name": "Driving pulse",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+         ],
+         "weights": [
+          100,
+          60,
+          75,
+          60,
+          100,
+          60,
+          75,
+          60,
+          100,
+          60,
+          75,
+          60,
+          100,
+          60,
+          75,
+          60
+         ]
+        },
+        "pitchA": {
+         "length": 16,
+         "steps": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          2,
+          0,
+          0,
+          1,
+          1,
+          2,
+          2,
+          1,
+          2
+         ]
+        },
+        "velocity": {
+         "length": 16,
+         "steps": [
+          104,
+          74,
+          88,
+          72,
+          96,
+          70,
+          86,
+          78,
+          102,
+          74,
+          88,
+          72,
+          96,
+          76,
+          86,
+          82
+         ]
+        },
+        "length": {
+         "length": 16,
+         "steps": [
+          82,
+          70,
+          82,
+          70,
+          82,
+          70,
+          86,
+          78,
+          82,
+          70,
+          82,
+          70,
+          82,
+          72,
+          86,
+          82
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          1
+         ]
+        }
+       }
+      },
+      {
+       "name": "Cinematic line",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+         ],
+         "weights": [
+          100,
+          100,
+          100,
+          100,
+          75,
+          75,
+          60,
+          60,
+          100,
+          100,
+          100,
+          100,
+          75,
+          75,
+          60,
+          60
+         ]
+        },
+        "pitchA": {
+         "length": 16,
+         "steps": [
+          0,
+          0,
+          0,
+          0,
+          2,
+          2,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          2,
+          2
+         ]
+        },
+        "velocity": {
+         "length": 16,
+         "steps": [
+          98,
+          90,
+          90,
+          90,
+          88,
+          82,
+          84,
+          78,
+          98,
+          90,
+          90,
+          90,
+          88,
+          82,
+          86,
+          80
+         ]
+        },
+        "length": {
+         "length": 16,
+         "steps": [
+          100,
+          100,
+          100,
+          92,
+          100,
+          92,
+          100,
+          92,
+          100,
+          100,
+          100,
+          92,
+          100,
+          92,
+          100,
+          92
+         ]
+        },
+        "hold": {
+         "length": 16,
+         "steps": [
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          1
+         ]
+        }
+       }
+      },
+      {
+       "name": "Swell and step",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+         ],
+         "weights": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          75,
+          75,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          75,
+          75
+         ]
+        },
+        "pitchA": {
+         "length": 16,
+         "steps": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+         ]
+        },
+        "velocity": {
+         "length": 16,
+         "steps": [
+          92,
+          84,
+          84,
+          84,
+          84,
+          84,
+          82,
+          76,
+          92,
+          84,
+          84,
+          84,
+          84,
+          84,
+          84,
+          78
+         ]
+        },
+        "length": {
+         "length": 16,
+         "steps": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          92,
+          100,
+          92,
+          100,
+          100,
+          100,
+          100,
+          100,
+          92,
+          100,
+          92
+         ]
+        },
+        "hold": {
+         "length": 16,
+         "steps": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          1
+         ]
+        }
+       }
+      }
+     ],
+     "suggested": {
+      "register": [
+       48,
+       64
+      ],
+      "humanize_velocity": 4
+     }
+    }
+   ],
+   "patterns": [
+    {
+     "recipe": {
+      "style": "cinema-bass-pulse",
+      "seed": 3,
+      "x": 40,
+      "y": 28
+     },
+     "humanizeVelocity": 4,
+     "chord": {
+      "harmonize": "diatonic",
+      "shape": "maj",
+      "stepsPerChord": 8,
+      "cells": [
+       {
+        "degree": 3,
+        "quality": "maj"
+       },
+       {
+        "degree": 4,
+        "quality": "maj"
+       },
+       {
+        "degree": 5,
+        "quality": "min"
+       },
+       {
+        "degree": 5,
+        "quality": "min"
+       }
+      ]
+     },
+     "voice": {
+      "registerLow": 48,
+      "registerHigh": 64
+     }
+    },
+    {
+     "recipe": {
+      "style": "cinema-bass-pulse",
+      "seed": 4,
+      "x": 60,
+      "y": 45
+     },
+     "humanizeVelocity": 4,
+     "chord": {
+      "harmonize": "diatonic",
+      "shape": "maj",
+      "stepsPerChord": 8,
+      "cells": [
+       {
+        "degree": 0,
+        "quality": "maj"
+       },
+       {
+        "degree": 4,
+        "quality": "maj"
+       },
+       {
+        "degree": 5,
+        "quality": "min"
+       },
+       {
+        "degree": 3,
+        "quality": "maj"
+       }
+      ]
+     },
+     "voice": {
+      "registerLow": 48,
+      "registerHigh": 64
+     }
+    },
+    {
+     "recipe": {
+      "style": "cinema-bass-pulse",
+      "seed": 1,
+      "x": 75,
+      "y": 55
+     },
+     "humanizeVelocity": 4,
+     "chord": {
+      "harmonize": "diatonic",
+      "shape": "maj",
+      "stepsPerChord": 8,
+      "cells": [
+       {
+        "degree": 0
+       },
+       {
+        "degree": 4
+       },
+       {
+        "degree": 5
+       },
+       {
+        "degree": 3
+       }
+      ]
+     },
+     "voice": {
+      "registerLow": 48,
+      "registerHigh": 64
+     }
+    },
+    {
+     "recipe": {
+      "style": "cinema-bass-pulse",
+      "seed": 3,
+      "x": 35,
+      "y": 25
+     },
+     "humanizeVelocity": 4,
+     "chord": {
+      "harmonize": "diatonic",
+      "shape": "maj",
+      "stepsPerChord": 8,
+      "cells": [
+       {
+        "degree": 0,
+        "quality": "maj"
+       },
+       {
+        "degree": 4,
+        "quality": "maj"
+       },
+       {
+        "degree": 5,
+        "quality": "min"
+       },
+       {
+        "degree": 3,
+        "quality": "maj"
+       }
+      ]
+     },
+     "voice": {
+      "registerLow": 48,
+      "registerHigh": 64
+     }
+    }
+   ]
+  },
+  {
+   "name": "Ostinato",
+   "ownHarmony": true,
+   "styles": [
+    {
+     "id": "cinema-ostinato",
+     "name": "Cinematic ostinato",
+     "rate": "1/8",
+     "kind": "arpeggio",
+     "energy": 4,
+     "tags": [
+      "cinema",
+      "ostinato",
+      "eighths",
+      "driving",
+      "action"
+     ],
+     "description": "A repeating eighth-note figure over the chord notes: the engine under an action cue. The first note of each group is the root.",
+     "variants": [
+      {
+       "name": "Rising eighths",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 8,
+         "steps": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+         ],
+         "weights": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100
+         ]
+        },
+        "pitchA": {
+         "length": 8,
+         "steps": [
+          0,
+          1,
+          2,
+          4,
+          2,
+          1,
+          2,
+          1
+         ]
+        },
+        "velocity": {
+         "length": 8,
+         "steps": [
+          98,
+          80,
+          86,
+          92,
+          86,
+          80,
+          88,
+          78
+         ]
+        },
+        "length": {
+         "length": 8,
+         "steps": [
+          70,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          3
+         ]
+        }
+       }
+      },
+      {
+       "name": "Root and fifth",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 8,
+         "steps": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+         ],
+         "weights": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100
+         ]
+        },
+        "pitchA": {
+         "length": 8,
+         "steps": [
+          0,
+          2,
+          0,
+          2,
+          0,
+          2,
+          0,
+          2
+         ]
+        },
+        "velocity": {
+         "length": 8,
+         "steps": [
+          100,
+          82,
+          90,
+          82,
+          96,
+          82,
+          90,
+          86
+         ]
+        },
+        "length": {
+         "length": 8,
+         "steps": [
+          70,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          3
+         ]
+        }
+       }
+      },
+      {
+       "name": "Three and five",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+         ],
+         "weights": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100
+         ]
+        },
+        "pitchA": {
+         "length": 16,
+         "steps": [
+          0,
+          2,
+          4,
+          2,
+          0,
+          2,
+          4,
+          2,
+          1,
+          2,
+          4,
+          2,
+          0,
+          2,
+          4,
+          5
+         ]
+        },
+        "velocity": {
+         "length": 16,
+         "steps": [
+          98,
+          82,
+          88,
+          82,
+          92,
+          82,
+          88,
+          82,
+          96,
+          82,
+          86,
+          82,
+          90,
+          82,
+          88,
+          86
+         ]
+        },
+        "length": {
+         "length": 16,
+         "steps": [
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          3
+         ]
+        }
+       }
+      }
+     ],
+     "suggested": {
+      "register": [
+       52,
+       84
+      ],
+      "humanize_velocity": 5
+     }
+    }
+   ],
+   "patterns": [
+    {
+     "recipe": {
+      "style": "cinema-ostinato",
+      "seed": 3,
+      "x": 10,
+      "y": 10
+     },
+     "humanizeVelocity": 5,
+     "chord": {
+      "harmonize": "diatonic",
+      "shape": "maj",
+      "stepsPerChord": 8,
+      "cells": [
+       {
+        "degree": 3,
+        "quality": "maj"
+       },
+       {
+        "degree": 4,
+        "quality": "maj"
+       },
+       {
+        "degree": 5,
+        "quality": "min"
+       },
+       {
+        "degree": 5,
+        "quality": "min"
+       }
+      ]
+     }
+    },
+    {
+     "recipe": {
+      "style": "cinema-ostinato",
+      "seed": 1,
+      "x": 55,
+      "y": 52
+     },
+     "humanizeVelocity": 5,
+     "chord": {
+      "harmonize": "diatonic",
+      "shape": "maj",
+      "stepsPerChord": 8,
+      "cells": [
+       {
+        "degree": 0,
+        "quality": "maj"
+       },
+       {
+        "degree": 4,
+        "quality": "maj"
+       },
+       {
+        "degree": 5,
+        "quality": "min"
+       },
+       {
+        "degree": 3,
+        "quality": "maj"
+       }
+      ]
+     }
+    },
+    {
+     "recipe": {
+      "style": "cinema-ostinato",
+      "seed": 2,
+      "x": 72,
+      "y": 65
+     },
+     "humanizeVelocity": 5,
+     "chord": {
+      "harmonize": "diatonic",
+      "shape": "maj",
+      "stepsPerChord": 8,
+      "cells": [
+       {
+        "degree": 0
+       },
+       {
+        "degree": 4
+       },
+       {
+        "degree": 5
+       },
+       {
+        "degree": 3
+       }
+      ]
+     }
+    },
+    {
+     "recipe": {
+      "style": "cinema-ostinato",
+      "seed": 3,
+      "x": 30,
+      "y": 30
+     },
+     "humanizeVelocity": 5,
+     "chord": {
+      "harmonize": "diatonic",
+      "shape": "maj",
+      "stepsPerChord": 8,
+      "cells": [
+       {
+        "degree": 0,
+        "quality": "maj"
+       },
+       {
+        "degree": 4,
+        "quality": "maj"
+       },
+       {
+        "degree": 5,
+        "quality": "min"
+       },
+       {
+        "degree": 3,
+        "quality": "maj"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "Brass",
+   "ownHarmony": true,
+   "styles": [
+    {
+     "id": "cinema-brass-hits",
+     "name": "Cinematic brass hits",
+     "rate": "1/8",
+     "kind": "chords",
+     "energy": 5,
+     "tags": [
+      "cinema",
+      "brass",
+      "hits",
+      "epic",
+      "trailer"
+     ],
+     "description": "Big brass chords on the accents, wide and loud: the hits of a trailer or a triumphant scene. The gaps between them are as important as the chords.",
+     "variants": [
+      {
+       "name": "Two hits",
+       "voice": "chord",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ],
+         "weights": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0,
+          100,
+          0,
+          100,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ]
+        },
+        "velocity": {
+         "length": 16,
+         "steps": [
+          110,
+          60,
+          60,
+          60,
+          60,
+          60,
+          100,
+          60,
+          108,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60
+         ]
+        },
+        "length": {
+         "length": 16,
+         "steps": [
+          70,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          100,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60
+         ]
+        }
+       }
+      },
+      {
+       "name": "Fanfare",
+       "voice": "chord",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+         ],
+         "weights": [
+          100,
+          0,
+          100,
+          100,
+          0,
+          0,
+          0,
+          0,
+          100,
+          0,
+          100,
+          100,
+          0,
+          0,
+          0,
+          0
+         ]
+        },
+        "velocity": {
+         "length": 16,
+         "steps": [
+          110,
+          60,
+          96,
+          100,
+          60,
+          60,
+          60,
+          60,
+          110,
+          60,
+          96,
+          102,
+          60,
+          60,
+          60,
+          60
+         ]
+        },
+        "length": {
+         "length": 16,
+         "steps": [
+          40,
+          60,
+          40,
+          70,
+          60,
+          60,
+          60,
+          60,
+          40,
+          60,
+          40,
+          100,
+          60,
+          60,
+          60,
+          60
+         ]
+        }
+       }
+      },
+      {
+       "name": "Long swell",
+       "voice": "chord",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ],
+         "weights": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          100,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ]
+        },
+        "velocity": {
+         "length": 16,
+         "steps": [
+          100,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          108,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60
+         ]
+        },
+        "length": {
+         "length": 16,
+         "steps": [
+          100,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          100,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60
+         ]
+        },
+        "hold": {
+         "length": 16,
+         "steps": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+         ]
+        }
+       }
+      }
+     ],
+     "voicing": {
+      "name": "Open",
+      "indices": [
+       0,
+       2,
+       4,
+       6
+      ]
+     },
+     "strum": {
+      "name": "Fast down (top first)",
+      "order": "down",
+      "offsetsMs": [
+       0,
+       8,
+       16,
+       24,
+       32,
+       40,
+       48,
+       56
+      ],
+      "velocity": [
+       8,
+       5,
+       2,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "voiceLeading": true,
+     "suggested": {
+      "humanize_velocity": 4,
+      "register": [
+       40,
+       76
+      ]
+     }
+    }
+   ],
+   "patterns": [
+    {
+     "recipe": {
+      "style": "cinema-brass-hits",
+      "seed": 1,
+      "x": 5,
+      "y": 10
+     },
+     "humanizeVelocity": 4,
+     "voice": {
+      "registerLow": 54,
+      "registerHigh": 68
+     },
+     "chord": {
+      "harmonize": "diatonic",
+      "shape": "maj",
+      "stepsPerChord": 8,
+      "cells": [
+       {
+        "degree": 3,
+        "quality": "maj"
+       },
+       {
+        "degree": 4,
+        "quality": "maj"
+       },
+       {
+        "degree": 5,
+        "quality": "min"
+       },
+       {
+        "degree": 5,
+        "quality": "min"
+       }
+      ]
+     }
+    },
+    {
+     "recipe": {
+      "style": "cinema-brass-hits",
+      "seed": 2,
+      "x": 30,
+      "y": 35
+     },
+     "humanizeVelocity": 4,
+     "voice": {
+      "registerLow": 54,
+      "registerHigh": 68
+     },
+     "chord": {
+      "harmonize": "diatonic",
+      "shape": "maj",
+      "stepsPerChord": 8,
+      "cells": [
+       {
+        "degree": 0,
+        "quality": "maj"
+       },
+       {
+        "degree": 4,
+        "quality": "maj"
+       },
+       {
+        "degree": 5,
+        "quality": "min"
+       },
+       {
+        "degree": 3,
+        "quality": "maj"
+       }
+      ]
+     }
+    },
+    {
+     "recipe": {
+      "style": "cinema-brass-hits",
+      "seed": 3,
+      "x": 72,
+      "y": 65
+     },
+     "humanizeVelocity": 4,
+     "voice": {
+      "registerLow": 54,
+      "registerHigh": 68
+     },
+     "chord": {
+      "harmonize": "diatonic",
+      "shape": "maj",
+      "stepsPerChord": 8,
+      "cells": [
+       {
+        "degree": 0
+       },
+       {
+        "degree": 4
+       },
+       {
+        "degree": 5
+       },
+       {
+        "degree": 3
+       }
+      ]
+     }
+    },
+    {
+     "recipe": {
+      "style": "cinema-brass-hits",
+      "seed": 1,
+      "x": 10,
+      "y": 15
+     },
+     "humanizeVelocity": 4,
+     "voice": {
+      "registerLow": 54,
+      "registerHigh": 68
+     },
+     "chord": {
+      "harmonize": "diatonic",
+      "shape": "maj",
+      "stepsPerChord": 8,
+      "cells": [
+       {
+        "degree": 0,
+        "quality": "maj"
+       },
+       {
+        "degree": 4,
+        "quality": "maj"
+       },
+       {
+        "degree": 5,
+        "quality": "min"
+       },
+       {
+        "degree": 3,
+        "quality": "maj"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "Piano",
+   "ownHarmony": true,
+   "styles": [
+    {
+     "id": "cinema-piano-motif",
+     "name": "Cinematic piano motif",
+     "rate": "1/8",
+     "kind": "melody",
+     "energy": 2,
+     "tags": [
+      "cinema",
+      "piano",
+      "motif",
+      "sparse",
+      "emotional"
+     ],
+     "description": "A slow, simple piano motif of three or four notes that comes back each bar: the theme of a quiet scene. Few notes and long ones.",
+     "variants": [
+      {
+       "name": "Rising three",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0
+         ],
+         "weights": [
+          100,
+          0,
+          100,
+          0,
+          100,
+          0,
+          0,
+          0,
+          100,
+          0,
+          100,
+          0,
+          100,
+          0,
+          0,
+          0
+         ]
+        },
+        "pitchA": {
+         "length": 16,
+         "steps": [
+          0,
+          0,
+          1,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          4,
+          0,
+          0,
+          0
+         ]
+        },
+        "velocity": {
+         "length": 16,
+         "steps": [
+          80,
+          64,
+          74,
+          64,
+          84,
+          64,
+          64,
+          64,
+          78,
+          64,
+          72,
+          64,
+          86,
+          64,
+          64,
+          64
+         ]
+        },
+        "length": {
+         "length": 16,
+         "steps": [
+          100,
+          80,
+          90,
+          80,
+          100,
+          80,
+          80,
+          80,
+          100,
+          80,
+          90,
+          80,
+          100,
+          80,
+          80,
+          80
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          3
+         ]
+        }
+       }
+      },
+      {
+       "name": "Falling three",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0
+         ],
+         "weights": [
+          100,
+          0,
+          100,
+          0,
+          100,
+          0,
+          0,
+          0,
+          100,
+          0,
+          100,
+          0,
+          100,
+          0,
+          0,
+          0
+         ]
+        },
+        "pitchA": {
+         "length": 16,
+         "steps": [
+          4,
+          0,
+          3,
+          0,
+          2,
+          0,
+          0,
+          0,
+          4,
+          0,
+          2,
+          0,
+          1,
+          0,
+          0,
+          0
+         ]
+        },
+        "velocity": {
+         "length": 16,
+         "steps": [
+          84,
+          64,
+          76,
+          64,
+          80,
+          64,
+          64,
+          64,
+          82,
+          64,
+          72,
+          64,
+          78,
+          64,
+          64,
+          64
+         ]
+        },
+        "length": {
+         "length": 16,
+         "steps": [
+          100,
+          80,
+          90,
+          80,
+          100,
+          80,
+          80,
+          80,
+          100,
+          80,
+          90,
+          80,
+          100,
+          80,
+          80,
+          80
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          3
+         ]
+        }
+       }
+      },
+      {
+       "name": "Repeated note",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+         ],
+         "weights": [
+          100,
+          0,
+          100,
+          0,
+          100,
+          0,
+          100,
+          0,
+          100,
+          0,
+          0,
+          0,
+          100,
+          0,
+          0,
+          0
+         ]
+        },
+        "pitchA": {
+         "length": 16,
+         "steps": [
+          2,
+          0,
+          2,
+          0,
+          2,
+          0,
+          3,
+          0,
+          2,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+         ]
+        },
+        "velocity": {
+         "length": 16,
+         "steps": [
+          82,
+          64,
+          70,
+          64,
+          76,
+          64,
+          80,
+          64,
+          82,
+          64,
+          64,
+          64,
+          76,
+          64,
+          64,
+          64
+         ]
+        },
+        "length": {
+         "length": 16,
+         "steps": [
+          100,
+          80,
+          80,
+          80,
+          80,
+          80,
+          100,
+          80,
+          100,
+          80,
+          80,
+          80,
+          100,
+          80,
+          80,
+          80
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          3
+         ]
+        }
+       }
+      }
+     ],
+     "suggested": {
+      "register": [
+       60,
+       88
+      ],
+      "humanize_velocity": 8,
+      "humanize_timing_ms": 6
+     }
+    }
+   ],
+   "patterns": [
+    {
+     "recipe": {
+      "style": "cinema-piano-motif",
+      "seed": 2,
+      "x": 28,
+      "y": 28
+     },
+     "humanizeTime": 6,
+     "humanizeVelocity": 8,
+     "chord": {
+      "harmonize": "diatonic",
+      "shape": "maj",
+      "stepsPerChord": 8,
+      "cells": [
+       {
+        "degree": 3,
+        "quality": "maj"
+       },
+       {
+        "degree": 4,
+        "quality": "maj"
+       },
+       {
+        "degree": 5,
+        "quality": "min"
+       },
+       {
+        "degree": 5,
+        "quality": "min"
+       }
+      ]
+     }
+    },
+    {
+     "recipe": {
+      "style": "cinema-piano-motif",
+      "seed": 3,
+      "x": 55,
+      "y": 52
+     },
+     "humanizeTime": 6,
+     "humanizeVelocity": 8,
+     "chord": {
+      "harmonize": "diatonic",
+      "shape": "maj",
+      "stepsPerChord": 8,
+      "cells": [
+       {
+        "degree": 0,
+        "quality": "maj"
+       },
+       {
+        "degree": 4,
+        "quality": "maj"
+       },
+       {
+        "degree": 5,
+        "quality": "min"
+       },
+       {
+        "degree": 3,
+        "quality": "maj"
+       }
+      ]
+     }
+    },
+    {
+     "recipe": {
+      "style": "cinema-piano-motif",
+      "seed": 1,
+      "x": 30,
+      "y": 35
+     },
+     "humanizeTime": 6,
+     "humanizeVelocity": 8,
+     "chord": {
+      "harmonize": "diatonic",
+      "shape": "maj",
+      "stepsPerChord": 8,
+      "cells": [
+       {
+        "degree": 0
+       },
+       {
+        "degree": 4
+       },
+       {
+        "degree": 5
+       },
+       {
+        "degree": 3
+       }
+      ]
+     }
+    },
+    {
+     "recipe": {
+      "style": "cinema-piano-motif",
+      "seed": 2,
+      "x": 30,
+      "y": 30
+     },
+     "humanizeTime": 6,
+     "humanizeVelocity": 8,
+     "chord": {
+      "harmonize": "diatonic",
+      "shape": "maj",
+      "stepsPerChord": 8,
+      "cells": [
+       {
+        "degree": 0,
+        "quality": "maj"
+       },
+       {
+        "degree": 4,
+        "quality": "maj"
+       },
+       {
+        "degree": 5,
+        "quality": "min"
+       },
+       {
+        "degree": 3,
+        "quality": "maj"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1599 @@
+{
+ "format": "casal-song",
+ "version": 1,
+ "id": "dark-room",
+ "name": "Dark room",
+ "tags": [
+  "techno",
+  "dark",
+  "minor",
+  "hypnotic",
+  "dub"
+ ],
+ "description": "A dark techno loop in C minor: dub stabs, a mechanical sixteenth pulse, an offbeat sub bass and a low pad. Hypnotic: it builds by adding and removing parts, not by changing chords.",
+ "bpm": 132,
+ "use": "dance",
+ "energy": 4,
+ "key": {
+  "root": "C",
+  "scale": "Natural minor"
+ },
+ "parts": [
+  {
+   "name": "Intro",
+   "chord": {
+    "harmonize": "diatonic",
+    "shape": "maj",
+    "stepsPerChord": 64,
+    "cells": [
+     {
+      "degree": 0
+     }
+    ]
+   }
+  },
+  {
+   "name": "Build",
+   "chord": {
+    "harmonize": "diatonic",
+    "shape": "maj",
+    "stepsPerChord": 32,
+    "cells": [
+     {
+      "degree": 0,
+      "steps": 32
+     },
+     {
+      "degree": 6,
+      "steps": 32
+     }
+    ]
+   }
+  },
+  {
+   "name": "Drop",
+   "chord": {
+    "harmonize": "diatonic",
+    "shape": "maj",
+    "stepsPerChord": 16,
+    "cells": [
+     {
+      "degree": 0
+     },
+     {
+      "degree": 3
+     },
+     {
+      "degree": 6
+     },
+     {
+      "degree": 2
+     }
+    ]
+   }
+  },
+  {
+   "name": "Break",
+   "chord": {
+    "harmonize": "diatonic",
+    "shape": "maj",
+    "stepsPerChord": 32,
+    "cells": [
+     {
+      "degree": 0
+     }
+    ]
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "name": "Chords",
+   "styles": [
+    {
+     "id": "techno-stab-chords",
+     "name": "Techno stab chords",
+     "rate": "1/16",
+     "kind": "chords",
+     "energy": 4,
+     "tags": [
+      "techno",
+      "stabs",
+      "minor",
+      "dub-chord",
+      "dark"
+     ],
+     "description": "Minor chord stabs that hit and decay: a dub-techno chord, sparse and heavy. Short gaps let the kick through.",
+     "variants": [
+      {
+       "name": "Dub stab",
+       "voice": "chord",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+         ],
+         "weights": [
+          0,
+          0,
+          100,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+         ]
+        },
+        "velocity": {
+         "length": 16,
+         "steps": [
+          60,
+          60,
+          94,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          90,
+          60,
+          60,
+          60,
+          60,
+          60
+         ]
+        },
+        "length": {
+         "length": 16,
+         "steps": [
+          45,
+          45,
+          45,
+          45,
+          45,
+          45,
+          45,
+          45,
+          45,
+          45,
+          45,
+          45,
+          45,
+          45,
+          45,
+          45
+         ]
+        }
+       }
+      },
+      {
+       "name": "Offbeat",
+       "voice": "chord",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0
+         ],
+         "weights": [
+          0,
+          0,
+          100,
+          0,
+          0,
+          0,
+          100,
+          0,
+          0,
+          0,
+          100,
+          0,
+          0,
+          0,
+          100,
+          0
+         ]
+        },
+        "velocity": {
+         "length": 16,
+         "steps": [
+          60,
+          60,
+          96,
+          60,
+          60,
+          60,
+          86,
+          60,
+          60,
+          60,
+          96,
+          60,
+          60,
+          60,
+          86,
+          60
+         ]
+        },
+        "length": {
+         "length": 16,
+         "steps": [
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40
+         ]
+        }
+       }
+      },
+      {
+       "name": "Syncopated",
+       "voice": "chord",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1
+         ],
+         "weights": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          80,
+          0,
+          0,
+          100,
+          0,
+          0,
+          0,
+          0,
+          80,
+          0,
+          60
+         ]
+        },
+        "velocity": {
+         "length": 16,
+         "steps": [
+          96,
+          60,
+          60,
+          60,
+          60,
+          84,
+          60,
+          60,
+          94,
+          60,
+          60,
+          60,
+          60,
+          84,
+          60,
+          80
+         ]
+        },
+        "length": {
+         "length": 16,
+         "steps": [
+          50,
+          60,
+          60,
+          60,
+          60,
+          45,
+          60,
+          60,
+          50,
+          60,
+          60,
+          60,
+          60,
+          45,
+          60,
+          40
+         ]
+        }
+       }
+      }
+     ],
+     "voicing": {
+      "name": "Open triad",
+      "indices": [
+       0,
+       2,
+       4
+      ]
+     },
+     "voiceLeading": true,
+     "suggested": {
+      "humanize_velocity": 4,
+      "register": [
+       48,
+       72
+      ]
+     }
+    }
+   ],
+   "patterns": [
+    {
+     "recipe": {
+      "style": "techno-stab-chords",
+      "seed": 1,
+      "x": 28,
+      "y": 28
+     },
+     "humanizeVelocity": 4,
+     "voice": {
+      "registerLow": 56,
+      "registerHigh": 70
+     }
+    },
+    {
+     "recipe": {
+      "style": "techno-stab-chords",
+      "seed": 2,
+      "x": 55,
+      "y": 52
+     },
+     "humanizeVelocity": 4,
+     "voice": {
+      "registerLow": 56,
+      "registerHigh": 70
+     }
+    },
+    {
+     "recipe": {
+      "style": "techno-stab-chords",
+      "seed": 3,
+      "x": 72,
+      "y": 65
+     },
+     "humanizeVelocity": 4,
+     "voice": {
+      "registerLow": 56,
+      "registerHigh": 70
+     }
+    },
+    {
+     "recipe": {
+      "style": "techno-stab-chords",
+      "seed": 1,
+      "x": 34,
+      "y": 45
+     },
+     "humanizeVelocity": 4,
+     "voice": {
+      "registerLow": 56,
+      "registerHigh": 70
+     }
+    }
+   ]
+  },
+  {
+   "name": "Arp",
+   "styles": [
+    {
+     "id": "techno-pulse-arp",
+     "name": "Techno pulse arpeggio",
+     "rate": "1/16",
+     "kind": "arpeggio",
+     "energy": 4,
+     "tags": [
+      "techno",
+      "arpeggio",
+      "pulse",
+      "hypnotic",
+      "sixteenths"
+     ],
+     "description": "A steady sixteenth-note pulse on the chord notes: hypnotic and mechanical. Velocity accents give it the groove, X thins it into a rhythm.",
+     "variants": [
+      {
+       "name": "Root pulse",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+         ],
+         "weights": [
+          100,
+          70,
+          70,
+          70,
+          100,
+          70,
+          70,
+          70,
+          100,
+          70,
+          70,
+          70,
+          100,
+          70,
+          70,
+          70
+         ]
+        },
+        "pitchA": {
+         "length": 16,
+         "steps": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ]
+        },
+        "velocity": {
+         "length": 16,
+         "steps": [
+          100,
+          70,
+          84,
+          70,
+          100,
+          70,
+          84,
+          70,
+          100,
+          70,
+          84,
+          70,
+          100,
+          70,
+          84,
+          70
+         ]
+        },
+        "length": {
+         "length": 16,
+         "steps": [
+          45,
+          45,
+          45,
+          45,
+          45,
+          45,
+          45,
+          45,
+          45,
+          45,
+          45,
+          45,
+          45,
+          45,
+          45,
+          45
+         ]
+        }
+       }
+      },
+      {
+       "name": "Root and fifth",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+         ],
+         "weights": [
+          100,
+          60,
+          100,
+          60,
+          100,
+          60,
+          100,
+          60,
+          100,
+          60,
+          100,
+          60,
+          100,
+          60,
+          100,
+          60
+         ]
+        },
+        "pitchA": {
+         "length": 16,
+         "steps": [
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          2,
+          0
+         ]
+        },
+        "velocity": {
+         "length": 16,
+         "steps": [
+          100,
+          70,
+          86,
+          70,
+          100,
+          70,
+          86,
+          70,
+          100,
+          70,
+          86,
+          70,
+          100,
+          70,
+          86,
+          70
+         ]
+        },
+        "length": {
+         "length": 16,
+         "steps": [
+          45,
+          45,
+          45,
+          45,
+          45,
+          45,
+          45,
+          45,
+          45,
+          45,
+          45,
+          45,
+          45,
+          45,
+          45,
+          45
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          3
+         ]
+        }
+       }
+      },
+      {
+       "name": "Climbing",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+         ],
+         "weights": [
+          100,
+          60,
+          100,
+          60,
+          100,
+          60,
+          100,
+          60,
+          100,
+          60,
+          100,
+          60,
+          100,
+          60,
+          100,
+          60
+         ]
+        },
+        "pitchA": {
+         "length": 16,
+         "steps": [
+          0,
+          1,
+          2,
+          1,
+          0,
+          1,
+          2,
+          1,
+          0,
+          1,
+          2,
+          1,
+          0,
+          1,
+          2,
+          1
+         ]
+        },
+        "velocity": {
+         "length": 16,
+         "steps": [
+          100,
+          72,
+          86,
+          72,
+          100,
+          72,
+          86,
+          72,
+          100,
+          72,
+          86,
+          72,
+          100,
+          72,
+          86,
+          72
+         ]
+        },
+        "length": {
+         "length": 16,
+         "steps": [
+          45,
+          45,
+          45,
+          45,
+          45,
+          45,
+          45,
+          45,
+          45,
+          45,
+          45,
+          45,
+          45,
+          45,
+          45,
+          45
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          3
+         ]
+        }
+       }
+      }
+     ],
+     "suggested": {
+      "register": [
+       48,
+       76
+      ],
+      "humanize_velocity": 3
+     }
+    }
+   ],
+   "patterns": [
+    {
+     "recipe": {
+      "style": "techno-pulse-arp",
+      "seed": 2,
+      "x": 28,
+      "y": 28
+     },
+     "humanizeVelocity": 3
+    },
+    {
+     "recipe": {
+      "style": "techno-pulse-arp",
+      "seed": 3,
+      "x": 55,
+      "y": 52
+     },
+     "humanizeVelocity": 3
+    },
+    {
+     "recipe": {
+      "style": "techno-pulse-arp",
+      "seed": 1,
+      "x": 72,
+      "y": 65
+     },
+     "humanizeVelocity": 3
+    },
+    {
+     "recipe": {
+      "style": "techno-pulse-arp",
+      "seed": 2,
+      "x": 34,
+      "y": 45
+     },
+     "humanizeVelocity": 3
+    }
+   ]
+  },
+  {
+   "name": "Bass",
+   "styles": [
+    {
+     "id": "techno-offbeat-bass",
+     "name": "Techno offbeat bass",
+     "rate": "1/16",
+     "kind": "bass",
+     "energy": 4,
+     "tags": [
+      "techno",
+      "bass",
+      "offbeat",
+      "sub",
+      "rolling"
+     ],
+     "description": "A sub bass on the offbeat between kicks, plus a short note before the bar: the weight of a techno track. X adds the two quiet sixteenths.",
+     "variants": [
+      {
+       "name": "Offbeat sub",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1
+         ],
+         "weights": [
+          0,
+          0,
+          100,
+          0,
+          0,
+          0,
+          100,
+          0,
+          0,
+          0,
+          100,
+          0,
+          0,
+          0,
+          100,
+          50
+         ]
+        },
+        "pitchA": {
+         "length": 16,
+         "steps": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ]
+        },
+        "velocity": {
+         "length": 16,
+         "steps": [
+          64,
+          64,
+          100,
+          64,
+          64,
+          64,
+          100,
+          64,
+          64,
+          64,
+          100,
+          64,
+          64,
+          64,
+          100,
+          80
+         ]
+        },
+        "length": {
+         "length": 16,
+         "steps": [
+          80,
+          80,
+          60,
+          80,
+          80,
+          80,
+          60,
+          80,
+          80,
+          80,
+          60,
+          80,
+          80,
+          80,
+          60,
+          30
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          1
+         ]
+        }
+       }
+      },
+      {
+       "name": "Triplet gallop",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1
+         ],
+         "weights": [
+          0,
+          0,
+          100,
+          100,
+          0,
+          0,
+          100,
+          100,
+          0,
+          0,
+          100,
+          100,
+          0,
+          0,
+          100,
+          100
+         ]
+        },
+        "pitchA": {
+         "length": 16,
+         "steps": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ]
+        },
+        "velocity": {
+         "length": 16,
+         "steps": [
+          64,
+          64,
+          100,
+          86,
+          64,
+          64,
+          100,
+          86,
+          64,
+          64,
+          100,
+          86,
+          64,
+          64,
+          100,
+          90
+         ]
+        },
+        "length": {
+         "length": 16,
+         "steps": [
+          80,
+          80,
+          50,
+          30,
+          80,
+          80,
+          50,
+          30,
+          80,
+          80,
+          50,
+          30,
+          80,
+          80,
+          50,
+          30
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          1
+         ]
+        }
+       }
+      },
+      {
+       "name": "Long root",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0
+         ],
+         "weights": [
+          0,
+          0,
+          100,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          100,
+          0,
+          0,
+          0,
+          70,
+          0
+         ]
+        },
+        "pitchA": {
+         "length": 16,
+         "steps": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0
+         ]
+        },
+        "velocity": {
+         "length": 16,
+         "steps": [
+          64,
+          64,
+          100,
+          64,
+          64,
+          64,
+          64,
+          64,
+          64,
+          64,
+          98,
+          64,
+          64,
+          64,
+          84,
+          64
+         ]
+        },
+        "length": {
+         "length": 16,
+         "steps": [
+          80,
+          80,
+          100,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          100,
+          80,
+          80,
+          80,
+          60,
+          80
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          1
+         ]
+        },
+        "hold": {
+         "length": 16,
+         "steps": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ]
+        }
+       }
+      }
+     ],
+     "suggested": {
+      "register": [
+       24,
+       48
+      ],
+      "humanize_velocity": 2
+     }
+    }
+   ],
+   "patterns": [
+    {
+     "recipe": {
+      "style": "techno-offbeat-bass",
+      "seed": 3,
+      "x": 10,
+      "y": 20
+     },
+     "humanizeVelocity": 2
+    },
+    {
+     "recipe": {
+      "style": "techno-offbeat-bass",
+      "seed": 1,
+      "x": 55,
+      "y": 52
+     },
+     "humanizeVelocity": 2
+    },
+    {
+     "recipe": {
+      "style": "techno-offbeat-bass",
+      "seed": 2,
+      "x": 72,
+      "y": 65
+     },
+     "humanizeVelocity": 2
+    },
+    {
+     "recipe": {
+      "style": "techno-offbeat-bass",
+      "seed": 3,
+      "x": 34,
+      "y": 45
+     },
+     "humanizeVelocity": 2
+    }
+   ]
+  },
+  {
+   "name": "Pad",
+   "ownHarmony": true,
+   "styles": [
+    {
+     "id": "techno-rumble-pad",
+     "name": "Techno rumble pad",
+     "rate": "1/4",
+     "kind": "pad",
+     "energy": 2,
+     "tags": [
+      "techno",
+      "pad",
+      "dark",
+      "drone",
+      "texture"
+     ],
+     "description": "A low, dark chord held under the beat: more texture than harmony. The root and fifth keep it open.",
+     "variants": [
+      {
+       "name": "Held bar",
+       "voice": "chord",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 4,
+         "steps": [
+          1,
+          1,
+          1,
+          1
+         ],
+         "weights": [
+          100,
+          100,
+          100,
+          100
+         ]
+        },
+        "velocity": {
+         "length": 4,
+         "steps": [
+          60,
+          60,
+          60,
+          60
+         ]
+        },
+        "length": {
+         "length": 4,
+         "steps": [
+          100,
+          100,
+          100,
+          100
+         ]
+        },
+        "hold": {
+         "length": 4,
+         "steps": [
+          1,
+          1,
+          1,
+          0
+         ]
+        }
+       }
+      },
+      {
+       "name": "Two bars",
+       "voice": "chord",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 8,
+         "steps": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+         ],
+         "weights": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100
+         ]
+        },
+        "velocity": {
+         "length": 8,
+         "steps": [
+          56,
+          56,
+          56,
+          56,
+          56,
+          56,
+          56,
+          56
+         ]
+        },
+        "length": {
+         "length": 8,
+         "steps": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100
+         ]
+        },
+        "hold": {
+         "length": 8,
+         "steps": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+         ]
+        }
+       }
+      },
+      {
+       "name": "Slow pulse",
+       "voice": "chord",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 4,
+         "steps": [
+          1,
+          1,
+          1,
+          1
+         ],
+         "weights": [
+          100,
+          100,
+          100,
+          100
+         ]
+        },
+        "velocity": {
+         "length": 4,
+         "steps": [
+          66,
+          48,
+          60,
+          48
+         ]
+        },
+        "length": {
+         "length": 4,
+         "steps": [
+          100,
+          100,
+          100,
+          100
+         ]
+        },
+        "hold": {
+         "length": 4,
+         "steps": [
+          1,
+          0,
+          1,
+          0
+         ]
+        }
+       }
+      }
+     ],
+     "voicing": {
+      "name": "Root and fifth",
+      "indices": [
+       0,
+       2
+      ]
+     },
+     "voiceLeading": false,
+     "suggested": {
+      "humanize_velocity": 3,
+      "register": [
+       36,
+       60
+      ]
+     }
+    }
+   ],
+   "patterns": [
+    {
+     "recipe": {
+      "style": "techno-rumble-pad",
+      "seed": 1,
+      "x": 28,
+      "y": 28
+     },
+     "humanizeVelocity": 3,
+     "voice": {
+      "registerLow": 54,
+      "registerHigh": 70
+     },
+     "chord": {
+      "harmonize": "diatonic",
+      "shape": "maj",
+      "stepsPerChord": 16,
+      "cells": [
+       {
+        "degree": 0
+       }
+      ]
+     }
+    },
+    {
+     "recipe": {
+      "style": "techno-rumble-pad",
+      "seed": 2,
+      "x": 55,
+      "y": 52
+     },
+     "humanizeVelocity": 3,
+     "voice": {
+      "registerLow": 54,
+      "registerHigh": 70
+     },
+     "chord": {
+      "harmonize": "diatonic",
+      "shape": "maj",
+      "stepsPerChord": 8,
+      "cells": [
+       {
+        "degree": 0,
+        "steps": 32
+       },
+       {
+        "degree": 6,
+        "steps": 32
+       }
+      ]
+     }
+    },
+    {
+     "recipe": {
+      "style": "techno-rumble-pad",
+      "seed": 3,
+      "x": 72,
+      "y": 65
+     },
+     "humanizeVelocity": 3,
+     "voice": {
+      "registerLow": 54,
+      "registerHigh": 70
+     },
+     "chord": {
+      "harmonize": "diatonic",
+      "shape": "maj",
+      "stepsPerChord": 4,
+      "cells": [
+       {
+        "degree": 0
+       },
+       {
+        "degree": 3
+       },
+       {
+        "degree": 6
+       },
+       {
+        "degree": 2
+       }
+      ]
+     }
+    },
+    {
+     "recipe": {
+      "style": "techno-rumble-pad",
+      "seed": 1,
+      "x": 34,
+      "y": 45
+     },
+     "humanizeVelocity": 3,
+     "voice": {
+      "registerLow": 54,
+      "registerHigh": 70
+     },
+     "chord": {
+      "harmonize": "diatonic",
+      "shape": "maj",
+      "stepsPerChord": 8,
+      "cells": [
+       {
+        "degree": 0
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

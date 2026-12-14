@@ -1,0 +1,27 @@
+{
+ "id": "rock-i-iv-v-iv",
+ "name": "I-IV-V-IV",
+ "tags": [
+  "major",
+  "loop",
+  "classic",
+  "open"
+ ],
+ "scale": "Major",
+ "stepsPerChord": 16,
+ "chords": [
+  {
+   "degree": 0
+  },
+  {
+   "degree": 3
+  },
+  {
+   "degree": 4
+  },
+  {
+   "degree": 3
+  }
+ ],
+ "rank": 1
+}

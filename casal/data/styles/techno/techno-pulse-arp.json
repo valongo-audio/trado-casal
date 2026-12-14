@@ -1,0 +1,363 @@
+{
+ "id": "techno-pulse-arp",
+ "name": "Techno pulse arpeggio",
+ "rate": "1/16",
+ "kind": "arpeggio",
+ "energy": 4,
+ "tags": [
+  "techno",
+  "arpeggio",
+  "pulse",
+  "hypnotic",
+  "sixteenths"
+ ],
+ "description": "A steady sixteenth-note pulse on the chord notes: hypnotic and mechanical. Velocity accents give it the groove, X thins it into a rhythm.",
+ "variants": [
+  {
+   "name": "Root pulse",
+   "voice": "mono",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "weights": [
+      100,
+      70,
+      70,
+      70,
+      100,
+      70,
+      70,
+      70,
+      100,
+      70,
+      70,
+      70,
+      100,
+      70,
+      70,
+      70
+     ]
+    },
+    "pitchA": {
+     "length": 16,
+     "steps": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      100,
+      70,
+      84,
+      70,
+      100,
+      70,
+      84,
+      70,
+      100,
+      70,
+      84,
+      70,
+      100,
+      70,
+      84,
+      70
+     ]
+    },
+    "length": {
+     "length": 16,
+     "steps": [
+      45,
+      45,
+      45,
+      45,
+      45,
+      45,
+      45,
+      45,
+      45,
+      45,
+      45,
+      45,
+      45,
+      45,
+      45,
+      45
+     ]
+    }
+   }
+  },
+  {
+   "name": "Root and fifth",
+   "voice": "mono",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "weights": [
+      100,
+      60,
+      100,
+      60,
+      100,
+      60,
+      100,
+      60,
+      100,
+      60,
+      100,
+      60,
+      100,
+      60,
+      100,
+      60
+     ]
+    },
+    "pitchA": {
+     "length": 16,
+     "steps": [
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      2,
+      0
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      100,
+      70,
+      86,
+      70,
+      100,
+      70,
+      86,
+      70,
+      100,
+      70,
+      86,
+      70,
+      100,
+      70,
+      86,
+      70
+     ]
+    },
+    "length": {
+     "length": 16,
+     "steps": [
+      45,
+      45,
+      45,
+      45,
+      45,
+      45,
+      45,
+      45,
+      45,
+      45,
+      45,
+      45,
+      45,
+      45,
+      45,
+      45
+     ]
+    },
+    "octave": {
+     "length": 1,
+     "steps": [
+      3
+     ]
+    }
+   }
+  },
+  {
+   "name": "Climbing",
+   "voice": "mono",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "weights": [
+      100,
+      60,
+      100,
+      60,
+      100,
+      60,
+      100,
+      60,
+      100,
+      60,
+      100,
+      60,
+      100,
+      60,
+      100,
+      60
+     ]
+    },
+    "pitchA": {
+     "length": 16,
+     "steps": [
+      0,
+      1,
+      2,
+      1,
+      0,
+      1,
+      2,
+      1,
+      0,
+      1,
+      2,
+      1,
+      0,
+      1,
+      2,
+      1
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      100,
+      72,
+      86,
+      72,
+      100,
+      72,
+      86,
+      72,
+      100,
+      72,
+      86,
+      72,
+      100,
+      72,
+      86,
+      72
+     ]
+    },
+    "length": {
+     "length": 16,
+     "steps": [
+      45,
+      45,
+      45,
+      45,
+      45,
+      45,
+      45,
+      45,
+      45,
+      45,
+      45,
+      45,
+      45,
+      45,
+      45,
+      45
+     ]
+    },
+    "octave": {
+     "length": 1,
+     "steps": [
+      3
+     ]
+    }
+   }
+  }
+ ],
+ "suggested": {
+  "register": [
+   48,
+   76
+  ],
+  "humanize_velocity": 3
+ }
+}

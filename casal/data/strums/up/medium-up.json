@@ -1,0 +1,8 @@
+{
+  "id": "medium-up",
+  "name": "Medium up (bass first)",
+  "order": "up",
+  "offsetsMs": [0, 16, 32, 48, 64, 80, 96, 112],
+  "velocity": [-6, -3, 0, 2, 4, 6, 8, 8],
+  "rank": 10
+}

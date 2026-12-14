@@ -1,0 +1,8 @@
+{
+  "id": "alternate",
+  "name": "Alternate (bass first on the beat)",
+  "order": "alternate",
+  "offsetsMs": [0, 14, 28, 42, 56, 70, 84, 98],
+  "velocity": [6, 3, 0, 0, 0, 0, 0, 0],
+  "rank": 4
+}

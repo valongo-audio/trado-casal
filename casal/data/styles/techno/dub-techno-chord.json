@@ -1,0 +1,274 @@
+{
+ "id": "dub-techno-chord",
+ "name": "Dub techno chord",
+ "rate": "1/16",
+ "kind": "chords",
+ "energy": 3,
+ "tags": [
+  "techno",
+  "dub",
+  "chords",
+  "echo",
+  "polyrhythm"
+ ],
+ "description": "A chord stab with its dotted-eighth echo written in, on a Gate of twelve against a Length of sixteen: the stab moves through the bar and the tail opens and closes on its own cycle, meeting again every three bars. X adds the echoes; Y hardens the stab. The last variant keeps both at 16.",
+ "voicing": {
+  "name": "Closed",
+  "indices": [
+   0,
+   1,
+   2,
+   3
+  ]
+ },
+ "voiceLeading": true,
+ "variants": [
+  {
+   "name": "Stab and echo in twelve",
+   "voice": "chord",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 12,
+     "steps": [
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "weights": [
+      0,
+      0,
+      100,
+      0,
+      0,
+      70,
+      0,
+      0,
+      40,
+      0,
+      0,
+      0
+     ]
+    },
+    "velocity": {
+     "length": 12,
+     "steps": [
+      64,
+      64,
+      100,
+      64,
+      64,
+      70,
+      64,
+      64,
+      48,
+      64,
+      64,
+      64
+     ]
+    },
+    "length": {
+     "length": 16,
+     "steps": [
+      60,
+      55,
+      50,
+      45,
+      40,
+      35,
+      30,
+      35,
+      40,
+      45,
+      50,
+      55,
+      60,
+      65,
+      70,
+      65
+     ]
+    }
+   }
+  },
+  {
+   "name": "Two stabs in twelve",
+   "voice": "chord",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 12,
+     "steps": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0
+     ],
+     "weights": [
+      100,
+      0,
+      0,
+      0,
+      0,
+      0,
+      100,
+      0,
+      0,
+      50,
+      0,
+      0
+     ]
+    },
+    "velocity": {
+     "length": 12,
+     "steps": [
+      100,
+      64,
+      64,
+      64,
+      64,
+      64,
+      90,
+      64,
+      64,
+      58,
+      64,
+      64
+     ]
+    },
+    "length": {
+     "length": 16,
+     "steps": [
+      60,
+      55,
+      50,
+      45,
+      40,
+      35,
+      30,
+      35,
+      40,
+      45,
+      50,
+      55,
+      60,
+      65,
+      70,
+      65
+     ]
+    }
+   }
+  },
+  {
+   "name": "Even bar",
+   "voice": "chord",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0
+     ],
+     "weights": [
+      0,
+      0,
+      100,
+      0,
+      0,
+      70,
+      0,
+      0,
+      40,
+      0,
+      100,
+      0,
+      0,
+      70,
+      0,
+      0
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      64,
+      64,
+      100,
+      64,
+      64,
+      70,
+      64,
+      64,
+      48,
+      64,
+      96,
+      64,
+      64,
+      68,
+      64,
+      64
+     ]
+    },
+    "length": {
+     "length": 16,
+     "steps": [
+      60,
+      55,
+      50,
+      45,
+      40,
+      35,
+      30,
+      35,
+      40,
+      45,
+      50,
+      55,
+      60,
+      65,
+      70,
+      65
+     ]
+    }
+   }
+  }
+ ],
+ "suggested": {
+  "register": [
+   48,
+   72
+  ],
+  "humanize_velocity": 3
+ }
+}

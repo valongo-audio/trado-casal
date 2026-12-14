@@ -1,0 +1,31 @@
+{
+ "id": "country-nashville",
+ "name": "I-V-vi-IV (Nashville)",
+ "tags": [
+  "country",
+  "major",
+  "sunny",
+  "chorus"
+ ],
+ "scale": "Major",
+ "stepsPerChord": 16,
+ "chords": [
+  {
+   "degree": 0,
+   "quality": "maj"
+  },
+  {
+   "degree": 4,
+   "quality": "maj"
+  },
+  {
+   "degree": 5,
+   "quality": "min"
+  },
+  {
+   "degree": 3,
+   "quality": "maj"
+  }
+ ],
+ "rank": 2
+}

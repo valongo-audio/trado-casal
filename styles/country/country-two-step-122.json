@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "type": "style",
+  "id": "country-two-step-122",
+  "name": "Country · Two-Step (122)",
+  "description": "Upbeat honky-tonk two-step with a buoyant dance-floor feel: steady kick and crisp slightly ahead hats carry a bright snare sitting right in the pocket. Complexity builds galloping kick pickups and lively snare bounce; intensity opens the hat, lifts to the ride and adds crashes. 116-134 BPM.",
+  "tags": ["country", "fast", "swing", "layers"],
+
+  "start": {"x": 0.35, "y": 0.5, "pieces": ["kick", "snare", "hihat", "ride", "crash", "toms"]},
+  "suggested": {"swing": 57, "humanize_velocity": 8, "humanize_timing_ms": 4},
+
+  "feel": {
+    "roles": {
+      "kick":      {"accent": 0,  "normal": 0},
+      "kick_sub":  {"accent": 0,  "normal": 0},
+      "snare":     {"accent": 3,  "normal": 3,  "ghost": 5},
+      "snare_alt": {"accent": 3,  "normal": 3,  "ghost": 5},
+      "hat":       {"accent": -2, "normal": -2, "ghost": 0},
+      "hat_open":  {"accent": -2, "normal": -2, "ghost": 0},
+      "ride":      {"accent": -1, "normal": -1}
+    }
+  },
+  "flam": {"roles": {"tom5": {"accent": true}}},
+  "chance": {"default": {"ghost": 82}},
+  "choke": [["hat", "hat_open"]],
+
+  "dynamics": {
+    "y_scale": [0.74, 1.0],
+    "default": {"accent": [100, 120], "normal": [76, 96], "ghost": [28, 46]},
+    "roles": {
+      "kick":      {"accent": [104, 122], "normal": [84, 100], "ghost": [58, 74]},
+      "kick_sub":  {"accent": [96, 116],  "normal": [82, 100], "ghost": [56, 72]},
+      "snare":     {"accent": [106, 124], "normal": [82, 100], "ghost": [26, 44]},
+      "snare_alt": {"accent": [88, 106],  "normal": [60, 78],  "ghost": [30, 44]},
+      "rim":       {"accent": [84, 102],  "normal": [66, 82]},
+      "hat":       {"accent": [80, 96],   "normal": [58, 74],  "ghost": [32, 46]},
+      "hat_open":  {"accent": [86, 104],  "normal": [72, 88]},
+      "ride":      {"accent": [86, 104],  "normal": [64, 82]},
+      "crash":     {"accent": [100, 120], "normal": [86, 102]},
+      "tom3":      {"accent": [92, 110],  "normal": [72, 90]},
+      "tom5":      {"accent": [96, 114],  "normal": [76, 94]},
+      "shaker":    {"accent": [60, 76],   "normal": [46, 62],  "ghost": [28, 42]}
+    }
+  },
+
+  "anchor": [
+    { "id": "honky-tonk", "x": [0, 0.3],
+      "pattern": {
+        "kick":  "|O--- ---- O--- ----|",
+        "snare": "|---- O--- ---- O---|"
+      } },
+    { "id": "dance-floor", "x": [0.3, 0.58],
+      "pattern": {
+        "kick":  "|O--- ---- O--o ----|O--- --o- O--- ----|",
+        "snare": "|---- O--g ---- O---|---g O--- ---- O--g|"
+      } },
+    { "id": "gallop-step", "x": [0.58, 0.82],
+      "pattern": {
+        "kick":  "|O--o ---- O--o ----|O--o --o- O--o --o-|",
+        "snare": "|---g O--g ---g O--g|---g O--g -g-g O---|"
+      } },
+    { "id": "encore", "x": [0.82, 1],
+      "pattern": {
+        "kick":  "|O--o --o- O--o --o-|O--o --o- O-oo --o-|",
+        "snare": "|--g- O--g --g- O--g|-gg- O--g --g- O-o-|"
+      } }
+  ],
+
+  "roles": {
+    "kick_sub": [
+      {"x": [0, 0.58], "pattern": "|O--- ---- O--- ----|"},
+      {"x": [0.58, 1], "pattern": "|O--- ---- O--- ----|O--- ---- O--- ----|"}
+    ],
+    "snare_alt": [
+      {"x": [0, 0.58], "y": [0.3, 1], "pattern": "|---g ---- ---g ----|"},
+      {"x": [0.58, 1], "y": [0.3, 1], "pattern": "|---g ---g ---g ---g|"}
+    ],
+    "shaker": [
+      {"x": [0.2, 1], "pattern": "|x-x- x-x- x-x- x-x-|"}
+    ],
+    "rim": [
+      {"x": [0, 0.35], "y": [0, 0.35], "pattern": "|---- O--- ---- O---|"}
+    ],
+    "hat": [
+      {"x": [0, 0.3],  "y": [0, 0.45],   "pattern": "|--X- --X- --X- --X-|"},
+      {"x": [0.3, 1],  "y": [0, 0.45],   "pattern": "|x-X- x-X- x-X- x-X-|"},
+      {"x": [0, 0.58], "y": [0.45, 0.58], "pattern": "|x-X- x-X- x-X- x---|"},
+      {"x": [0.58, 1], "y": [0.45, 0.58], "pattern": "|x-X- x--- x-X- x---|"}
+    ],
+    "hat_open": [
+      {"x": [0, 0.58], "y": [0.45, 0.58], "pattern": "|---- ---- ---- --x-|"},
+      {"x": [0.58, 1], "y": [0.45, 0.58], "pattern": "|---- --x- ---- --X-|"}
+    ],
+    "ride": [
+      {"x": [0, 0.4],  "y": [0.58, 1], "pattern": "|X--- X--- X--- X---|"},
+      {"x": [0.4, 0.8], "y": [0.58, 1], "pattern": "|X-x- x-x- X-x- x-x-|"},
+      {"x": [0.8, 1],  "y": [0.58, 1], "pattern": "|X-x- X-x- X-x- X-xX|"}
+    ],
+    "crash": [
+      {"x": [0, 0.6], "y": [0.8, 1], "pattern": "|X--- ---- ---- ----|---- ---- ---- ----|"},
+      {"x": [0.6, 1], "y": [0.8, 1], "pattern": "|X--- ---- ---- ----|---- ---- X--- ----|"}
+    ],
+    "tom5": [
+      {"x": [0.6, 1], "pattern": "|---- ---- ---- ----|---- ---- ---- --o-|"}
+    ]
+  },
+
+  "fills": {
+    "beat": [
+      { "id": "twostep-snap-beat", "x": [0, 1], "weight": 2,
+        "pattern": {"kick": "|O---|", "snare": "|o-oO|"} },
+      { "id": "honky-tom-beat", "x": [0.45, 1],
+        "pattern": {"snare": "|o---|", "tom3": "|-o--|", "tom5": "|--oO|"} }
+    ],
+    "half": [
+      { "id": "honky-roll-half", "x": [0, 1], "weight": 2,
+        "pattern": {"kick": "|O--- O---|", "snare": "|o-o- oooO|"} },
+      { "id": "two-step-toms-half", "x": [0.35, 1],
+        "pattern": {"kick": "|O--- O---|", "snare": "|o-o- ----|", "tom3": "|---- o-o-|", "tom5": "|---- ---O|"} }
+    ],
+    "bar": [
+      { "id": "dancehall-turn-hat", "x": [0, 1], "y": [0, 0.58], "weight": 2,
+        "pattern": {"kick": "|O--- ---- O--- O---|", "snare": "|---- O--- o-o- oooO|", "hat": "|x-X- x-X- ---- ----|"} },
+      { "id": "dancehall-turn-ride", "x": [0, 1], "y": [0.58, 1], "weight": 2,
+        "pattern": {"kick": "|O--- ---- O--- O---|", "snare": "|---- O--- o-o- oooO|", "ride": "|X-x- x-x- ---- ----|"} },
+      { "id": "encore-break-bar", "x": [0.5, 1],
+        "pattern": {"kick": "|O--O --O- O--- O---|", "snare": "|---- O--- o-o- o-oO|", "tom5": "|---- ---- ---- --oO|"} }
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Factory note map (docs/KITS.md): Multichannel, one drum per MIDI channel (E37, D110).
+     Source: ours, not an engine's. A generic route for multitimbral instruments that take one drum per channel (Omnisphere parts, one MPC 3 DrumSynth per track,
+     SampleTank, Kontakt): each row has its own channel, in the order of the rows, and plays its General MIDI note. Nothing here comes from a manual:
+     change the note of a row (the Tracks page and the note box of the strip) when the instrument that receives that channel answers to another one, and the channel
+     (Tracks page, column Chan) when its part is on another.
+     Layout: the 14 rows of "Linear from C1 (Drum Rack)" in its order, so loading it keeps the steps of each row; channel = the place of the row, 1 to 14.
+     Choices: the six toms are tom6 (41, lowest) to tom1 (50, highest), as in General MIDI; the channel of the instance (Gear panel) is not used by any row. -->
+<TRADOKIT version="1" name="Multichannel (one drum per channel)">
+  <ROW out="36" name="Kick" role="kick" ch="1"/>
+  <ROW out="38" name="Snare" role="snare" ch="2"/>
+  <ROW out="37" name="Side stick" role="rim" ch="3"/>
+  <ROW out="39" name="Clap" role="clap" ch="4"/>
+  <ROW out="42" name="Hat closed" role="hat" ch="5"/>
+  <ROW out="46" name="Hat open" role="hat_open" ch="6"/>
+  <ROW out="41" name="Tom 6" role="tom6" ch="7"/>
+  <ROW out="43" name="Tom 5" role="tom5" ch="8"/>
+  <ROW out="45" name="Tom 4" role="tom4" ch="9"/>
+  <ROW out="47" name="Tom 3" role="tom3" ch="10"/>
+  <ROW out="48" name="Tom 2" role="tom2" ch="11"/>
+  <ROW out="50" name="Tom 1" role="tom1" ch="12"/>
+  <ROW out="49" name="Crash" role="crash" ch="13"/>
+  <ROW out="51" name="Ride" role="ride" ch="14"/>
+</TRADOKIT>

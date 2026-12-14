@@ -1,0 +1,2375 @@
+{
+ "format": "casal-song",
+ "version": 1,
+ "id": "disco-house-b-dorian-116",
+ "name": "Disco house in B dorian",
+ "tags": [
+  "electronic",
+  "disco-house"
+ ],
+ "description": "Disco house in B Dorian at 116 bpm: Intro, Groove, soulful Break and Peak with funky off-beat chords, syncopated 16th bass and a bright disco synth lead.",
+ "bpm": 116,
+ "use": "dance",
+ "energy": 4,
+ "key": {
+  "root": "B",
+  "scale": "Dorian"
+ },
+ "parts": [
+  {
+   "name": "Intro",
+   "chord": {
+    "stepsPerChord": 32,
+    "cells": [
+     {
+      "degree": 0,
+      "quality": "m7"
+     },
+     {
+      "degree": 3,
+      "quality": "7"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Groove",
+   "chord": {
+    "stepsPerChord": 16,
+    "cells": [
+     {
+      "degree": 0,
+      "quality": "m7"
+     },
+     {
+      "degree": 2,
+      "quality": "maj"
+     },
+     {
+      "degree": 4,
+      "quality": "m7"
+     },
+     {
+      "degree": 3,
+      "quality": "maj"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Break",
+   "chord": {
+    "stepsPerChord": 16,
+    "cells": [
+     {
+      "degree": 3,
+      "quality": "7"
+     },
+     {
+      "degree": 2,
+      "quality": "maj7"
+     },
+     {
+      "degree": 1,
+      "quality": "m7"
+     },
+     {
+      "degree": 4,
+      "quality": "m7"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Peak",
+   "chord": {
+    "stepsPerChord": 16,
+    "cells": [
+     {
+      "degree": 0,
+      "quality": "m7"
+     },
+     {
+      "degree": 6,
+      "quality": "maj"
+     },
+     {
+      "degree": 3,
+      "quality": "7"
+     },
+     {
+      "degree": 4,
+      "quality": "m7"
+     }
+    ]
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "name": "Chords",
+   "styles": [
+    {
+     "id": "disco-house-b-dorian-116-chords",
+     "name": "Disco house in B dorian chords",
+     "tags": [
+      "electronic",
+      "chords",
+      "from-song"
+     ],
+     "energy": 4,
+     "description": "The chords of \"Disco house in B dorian\" as a style: its own patterns, one variant per distinct part. The recipe of each part picks its variant, so a reroll or the pad start from what the song plays.",
+     "kind": "chords",
+     "variants": [
+      {
+       "name": "Intro",
+       "voice": "chord",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0
+         ],
+         "weights": [
+          0,
+          0,
+          100,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          100,
+          0,
+          0,
+          0,
+          75,
+          0
+         ]
+        },
+        "pitchA": {
+         "length": 1,
+         "steps": [
+          0
+         ]
+        },
+        "velocity": {
+         "length": 8,
+         "steps": [
+          70,
+          40,
+          86,
+          40,
+          40,
+          40,
+          78,
+          40
+         ]
+        },
+        "length": {
+         "length": 1,
+         "steps": [
+          42
+         ]
+        }
+       }
+      },
+      {
+       "name": "Groove",
+       "voice": "chord",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0
+         ],
+         "weights": [
+          100,
+          0,
+          100,
+          75,
+          0,
+          100,
+          0,
+          75,
+          100,
+          0,
+          100,
+          0,
+          0,
+          100,
+          50,
+          0
+         ]
+        },
+        "pitchA": {
+         "length": 1,
+         "steps": [
+          0
+         ]
+        },
+        "velocity": {
+         "length": 8,
+         "steps": [
+          100,
+          40,
+          90,
+          70,
+          40,
+          96,
+          40,
+          80
+         ]
+        },
+        "length": {
+         "length": 1,
+         "steps": [
+          35
+         ]
+        }
+       }
+      },
+      {
+       "name": "Break",
+       "voice": "chord",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+         ],
+         "weights": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0,
+          100,
+          0,
+          0,
+          0,
+          0,
+          0,
+          100,
+          0,
+          0,
+          0
+         ]
+        },
+        "pitchA": {
+         "length": 1,
+         "steps": [
+          0
+         ]
+        },
+        "length": {
+         "length": 1,
+         "steps": [
+          90
+         ]
+        },
+        "velocity": {
+         "length": 1,
+         "steps": [
+          90
+         ]
+        }
+       }
+      },
+      {
+       "name": "Peak",
+       "voice": "chord",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0
+         ],
+         "weights": [
+          100,
+          0,
+          100,
+          75,
+          0,
+          100,
+          75,
+          0,
+          100,
+          0,
+          100,
+          75,
+          0,
+          100,
+          75,
+          0
+         ]
+        },
+        "pitchA": {
+         "length": 1,
+         "steps": [
+          0
+         ]
+        },
+        "velocity": {
+         "length": 8,
+         "steps": [
+          110,
+          40,
+          96,
+          76,
+          40,
+          104,
+          84,
+          40
+         ]
+        },
+        "length": {
+         "length": 1,
+         "steps": [
+          38
+         ]
+        }
+       }
+      }
+     ],
+     "rate": "1/16"
+    }
+   ],
+   "patterns": [
+    {
+     "recipe": {
+      "style": "disco-house-b-dorian-116-chords",
+      "seed": 4,
+      "x": 100,
+      "y": 50
+     },
+     "rate": "1/16",
+     "pitchA": "chord",
+     "voice": {
+      "mode": "chord",
+      "voicing": {
+       "name": "Drop 2",
+       "indices": [
+        -2,
+        0,
+        1,
+        3
+       ]
+      },
+      "registerLow": 52,
+      "registerHigh": 76,
+      "voiceLeading": true,
+      "strum": "none"
+     },
+     "lanes": {
+      "gate": {
+       "length": 16,
+       "steps": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+       ]
+      },
+      "pitchA": {
+       "length": 1,
+       "steps": [
+        0
+       ]
+      },
+      "velocity": {
+       "length": 8,
+       "steps": [
+        70,
+        40,
+        86,
+        40,
+        40,
+        40,
+        78,
+        40
+       ],
+       "on": true
+      },
+      "length": {
+       "length": 1,
+       "steps": [
+        42
+       ],
+       "on": true
+      }
+     },
+     "swing": 54
+    },
+    {
+     "recipe": {
+      "style": "disco-house-b-dorian-116-chords",
+      "seed": 2,
+      "x": 100,
+      "y": 50
+     },
+     "rate": "1/16",
+     "pitchA": "chord",
+     "voice": {
+      "mode": "chord",
+      "voicing": {
+       "name": "Drop 2",
+       "indices": [
+        -2,
+        0,
+        1,
+        3
+       ]
+      },
+      "registerLow": 52,
+      "registerHigh": 76,
+      "voiceLeading": true,
+      "strum": "none"
+     },
+     "lanes": {
+      "gate": {
+       "length": 16,
+       "steps": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0
+       ]
+      },
+      "pitchA": {
+       "length": 1,
+       "steps": [
+        0
+       ]
+      },
+      "velocity": {
+       "length": 8,
+       "steps": [
+        100,
+        40,
+        90,
+        70,
+        40,
+        96,
+        40,
+        80
+       ],
+       "on": true
+      },
+      "length": {
+       "length": 1,
+       "steps": [
+        35
+       ],
+       "on": true
+      }
+     },
+     "swing": 54
+    },
+    {
+     "recipe": {
+      "style": "disco-house-b-dorian-116-chords",
+      "seed": 3,
+      "x": 100,
+      "y": 50
+     },
+     "rate": "1/16",
+     "pitchA": "chord",
+     "voice": {
+      "mode": "chord",
+      "voicing": {
+       "name": "Drop 2",
+       "indices": [
+        -2,
+        0,
+        1,
+        3
+       ]
+      },
+      "registerLow": 52,
+      "registerHigh": 76,
+      "voiceLeading": true,
+      "strum": {
+       "name": "Slow down (top first)",
+       "order": "down",
+       "offsetsMs": [
+        0,
+        30,
+        60,
+        90,
+        120,
+        150,
+        180,
+        210
+       ],
+       "velocity": [
+        10,
+        6,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      }
+     },
+     "velocity": 90,
+     "lanes": {
+      "gate": {
+       "length": 16,
+       "steps": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+       ]
+      },
+      "pitchA": {
+       "length": 1,
+       "steps": [
+        0
+       ]
+      },
+      "length": {
+       "length": 1,
+       "steps": [
+        90
+       ],
+       "on": true
+      },
+      "velocity": {
+       "length": 1,
+       "steps": [
+        90
+       ],
+       "on": true
+      }
+     },
+     "swing": 50
+    },
+    {
+     "recipe": {
+      "style": "disco-house-b-dorian-116-chords",
+      "seed": 1,
+      "x": 100,
+      "y": 50
+     },
+     "rate": "1/16",
+     "pitchA": "chord",
+     "voice": {
+      "mode": "chord",
+      "voicing": {
+       "name": "Drop 2",
+       "indices": [
+        -2,
+        0,
+        1,
+        3
+       ]
+      },
+      "registerLow": 52,
+      "registerHigh": 76,
+      "voiceLeading": true,
+      "strum": "none"
+     },
+     "lanes": {
+      "gate": {
+       "length": 16,
+       "steps": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0
+       ]
+      },
+      "pitchA": {
+       "length": 1,
+       "steps": [
+        0
+       ]
+      },
+      "velocity": {
+       "length": 8,
+       "steps": [
+        110,
+        40,
+        96,
+        76,
+        40,
+        104,
+        84,
+        40
+       ],
+       "on": true
+      },
+      "length": {
+       "length": 1,
+       "steps": [
+        38
+       ],
+       "on": true
+      }
+     },
+     "swing": 54
+    }
+   ]
+  },
+  {
+   "name": "Bass",
+   "styles": [
+    {
+     "id": "disco-house-b-dorian-116-bass",
+     "name": "Disco house in B dorian bass",
+     "tags": [
+      "electronic",
+      "bass",
+      "from-song"
+     ],
+     "energy": 4,
+     "description": "The bass of \"Disco house in B dorian\" as a style: its own patterns, one variant per distinct part. The recipe of each part picks its variant, so a reroll or the pad start from what the song plays.",
+     "kind": "bass",
+     "variants": [
+      {
+       "name": "Intro",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+         ],
+         "weights": [
+          100,
+          0,
+          0,
+          75,
+          0,
+          0,
+          75,
+          0,
+          100,
+          0,
+          0,
+          0,
+          0,
+          0,
+          75,
+          0
+         ]
+        },
+        "pitchA": {
+         "length": 16,
+         "steps": [
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0
+         ]
+        },
+        "velocity": {
+         "length": 4,
+         "steps": [
+          98,
+          72,
+          88,
+          82
+         ]
+        },
+        "length": {
+         "length": 1,
+         "steps": [
+          75
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          1
+         ]
+        }
+       }
+      },
+      {
+       "name": "Groove",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1
+         ],
+         "weights": [
+          100,
+          0,
+          0,
+          100,
+          0,
+          75,
+          0,
+          0,
+          75,
+          0,
+          50,
+          0,
+          0,
+          50,
+          0,
+          100
+         ]
+        },
+        "pitchA": {
+         "length": 16,
+         "steps": [
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          0,
+          0,
+          2,
+          0,
+          0
+         ]
+        },
+        "velocity": {
+         "length": 3,
+         "steps": [
+          108,
+          70,
+          90
+         ]
+        },
+        "length": {
+         "length": 1,
+         "steps": [
+          70
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          1
+         ]
+        }
+       }
+      },
+      {
+       "name": "Break",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+         ],
+         "weights": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          75,
+          75,
+          75,
+          75
+         ]
+        },
+        "pitchA": {
+         "length": 16,
+         "steps": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          2,
+          2,
+          2
+         ]
+        },
+        "hold": {
+         "length": 16,
+         "steps": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0
+         ]
+        },
+        "length": {
+         "length": 16,
+         "steps": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          90,
+          100,
+          100,
+          100,
+          90,
+          100,
+          100,
+          100,
+          90
+         ]
+        },
+        "velocity": {
+         "length": 16,
+         "steps": [
+          96,
+          86,
+          86,
+          86,
+          86,
+          86,
+          86,
+          86,
+          92,
+          84,
+          84,
+          84,
+          88,
+          80,
+          80,
+          80
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          1
+         ]
+        }
+       }
+      },
+      {
+       "name": "Peak",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1
+         ],
+         "weights": [
+          100,
+          0,
+          75,
+          100,
+          0,
+          75,
+          75,
+          0,
+          100,
+          0,
+          75,
+          75,
+          0,
+          75,
+          75,
+          100
+         ]
+        },
+        "pitchA": {
+         "length": 16,
+         "steps": [
+          0,
+          0,
+          3,
+          2,
+          0,
+          0,
+          3,
+          0,
+          0,
+          0,
+          3,
+          2,
+          0,
+          1,
+          2,
+          3
+         ]
+        },
+        "velocity": {
+         "length": 4,
+         "steps": [
+          114,
+          82,
+          98,
+          92
+         ]
+        },
+        "length": {
+         "length": 1,
+         "steps": [
+          68
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          1
+         ]
+        }
+       }
+      }
+     ],
+     "rate": "1/16",
+     "suggested": {
+      "register": [
+       42,
+       60
+      ]
+     }
+    }
+   ],
+   "patterns": [
+    {
+     "recipe": {
+      "style": "disco-house-b-dorian-116-bass",
+      "seed": 4,
+      "x": 100,
+      "y": 50
+     },
+     "rate": "1/16",
+     "pitchA": "chord",
+     "voice": {
+      "mode": "mono",
+      "registerLow": 42,
+      "registerHigh": 60
+     },
+     "lanes": {
+      "gate": {
+       "length": 16,
+       "steps": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+       ]
+      },
+      "pitchA": {
+       "length": 16,
+       "steps": [
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0
+       ]
+      },
+      "velocity": {
+       "length": 4,
+       "steps": [
+        98,
+        72,
+        88,
+        82
+       ],
+       "on": true
+      },
+      "length": {
+       "length": 1,
+       "steps": [
+        75
+       ],
+       "on": true
+      },
+      "octave": {
+       "length": 1,
+       "steps": [
+        1
+       ],
+       "on": true
+      }
+     },
+     "swing": 54
+    },
+    {
+     "recipe": {
+      "style": "disco-house-b-dorian-116-bass",
+      "seed": 2,
+      "x": 100,
+      "y": 50
+     },
+     "rate": "1/16",
+     "pitchA": "chord",
+     "voice": {
+      "mode": "mono",
+      "registerLow": 42,
+      "registerHigh": 60
+     },
+     "lanes": {
+      "gate": {
+       "length": 16,
+       "steps": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1
+       ]
+      },
+      "pitchA": {
+       "length": 16,
+       "steps": [
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        2,
+        0,
+        0
+       ]
+      },
+      "velocity": {
+       "length": 3,
+       "steps": [
+        108,
+        70,
+        90
+       ],
+       "on": true
+      },
+      "length": {
+       "length": 1,
+       "steps": [
+        70
+       ],
+       "on": true
+      },
+      "octave": {
+       "length": 1,
+       "steps": [
+        1
+       ],
+       "on": true
+      }
+     },
+     "swing": 54
+    },
+    {
+     "recipe": {
+      "style": "disco-house-b-dorian-116-bass",
+      "seed": 3,
+      "x": 100,
+      "y": 50
+     },
+     "rate": "1/16",
+     "pitchA": "chord",
+     "voice": {
+      "mode": "mono",
+      "registerLow": 42,
+      "registerHigh": 60
+     },
+     "lanes": {
+      "gate": {
+       "length": 16,
+       "steps": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ]
+      },
+      "pitchA": {
+       "length": 16,
+       "steps": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        2,
+        2,
+        2
+       ]
+      },
+      "hold": {
+       "length": 16,
+       "steps": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0
+       ],
+       "on": true
+      },
+      "length": {
+       "length": 16,
+       "steps": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        90,
+        100,
+        100,
+        100,
+        90,
+        100,
+        100,
+        100,
+        90
+       ],
+       "on": true
+      },
+      "velocity": {
+       "length": 16,
+       "steps": [
+        96,
+        86,
+        86,
+        86,
+        86,
+        86,
+        86,
+        86,
+        92,
+        84,
+        84,
+        84,
+        88,
+        80,
+        80,
+        80
+       ],
+       "on": true
+      },
+      "octave": {
+       "length": 1,
+       "steps": [
+        1
+       ],
+       "on": true
+      }
+     },
+     "swing": 50
+    },
+    {
+     "recipe": {
+      "style": "disco-house-b-dorian-116-bass",
+      "seed": 1,
+      "x": 100,
+      "y": 50
+     },
+     "rate": "1/16",
+     "pitchA": "chord",
+     "voice": {
+      "mode": "mono",
+      "registerLow": 42,
+      "registerHigh": 60
+     },
+     "lanes": {
+      "gate": {
+       "length": 16,
+       "steps": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1
+       ]
+      },
+      "pitchA": {
+       "length": 16,
+       "steps": [
+        0,
+        0,
+        3,
+        2,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        3,
+        2,
+        0,
+        1,
+        2,
+        3
+       ]
+      },
+      "velocity": {
+       "length": 4,
+       "steps": [
+        114,
+        82,
+        98,
+        92
+       ],
+       "on": true
+      },
+      "length": {
+       "length": 1,
+       "steps": [
+        68
+       ],
+       "on": true
+      },
+      "octave": {
+       "length": 1,
+       "steps": [
+        1
+       ],
+       "on": true
+      }
+     },
+     "swing": 54
+    }
+   ]
+  },
+  {
+   "name": "Lead",
+   "styles": [
+    {
+     "id": "disco-house-b-dorian-116-lead",
+     "name": "Disco house in B dorian lead",
+     "tags": [
+      "electronic",
+      "disco-house",
+      "melody",
+      "from-song"
+     ],
+     "energy": 4,
+     "description": "The disco synth lead of \"Disco house in B dorian\": sparse intro pluck, funky syncopated groove riff, soaring break line and bright peak hook.",
+     "kind": "melody",
+     "rate": "1/16",
+     "suggested": {
+      "register": [
+       60,
+       79
+      ]
+     },
+     "variants": [
+      {
+       "name": "Intro",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+         ],
+         "weights": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          100,
+          0,
+          100,
+          0,
+          0,
+          0,
+          0,
+          0,
+          75,
+          0
+         ]
+        },
+        "pitchA": {
+         "length": 16,
+         "steps": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+         ]
+        },
+        "velocity": {
+         "length": 4,
+         "steps": [
+          76,
+          68,
+          84,
+          74
+         ]
+        },
+        "length": {
+         "length": 1,
+         "steps": [
+          65
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          3
+         ]
+        }
+       }
+      },
+      {
+       "name": "Groove",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0
+         ],
+         "weights": [
+          100,
+          0,
+          75,
+          0,
+          0,
+          0,
+          100,
+          75,
+          0,
+          0,
+          100,
+          0,
+          75,
+          0,
+          75,
+          0
+         ]
+        },
+        "pitchA": {
+         "length": 16,
+         "steps": [
+          2,
+          0,
+          3,
+          0,
+          0,
+          0,
+          2,
+          1,
+          0,
+          0,
+          3,
+          0,
+          4,
+          0,
+          2,
+          0
+         ]
+        },
+        "velocity": {
+         "length": 8,
+         "steps": [
+          94,
+          70,
+          84,
+          70,
+          70,
+          70,
+          92,
+          80
+         ]
+        },
+        "length": {
+         "length": 1,
+         "steps": [
+          60
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          3
+         ]
+        }
+       }
+      },
+      {
+       "name": "Break",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+         ],
+         "weights": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          0,
+          0,
+          100,
+          100,
+          100,
+          100,
+          75,
+          75,
+          0,
+          0
+         ]
+        },
+        "pitchA": {
+         "length": 16,
+         "steps": [
+          3,
+          3,
+          3,
+          3,
+          2,
+          2,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          0,
+          0
+         ]
+        },
+        "hold": {
+         "length": 16,
+         "steps": [
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0
+         ]
+        },
+        "velocity": {
+         "length": 16,
+         "steps": [
+          88,
+          80,
+          80,
+          80,
+          84,
+          78,
+          60,
+          60,
+          86,
+          78,
+          78,
+          78,
+          82,
+          76,
+          60,
+          60
+         ]
+        },
+        "length": {
+         "length": 16,
+         "steps": [
+          100,
+          100,
+          100,
+          90,
+          100,
+          90,
+          70,
+          70,
+          100,
+          100,
+          100,
+          90,
+          100,
+          90,
+          70,
+          70
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          3
+         ]
+        }
+       }
+      },
+      {
+       "name": "Peak",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0
+         ],
+         "weights": [
+          100,
+          0,
+          75,
+          75,
+          0,
+          100,
+          75,
+          0,
+          100,
+          0,
+          75,
+          0,
+          100,
+          75,
+          75,
+          0
+         ]
+        },
+        "pitchA": {
+         "length": 16,
+         "steps": [
+          3,
+          0,
+          4,
+          3,
+          0,
+          2,
+          3,
+          0,
+          4,
+          0,
+          3,
+          0,
+          2,
+          3,
+          4,
+          0
+         ]
+        },
+        "velocity": {
+         "length": 8,
+         "steps": [
+          104,
+          76,
+          92,
+          86,
+          76,
+          98,
+          88,
+          76
+         ]
+        },
+        "length": {
+         "length": 1,
+         "steps": [
+          58
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          3
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "patterns": [
+    {
+     "recipe": {
+      "style": "disco-house-b-dorian-116-lead",
+      "seed": 4,
+      "x": 100,
+      "y": 50
+     },
+     "rate": "1/16",
+     "pitchA": "chord",
+     "voice": {
+      "mode": "mono",
+      "registerLow": 60,
+      "registerHigh": 79
+     },
+     "lanes": {
+      "gate": {
+       "length": 16,
+       "steps": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+       ]
+      },
+      "pitchA": {
+       "length": 16,
+       "steps": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+       ]
+      },
+      "velocity": {
+       "length": 4,
+       "steps": [
+        76,
+        68,
+        84,
+        74
+       ],
+       "on": true
+      },
+      "length": {
+       "length": 1,
+       "steps": [
+        65
+       ],
+       "on": true
+      },
+      "octave": {
+       "length": 1,
+       "steps": [
+        3
+       ],
+       "on": true
+      }
+     },
+     "swing": 54
+    },
+    {
+     "recipe": {
+      "style": "disco-house-b-dorian-116-lead",
+      "seed": 2,
+      "x": 100,
+      "y": 50
+     },
+     "rate": "1/16",
+     "pitchA": "chord",
+     "voice": {
+      "mode": "mono",
+      "registerLow": 60,
+      "registerHigh": 79
+     },
+     "lanes": {
+      "gate": {
+       "length": 16,
+       "steps": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0
+       ]
+      },
+      "pitchA": {
+       "length": 16,
+       "steps": [
+        2,
+        0,
+        3,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        0,
+        3,
+        0,
+        4,
+        0,
+        2,
+        0
+       ]
+      },
+      "velocity": {
+       "length": 8,
+       "steps": [
+        94,
+        70,
+        84,
+        70,
+        70,
+        70,
+        92,
+        80
+       ],
+       "on": true
+      },
+      "length": {
+       "length": 1,
+       "steps": [
+        60
+       ],
+       "on": true
+      },
+      "octave": {
+       "length": 1,
+       "steps": [
+        3
+       ],
+       "on": true
+      }
+     },
+     "swing": 54
+    },
+    {
+     "recipe": {
+      "style": "disco-house-b-dorian-116-lead",
+      "seed": 3,
+      "x": 100,
+      "y": 50
+     },
+     "rate": "1/16",
+     "pitchA": "chord",
+     "voice": {
+      "mode": "mono",
+      "registerLow": 60,
+      "registerHigh": 79
+     },
+     "lanes": {
+      "gate": {
+       "length": 16,
+       "steps": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0
+       ]
+      },
+      "pitchA": {
+       "length": 16,
+       "steps": [
+        3,
+        3,
+        3,
+        3,
+        2,
+        2,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        0,
+        0
+       ]
+      },
+      "hold": {
+       "length": 16,
+       "steps": [
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+       ],
+       "on": true
+      },
+      "velocity": {
+       "length": 16,
+       "steps": [
+        88,
+        80,
+        80,
+        80,
+        84,
+        78,
+        60,
+        60,
+        86,
+        78,
+        78,
+        78,
+        82,
+        76,
+        60,
+        60
+       ],
+       "on": true
+      },
+      "length": {
+       "length": 16,
+       "steps": [
+        100,
+        100,
+        100,
+        90,
+        100,
+        90,
+        70,
+        70,
+        100,
+        100,
+        100,
+        90,
+        100,
+        90,
+        70,
+        70
+       ],
+       "on": true
+      },
+      "octave": {
+       "length": 1,
+       "steps": [
+        3
+       ],
+       "on": true
+      }
+     },
+     "swing": 50
+    },
+    {
+     "recipe": {
+      "style": "disco-house-b-dorian-116-lead",
+      "seed": 1,
+      "x": 100,
+      "y": 50
+     },
+     "rate": "1/16",
+     "pitchA": "chord",
+     "voice": {
+      "mode": "mono",
+      "registerLow": 60,
+      "registerHigh": 79
+     },
+     "lanes": {
+      "gate": {
+       "length": 16,
+       "steps": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0
+       ]
+      },
+      "pitchA": {
+       "length": 16,
+       "steps": [
+        3,
+        0,
+        4,
+        3,
+        0,
+        2,
+        3,
+        0,
+        4,
+        0,
+        3,
+        0,
+        2,
+        3,
+        4,
+        0
+       ]
+      },
+      "velocity": {
+       "length": 8,
+       "steps": [
+        104,
+        76,
+        92,
+        86,
+        76,
+        98,
+        88,
+        76
+       ],
+       "on": true
+      },
+      "length": {
+       "length": 1,
+       "steps": [
+        58
+       ],
+       "on": true
+      },
+      "octave": {
+       "length": 1,
+       "steps": [
+        3
+       ],
+       "on": true
+      }
+     },
+     "swing": 54
+    }
+   ]
+  }
+ ]
+}

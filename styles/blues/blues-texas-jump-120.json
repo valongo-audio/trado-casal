@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "type": "style",
+  "id": "blues-texas-jump-120",
+  "name": "Blues · Texas Jump (120)",
+  "description": "Brisk roadhouse jump shuffle with an upbeat, pushed feel: snare and ride lean slightly ahead of the beat to keep the floor moving. Complexity brings in double-shuffle snare skips and boogie kicks; intensity opens the hat, rides the bell and adds handclaps. 114-132 BPM.",
+  "tags": ["blues", "fast", "swing", "pushed", "layers"],
+
+  "start": {"x": 0.35, "y": 0.5, "pieces": ["kick", "snare", "hihat", "ride", "crash", "toms", "perc"]},
+  "suggested": {"swing": 64, "humanize_velocity": 8, "humanize_timing_ms": 4},
+
+  "feel": {
+    "roles": {
+      "kick":      {"accent": -1, "normal": 0},
+      "kick_sub":  {"accent": -1, "normal": 0},
+      "snare":     {"accent": -3, "normal": -2, "ghost": 0},
+      "snare_alt": {"accent": -3, "normal": -2, "ghost": 0},
+      "hat":       {"accent": -2, "normal": -2, "ghost": 0},
+      "hat_open":  {"accent": -2, "normal": -2, "ghost": 0},
+      "ride":      {"accent": -2, "normal": -2},
+      "clap":      {"accent": -3, "normal": -2}
+    }
+  },
+  "chance": {"default": {"ghost": 82}},
+  "choke": [["hat", "hat_open"]],
+
+  "dynamics": {
+    "y_scale": [0.74, 1.0],
+    "default": {"accent": [102, 122], "normal": [78, 98], "ghost": [28, 46]},
+    "roles": {
+      "kick":      {"accent": [106, 124], "normal": [86, 102], "ghost": [60, 76]},
+      "kick_sub":  {"accent": [98, 118],  "normal": [84, 102], "ghost": [58, 74]},
+      "snare":     {"accent": [108, 126], "normal": [84, 102], "ghost": [26, 44]},
+      "snare_alt": {"accent": [90, 108],  "normal": [62, 78],  "ghost": [30, 44]},
+      "clap":      {"accent": [94, 112],  "normal": [78, 94]},
+      "hat":       {"accent": [82, 98],   "normal": [60, 76],  "ghost": [34, 48]},
+      "hat_open":  {"accent": [88, 106],  "normal": [74, 90]},
+      "ride":      {"accent": [88, 106],  "normal": [66, 84]},
+      "crash":     {"accent": [104, 122], "normal": [90, 106]},
+      "tom3":      {"accent": [94, 112],  "normal": [74, 92]},
+      "tom5":      {"accent": [98, 118],  "normal": [78, 96]},
+      "perc":      {"accent": [68, 88],   "normal": [52, 72],  "ghost": [32, 48]}
+    }
+  },
+
+  "anchor": [
+    { "id": "roadhouse", "x": [0, 0.3],
+      "pattern": {
+        "kick":  "|O--- o--- O--- o---|",
+        "snare": "|---- O--- ---- O---|"
+      } },
+    { "id": "boogie", "x": [0.3, 0.58],
+      "pattern": {
+        "kick":  "|O--- o--g O--- o---|O--g o--- O--g o---|",
+        "snare": "|---g O--g ---g O---|---g O--g ---g O--g|"
+      } },
+    { "id": "double-shuffle", "x": [0.58, 0.82],
+      "pattern": {
+        "kick":  "|O--- o--- O--- o---|O--o o--- O--o o---|",
+        "snare": "|o--g O--g o--g O--g|o--g O--g o--g O-g-|"
+      } },
+    { "id": "showdown", "x": [0.82, 1],
+      "pattern": {
+        "kick":  "|O--o o--o O--o o---|O--o o--o O--o o-o-|",
+        "snare": "|o--g O--g o--g O--g|o--g O--g o-gg O--g|"
+      } }
+  ],
+
+  "roles": {
+    "kick_sub": [
+      {"x": [0, 0.58], "pattern": "|O--- ---- O--- ----|"},
+      {"x": [0.58, 1], "pattern": "|O--- ---- O--- ----|O--- ---- O--- ----|"}
+    ],
+    "snare_alt": [
+      {"x": [0, 0.58], "y": [0.3, 1], "pattern": "|---g ---- ---g ----|"},
+      {"x": [0.58, 1], "y": [0.3, 1], "pattern": "|---g ---g ---g ---g|"}
+    ],
+    "perc": [
+      {"x": [0.35, 1], "euclid": {"hits": 5, "steps": 16, "rotation": 1}, "hit": "ghost"}
+    ],
+    "clap": [
+      {"x": [0.5, 1], "y": [0.68, 1], "pattern": "|---- O--- ---- O---|"}
+    ],
+    "hat": [
+      {"x": [0, 0.3],  "y": [0, 0.42],    "pattern": "|X--x X--x X--x X--x|"},
+      {"x": [0.3, 1],  "y": [0, 0.42],    "pattern": "|X--x X-gx X--x X-gx|"},
+      {"x": [0, 0.58], "y": [0.42, 0.56], "pattern": "|X--x X--x X--x X---|"},
+      {"x": [0.58, 1], "y": [0.42, 0.56], "pattern": "|X--x X--- X--x X---|"}
+    ],
+    "hat_open": [
+      {"x": [0, 0.58], "y": [0.42, 0.56], "pattern": "|---- ---- ---- ---x|"},
+      {"x": [0.58, 1], "y": [0.42, 0.56], "pattern": "|---- ---x ---- ---X|"}
+    ],
+    "ride": [
+      {"x": [0, 0.4],  "y": [0.56, 1], "pattern": "|X--x X--x X--x X--x|"},
+      {"x": [0.4, 0.8], "y": [0.56, 1], "pattern": "|X--x X-gx X--x X-gx|"},
+      {"x": [0.8, 1],  "y": [0.56, 1], "pattern": "|X-gx X-gX X-gx X-gX|"}
+    ],
+    "crash": [
+      {"x": [0, 0.55], "y": [0.75, 1], "pattern": "|X--- ---- ---- ----|---- ---- ---- ----|"},
+      {"x": [0.55, 1], "y": [0.75, 1], "pattern": "|X--- ---- ---- ----|---- ---- X--- ----|"}
+    ],
+    "tom3": [
+      {"x": [0.65, 1], "pattern": "|---- ---- ---- ----|---- ---- ---- -o--|"}
+    ],
+    "tom5": [
+      {"x": [0.65, 1], "pattern": "|---- ---- ---- ----|---- ---- ---- ---o|"}
+    ]
+  },
+
+  "fills": {
+    "beat": [
+      { "id": "jump-snap-beat", "x": [0, 1], "weight": 2,
+        "pattern": {"kick": "|O---|", "snare": "|o-oO|"} },
+      { "id": "boogie-toms-beat", "x": [0.45, 1],
+        "pattern": {"snare": "|o---|", "tom3": "|-o--|", "tom5": "|--oO|"} }
+    ],
+    "half": [
+      { "id": "jump-roll-half", "x": [0, 1], "weight": 2,
+        "pattern": {"kick": "|O--- O---|", "snare": "|o--o o-oO|"} },
+      { "id": "roadhouse-toms-half", "x": [0.4, 1],
+        "pattern": {"kick": "|O--O ----|", "snare": "|o--o ----|", "tom3": "|---- o-o-|", "tom5": "|---- ---O|"} }
+    ],
+    "bar": [
+      { "id": "texas-break-hat", "x": [0, 1], "y": [0, 0.56], "weight": 2,
+        "pattern": {"kick": "|O--- o--- O--- O---|", "snare": "|---- O--- o--o oooO|", "hat": "|X--x X--x ---- ----|"} },
+      { "id": "texas-break-ride", "x": [0, 1], "y": [0.56, 1], "weight": 2,
+        "pattern": {"kick": "|O--- o--- O--- O---|", "snare": "|---- O--- o--o oooO|", "ride": "|X--x X--x ---- ----|"} },
+      { "id": "jump-stop-bar", "x": [0.5, 1],
+        "pattern": {"kick": "|O--O --O- ---- O--O|", "snare": "|O--O --O- ---- o-oO|", "crash": "|X--X --X- ---- ----|"} }
+    ]
+  }
+}

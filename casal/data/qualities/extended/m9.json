@@ -1,0 +1,7 @@
+{
+  "id": "m9",
+  "name": "Minor ninth",
+  "suffix": "9",
+  "intervals": [0, 3, 7, 10, 14],
+  "rank": 20
+}

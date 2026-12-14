@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "type": "style",
+  "id": "hip-hop-trap-half-time-rise-78",
+  "name": "Hip-Hop · Trap half-time rise (78 bpm)",
+  "description": "A spacious half-time foundation grows into a denser chorus. X adds clustered sixteenth hats and kick responses; Y raises the clap and cymbal accents rather than forcing constant loudness.",
+  "tags": ["hip-hop", "slow", "half-time", "layers"],
+  "start": {"x": 0.25, "y": 0.45, "pieces": ["kick", "snare", "clap", "hihat", "ride", "toms"]},
+  "suggested": {"swing": 50, "humanize_velocity": 5, "humanize_timing_ms": 3},
+  "choke": [["hat", "hat_open"]],
+  "dynamics": {
+    "y_scale": [0.72, 1.0],
+    "default": {"accent": [100, 120], "normal": [70, 100], "ghost": [24, 48]},
+    "roles": {
+      "kick_sub": {"accent": [98, 118], "normal": [86, 104], "ghost": [60, 76]},
+      "snare_alt": {"accent": [90, 108], "normal": [60, 78], "ghost": [30, 44]},
+      "clap_room": {"accent": [88, 106], "normal": [76, 94], "ghost": [44, 60]},
+      "clap_click": {"accent": [74, 92], "normal": [62, 80], "ghost": [36, 52]},
+      "shaker": {"accent": [64, 80], "normal": [50, 64], "ghost": [30, 44]},
+      "kick": {"accent": [105, 115], "normal": [84, 105], "ghost": [58, 84]},
+      "snare": {"accent": [105, 120], "normal": [53, 105], "ghost": [28, 53]},
+      "clap": {"accent": [110, 122], "normal": [78, 110], "ghost": [45, 78]},
+      "hat": {"accent": [89, 108], "normal": [78, 89], "ghost": [50, 78]},
+      "hat_open": {"accent": [90, 104], "normal": [78, 90]},
+      "ride": {"accent": [80, 100], "normal": [68, 80]},
+      "tom3": {"accent": [105, 118], "normal": [93, 105], "ghost": [60, 93]}
+    }
+  },
+  "anchor": [
+    {"id": "open-space", "x": [0, 0.5], "pattern": {
+      "kick": "|O--- ---- --o- ----|O--- ---- ---- --o-|",
+      "snare": "|---- ---- O--- ----|---- ---- O--- ----|"
+    }},
+    {"id": "rolling-response", "x": [0.5, 1], "pattern": {
+      "kick": "|O--- --o- ---- -o--|O--- ---- --o- -o--|",
+      "snare": "|---- ---g O--- ----|---- --g- O--g ----|"
+    }}
+  ],
+  "roles": {
+    "kick_sub": [{"x": [0, 0.5], "pattern": "|X--- ---- ---- ----|X--- ---- ---- ----|"}, {"x": [0.5, 1], "pattern": "|X--- ---- ---- ----|X--- ---- ---- ----|"}],
+    "snare_alt": [{"x": [0, 0.5], "y": [0.3, 1], "pattern": "|---- ---g ---- ----|---- ---g ---- ----|"}, {"x": [0.5, 1], "y": [0.3, 1], "pattern": "|---- ---- ---- ----|---- ---g ---- ----|"}],
+    "clap_room": [{"x": [0.35, 1], "y": [0.58, 1], "pattern": "|---- x--- ---- x---|"}],
+    "clap_click": [{"x": [0.35, 1], "y": [0.58, 1], "pattern": "|---- x--- ---- x---|"}],
+    "shaker": [{"x": [0, 0.5], "pattern": "|x-x- x-x- x-x- x-x-|"}, {"x": [0.5, 1], "pattern": "|xgxg xgxg xgxg xgxg|"}],
+    "hat": [
+      {"x": [0, 0.55], "y": [0, 0.65], "pattern": "|X--- X--- X--- X---|"},
+      {"x": [0.55, 1], "y": [0, 0.65], "pattern": "|Xxxx X-x- Xxxx X-x-|"}
+    ],
+    "hat_open": [{"x": [0, 1], "y": [0.65, 0.82], "pattern": "|---- --x- ---- --x-|"}],
+    "ride": [{"x": [0, 1], "y": [0.65, 1], "pattern": "|X--- X--- X--- X---|"}],
+    "clap": [{"x": [0.35, 1], "y": [0.58, 1], "pattern": "|---- X--- ---- X---|"}]
+  },
+  "fills": {
+    "beat": [{"id": "hat-roll-turn", "x": [0.3, 1], "pattern": {"snare": "|o-oO|"}}],
+    "half": [{"id": "clap-tom-turn", "x": [0.3, 1], "pattern": {"clap": "|---- o---|", "tom3": "|---- --O-|"}}],
+    "bar": [{"id": "rolling-snare-toms", "x": [0.55, 1], "pattern": {
+      "snare": "|---- o-oo ---- o-oO|",
+      "tom1": "|---- ---- o--- ----|",
+      "tom3": "|---- ---- ---- o---|",
+      "tom5": "|---- ---- ---- --o-|"
+    }}]
+  }
+}

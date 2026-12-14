@@ -1,0 +1,343 @@
+{
+ "id": "cinema-brass-hits",
+ "name": "Cinematic brass hits",
+ "rate": "1/8",
+ "kind": "chords",
+ "energy": 5,
+ "tags": [
+  "cinema",
+  "brass",
+  "hits",
+  "epic",
+  "trailer"
+ ],
+ "description": "Big brass chords on the accents, wide and loud: the hits of a trailer or a triumphant scene. The gaps between them are as important as the chords.",
+ "variants": [
+  {
+   "name": "Two hits",
+   "voice": "chord",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "weights": [
+      100,
+      0,
+      0,
+      0,
+      0,
+      0,
+      100,
+      0,
+      100,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      110,
+      60,
+      60,
+      60,
+      60,
+      60,
+      100,
+      60,
+      108,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60
+     ]
+    },
+    "length": {
+     "length": 16,
+     "steps": [
+      70,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      100,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60
+     ]
+    }
+   }
+  },
+  {
+   "name": "Fanfare",
+   "voice": "chord",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "weights": [
+      100,
+      0,
+      100,
+      100,
+      0,
+      0,
+      0,
+      0,
+      100,
+      0,
+      100,
+      100,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      110,
+      60,
+      96,
+      100,
+      60,
+      60,
+      60,
+      60,
+      110,
+      60,
+      96,
+      102,
+      60,
+      60,
+      60,
+      60
+     ]
+    },
+    "length": {
+     "length": 16,
+     "steps": [
+      40,
+      60,
+      40,
+      70,
+      60,
+      60,
+      60,
+      60,
+      40,
+      60,
+      40,
+      100,
+      60,
+      60,
+      60,
+      60
+     ]
+    }
+   }
+  },
+  {
+   "name": "Long swell",
+   "voice": "chord",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "weights": [
+      100,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      100,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      100,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      108,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60
+     ]
+    },
+    "length": {
+     "length": 16,
+     "steps": [
+      100,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      100,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60
+     ]
+    },
+    "hold": {
+     "length": 16,
+     "steps": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0
+     ]
+    }
+   }
+  }
+ ],
+ "voicing": {
+  "name": "Open",
+  "indices": [
+   0,
+   2,
+   4,
+   6
+  ]
+ },
+ "strum": {
+  "name": "Fast down (top first)",
+  "order": "down",
+  "offsetsMs": [
+   0,
+   8,
+   16,
+   24,
+   32,
+   40,
+   48,
+   56
+  ],
+  "velocity": [
+   8,
+   5,
+   2,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "voiceLeading": true,
+ "suggested": {
+  "humanize_velocity": 4,
+  "register": [
+   40,
+   76
+  ]
+ }
+}

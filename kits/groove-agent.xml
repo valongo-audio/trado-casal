@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Steinberg Groove Agent / Groove Agent SE acoustic kits and Beat Agent kits that follow the GM layout.
+     Sources: Groove Agent SE 6.0.0 Operation Manual, pp. 151–158, and Groove Agent 6.0.0 Operation Manual, pp. 86, 125 and 189–201.
+     Notes are grouped by instrument family. Sample assignments can vary with the loaded kit, especially in Beat Agent. -->
+<TRADOKIT version="1" name="Groove Agent">
+  <ROW out="36" name="Kick" role="kick"/> <!-- C1 -->
+  <ROW out="35" name="Kick 2" role="kick_sub" icon="kick"/> <!-- B0 (choice) -->
+  <ROW out="38" name="Snare" role="snare"/> <!-- D1 -->
+  <ROW out="40" name="Snare Rimshot" role="snare_alt" icon="snare"/> <!-- E1 (choice) -->
+  <ROW out="37" name="Sidestick" role="rim"/> <!-- C#1 (choice) -->
+  <ROW out="39" name="Claps" role="clap clap_room clap_click"/> <!-- D#1 -->
+  <ROW out="42" name="Hihat Closed" role="hat"/> <!-- F#1 -->
+  <ROW out="44" name="Hihat Pedal" icon="hatClosed"/> <!-- G#1 -->
+  <ROW out="46" name="Hihat Open" role="hat_open"/> <!-- A#1 -->
+  <ROW out="41" name="Tom D" role="tom6"/> <!-- F1 -->
+  <ROW out="43" name="Tom C" role="tom5"/> <!-- G1 -->
+  <ROW out="45" name="Tom B" role="tom4"/> <!-- A1 -->
+  <ROW out="47" name="Tom B Alt" role="tom3"/> <!-- B1 -->
+  <ROW out="48" name="Tom A" role="tom2"/> <!-- C2 -->
+  <ROW out="50" name="Tom A Alt" role="tom1"/> <!-- D2 -->
+  <ROW out="54" name="Tambourine" role="perc shaker" icon="clap"/> <!-- F#2 (choice) -->
+  <ROW out="56" name="Cowbell" role="cowbell" icon="rimshot"/> <!-- G#2 (choice) -->
+  <ROW out="51" name="Ride Bow" role="ride"/> <!-- D#2 -->
+  <ROW out="53" name="Ride Bell" icon="ride"/> <!-- F2 -->
+  <ROW out="59" name="Ride Edge" icon="ride"/> <!-- B2 -->
+  <ROW out="49" name="Crash A" role="crash"/> <!-- C#2 -->
+  <ROW out="57" name="Crash B" icon="crash"/> <!-- A2 -->
+  <ROW out="52" name="China" icon="crash"/> <!-- E2 -->
+  <ROW out="55" name="Splash" icon="crash"/> <!-- G2 -->
+</TRADOKIT>

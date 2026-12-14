@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- IK Multimedia MODO DRUM default GM-based mapping, documented in the MODO DRUM User Manual, MIDI Mappings.
+     Notes are grouped by instrument family. Both Floor Tom 2 keys have rows so their steps stay independent.
+     The 18 rows cover all 21 Drummer roles. -->
+<TRADOKIT version="1" name="MODO DRUM">
+  <ROW out="36" name="Kick" role="kick"/>
+  <ROW out="35" name="Kick Buried" role="kick_sub" icon="kick"/>
+  <ROW out="38" name="Snare" role="snare"/>
+  <ROW out="40" name="Rimshot" role="snare_alt" icon="snare"/>
+  <ROW out="42" name="Hihat Closed" role="hat"/>
+  <ROW out="46" name="Hihat Open" role="hat_open"/>
+  <ROW out="41" name="Floor Tom 2" role="tom6"/>
+  <ROW out="43" name="Floor Tom 2 Alt" role="tom5"/>
+  <ROW out="45" name="Floor Tom 1" role="tom4"/>
+  <ROW out="47" name="Tom 3" role="tom3"/>
+  <ROW out="48" name="Tom 2" role="tom2"/>
+  <ROW out="50" name="Tom 1" role="tom1"/>
+  <ROW out="39" name="Clap" role="clap clap_room clap_click"/>
+  <ROW out="37" name="Sidestick" role="rim"/>
+  <ROW out="54" name="Tambourine" role="perc shaker" icon="clap"/>
+  <ROW out="56" name="Cowbell" role="cowbell" icon="rimshot"/>
+  <ROW out="51" name="Ride" role="ride"/>
+  <ROW out="49" name="Crash" role="crash"/>
+</TRADOKIT>

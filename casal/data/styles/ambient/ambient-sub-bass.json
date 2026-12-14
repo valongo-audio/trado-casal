@@ -1,0 +1,288 @@
+{
+ "id": "ambient-sub-bass",
+ "name": "Ambient sub bass",
+ "rate": "1/4",
+ "kind": "bass",
+ "energy": 1,
+ "tags": [
+  "ambient",
+  "bass",
+  "sub",
+  "drone",
+  "long"
+ ],
+ "description": "A very long sub note on the root, one a bar or one every two bars. It anchors the harmony without a rhythm.",
+ "variants": [
+  {
+   "name": "Every bar",
+   "voice": "mono",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 8,
+     "steps": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "weights": [
+      100,
+      0,
+      0,
+      0,
+      100,
+      0,
+      0,
+      0
+     ]
+    },
+    "pitchA": {
+     "length": 8,
+     "steps": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "velocity": {
+     "length": 8,
+     "steps": [
+      80,
+      64,
+      64,
+      64,
+      76,
+      64,
+      64,
+      64
+     ]
+    },
+    "length": {
+     "length": 8,
+     "steps": [
+      100,
+      80,
+      80,
+      80,
+      100,
+      80,
+      80,
+      80
+     ]
+    },
+    "octave": {
+     "length": 1,
+     "steps": [
+      1
+     ]
+    },
+    "hold": {
+     "length": 8,
+     "steps": [
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "name": "Two bars",
+   "voice": "mono",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 8,
+     "steps": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "weights": [
+      100,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "pitchA": {
+     "length": 8,
+     "steps": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "velocity": {
+     "length": 8,
+     "steps": [
+      80,
+      64,
+      64,
+      64,
+      64,
+      64,
+      64,
+      64
+     ]
+    },
+    "length": {
+     "length": 8,
+     "steps": [
+      100,
+      80,
+      80,
+      80,
+      80,
+      80,
+      80,
+      80
+     ]
+    },
+    "octave": {
+     "length": 1,
+     "steps": [
+      1
+     ]
+    },
+    "hold": {
+     "length": 8,
+     "steps": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "name": "Root and fifth",
+   "voice": "mono",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 8,
+     "steps": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "weights": [
+      100,
+      0,
+      0,
+      0,
+      100,
+      0,
+      0,
+      0
+     ]
+    },
+    "pitchA": {
+     "length": 8,
+     "steps": [
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0
+     ]
+    },
+    "velocity": {
+     "length": 8,
+     "steps": [
+      80,
+      64,
+      64,
+      64,
+      70,
+      64,
+      64,
+      64
+     ]
+    },
+    "length": {
+     "length": 8,
+     "steps": [
+      100,
+      80,
+      80,
+      80,
+      100,
+      80,
+      80,
+      80
+     ]
+    },
+    "octave": {
+     "length": 1,
+     "steps": [
+      1
+     ]
+    },
+    "hold": {
+     "length": 8,
+     "steps": [
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0
+     ]
+    }
+   }
+  }
+ ],
+ "suggested": {
+  "register": [
+   24,
+   48
+  ],
+  "humanize_velocity": 4
+ }
+}

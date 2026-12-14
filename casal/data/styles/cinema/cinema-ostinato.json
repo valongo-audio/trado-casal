@@ -1,0 +1,289 @@
+{
+ "id": "cinema-ostinato",
+ "name": "Cinematic ostinato",
+ "rate": "1/8",
+ "kind": "arpeggio",
+ "energy": 4,
+ "tags": [
+  "cinema",
+  "ostinato",
+  "eighths",
+  "driving",
+  "action"
+ ],
+ "description": "A repeating eighth-note figure over the chord notes: the engine under an action cue. The first note of each group is the root.",
+ "variants": [
+  {
+   "name": "Rising eighths",
+   "voice": "mono",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 8,
+     "steps": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "weights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+     ]
+    },
+    "pitchA": {
+     "length": 8,
+     "steps": [
+      0,
+      1,
+      2,
+      4,
+      2,
+      1,
+      2,
+      1
+     ]
+    },
+    "velocity": {
+     "length": 8,
+     "steps": [
+      98,
+      80,
+      86,
+      92,
+      86,
+      80,
+      88,
+      78
+     ]
+    },
+    "length": {
+     "length": 8,
+     "steps": [
+      70,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60
+     ]
+    },
+    "octave": {
+     "length": 1,
+     "steps": [
+      3
+     ]
+    }
+   }
+  },
+  {
+   "name": "Root and fifth",
+   "voice": "mono",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 8,
+     "steps": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "weights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+     ]
+    },
+    "pitchA": {
+     "length": 8,
+     "steps": [
+      0,
+      2,
+      0,
+      2,
+      0,
+      2,
+      0,
+      2
+     ]
+    },
+    "velocity": {
+     "length": 8,
+     "steps": [
+      100,
+      82,
+      90,
+      82,
+      96,
+      82,
+      90,
+      86
+     ]
+    },
+    "length": {
+     "length": 8,
+     "steps": [
+      70,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60
+     ]
+    },
+    "octave": {
+     "length": 1,
+     "steps": [
+      3
+     ]
+    }
+   }
+  },
+  {
+   "name": "Three and five",
+   "voice": "mono",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "weights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+     ]
+    },
+    "pitchA": {
+     "length": 16,
+     "steps": [
+      0,
+      2,
+      4,
+      2,
+      0,
+      2,
+      4,
+      2,
+      1,
+      2,
+      4,
+      2,
+      0,
+      2,
+      4,
+      5
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      98,
+      82,
+      88,
+      82,
+      92,
+      82,
+      88,
+      82,
+      96,
+      82,
+      86,
+      82,
+      90,
+      82,
+      88,
+      86
+     ]
+    },
+    "length": {
+     "length": 16,
+     "steps": [
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60
+     ]
+    },
+    "octave": {
+     "length": 1,
+     "steps": [
+      3
+     ]
+    }
+   }
+  }
+ ],
+ "suggested": {
+  "register": [
+   52,
+   84
+  ],
+  "humanize_velocity": 5
+ }
+}

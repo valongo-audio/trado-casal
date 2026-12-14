@@ -1,0 +1,32 @@
+{
+ "id": "soul-ii-v-i",
+ "name": "ii7-V7-Imaj7 (soul turnaround)",
+ "tags": [
+  "soul",
+  "jazzy",
+  "sevenths",
+  "smooth",
+  "major"
+ ],
+ "scale": "Major",
+ "stepsPerChord": 16,
+ "chords": [
+  {
+   "degree": 1,
+   "quality": "m7"
+  },
+  {
+   "degree": 4,
+   "quality": "7"
+  },
+  {
+   "degree": 0,
+   "quality": "maj7"
+  },
+  {
+   "degree": 0,
+   "quality": "maj7"
+  }
+ ],
+ "rank": 1
+}

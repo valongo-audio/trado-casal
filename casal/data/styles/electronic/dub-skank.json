@@ -1,0 +1,204 @@
+{
+ "id": "dub-skank",
+ "name": "Dub skank",
+ "rate": "1/8",
+ "kind": "chords",
+ "energy": 3,
+ "tags": [
+  "dub",
+  "skank",
+  "offbeat",
+  "reggae"
+ ],
+ "description": "The offbeat skank, played late and short with a slow strum. X low leaves the second and fourth skank, X high adds the first one.",
+ "variants": [
+  {
+   "name": "Offbeat skank",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 8,
+     "steps": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1
+     ],
+     "weights": [
+      0,
+      100,
+      0,
+      100,
+      0,
+      100,
+      0,
+      100
+     ]
+    },
+    "velocity": {
+     "length": 8,
+     "steps": [
+      60,
+      88,
+      60,
+      84,
+      60,
+      88,
+      60,
+      84
+     ]
+    },
+    "length": {
+     "length": 1,
+     "steps": [
+      45
+     ]
+    }
+   },
+   "voice": "chord"
+  },
+  {
+   "name": "Sparse",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 8,
+     "steps": [
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1
+     ],
+     "weights": [
+      0,
+      0,
+      0,
+      100,
+      0,
+      0,
+      0,
+      100
+     ]
+    },
+    "velocity": {
+     "length": 8,
+     "steps": [
+      60,
+      60,
+      60,
+      92,
+      60,
+      60,
+      60,
+      92
+     ]
+    },
+    "length": {
+     "length": 1,
+     "steps": [
+      40
+     ]
+    }
+   },
+   "voice": "chord"
+  },
+  {
+   "name": "Echo",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 8,
+     "steps": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1
+     ],
+     "weights": [
+      0,
+      100,
+      0,
+      60,
+      0,
+      100,
+      0,
+      60
+     ]
+    },
+    "velocity": {
+     "length": 8,
+     "steps": [
+      60,
+      90,
+      60,
+      60,
+      60,
+      88,
+      60,
+      58
+     ]
+    },
+    "length": {
+     "length": 1,
+     "steps": [
+      40
+     ]
+    }
+   },
+   "voice": "chord"
+  }
+ ],
+ "voicing": {
+  "name": "Triad",
+  "indices": [
+   0,
+   1,
+   2
+  ]
+ },
+ "strum": {
+  "name": "Slow down (top first)",
+  "order": "down",
+  "offsetsMs": [
+   0,
+   30,
+   60,
+   90,
+   120,
+   150,
+   180,
+   210
+  ],
+  "velocity": [
+   10,
+   6,
+   3,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "voiceLeading": true,
+ "suggested": {
+  "swing": 58,
+  "humanize_velocity": 6,
+  "register": [
+   48,
+   70
+  ]
+ }
+}

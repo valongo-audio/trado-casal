@@ -1,0 +1,299 @@
+{
+ "id": "metal-power-chug",
+ "name": "Metal palm-muted power chords",
+ "rate": "1/16",
+ "kind": "chords",
+ "energy": 5,
+ "tags": [
+  "power",
+  "palm-mute",
+  "chug",
+  "riff"
+ ],
+ "description": "Palm-muted power chords on the sixteenths with the beats accented. X low leaves the eighths, X high plays the gaps; Y hardens the attack.",
+ "variants": [
+  {
+   "name": "Chug sixteenths",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "weights": [
+      100,
+      45,
+      80,
+      45,
+      100,
+      45,
+      80,
+      45,
+      100,
+      45,
+      80,
+      45,
+      100,
+      45,
+      80,
+      45
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      112,
+      92,
+      102,
+      92,
+      110,
+      92,
+      102,
+      92,
+      112,
+      92,
+      102,
+      92,
+      110,
+      92,
+      102,
+      92
+     ]
+    },
+    "length": {
+     "length": 1,
+     "steps": [
+      32
+     ]
+    }
+   },
+   "voice": "chord"
+  },
+  {
+   "name": "Stop and start",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      0,
+      1,
+      1
+     ],
+     "weights": [
+      100,
+      60,
+      80,
+      0,
+      100,
+      60,
+      0,
+      50,
+      100,
+      60,
+      80,
+      0,
+      100,
+      0,
+      60,
+      80
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      112,
+      96,
+      104,
+      60,
+      110,
+      96,
+      60,
+      94,
+      112,
+      96,
+      104,
+      60,
+      110,
+      60,
+      96,
+      106
+     ]
+    },
+    "length": {
+     "length": 1,
+     "steps": [
+      32
+     ]
+    }
+   },
+   "voice": "chord"
+  },
+  {
+   "name": "Chug and ring",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "weights": [
+      100,
+      45,
+      80,
+      45,
+      100,
+      45,
+      80,
+      45,
+      100,
+      45,
+      80,
+      45,
+      100,
+      45,
+      80,
+      45
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      112,
+      92,
+      102,
+      92,
+      110,
+      92,
+      102,
+      92,
+      112,
+      92,
+      102,
+      92,
+      110,
+      92,
+      102,
+      92
+     ]
+    },
+    "length": {
+     "length": 16,
+     "steps": [
+      90,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      90,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32
+     ]
+    }
+   },
+   "voice": "chord"
+  }
+ ],
+ "voicing": {
+  "name": "Power (root, fifth, octave)",
+  "indices": [
+   0,
+   2,
+   3
+  ]
+ },
+ "strum": {
+  "name": "Guitar down-stroke, rake (bass first)",
+  "order": "up",
+  "offsetsMs": [
+   0,
+   3,
+   6,
+   9,
+   12,
+   15,
+   18,
+   21
+  ],
+  "velocity": [
+   10,
+   4,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "passing": {
+  "name": "Diatonic from below",
+  "steps": 1,
+  "degrees": -1,
+  "quality": "auto",
+  "chance": 100
+ },
+ "passingFrom": 85,
+ "voiceLeading": true,
+ "suggested": {
+  "humanize_velocity": 4,
+  "register": [
+   36,
+   60
+  ],
+  "harmony": "in key"
+ }
+}

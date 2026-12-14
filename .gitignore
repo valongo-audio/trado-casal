@@ -1,0 +1,25 @@
+build/
+cmake-build-*/
+.cache/
+.idea/
+.vscode/
+.DS_Store
+compile_commands.json
+build-variants/
+build_audit/
+__pycache__/
+
+casal/tests/local/
+
+# Local editor and assistant settings
+.claude/
+.codex/
+
+# Python bytecode and local secrets
+*.pyc
+.env
+*.pem
+*.key
+.env.*
+build-universal/
+dist/

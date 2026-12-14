@@ -1,0 +1,32 @@
+{
+ "id": "cinema-dark-pedal",
+ "name": "i-iv-i-bVI (dark)",
+ "tags": [
+  "cinema",
+  "dark",
+  "minor",
+  "moody",
+  "slow"
+ ],
+ "scale": "Natural minor",
+ "stepsPerChord": 32,
+ "chords": [
+  {
+   "degree": 0,
+   "quality": "min"
+  },
+  {
+   "degree": 3,
+   "quality": "min"
+  },
+  {
+   "degree": 0,
+   "quality": "min"
+  },
+  {
+   "degree": 5,
+   "quality": "maj"
+  }
+ ],
+ "rank": 5
+}

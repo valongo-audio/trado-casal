@@ -1,0 +1,134 @@
+{
+  "schema": 1,
+  "type": "style",
+  "id": "blues-shuffle-100",
+  "name": "Blues · Shuffle (100)",
+  "description": "Mid-tempo Chicago blues shuffle with a relaxed pocket: snare settles behind the beat while swung hats and ride bounce gently forward. Complexity adds shuffle snare skips and lively kick pickups; intensity opens the hat, moves to the ride and adds turnarounds. 92-112 BPM.",
+  "tags": ["blues", "mid", "swing", "laid-back", "layers"],
+
+  "start": {"x": 0.35, "y": 0.45, "pieces": ["kick", "snare", "hihat", "ride", "toms", "perc"]},
+  "suggested": {"swing": 66, "humanize_velocity": 9, "humanize_timing_ms": 5},
+
+  "feel": {
+    "default": {"ghost": 7},
+    "roles": {
+      "kick":      {"accent": 0,  "normal": 2},
+      "snare":     {"accent": 8,  "normal": 8,  "ghost": 11},
+      "snare_alt": {"accent": 8,  "normal": 8,  "ghost": 11},
+      "rim":       {"accent": 7,  "normal": 7},
+      "hat":       {"accent": -1, "normal": 1,  "ghost": 3},
+      "hat_open":  {"accent": -1, "normal": 1,  "ghost": 3},
+      "ride":      {"accent": 1,  "normal": 2,  "ghost": 4}
+    }
+  },
+  "chance": {"default": {"ghost": 76}},
+  "flam": {"roles": {"tom5": {"accent": true}}},
+  "choke": [["hat", "hat_open"]],
+
+  "dynamics": {
+    "y_scale": [0.7, 1.0],
+    "default": {"accent": [98, 118], "normal": [74, 94], "ghost": [24, 42]},
+    "roles": {
+      "kick":      {"accent": [102, 120], "normal": [82, 98],  "ghost": [56, 72]},
+      "snare":     {"accent": [104, 124], "normal": [80, 98],  "ghost": [22, 38]},
+      "snare_alt": {"accent": [88, 106],  "normal": [60, 76],  "ghost": [28, 42]},
+      "rim":       {"accent": [84, 102],  "normal": [64, 80]},
+      "hat":       {"accent": [80, 96],   "normal": [58, 74],  "ghost": [30, 46]},
+      "hat_open":  {"accent": [86, 102],  "normal": [70, 86]},
+      "ride":      {"accent": [84, 102],  "normal": [62, 78],  "ghost": [34, 48]},
+      "crash":     {"accent": [98, 118],  "normal": [84, 100]},
+      "tom3":      {"accent": [90, 108],  "normal": [70, 88]},
+      "tom5":      {"accent": [94, 114],  "normal": [74, 92]},
+      "shaker":    {"accent": [58, 74],   "normal": [44, 58],  "ghost": [26, 40]},
+      "perc":      {"accent": [66, 86],   "normal": [50, 68],  "ghost": [30, 46]}
+    }
+  },
+
+  "anchor": [
+    { "id": "porch", "x": [0, 0.28],
+      "pattern": {
+        "kick":  "|O--- ---- O--- ----|",
+        "snare": "|---- O--- ---- O---|"
+      } },
+    { "id": "chicago", "x": [0.28, 0.58],
+      "pattern": {
+        "kick":  "|O--- o--- O--- o---|O--- o--- O--g o---|",
+        "snare": "|---g O--- ---g O---|---g O--g ---g O---|"
+      } },
+    { "id": "shufflin", "x": [0.58, 0.82],
+      "pattern": {
+        "kick":  "|O--g o--- O--g o---|O--g o--g O--- o-g-|",
+        "snare": "|---g O--g ---g O--g|---g O--g -g-g O--g|"
+      } },
+    { "id": "juke", "x": [0.82, 1],
+      "pattern": {
+        "kick":  "|O--o o--g O--o o---|O--o o--g O--o o--o|",
+        "snare": "|---g O--g ---g O--g|---g O--g --g- O-g-|"
+      } }
+  ],
+
+  "roles": {
+    "snare_alt": [
+      {"x": [0, 0.58],  "y": [0.3, 1], "pattern": "|---g ---- ---g ----|"},
+      {"x": [0.58, 1],  "y": [0.3, 1], "pattern": "|---g ---g ---g ---g|"}
+    ],
+    "shaker": [
+      {"x": [0, 0.55], "pattern": "|x--x x--x x--x x--x|"},
+      {"x": [0.55, 1], "pattern": "|x-gx x-gx x-gx x-gx|"}
+    ],
+    "perc": [
+      {"x": [0.35, 1], "euclid": {"hits": 3, "steps": 16, "rotation": 3}, "hit": "ghost"}
+    ],
+    "rim": [
+      {"x": [0, 0.4], "y": [0, 0.35], "pattern": "|---- O--- ---- O---|"}
+    ],
+    "hat": [
+      {"x": [0, 0.28],    "y": [0, 0.45],   "pattern": "|X--x X--x X--x X--x|"},
+      {"x": [0.28, 0.65], "y": [0, 0.45],   "pattern": "|X--x X-gx X--x X-gx|"},
+      {"x": [0.65, 1],    "y": [0, 0.45],   "pattern": "|X-gx X-gx X-gx X-gx|"},
+      {"x": [0, 0.58],    "y": [0.45, 0.6], "pattern": "|X--x X--x X--x X---|"},
+      {"x": [0.58, 1],    "y": [0.45, 0.6], "pattern": "|X--x X-g- X--x X-g-|"}
+    ],
+    "hat_open": [
+      {"x": [0, 0.58], "y": [0.45, 0.6], "pattern": "|---- ---- ---- ---x|"},
+      {"x": [0.58, 1], "y": [0.45, 0.6], "pattern": "|---- ---x ---- ---X|"}
+    ],
+    "ride": [
+      {"x": [0, 0.35],  "y": [0.6, 1], "pattern": "|X--x X--x X--x X--x|"},
+      {"x": [0.35, 0.7], "y": [0.6, 1], "pattern": "|X--x X-gx X--x X-gx|"},
+      {"x": [0.7, 1],   "y": [0.6, 1], "pattern": "|X-gx X-gx X-gx X-gX|"}
+    ],
+    "crash": [
+      {"x": [0, 0.55], "y": [0.82, 1], "pattern": "|X--- ---- ---- ----|---- ---- ---- ----|"},
+      {"x": [0.55, 1], "y": [0.82, 1], "pattern": "|X--- ---- ---- ----|---- ---- ---- ---X|"}
+    ],
+    "tom5": [
+      {"x": [0.5, 1], "pattern": "|---- ---- ---- ----|---- ---- ---- --o-|"}
+    ]
+  },
+
+  "fills": {
+    "beat": [
+      { "id": "shuffle-skip-beat", "x": [0, 1], "weight": 2,
+        "pattern": {"kick": "|O---|", "snare": "|x--O|"} },
+      { "id": "snare-roll-beat", "x": [0.4, 1],
+        "pattern": {"snare": "|o-oO|"} },
+      { "id": "tom-turn-beat", "x": [0.55, 1],
+        "pattern": {"snare": "|o---|", "tom3": "|-o--|", "tom5": "|---O|"} }
+    ],
+    "half": [
+      { "id": "shuffle-turn-half", "x": [0, 1], "weight": 2,
+        "pattern": {"kick": "|O--- O---|", "snare": "|x--x x--O|"} },
+      { "id": "toms-blues-half", "x": [0.35, 1],
+        "pattern": {"kick": "|O--- ----|", "snare": "|o--o ----|", "tom3": "|---- o--o|", "tom5": "|---- ---O|"} }
+    ],
+    "bar": [
+      { "id": "chicago-turn-hat", "x": [0, 1], "y": [0, 0.6], "weight": 2,
+        "pattern": {"kick": "|O--- o--- O--- ----|", "snare": "|---- O--- o--o o-oO|", "hat": "|X--x X--x ---- ----|"} },
+      { "id": "chicago-turn-ride", "x": [0, 1], "y": [0.6, 1], "weight": 2,
+        "pattern": {"kick": "|O--- o--- O--- ----|", "snare": "|---- O--- o--o o-oO|", "ride": "|X--x X--x ---- ----|"} },
+      { "id": "stop-time-bar", "x": [0.45, 1],
+        "pattern": {"kick": "|O--- --O- ---- O---|", "crash": "|X--- ---- ---- ----|", "snare": "|---- --O- ---- o--O|", "tom5": "|---- ---- ---- --oO|"} }
+    ]
+  }
+}

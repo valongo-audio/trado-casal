@@ -1,0 +1,368 @@
+{
+ "id": "melody-chord-tone-lead",
+ "name": "Chord-tone lead",
+ "rate": "1/8",
+ "kind": "melody",
+ "energy": 3,
+ "tags": [
+  "lead",
+  "melody",
+  "chord-tones",
+  "call-response"
+ ],
+ "description": "A lead that walks the notes of each chord (root, third, fifth and the octave above), in call-and-answer phrases. It fits any progression because every note belongs to the chord. X adds the passing notes.",
+ "variants": [
+  {
+   "name": "Call",
+   "voice": "mono",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      1,
+      1,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0
+     ],
+     "weights": [
+      100,
+      70,
+      100,
+      0,
+      100,
+      0,
+      60,
+      0,
+      100,
+      0,
+      100,
+      60,
+      100,
+      0,
+      0,
+      0
+     ]
+    },
+    "pitchA": {
+     "length": 16,
+     "steps": [
+      2,
+      3,
+      2,
+      0,
+      1,
+      0,
+      0,
+      0,
+      2,
+      0,
+      4,
+      3,
+      2,
+      0,
+      0,
+      0
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      98,
+      84,
+      90,
+      64,
+      88,
+      64,
+      80,
+      64,
+      98,
+      64,
+      92,
+      84,
+      90,
+      64,
+      64,
+      64
+     ]
+    },
+    "length": {
+     "length": 16,
+     "steps": [
+      85,
+      55,
+      70,
+      80,
+      90,
+      80,
+      60,
+      80,
+      85,
+      80,
+      70,
+      55,
+      100,
+      80,
+      80,
+      80
+     ]
+    },
+    "octave": {
+     "length": 1,
+     "steps": [
+      3
+     ]
+    }
+   }
+  },
+  {
+   "name": "Answer",
+   "voice": "mono",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      1,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0
+     ],
+     "weights": [
+      100,
+      0,
+      100,
+      70,
+      100,
+      0,
+      0,
+      0,
+      100,
+      0,
+      100,
+      60,
+      100,
+      0,
+      0,
+      0
+     ]
+    },
+    "pitchA": {
+     "length": 16,
+     "steps": [
+      4,
+      0,
+      3,
+      2,
+      1,
+      0,
+      0,
+      0,
+      2,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      96,
+      64,
+      88,
+      84,
+      90,
+      64,
+      64,
+      64,
+      92,
+      64,
+      86,
+      82,
+      92,
+      64,
+      64,
+      64
+     ]
+    },
+    "length": {
+     "length": 16,
+     "steps": [
+      80,
+      80,
+      70,
+      55,
+      100,
+      80,
+      80,
+      80,
+      80,
+      80,
+      60,
+      55,
+      100,
+      80,
+      80,
+      80
+     ]
+    },
+    "octave": {
+     "length": 1,
+     "steps": [
+      3
+     ]
+    }
+   }
+  },
+  {
+   "name": "Rising",
+   "voice": "mono",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "weights": [
+      100,
+      0,
+      100,
+      0,
+      100,
+      0,
+      100,
+      0,
+      100,
+      0,
+      70,
+      0,
+      100,
+      0,
+      0,
+      0
+     ]
+    },
+    "pitchA": {
+     "length": 16,
+     "steps": [
+      0,
+      0,
+      1,
+      0,
+      2,
+      0,
+      3,
+      0,
+      4,
+      0,
+      3,
+      0,
+      2,
+      0,
+      0,
+      0
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      90,
+      64,
+      86,
+      64,
+      92,
+      64,
+      88,
+      64,
+      96,
+      64,
+      84,
+      64,
+      90,
+      64,
+      64,
+      64
+     ]
+    },
+    "length": {
+     "length": 16,
+     "steps": [
+      80,
+      80,
+      60,
+      80,
+      80,
+      80,
+      60,
+      80,
+      90,
+      80,
+      55,
+      80,
+      100,
+      80,
+      80,
+      80
+     ]
+    },
+    "octave": {
+     "length": 1,
+     "steps": [
+      3
+     ]
+    }
+   }
+  }
+ ],
+ "suggested": {
+  "register": [
+   60,
+   88
+  ],
+  "humanize_velocity": 8
+ }
+}

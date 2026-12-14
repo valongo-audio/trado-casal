@@ -1,0 +1,369 @@
+{
+ "id": "cinema-tremolo",
+ "name": "Cinematic tremolo",
+ "rate": "1/16",
+ "kind": "arpeggio",
+ "energy": 4,
+ "tags": [
+  "cinema",
+  "tremolo",
+  "strings",
+  "tension",
+  "repeated"
+ ],
+ "description": "A fast repeated note that swells and fades: the tremolo of the strings in a tense scene. Accents on a few notes keep it alive.",
+ "variants": [
+  {
+   "name": "Root tremolo",
+   "voice": "mono",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "weights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+     ]
+    },
+    "pitchA": {
+     "length": 16,
+     "steps": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      60,
+      66,
+      72,
+      78,
+      84,
+      90,
+      96,
+      102,
+      102,
+      96,
+      90,
+      84,
+      78,
+      72,
+      66,
+      60
+     ]
+    },
+    "length": {
+     "length": 16,
+     "steps": [
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60
+     ]
+    },
+    "octave": {
+     "length": 1,
+     "steps": [
+      3
+     ]
+    }
+   }
+  },
+  {
+   "name": "Fifth tremolo",
+   "voice": "mono",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "weights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+     ]
+    },
+    "pitchA": {
+     "length": 16,
+     "steps": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      96,
+      70,
+      80,
+      70,
+      96,
+      70,
+      80,
+      70,
+      96,
+      70,
+      80,
+      70,
+      96,
+      70,
+      80,
+      70
+     ]
+    },
+    "length": {
+     "length": 16,
+     "steps": [
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60
+     ]
+    },
+    "octave": {
+     "length": 1,
+     "steps": [
+      3
+     ]
+    }
+   }
+  },
+  {
+   "name": "Swell and break",
+   "voice": "mono",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "weights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "pitchA": {
+     "length": 16,
+     "steps": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      56,
+      60,
+      66,
+      72,
+      80,
+      88,
+      96,
+      104,
+      64,
+      64,
+      64,
+      64,
+      64,
+      64,
+      64,
+      64
+     ]
+    },
+    "length": {
+     "length": 16,
+     "steps": [
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      80,
+      80,
+      80,
+      80,
+      80,
+      80,
+      80,
+      80
+     ]
+    },
+    "octave": {
+     "length": 1,
+     "steps": [
+      3
+     ]
+    }
+   }
+  }
+ ],
+ "suggested": {
+  "register": [
+   52,
+   84
+  ],
+  "humanize_velocity": 5
+ }
+}

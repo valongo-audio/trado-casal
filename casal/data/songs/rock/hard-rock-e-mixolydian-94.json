@@ -1,0 +1,2515 @@
+{
+ "format": "casal-song",
+ "version": 1,
+ "id": "hard-rock-e-mixolydian-94",
+ "name": "Hard rock riff in E mixolydian",
+ "tags": [
+  "rock",
+  "hard-rock",
+  "riff"
+ ],
+ "description": "Hard rock in E Mixolydian at 94 bpm: syncopated Riff, open Verse, pounding IV-bVII-I Chorus and driving Solo with power chords, moving bass and Mixolydian lead riffs.",
+ "bpm": 94,
+ "use": "live",
+ "energy": 5,
+ "key": {
+  "root": "E",
+  "scale": "Mixolydian"
+ },
+ "parts": [
+  {
+   "name": "Riff",
+   "chord": {
+    "stepsPerChord": 8,
+    "cells": [
+     {
+      "degree": 0,
+      "quality": "power",
+      "steps": 16
+     },
+     {
+      "degree": 6,
+      "quality": "power",
+      "steps": 8
+     },
+     {
+      "degree": 3,
+      "quality": "power",
+      "steps": 8
+     }
+    ]
+   }
+  },
+  {
+   "name": "Verse",
+   "chord": {
+    "stepsPerChord": 8,
+    "cells": [
+     {
+      "degree": 0,
+      "quality": "power",
+      "steps": 16
+     },
+     {
+      "degree": 6,
+      "quality": "power",
+      "steps": 8
+     },
+     {
+      "degree": 3,
+      "quality": "power",
+      "steps": 8
+     }
+    ]
+   }
+  },
+  {
+   "name": "Chorus",
+   "chord": {
+    "stepsPerChord": 8,
+    "cells": [
+     {
+      "degree": 3,
+      "quality": "power",
+      "steps": 8
+     },
+     {
+      "degree": 6,
+      "quality": "power",
+      "steps": 8
+     },
+     {
+      "degree": 0,
+      "quality": "power",
+      "steps": 8
+     },
+     {
+      "degree": 0,
+      "quality": "power",
+      "steps": 8
+     }
+    ]
+   }
+  },
+  {
+   "name": "Solo",
+   "chord": {
+    "stepsPerChord": 8,
+    "cells": [
+     {
+      "degree": 6,
+      "quality": "power",
+      "steps": 8
+     },
+     {
+      "degree": 3,
+      "quality": "power",
+      "steps": 8
+     },
+     {
+      "degree": 0,
+      "quality": "power",
+      "steps": 8
+     },
+     {
+      "degree": 4,
+      "quality": "power",
+      "steps": 8
+     }
+    ]
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "name": "Chords",
+   "styles": [
+    {
+     "id": "hard-rock-e-mixolydian-94-chords",
+     "name": "Hard rock riff in E mixolydian chords",
+     "tags": [
+      "rock",
+      "chords",
+      "from-song"
+     ],
+     "energy": 5,
+     "description": "The chords of \"Hard rock riff in E mixolydian\" as a style: its own patterns, one variant per distinct part. The recipe of each part picks its variant, so a reroll or the pad start from what the song plays.",
+     "kind": "chords",
+     "variants": [
+      {
+       "name": "Riff",
+       "voice": "chord",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0
+         ],
+         "weights": [
+          100,
+          0,
+          0,
+          100,
+          100,
+          0,
+          100,
+          0,
+          100,
+          0,
+          0,
+          100,
+          100,
+          0,
+          0,
+          0
+         ]
+        },
+        "pitchA": {
+         "length": 1,
+         "steps": [
+          0
+         ]
+        },
+        "velocity": {
+         "length": 3,
+         "steps": [
+          112,
+          96,
+          104
+         ]
+        },
+        "length": {
+         "length": 3,
+         "steps": [
+          60,
+          40,
+          70
+         ]
+        }
+       }
+      },
+      {
+       "name": "Verse",
+       "voice": "chord",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 8,
+         "steps": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ],
+         "weights": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ]
+        },
+        "pitchA": {
+         "length": 1,
+         "steps": [
+          0
+         ]
+        },
+        "velocity": {
+         "length": 1,
+         "steps": [
+          100
+         ]
+        },
+        "length": {
+         "length": 1,
+         "steps": [
+          90
+         ]
+        }
+       }
+      },
+      {
+       "name": "Chorus",
+       "voice": "chord",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 8,
+         "steps": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+         ],
+         "weights": [
+          100,
+          75,
+          100,
+          75,
+          100,
+          75,
+          100,
+          75
+         ]
+        },
+        "pitchA": {
+         "length": 1,
+         "steps": [
+          0
+         ]
+        },
+        "velocity": {
+         "length": 4,
+         "steps": [
+          116,
+          96,
+          108,
+          98
+         ]
+        },
+        "length": {
+         "length": 1,
+         "steps": [
+          75
+         ]
+        }
+       }
+      },
+      {
+       "name": "Solo",
+       "voice": "chord",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 8,
+         "steps": [
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0
+         ],
+         "weights": [
+          100,
+          0,
+          100,
+          75,
+          0,
+          100,
+          75,
+          0
+         ]
+        },
+        "pitchA": {
+         "length": 1,
+         "steps": [
+          0
+         ]
+        },
+        "velocity": {
+         "length": 4,
+         "steps": [
+          114,
+          92,
+          106,
+          100
+         ]
+        },
+        "length": {
+         "length": 1,
+         "steps": [
+          65
+         ]
+        }
+       }
+      }
+     ],
+     "rate": "1/8"
+    }
+   ],
+   "patterns": [
+    {
+     "recipe": {
+      "style": "hard-rock-e-mixolydian-94-chords",
+      "seed": 4,
+      "x": 100,
+      "y": 50
+     },
+     "seed": 1,
+     "rate": "1/8",
+     "pitchA": "chord",
+     "voice": {
+      "mode": "chord",
+      "voicing": {
+       "name": "Closed",
+       "indices": [
+        0,
+        1,
+        2,
+        3
+       ]
+      },
+      "registerLow": 36,
+      "registerHigh": 62,
+      "voiceLeading": true,
+      "strum": {
+       "name": "Human (random order)",
+       "order": "random",
+       "offsetsMs": [
+        0,
+        6,
+        12,
+        18,
+        24,
+        30,
+        36,
+        42
+       ],
+       "velocity": [
+        4,
+        2,
+        0,
+        -2,
+        -2,
+        0,
+        2,
+        4
+       ]
+      }
+     },
+     "lanes": {
+      "gate": {
+       "length": 16,
+       "steps": [
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+       ]
+      },
+      "pitchA": {
+       "length": 1,
+       "steps": [
+        0
+       ]
+      },
+      "velocity": {
+       "length": 3,
+       "steps": [
+        112,
+        96,
+        104
+       ],
+       "on": true
+      },
+      "length": {
+       "length": 3,
+       "steps": [
+        60,
+        40,
+        70
+       ],
+       "on": true
+      }
+     },
+     "humanizeTime": 6,
+     "humanizeVelocity": 8
+    },
+    {
+     "recipe": {
+      "style": "hard-rock-e-mixolydian-94-chords",
+      "seed": 2,
+      "x": 100,
+      "y": 50
+     },
+     "seed": 1,
+     "rate": "1/8",
+     "pitchA": "chord",
+     "voice": {
+      "mode": "chord",
+      "voicing": {
+       "name": "Closed",
+       "indices": [
+        0,
+        1,
+        2,
+        3
+       ]
+      },
+      "registerLow": 36,
+      "registerHigh": 62,
+      "voiceLeading": true,
+      "strum": {
+       "name": "Human (random order)",
+       "order": "random",
+       "offsetsMs": [
+        0,
+        6,
+        12,
+        18,
+        24,
+        30,
+        36,
+        42
+       ],
+       "velocity": [
+        4,
+        2,
+        0,
+        -2,
+        -2,
+        0,
+        2,
+        4
+       ]
+      }
+     },
+     "lanes": {
+      "gate": {
+       "length": 8,
+       "steps": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      },
+      "pitchA": {
+       "length": 1,
+       "steps": [
+        0
+       ]
+      },
+      "velocity": {
+       "length": 1,
+       "steps": [
+        100
+       ],
+       "on": true
+      },
+      "length": {
+       "length": 1,
+       "steps": [
+        90
+       ],
+       "on": true
+      }
+     },
+     "humanizeTime": 6,
+     "humanizeVelocity": 8
+    },
+    {
+     "recipe": {
+      "style": "hard-rock-e-mixolydian-94-chords",
+      "seed": 3,
+      "x": 100,
+      "y": 50
+     },
+     "seed": 1,
+     "rate": "1/8",
+     "pitchA": "chord",
+     "voice": {
+      "mode": "chord",
+      "voicing": {
+       "name": "Closed",
+       "indices": [
+        0,
+        1,
+        2,
+        3
+       ]
+      },
+      "registerLow": 36,
+      "registerHigh": 62,
+      "voiceLeading": true,
+      "strum": {
+       "name": "Human (random order)",
+       "order": "random",
+       "offsetsMs": [
+        0,
+        6,
+        12,
+        18,
+        24,
+        30,
+        36,
+        42
+       ],
+       "velocity": [
+        4,
+        2,
+        0,
+        -2,
+        -2,
+        0,
+        2,
+        4
+       ]
+      }
+     },
+     "lanes": {
+      "gate": {
+       "length": 8,
+       "steps": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ]
+      },
+      "pitchA": {
+       "length": 1,
+       "steps": [
+        0
+       ]
+      },
+      "velocity": {
+       "length": 4,
+       "steps": [
+        116,
+        96,
+        108,
+        98
+       ],
+       "on": true
+      },
+      "length": {
+       "length": 1,
+       "steps": [
+        75
+       ],
+       "on": true
+      }
+     },
+     "humanizeTime": 6,
+     "humanizeVelocity": 8
+    },
+    {
+     "recipe": {
+      "style": "hard-rock-e-mixolydian-94-chords",
+      "seed": 1,
+      "x": 100,
+      "y": 50
+     },
+     "seed": 1,
+     "rate": "1/8",
+     "pitchA": "chord",
+     "voice": {
+      "mode": "chord",
+      "voicing": {
+       "name": "Closed",
+       "indices": [
+        0,
+        1,
+        2,
+        3
+       ]
+      },
+      "registerLow": 36,
+      "registerHigh": 62,
+      "voiceLeading": true,
+      "strum": {
+       "name": "Human (random order)",
+       "order": "random",
+       "offsetsMs": [
+        0,
+        6,
+        12,
+        18,
+        24,
+        30,
+        36,
+        42
+       ],
+       "velocity": [
+        4,
+        2,
+        0,
+        -2,
+        -2,
+        0,
+        2,
+        4
+       ]
+      }
+     },
+     "lanes": {
+      "gate": {
+       "length": 8,
+       "steps": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0
+       ]
+      },
+      "pitchA": {
+       "length": 1,
+       "steps": [
+        0
+       ]
+      },
+      "velocity": {
+       "length": 4,
+       "steps": [
+        114,
+        92,
+        106,
+        100
+       ],
+       "on": true
+      },
+      "length": {
+       "length": 1,
+       "steps": [
+        65
+       ],
+       "on": true
+      }
+     },
+     "humanizeTime": 6,
+     "humanizeVelocity": 8
+    }
+   ]
+  },
+  {
+   "name": "Bass",
+   "styles": [
+    {
+     "id": "hard-rock-e-mixolydian-94-bass",
+     "name": "Hard rock riff in E mixolydian bass",
+     "tags": [
+      "rock",
+      "bass",
+      "from-song"
+     ],
+     "energy": 5,
+     "description": "The bass of \"Hard rock riff in E mixolydian\" as a style: its own patterns, one variant per distinct part. The recipe of each part picks its variant, so a reroll or the pad start from what the song plays.",
+     "kind": "bass",
+     "variants": [
+      {
+       "name": "Riff",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1
+         ],
+         "weights": [
+          100,
+          0,
+          0,
+          100,
+          100,
+          0,
+          75,
+          0,
+          100,
+          0,
+          0,
+          100,
+          100,
+          0,
+          75,
+          60
+         ]
+        },
+        "pitchA": {
+         "length": 16,
+         "steps": [
+          0,
+          0,
+          0,
+          1,
+          2,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          2
+         ]
+        },
+        "length": {
+         "length": 16,
+         "steps": [
+          75,
+          70,
+          70,
+          65,
+          80,
+          70,
+          75,
+          70,
+          75,
+          70,
+          70,
+          65,
+          80,
+          70,
+          75,
+          85
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          1
+         ]
+        },
+        "velocity": {
+         "length": 16,
+         "steps": [
+          114,
+          90,
+          90,
+          104,
+          110,
+          90,
+          102,
+          90,
+          114,
+          90,
+          90,
+          104,
+          108,
+          90,
+          100,
+          108
+         ]
+        }
+       }
+      },
+      {
+       "name": "Verse",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+         ],
+         "weights": [
+          100,
+          100,
+          100,
+          100,
+          75,
+          0,
+          75,
+          75,
+          100,
+          100,
+          100,
+          100,
+          75,
+          75,
+          60,
+          60
+         ]
+        },
+        "pitchA": {
+         "length": 16,
+         "steps": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          2,
+          1
+         ]
+        },
+        "hold": {
+         "length": 16,
+         "steps": [
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0
+         ]
+        },
+        "length": {
+         "length": 16,
+         "steps": [
+          100,
+          100,
+          100,
+          90,
+          72,
+          70,
+          100,
+          90,
+          100,
+          100,
+          100,
+          90,
+          100,
+          90,
+          82,
+          82
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          1
+         ]
+        },
+        "velocity": {
+         "length": 16,
+         "steps": [
+          104,
+          94,
+          94,
+          94,
+          96,
+          70,
+          92,
+          86,
+          104,
+          94,
+          94,
+          94,
+          96,
+          88,
+          100,
+          94
+         ]
+        }
+       }
+      },
+      {
+       "name": "Chorus",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+         ],
+         "weights": [
+          100,
+          75,
+          100,
+          75,
+          100,
+          75,
+          100,
+          75,
+          100,
+          75,
+          100,
+          75,
+          100,
+          75,
+          100,
+          75
+         ]
+        },
+        "pitchA": {
+         "length": 16,
+         "steps": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          2,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          2,
+          1
+         ]
+        },
+        "length": {
+         "length": 16,
+         "steps": [
+          86,
+          78,
+          84,
+          80,
+          86,
+          78,
+          84,
+          80,
+          86,
+          78,
+          84,
+          80,
+          86,
+          80,
+          84,
+          82
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          1
+         ]
+        },
+        "velocity": {
+         "length": 16,
+         "steps": [
+          116,
+          96,
+          106,
+          100,
+          112,
+          96,
+          110,
+          102,
+          116,
+          96,
+          108,
+          100,
+          112,
+          102,
+          114,
+          106
+         ]
+        }
+       }
+      },
+      {
+       "name": "Solo",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+         ],
+         "weights": [
+          100,
+          0,
+          75,
+          100,
+          100,
+          0,
+          75,
+          75,
+          100,
+          0,
+          75,
+          100,
+          100,
+          75,
+          75,
+          75
+         ]
+        },
+        "pitchA": {
+         "length": 16,
+         "steps": [
+          0,
+          0,
+          1,
+          2,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          2,
+          0,
+          1,
+          2,
+          1
+         ]
+        },
+        "length": {
+         "length": 16,
+         "steps": [
+          85,
+          70,
+          78,
+          84,
+          84,
+          70,
+          78,
+          80,
+          85,
+          70,
+          78,
+          84,
+          84,
+          78,
+          82,
+          84
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          1
+         ]
+        },
+        "velocity": {
+         "length": 16,
+         "steps": [
+          114,
+          80,
+          98,
+          108,
+          110,
+          80,
+          100,
+          104,
+          114,
+          80,
+          100,
+          108,
+          112,
+          100,
+          108,
+          104
+         ]
+        }
+       }
+      }
+     ],
+     "rate": "1/8",
+     "suggested": {
+      "register": [
+       40,
+       57
+      ],
+      "humanize_timing_ms": 4,
+      "humanize_velocity": 6
+     }
+    }
+   ],
+   "patterns": [
+    {
+     "recipe": {
+      "style": "hard-rock-e-mixolydian-94-bass",
+      "seed": 4,
+      "x": 100,
+      "y": 50
+     },
+     "seed": 1,
+     "rate": "1/8",
+     "pitchA": "chord",
+     "voice": {
+      "mode": "mono",
+      "registerLow": 40,
+      "registerHigh": 57
+     },
+     "velocity": 100,
+     "lanes": {
+      "gate": {
+       "length": 16,
+       "steps": [
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1
+       ]
+      },
+      "pitchA": {
+       "length": 16,
+       "steps": [
+        0,
+        0,
+        0,
+        1,
+        2,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        2
+       ]
+      },
+      "length": {
+       "length": 16,
+       "steps": [
+        75,
+        70,
+        70,
+        65,
+        80,
+        70,
+        75,
+        70,
+        75,
+        70,
+        70,
+        65,
+        80,
+        70,
+        75,
+        85
+       ],
+       "on": true
+      },
+      "octave": {
+       "length": 1,
+       "steps": [
+        1
+       ],
+       "on": true
+      },
+      "velocity": {
+       "length": 16,
+       "steps": [
+        114,
+        90,
+        90,
+        104,
+        110,
+        90,
+        102,
+        90,
+        114,
+        90,
+        90,
+        104,
+        108,
+        90,
+        100,
+        108
+       ],
+       "on": true
+      }
+     },
+     "humanizeTime": 4,
+     "humanizeVelocity": 6
+    },
+    {
+     "recipe": {
+      "style": "hard-rock-e-mixolydian-94-bass",
+      "seed": 2,
+      "x": 100,
+      "y": 50
+     },
+     "seed": 1,
+     "rate": "1/8",
+     "pitchA": "chord",
+     "voice": {
+      "mode": "mono",
+      "registerLow": 40,
+      "registerHigh": 57
+     },
+     "velocity": 90,
+     "lanes": {
+      "gate": {
+       "length": 16,
+       "steps": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ]
+      },
+      "pitchA": {
+       "length": 16,
+       "steps": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        2,
+        1
+       ]
+      },
+      "hold": {
+       "length": 16,
+       "steps": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+       ],
+       "on": true
+      },
+      "length": {
+       "length": 16,
+       "steps": [
+        100,
+        100,
+        100,
+        90,
+        72,
+        70,
+        100,
+        90,
+        100,
+        100,
+        100,
+        90,
+        100,
+        90,
+        82,
+        82
+       ],
+       "on": true
+      },
+      "octave": {
+       "length": 1,
+       "steps": [
+        1
+       ],
+       "on": true
+      },
+      "velocity": {
+       "length": 16,
+       "steps": [
+        104,
+        94,
+        94,
+        94,
+        96,
+        70,
+        92,
+        86,
+        104,
+        94,
+        94,
+        94,
+        96,
+        88,
+        100,
+        94
+       ],
+       "on": true
+      }
+     },
+     "humanizeTime": 4,
+     "humanizeVelocity": 6
+    },
+    {
+     "recipe": {
+      "style": "hard-rock-e-mixolydian-94-bass",
+      "seed": 3,
+      "x": 100,
+      "y": 50
+     },
+     "seed": 1,
+     "rate": "1/8",
+     "pitchA": "chord",
+     "voice": {
+      "mode": "mono",
+      "registerLow": 40,
+      "registerHigh": 57
+     },
+     "velocity": 108,
+     "lanes": {
+      "gate": {
+       "length": 16,
+       "steps": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ]
+      },
+      "pitchA": {
+       "length": 16,
+       "steps": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        2,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        2,
+        1
+       ]
+      },
+      "length": {
+       "length": 16,
+       "steps": [
+        86,
+        78,
+        84,
+        80,
+        86,
+        78,
+        84,
+        80,
+        86,
+        78,
+        84,
+        80,
+        86,
+        80,
+        84,
+        82
+       ],
+       "on": true
+      },
+      "octave": {
+       "length": 1,
+       "steps": [
+        1
+       ],
+       "on": true
+      },
+      "velocity": {
+       "length": 16,
+       "steps": [
+        116,
+        96,
+        106,
+        100,
+        112,
+        96,
+        110,
+        102,
+        116,
+        96,
+        108,
+        100,
+        112,
+        102,
+        114,
+        106
+       ],
+       "on": true
+      }
+     },
+     "humanizeTime": 4,
+     "humanizeVelocity": 6
+    },
+    {
+     "recipe": {
+      "style": "hard-rock-e-mixolydian-94-bass",
+      "seed": 1,
+      "x": 100,
+      "y": 50
+     },
+     "seed": 1,
+     "rate": "1/8",
+     "pitchA": "chord",
+     "voice": {
+      "mode": "mono",
+      "registerLow": 40,
+      "registerHigh": 57
+     },
+     "velocity": 106,
+     "lanes": {
+      "gate": {
+       "length": 16,
+       "steps": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ]
+      },
+      "pitchA": {
+       "length": 16,
+       "steps": [
+        0,
+        0,
+        1,
+        2,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        2,
+        0,
+        1,
+        2,
+        1
+       ]
+      },
+      "length": {
+       "length": 16,
+       "steps": [
+        85,
+        70,
+        78,
+        84,
+        84,
+        70,
+        78,
+        80,
+        85,
+        70,
+        78,
+        84,
+        84,
+        78,
+        82,
+        84
+       ],
+       "on": true
+      },
+      "octave": {
+       "length": 1,
+       "steps": [
+        1
+       ],
+       "on": true
+      },
+      "velocity": {
+       "length": 16,
+       "steps": [
+        114,
+        80,
+        98,
+        108,
+        110,
+        80,
+        100,
+        104,
+        114,
+        80,
+        100,
+        108,
+        112,
+        100,
+        108,
+        104
+       ],
+       "on": true
+      }
+     },
+     "humanizeTime": 4,
+     "humanizeVelocity": 6
+    }
+   ]
+  },
+  {
+   "name": "Riff",
+   "styles": [
+    {
+     "id": "hard-rock-e-mixolydian-94-riff",
+     "name": "Hard rock riff in E mixolydian lead",
+     "tags": [
+      "rock",
+      "hard-rock",
+      "riff",
+      "melody",
+      "from-song"
+     ],
+     "energy": 5,
+     "description": "The Mixolydian guitar riff track of \"Hard rock riff in E mixolydian\": gap-filling call-and-response licks, sparse verse fills, chorus hook and solo line.",
+     "kind": "melody",
+     "rate": "1/8",
+     "suggested": {
+      "register": [
+       52,
+       68
+      ],
+      "humanize_timing_ms": 5,
+      "humanize_velocity": 6
+     },
+     "variants": [
+      {
+       "name": "Riff",
+       "voice": "mono",
+       "pitchA": "scale",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0
+         ],
+         "weights": [
+          0,
+          100,
+          75,
+          0,
+          0,
+          100,
+          0,
+          75,
+          0,
+          100,
+          75,
+          0,
+          0,
+          75,
+          100,
+          0
+         ]
+        },
+        "pitchA": {
+         "length": 16,
+         "steps": [
+          0,
+          4,
+          3,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          6,
+          4,
+          0,
+          0,
+          3,
+          2,
+          0
+         ]
+        },
+        "velocity": {
+         "length": 8,
+         "steps": [
+          70,
+          104,
+          92,
+          70,
+          70,
+          98,
+          70,
+          94
+         ]
+        },
+        "length": {
+         "length": 1,
+         "steps": [
+          65
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          3
+         ]
+        }
+       }
+      },
+      {
+       "name": "Verse",
+       "voice": "mono",
+       "pitchA": "scale",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0
+         ],
+         "weights": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          100,
+          75,
+          0,
+          0,
+          0,
+          0,
+          100,
+          0,
+          75,
+          0
+         ]
+        },
+        "pitchA": {
+         "length": 16,
+         "steps": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          6,
+          4,
+          0,
+          0,
+          0,
+          0,
+          3,
+          0,
+          2,
+          0
+         ]
+        },
+        "velocity": {
+         "length": 4,
+         "steps": [
+          88,
+          82,
+          94,
+          86
+         ]
+        },
+        "length": {
+         "length": 1,
+         "steps": [
+          74
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          3
+         ]
+        }
+       }
+      },
+      {
+       "name": "Chorus",
+       "voice": "mono",
+       "pitchA": "scale",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0
+         ],
+         "weights": [
+          100,
+          100,
+          0,
+          75,
+          100,
+          0,
+          75,
+          0,
+          100,
+          100,
+          0,
+          75,
+          100,
+          100,
+          0,
+          0
+         ]
+        },
+        "pitchA": {
+         "length": 16,
+         "steps": [
+          7,
+          7,
+          0,
+          6,
+          4,
+          0,
+          3,
+          0,
+          4,
+          4,
+          0,
+          6,
+          7,
+          7,
+          0,
+          0
+         ]
+        },
+        "hold": {
+         "length": 16,
+         "steps": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+         ]
+        },
+        "velocity": {
+         "length": 8,
+         "steps": [
+          110,
+          98,
+          70,
+          96,
+          104,
+          70,
+          98,
+          70
+         ]
+        },
+        "length": {
+         "length": 1,
+         "steps": [
+          84
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          3
+         ]
+        }
+       }
+      },
+      {
+       "name": "Solo",
+       "voice": "mono",
+       "pitchA": "scale",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+         ],
+         "weights": [
+          100,
+          75,
+          100,
+          0,
+          100,
+          75,
+          100,
+          75,
+          100,
+          0,
+          75,
+          100,
+          100,
+          75,
+          100,
+          0
+         ]
+        },
+        "pitchA": {
+         "length": 16,
+         "steps": [
+          6,
+          4,
+          3,
+          0,
+          2,
+          3,
+          4,
+          6,
+          7,
+          0,
+          6,
+          4,
+          3,
+          2,
+          4,
+          0
+         ]
+        },
+        "velocity": {
+         "length": 8,
+         "steps": [
+          112,
+          96,
+          104,
+          70,
+          108,
+          94,
+          106,
+          98
+         ]
+        },
+        "length": {
+         "length": 1,
+         "steps": [
+          72
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          3
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "patterns": [
+    {
+     "recipe": {
+      "style": "hard-rock-e-mixolydian-94-riff",
+      "seed": 4,
+      "x": 100,
+      "y": 50
+     },
+     "seed": 1,
+     "rate": "1/8",
+     "pitchA": "scale",
+     "voice": {
+      "mode": "mono",
+      "registerLow": 52,
+      "registerHigh": 68
+     },
+     "lanes": {
+      "gate": {
+       "length": 16,
+       "steps": [
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0
+       ]
+      },
+      "pitchA": {
+       "length": 16,
+       "steps": [
+        0,
+        4,
+        3,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        6,
+        4,
+        0,
+        0,
+        3,
+        2,
+        0
+       ]
+      },
+      "velocity": {
+       "length": 8,
+       "steps": [
+        70,
+        104,
+        92,
+        70,
+        70,
+        98,
+        70,
+        94
+       ],
+       "on": true
+      },
+      "length": {
+       "length": 1,
+       "steps": [
+        65
+       ],
+       "on": true
+      },
+      "octave": {
+       "length": 1,
+       "steps": [
+        3
+       ],
+       "on": true
+      }
+     },
+     "humanizeTime": 5,
+     "humanizeVelocity": 6
+    },
+    {
+     "recipe": {
+      "style": "hard-rock-e-mixolydian-94-riff",
+      "seed": 2,
+      "x": 100,
+      "y": 50
+     },
+     "seed": 1,
+     "rate": "1/8",
+     "pitchA": "scale",
+     "voice": {
+      "mode": "mono",
+      "registerLow": 52,
+      "registerHigh": 68
+     },
+     "lanes": {
+      "gate": {
+       "length": 16,
+       "steps": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0
+       ]
+      },
+      "pitchA": {
+       "length": 16,
+       "steps": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        4,
+        0,
+        0,
+        0,
+        0,
+        3,
+        0,
+        2,
+        0
+       ]
+      },
+      "velocity": {
+       "length": 4,
+       "steps": [
+        88,
+        82,
+        94,
+        86
+       ],
+       "on": true
+      },
+      "length": {
+       "length": 1,
+       "steps": [
+        74
+       ],
+       "on": true
+      },
+      "octave": {
+       "length": 1,
+       "steps": [
+        3
+       ],
+       "on": true
+      }
+     },
+     "humanizeTime": 5,
+     "humanizeVelocity": 6
+    },
+    {
+     "recipe": {
+      "style": "hard-rock-e-mixolydian-94-riff",
+      "seed": 3,
+      "x": 100,
+      "y": 50
+     },
+     "seed": 1,
+     "rate": "1/8",
+     "pitchA": "scale",
+     "voice": {
+      "mode": "mono",
+      "registerLow": 52,
+      "registerHigh": 68
+     },
+     "lanes": {
+      "gate": {
+       "length": 16,
+       "steps": [
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0
+       ]
+      },
+      "pitchA": {
+       "length": 16,
+       "steps": [
+        7,
+        7,
+        0,
+        6,
+        4,
+        0,
+        3,
+        0,
+        4,
+        4,
+        0,
+        6,
+        7,
+        7,
+        0,
+        0
+       ]
+      },
+      "hold": {
+       "length": 16,
+       "steps": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+       ],
+       "on": true
+      },
+      "velocity": {
+       "length": 8,
+       "steps": [
+        110,
+        98,
+        70,
+        96,
+        104,
+        70,
+        98,
+        70
+       ],
+       "on": true
+      },
+      "length": {
+       "length": 1,
+       "steps": [
+        84
+       ],
+       "on": true
+      },
+      "octave": {
+       "length": 1,
+       "steps": [
+        3
+       ],
+       "on": true
+      }
+     },
+     "humanizeTime": 5,
+     "humanizeVelocity": 6
+    },
+    {
+     "recipe": {
+      "style": "hard-rock-e-mixolydian-94-riff",
+      "seed": 1,
+      "x": 100,
+      "y": 50
+     },
+     "seed": 1,
+     "rate": "1/8",
+     "pitchA": "scale",
+     "voice": {
+      "mode": "mono",
+      "registerLow": 52,
+      "registerHigh": 68
+     },
+     "lanes": {
+      "gate": {
+       "length": 16,
+       "steps": [
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+       ]
+      },
+      "pitchA": {
+       "length": 16,
+       "steps": [
+        6,
+        4,
+        3,
+        0,
+        2,
+        3,
+        4,
+        6,
+        7,
+        0,
+        6,
+        4,
+        3,
+        2,
+        4,
+        0
+       ]
+      },
+      "velocity": {
+       "length": 8,
+       "steps": [
+        112,
+        96,
+        104,
+        70,
+        108,
+        94,
+        106,
+        98
+       ],
+       "on": true
+      },
+      "length": {
+       "length": 1,
+       "steps": [
+        72
+       ],
+       "on": true
+      },
+      "octave": {
+       "length": 1,
+       "steps": [
+        3
+       ],
+       "on": true
+      }
+     },
+     "humanizeTime": 5,
+     "humanizeVelocity": 6
+    }
+   ]
+  }
+ ]
+}

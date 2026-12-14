@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "type": "style",
+  "id": "jazz-ride-swing-112",
+  "name": "Jazz · Ride Swing (112)",
+  "description": "Classic acoustic jazz trio swing with an unhurried, interactive feel: feathered kick and crisp pedal hat on 2 and 4 anchor a swinging ride while conversational snare comping sits gently behind. Complexity opens snare and tom dialogue; intensity lifts ride accents and splashes. 100-130 BPM.",
+  "tags": ["jazz", "mid", "swing", "laid-back", "layers"],
+
+  "start": {"x": 0.4, "y": 0.45, "pieces": ["kick", "snare", "hihat", "ride", "toms", "perc"]},
+  "suggested": {"swing": 66, "humanize_velocity": 11, "humanize_timing_ms": 6},
+
+  "feel": {
+    "default": {"ghost": 6},
+    "roles": {
+      "kick":      {"accent": 2, "normal": 3, "ghost": 5},
+      "snare":     {"accent": 5, "normal": 5, "ghost": 8},
+      "snare_alt": {"accent": 5, "normal": 5, "ghost": 8},
+      "rim":       {"accent": 4, "normal": 5},
+      "hat":       {"accent": 0, "normal": 1, "ghost": 2},
+      "hat_open":  {"accent": 0, "normal": 1, "ghost": 2},
+      "ride":      {"accent": 1, "normal": 2, "ghost": 4}
+    }
+  },
+  "chance": {"default": {"ghost": 68}},
+  "choke": [["hat", "hat_open"]],
+
+  "dynamics": {
+    "y_scale": [0.65, 1.0],
+    "default": {"accent": [88, 108], "normal": [62, 82], "ghost": [22, 38]},
+    "roles": {
+      "kick":      {"accent": [84, 104], "normal": [58, 76], "ghost": [34, 50]},
+      "snare":     {"accent": [90, 110], "normal": [64, 84], "ghost": [20, 36]},
+      "snare_alt": {"accent": [78, 96],  "normal": [52, 70], "ghost": [22, 36]},
+      "rim":       {"accent": [76, 94],  "normal": [56, 74]},
+      "hat":       {"accent": [76, 92],  "normal": [54, 70], "ghost": [26, 40]},
+      "hat_open":  {"accent": [82, 98],  "normal": [64, 80]},
+      "ride":      {"accent": [86, 106], "normal": [64, 82], "ghost": [34, 50]},
+      "crash":     {"accent": [90, 110], "normal": [74, 92]},
+      "tom1":      {"accent": [82, 100], "normal": [62, 80]},
+      "tom4":      {"accent": [86, 104], "normal": [66, 84]},
+      "perc":      {"accent": [60, 78],  "normal": [44, 62], "ghost": [26, 40]}
+    }
+  },
+
+  "anchor": [
+    { "id": "feather", "x": [0, 0.28],
+      "pattern": {
+        "kick":  "|o--- ---- o--- ----|",
+        "snare": "|---- ---g ---- ---o|"
+      } },
+    { "id": "comp", "x": [0.28, 0.58],
+      "pattern": {
+        "kick":  "|o--- ---- o--- --g-|o--- --g- o--- ----|",
+        "snare": "|---g --o- ---g ----|---g ---- --o- ---g|"
+      } },
+    { "id": "interactive", "x": [0.58, 0.82],
+      "pattern": {
+        "kick":  "|o--- --g- o--g ---o|o--- ---g o--g ----|",
+        "snare": "|---g o--g --o- ---g|---o --g- ---o --g-|"
+      } },
+    { "id": "solo-push", "x": [0.82, 1],
+      "pattern": {
+        "kick":  "|O--- --o- o--g --O-|o--g --o- O--- --o-|",
+        "snare": "|---o --g- O--g ---o|--g- O--g --o- --g-|"
+      } }
+  ],
+
+  "roles": {
+    "snare_alt": [
+      {"x": [0.2, 0.65], "y": [0.2, 1], "pattern": "|---- ---g ---- ----|---- ---- ---g ----|"},
+      {"x": [0.65, 1],   "y": [0.2, 1], "pattern": "|---g ---- --g- ----|---- --g- ---g ----|"}
+    ],
+    "perc": [
+      {"x": [0.4, 1], "euclid": {"hits": 3, "steps": 16, "rotation": 5}, "hit": "ghost"}
+    ],
+    "rim": [
+      {"x": [0, 0.45], "y": [0, 0.4], "pattern": "|---- --o- ---- ----|---- ---- ---o ----|"}
+    ],
+    "ride": [
+      {"x": [0, 0.3],   "y": [0, 0.6], "pattern": "|X--- X--x X--- X--x|"},
+      {"x": [0.3, 0.7], "y": [0, 0.6], "pattern": "|X--- X--x X--g X--x|X--- X--x X--- X-gx|"},
+      {"x": [0.7, 1],   "y": [0, 0.6], "pattern": "|X--g X--x X--g X--x|X--g X-gx X--g X--x|"},
+      {"x": [0, 0.3],   "y": [0.6, 1], "pattern": "|X--- X--X X--- X--X|"},
+      {"x": [0.3, 0.7], "y": [0.6, 1], "pattern": "|X--x X--X X--x X--X|X--x X--X X--g X-xX|"},
+      {"x": [0.7, 1],   "y": [0.6, 1], "pattern": "|X--x X-xX X--x X-xX|X-gx X--X X--x X-xX|"}
+    ],
+    "hat": [
+      {"x": [0, 0.7],  "y": [0, 0.7],    "pattern": "|---- X--- ---- X---|"},
+      {"x": [0.7, 1],  "y": [0, 0.7],    "pattern": "|---- X--- ---- X---|---- X--g ---- X---|"},
+      {"x": [0, 1],    "y": [0.7, 1],    "pattern": "|---- X--- ---- X---|"}
+    ],
+    "hat_open": [
+      {"x": [0.45, 1], "y": [0.7, 1], "pattern": "|---- ---- ---- ---x|"}
+    ],
+    "crash": [
+      {"x": [0.3, 1], "y": [0.85, 1], "pattern": "|X--- ---- ---- ----|---- ---- ---- ----|"}
+    ],
+    "tom1": [
+      {"x": [0.6, 1], "y": [0.5, 1], "pattern": "|---- ---- ---- ----|---- --o- ---- ----|"}
+    ],
+    "tom4": [
+      {"x": [0.6, 1], "y": [0.5, 1], "pattern": "|---- ---- ---- ----|---- ---- ---- --o-|"}
+    ]
+  },
+
+  "fills": {
+    "beat": [
+      { "id": "jazz-skip-beat", "x": [0, 1], "weight": 2,
+        "pattern": {"ride": "|X--x|", "snare": "|o--O|"} },
+      { "id": "bop-tom-beat", "x": [0.4, 1],
+        "pattern": {"snare": "|o---|", "tom1": "|--o-|", "tom4": "|---O|"} }
+    ],
+    "half": [
+      { "id": "trio-dialogue-half", "x": [0, 1], "weight": 2,
+        "pattern": {"hat": "|---- X---|", "snare": "|o--o ---O|", "tom1": "|--o- ----|"} },
+      { "id": "melodic-toms-half", "x": [0.4, 1],
+        "pattern": {"kick": "|O--- ---O|", "snare": "|--o- ----|", "tom1": "|---- o---|", "tom4": "|---- --oO|"} }
+    ],
+    "bar": [
+      { "id": "trading-phrase-bar", "x": [0, 1], "weight": 2,
+        "pattern": {"ride": "|X--- X--x ---- ----|", "hat": "|---- X--- ---- X---|", "snare": "|---- --o- o--o --oO|", "tom1": "|---- ---- --o- ----|", "tom4": "|---- ---- ---- o---|"} },
+      { "id": "kick-bomb-bar", "x": [0.45, 1],
+        "pattern": {"hat": "|---- X--- ---- X---|", "kick": "|O--- ---O --O- ---O|", "snare": "|--o- o--- o--o --oO|", "tom4": "|---- ---- ---o ----|"} }
+    ]
+  }
+}

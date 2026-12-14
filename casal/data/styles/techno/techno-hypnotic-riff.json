@@ -1,0 +1,319 @@
+{
+ "id": "techno-hypnotic-riff",
+ "name": "Hypnotic techno riff",
+ "rate": "1/16",
+ "kind": "melody",
+ "energy": 4,
+ "tags": [
+  "techno",
+  "melody",
+  "riff",
+  "hypnotic",
+  "polyrhythm"
+ ],
+ "description": "A riff whose five notes run against a sixteen-step rhythm, so the line shifts by itself and repeats only every five bars. X fills the gaps between the hits; Y hardens the accents and bends weak notes to a neighbour. The last variant keeps both lanes at 16.",
+ "variants": [
+  {
+   "name": "Five against sixteen",
+   "voice": "mono",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      1,
+      0,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      1,
+      0,
+      1
+     ],
+     "weights": [
+      100,
+      0,
+      70,
+      100,
+      0,
+      60,
+      100,
+      0,
+      100,
+      0,
+      70,
+      100,
+      0,
+      60,
+      0,
+      80
+     ]
+    },
+    "pitchA": {
+     "length": 5,
+     "steps": [
+      0,
+      3,
+      2,
+      0,
+      4
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      110,
+      64,
+      78,
+      100,
+      64,
+      74,
+      104,
+      64,
+      108,
+      64,
+      80,
+      100,
+      64,
+      74,
+      64,
+      90
+     ]
+    },
+    "length": {
+     "length": 16,
+     "steps": [
+      45,
+      80,
+      35,
+      55,
+      80,
+      35,
+      60,
+      80,
+      45,
+      80,
+      35,
+      55,
+      80,
+      35,
+      80,
+      40
+     ]
+    },
+    "octave": {
+     "length": 1,
+     "steps": [
+      3
+     ]
+    }
+   }
+  },
+  {
+   "name": "Accent drift",
+   "voice": "mono",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "weights": [
+      100,
+      40,
+      70,
+      40,
+      100,
+      40,
+      70,
+      40,
+      100,
+      40,
+      70,
+      40,
+      100,
+      40,
+      70,
+      40
+     ]
+    },
+    "pitchA": {
+     "length": 5,
+     "steps": [
+      0,
+      0,
+      3,
+      0,
+      2
+     ]
+    },
+    "velocity": {
+     "length": 3,
+     "steps": [
+      108,
+      72,
+      84
+     ]
+    },
+    "length": {
+     "length": 1,
+     "steps": [
+      40
+     ]
+    },
+    "octave": {
+     "length": 1,
+     "steps": [
+      3
+     ]
+    }
+   }
+  },
+  {
+   "name": "Straight bar",
+   "voice": "mono",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      1,
+      0,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      1,
+      0,
+      1
+     ],
+     "weights": [
+      100,
+      0,
+      70,
+      100,
+      0,
+      60,
+      100,
+      0,
+      100,
+      0,
+      70,
+      100,
+      0,
+      60,
+      0,
+      80
+     ]
+    },
+    "pitchA": {
+     "length": 16,
+     "steps": [
+      0,
+      0,
+      3,
+      3,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      4,
+      3,
+      0,
+      2,
+      0,
+      3
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      110,
+      64,
+      78,
+      100,
+      64,
+      74,
+      104,
+      64,
+      108,
+      64,
+      80,
+      100,
+      64,
+      74,
+      64,
+      90
+     ]
+    },
+    "length": {
+     "length": 16,
+     "steps": [
+      45,
+      80,
+      35,
+      55,
+      80,
+      35,
+      60,
+      80,
+      45,
+      80,
+      35,
+      55,
+      80,
+      35,
+      80,
+      40
+     ]
+    },
+    "octave": {
+     "length": 1,
+     "steps": [
+      3
+     ]
+    }
+   }
+  }
+ ],
+ "suggested": {
+  "register": [
+   48,
+   72
+  ],
+  "humanize_velocity": 2
+ }
+}

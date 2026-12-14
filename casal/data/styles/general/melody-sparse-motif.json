@@ -1,0 +1,368 @@
+{
+ "id": "melody-sparse-motif",
+ "name": "Sparse motif",
+ "rate": "1/8",
+ "kind": "melody",
+ "energy": 2,
+ "tags": [
+  "melody",
+  "sparse",
+  "motif",
+  "space"
+ ],
+ "description": "A few long, quiet notes with room between them: a motif that leaves the chords in front. Good for a verse or an intro. X adds a second note near each one.",
+ "variants": [
+  {
+   "name": "Two notes",
+   "voice": "mono",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "weights": [
+      100,
+      0,
+      0,
+      0,
+      0,
+      0,
+      100,
+      0,
+      60,
+      0,
+      0,
+      0,
+      60,
+      0,
+      0,
+      0
+     ]
+    },
+    "pitchA": {
+     "length": 16,
+     "steps": [
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      86,
+      64,
+      64,
+      64,
+      64,
+      64,
+      78,
+      64,
+      84,
+      64,
+      64,
+      64,
+      74,
+      64,
+      64,
+      64
+     ]
+    },
+    "length": {
+     "length": 16,
+     "steps": [
+      100,
+      80,
+      80,
+      80,
+      80,
+      80,
+      100,
+      80,
+      90,
+      80,
+      80,
+      80,
+      90,
+      80,
+      80,
+      80
+     ]
+    },
+    "octave": {
+     "length": 1,
+     "steps": [
+      3
+     ]
+    }
+   }
+  },
+  {
+   "name": "Falling",
+   "voice": "mono",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0
+     ],
+     "weights": [
+      100,
+      0,
+      0,
+      0,
+      100,
+      0,
+      0,
+      0,
+      100,
+      0,
+      0,
+      0,
+      0,
+      60,
+      0,
+      0
+     ]
+    },
+    "pitchA": {
+     "length": 16,
+     "steps": [
+      4,
+      0,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      88,
+      64,
+      64,
+      64,
+      80,
+      64,
+      64,
+      64,
+      84,
+      64,
+      64,
+      64,
+      64,
+      72,
+      64,
+      64
+     ]
+    },
+    "length": {
+     "length": 16,
+     "steps": [
+      100,
+      80,
+      80,
+      80,
+      100,
+      80,
+      80,
+      80,
+      100,
+      80,
+      80,
+      80,
+      80,
+      100,
+      80,
+      80
+     ]
+    },
+    "octave": {
+     "length": 1,
+     "steps": [
+      3
+     ]
+    }
+   }
+  },
+  {
+   "name": "Pickup",
+   "voice": "mono",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "weights": [
+      100,
+      0,
+      0,
+      0,
+      0,
+      70,
+      0,
+      100,
+      100,
+      0,
+      0,
+      0,
+      50,
+      0,
+      0,
+      0
+     ]
+    },
+    "pitchA": {
+     "length": 16,
+     "steps": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      84,
+      64,
+      64,
+      64,
+      64,
+      76,
+      64,
+      80,
+      88,
+      64,
+      64,
+      64,
+      70,
+      64,
+      64,
+      64
+     ]
+    },
+    "length": {
+     "length": 16,
+     "steps": [
+      100,
+      80,
+      80,
+      80,
+      80,
+      90,
+      80,
+      70,
+      100,
+      80,
+      80,
+      80,
+      90,
+      80,
+      80,
+      80
+     ]
+    },
+    "octave": {
+     "length": 1,
+     "steps": [
+      3
+     ]
+    }
+   }
+  }
+ ],
+ "suggested": {
+  "register": [
+   60,
+   88
+  ],
+  "humanize_velocity": 10
+ }
+}

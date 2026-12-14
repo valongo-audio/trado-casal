@@ -1,0 +1,32 @@
+{
+ "id": "latin-jazz-minor",
+ "name": "iim7b5-V7-im7 (Latin jazz minor)",
+ "tags": [
+  "latin",
+  "jazzy",
+  "minor",
+  "sevenths",
+  "tension"
+ ],
+ "scale": "Natural minor",
+ "stepsPerChord": 16,
+ "chords": [
+  {
+   "degree": 1,
+   "quality": "m7b5"
+  },
+  {
+   "degree": 4,
+   "quality": "7"
+  },
+  {
+   "degree": 0,
+   "quality": "m7"
+  },
+  {
+   "degree": 0,
+   "quality": "m7"
+  }
+ ],
+ "rank": 6
+}

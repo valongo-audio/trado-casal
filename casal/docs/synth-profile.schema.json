@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://casal.invalid/synth-profile.schema.json",
+  "title": "Casal synth profile (schema 1)",
+  "description": "One profile per JSON file. The native reader also checks that the id matches the file name and that CC numbers are unique.",
+  "type": "object",
+  "required": ["id", "name", "bendRange", "slideMode", "defaultCc"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "const": 1, "default": 1, "description": "Include this in new profiles. An older profile without the field is read as schema 1." },
+    "id": { "type": "string", "pattern": "^[a-z0-9-]{1,32}$" },
+    "name": { "type": "string", "minLength": 1, "maxLength": 32, "pattern": "^[^\\u0000-\\u001f\\u007f]+$" },
+    "bendRange": { "type": "integer", "minimum": 1, "maximum": 24 },
+    "slideMode": { "enum": ["pitch-bend", "portamento"] },
+    "defaultCc": {
+      "type": "array",
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["cc", "name", "neutral"],
+        "additionalProperties": false,
+        "properties": {
+          "cc": { "type": "integer", "minimum": 0, "maximum": 127 },
+          "name": { "type": "string", "minLength": 1, "maxLength": 24, "pattern": "^[^\\u0000-\\u001f\\u007f]+$" },
+          "neutral": { "type": "integer", "minimum": 0, "maximum": 127 }
+        }
+      }
+    },
+    "rank": { "type": "integer", "minimum": -2147483648, "maximum": 2147483647, "default": 1000 }
+  }
+}

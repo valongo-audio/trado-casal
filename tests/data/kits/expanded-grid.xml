@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic expanded grid for applying and round-tripping rearranged rows. -->
+<TRADOKIT version="1" name="Expanded grid fixture">
+  <ROW out="60" name="Pad 1" role="kick"/>
+  <ROW out="61" name="Pad 2" role="kick_sub"/>
+  <ROW out="62" name="Pad 3" role="snare"/>
+  <ROW out="63" name="Pad 4" role="snare_alt"/>
+  <ROW out="64" name="Pad 5" role="hat shaker"/>
+  <ROW out="65" name="Pad 6" role="hat_open"/>
+  <ROW out="66" name="Pad 7" role="tom6 tom5 tom4"/>
+  <ROW out="67" name="Pad 8"/>
+  <ROW out="68" name="Pad 9" role="tom3 tom2 tom1"/>
+  <ROW out="69" name="Pad 10" role="clap clap_room clap_click"/>
+  <ROW out="70" name="Pad 11" role="rim"/>
+  <ROW out="71" name="Pad 12" icon="ride"/>
+  <ROW out="72" name="Pad 13" role="perc"/>
+  <ROW out="73" name="Pad 14" role="ride"/>
+  <ROW out="74" name="Pad 15"/>
+  <ROW out="75" name="Pad 16" role="cowbell"/>
+  <ROW out="76" name="Pad 17"/>
+  <ROW out="77" name="Pad 18" role="crash"/>
+</TRADOKIT>

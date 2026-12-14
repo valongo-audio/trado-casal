@@ -1,0 +1,249 @@
+{
+ "id": "rock-shuffle-chords",
+ "name": "Rock shuffle",
+ "rate": "1/8T",
+ "kind": "chords",
+ "energy": 3,
+ "tags": [
+  "shuffle",
+  "triplet",
+  "boogie",
+  "blues-rock"
+ ],
+ "description": "A 12/8 shuffle: chords on the first and third triplet of each beat. X low leaves the beats, X high fills the middle triplet.",
+ "variants": [
+  {
+   "name": "Shuffle",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 12,
+     "steps": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "weights": [
+      100,
+      20,
+      55,
+      100,
+      20,
+      55,
+      100,
+      20,
+      55,
+      100,
+      20,
+      55
+     ]
+    },
+    "velocity": {
+     "length": 12,
+     "steps": [
+      97,
+      56,
+      76,
+      88,
+      56,
+      73,
+      93,
+      56,
+      75,
+      88,
+      56,
+      73
+     ]
+    },
+    "length": {
+     "length": 1,
+     "steps": [
+      70
+     ]
+    }
+   },
+   "voice": "chord"
+  },
+  {
+   "name": "Chug",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 12,
+     "steps": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "weights": [
+      100,
+      20,
+      70,
+      100,
+      20,
+      70,
+      100,
+      20,
+      70,
+      100,
+      20,
+      70
+     ]
+    },
+    "velocity": {
+     "length": 12,
+     "steps": [
+      97,
+      56,
+      73,
+      83,
+      56,
+      71,
+      93,
+      56,
+      73,
+      83,
+      56,
+      71
+     ]
+    },
+    "length": {
+     "length": 1,
+     "steps": [
+      40
+     ]
+    }
+   },
+   "voice": "chord"
+  },
+  {
+   "name": "Boogie push",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 12,
+     "steps": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "weights": [
+      100,
+      20,
+      55,
+      100,
+      20,
+      55,
+      100,
+      20,
+      55,
+      100,
+      20,
+      90
+     ]
+    },
+    "velocity": {
+     "length": 12,
+     "steps": [
+      98,
+      56,
+      76,
+      85,
+      56,
+      73,
+      95,
+      56,
+      75,
+      93,
+      56,
+      87
+     ]
+    },
+    "length": {
+     "length": 1,
+     "steps": [
+      65
+     ]
+    }
+   },
+   "voice": "chord"
+  }
+ ],
+ "voicing": {
+  "name": "Power (root, fifth, octave)",
+  "indices": [
+   0,
+   2,
+   3
+  ]
+ },
+ "strum": {
+  "name": "Guitar down-stroke, fast (bass first)",
+  "order": "up",
+  "offsetsMs": [
+   0,
+   8,
+   16,
+   24,
+   32,
+   40,
+   48,
+   56
+  ],
+  "velocity": [
+   8,
+   5,
+   2,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "passing": {
+  "name": "Diatonic from below",
+  "steps": 1,
+  "degrees": -1,
+  "quality": "auto",
+  "chance": 100
+ },
+ "passingFrom": 80,
+ "voiceLeading": true,
+ "suggested": {
+  "swing": 50,
+  "humanize_velocity": 6,
+  "register": [
+   38,
+   62
+  ],
+  "harmony": "in key"
+ }
+}

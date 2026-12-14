@@ -1,0 +1,7 @@
+{
+  "id": "power",
+  "name": "Power (no third)",
+  "suffix": "5",
+  "intervals": [0, 7],
+  "rank": 6
+}

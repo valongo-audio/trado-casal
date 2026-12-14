@@ -1,0 +1,265 @@
+{
+ "id": "ambient-slow-arp",
+ "name": "Ambient slow arpeggio",
+ "rate": "1/8",
+ "kind": "arpeggio",
+ "energy": 1,
+ "tags": [
+  "ambient",
+  "arpeggio",
+  "slow",
+  "evolving",
+  "shimmer"
+ ],
+ "description": "An arpeggio so slow and with so few notes that it reads as a texture. The pattern is nine steps against the sixteen of the bar, so the notes never fall in the same place twice.",
+ "variants": [
+  {
+   "name": "Nine against sixteen",
+   "voice": "mono",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 9,
+     "steps": [
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0
+     ],
+     "weights": [
+      100,
+      0,
+      100,
+      0,
+      100,
+      0,
+      0,
+      100,
+      0
+     ]
+    },
+    "pitchA": {
+     "length": 9,
+     "steps": [
+      0,
+      0,
+      2,
+      0,
+      4,
+      0,
+      0,
+      2,
+      0
+     ]
+    },
+    "velocity": {
+     "length": 9,
+     "steps": [
+      70,
+      64,
+      62,
+      64,
+      66,
+      64,
+      64,
+      58,
+      64
+     ]
+    },
+    "length": {
+     "length": 9,
+     "steps": [
+      100,
+      80,
+      100,
+      80,
+      100,
+      80,
+      80,
+      100,
+      80
+     ]
+    },
+    "octave": {
+     "length": 1,
+     "steps": [
+      3
+     ]
+    }
+   }
+  },
+  {
+   "name": "Seven",
+   "voice": "mono",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 7,
+     "steps": [
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0
+     ],
+     "weights": [
+      100,
+      0,
+      100,
+      0,
+      0,
+      100,
+      0
+     ]
+    },
+    "pitchA": {
+     "length": 7,
+     "steps": [
+      2,
+      0,
+      4,
+      0,
+      0,
+      1,
+      0
+     ]
+    },
+    "velocity": {
+     "length": 7,
+     "steps": [
+      68,
+      64,
+      60,
+      64,
+      64,
+      58,
+      64
+     ]
+    },
+    "length": {
+     "length": 7,
+     "steps": [
+      100,
+      80,
+      100,
+      80,
+      80,
+      100,
+      80
+     ]
+    },
+    "octave": {
+     "length": 1,
+     "steps": [
+      3
+     ]
+    }
+   }
+  },
+  {
+   "name": "Eleven",
+   "voice": "mono",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 11,
+     "steps": [
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0
+     ],
+     "weights": [
+      100,
+      0,
+      0,
+      100,
+      0,
+      0,
+      100,
+      0,
+      0,
+      100,
+      0
+     ]
+    },
+    "pitchA": {
+     "length": 11,
+     "steps": [
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      4,
+      0,
+      0,
+      3,
+      0
+     ]
+    },
+    "velocity": {
+     "length": 11,
+     "steps": [
+      70,
+      64,
+      64,
+      62,
+      64,
+      64,
+      64,
+      64,
+      64,
+      56,
+      64
+     ]
+    },
+    "length": {
+     "length": 11,
+     "steps": [
+      100,
+      80,
+      80,
+      100,
+      80,
+      80,
+      100,
+      80,
+      80,
+      100,
+      80
+     ]
+    },
+    "octave": {
+     "length": 1,
+     "steps": [
+      3
+     ]
+    }
+   }
+  }
+ ],
+ "suggested": {
+  "register": [
+   60,
+   92
+  ],
+  "humanize_velocity": 8,
+  "humanize_timing_ms": 6
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "id": "edm-i-iv-vii-iii",
+ "name": "i-iv-bVII-bIII",
+ "tags": [
+  "minor",
+  "loop",
+  "moody",
+  "synthwave"
+ ],
+ "scale": "Natural minor",
+ "stepsPerChord": 16,
+ "chords": [
+  {
+   "degree": 0
+  },
+  {
+   "degree": 3
+  },
+  {
+   "degree": 6
+  },
+  {
+   "degree": 2
+  }
+ ],
+ "rank": 3
+}

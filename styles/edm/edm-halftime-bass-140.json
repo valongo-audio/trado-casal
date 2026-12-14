@@ -1,0 +1,145 @@
+{
+  "schema": 1,
+  "type": "style",
+  "id": "edm-halftime-bass-140",
+  "name": "EDM · Half-Time Bass (140)",
+  "description": "Heavy half-time bass groove with a weighted laid-back feel: colossal snare and wide claps land slightly behind beat 3 over syncopated sub kicks. Complexity adds glitchy double-kick steps and ghost rolls; intensity brings open hats, ride and explosive breaks. 136-150 BPM.",
+  "tags": ["edm", "fast", "half-time", "laid-back", "electronic", "layers"],
+
+  "start": {"x": 0.4, "y": 0.6, "pieces": ["kick", "snare", "clap", "hihat", "ride", "crash", "toms", "perc"]},
+  "suggested": {"swing": 50, "humanize_velocity": 4, "humanize_timing_ms": 2},
+
+  "feel": {
+    "roles": {
+      "kick":       {"accent": 0,  "normal": 0},
+      "kick_sub":   {"accent": 0,  "normal": 0},
+      "snare":      {"accent": 6,  "normal": 6, "ghost": 8},
+      "snare_alt":  {"accent": 6,  "normal": 6, "ghost": 8},
+      "clap":       {"accent": 6,  "normal": 6},
+      "clap_room":  {"accent": 10, "normal": 10},
+      "clap_click": {"accent": 3,  "normal": 3},
+      "hat":        {"accent": -1, "normal": 0, "ghost": 1},
+      "hat_open":   {"accent": -1, "normal": 0, "ghost": 1},
+      "ride":       {"accent": 1,  "normal": 2}
+    }
+  },
+  "repeat": {"roles": {"snare": {"ghost": 2}}},
+  "chance": {"default": {"ghost": 80}},
+  "choke": [["hat", "hat_open"]],
+
+  "dynamics": {
+    "y_scale": [0.76, 1.0],
+    "default": {"accent": [108, 127], "normal": [84, 104], "ghost": [34, 52]},
+    "roles": {
+      "kick":       {"accent": [116, 127], "normal": [96, 114], "ghost": [70, 86]},
+      "kick_sub":   {"accent": [114, 127], "normal": [96, 114], "ghost": [68, 84]},
+      "snare":      {"accent": [116, 127], "normal": [92, 110], "ghost": [34, 52]},
+      "snare_alt":  {"accent": [94, 112],  "normal": [66, 84],  "ghost": [32, 48]},
+      "clap":       {"accent": [108, 126], "normal": [88, 106]},
+      "clap_room":  {"accent": [94, 112],  "normal": [78, 96]},
+      "clap_click": {"accent": [84, 100],  "normal": [68, 86]},
+      "hat":        {"accent": [86, 102],  "normal": [64, 80],  "ghost": [36, 52]},
+      "hat_open":   {"accent": [96, 114],  "normal": [80, 98]},
+      "ride":       {"accent": [94, 112],  "normal": [74, 92]},
+      "crash":      {"accent": [112, 127], "normal": [96, 112]},
+      "tom4":       {"accent": [98, 116],  "normal": [78, 96]},
+      "tom6":       {"accent": [104, 122], "normal": [84, 102]},
+      "shaker":     {"accent": [66, 82],   "normal": [52, 68],  "ghost": [32, 46]},
+      "perc":       {"accent": [76, 96],   "normal": [58, 78],  "ghost": [36, 52]}
+    }
+  },
+
+  "anchor": [
+    { "id": "sub-weight", "x": [0, 0.28],
+      "pattern": {
+        "kick":  "|O--- ---- ---- ----|",
+        "snare": "|---- ---- O--- ----|"
+      } },
+    { "id": "dubstep-step", "x": [0.28, 0.58],
+      "pattern": {
+        "kick":  "|O--- ---- ---- --o-|O--- --o- ---- ----|",
+        "snare": "|---- ---- O--- ----|---- ---g O--- ---g|"
+      } },
+    { "id": "bass-drive", "x": [0.58, 0.82],
+      "pattern": {
+        "kick":  "|O--- --o- --o- --o-|O--o --o- ---- -o--|",
+        "snare": "|---- ---g O--g ---g|---- --gg O--g ----|"
+      } },
+    { "id": "filth-drop", "x": [0.82, 1],
+      "pattern": {
+        "kick":  "|O--o --o- --o- -oo-|O--o -oo- --o- -oo-|",
+        "snare": "|---- --gg O--g --g-|---g --gg O--g -g--|"
+      } }
+  ],
+
+  "roles": {
+    "kick_sub": [
+      {"x": [0, 0.58], "pattern": "|O--- ---- ---- ----|"},
+      {"x": [0.58, 1], "pattern": "|O--- --o- ---- --o-|O--o --o- ---- -o--|"}
+    ],
+    "snare_alt": [
+      {"x": [0, 0.58], "y": [0.3, 1], "pattern": "|---- ---g ---- ----|"},
+      {"x": [0.58, 1], "y": [0.3, 1], "pattern": "|---- ---g ---- ---g|"}
+    ],
+    "clap": [
+      {"x": [0, 0.6], "y": [0.3, 1], "pattern": "|---- ---- O--- ----|"},
+      {"x": [0.6, 1], "y": [0.3, 1], "pattern": "|---- ---- O--- ----|---- ---- O--- ---g|"}
+    ],
+    "clap_room": [
+      {"x": [0, 1], "y": [0.3, 1], "pattern": "|---- ---- o--- ----|"}
+    ],
+    "clap_click": [
+      {"x": [0.2, 1], "y": [0.35, 1], "pattern": "|---- ---- o--- ----|"}
+    ],
+    "shaker": [
+      {"x": [0.2, 1], "pattern": "|x-x- x-x- x-x- x-x-|"}
+    ],
+    "perc": [
+      {"x": [0.25, 1], "euclid": {"hits": 5, "steps": 16, "rotation": 6}, "hit": "ghost"}
+    ],
+    "hat": [
+      {"x": [0, 0.3],  "y": [0, 0.45],    "pattern": "|X--- x--- X--- x---|"},
+      {"x": [0.3, 0.7], "y": [0, 0.45],   "pattern": "|X-x- x-x- X-x- x-x-|"},
+      {"x": [0.7, 1],  "y": [0, 0.45],    "pattern": "|Xgxg xgx- Xgxg xgx-|"},
+      {"x": [0, 0.58], "y": [0.45, 0.65], "pattern": "|X-x- x-x- X-x- x---|"},
+      {"x": [0.58, 1], "y": [0.45, 0.65], "pattern": "|X-x- x--- X-x- x---|"}
+    ],
+    "hat_open": [
+      {"x": [0, 0.58], "y": [0.45, 0.65], "pattern": "|---- ---- ---- --X-|"},
+      {"x": [0.58, 1], "y": [0.45, 0.65], "pattern": "|---- --X- ---- --X-|"}
+    ],
+    "ride": [
+      {"x": [0, 0.5], "y": [0.65, 1], "pattern": "|X--- X--- X--- X---|"},
+      {"x": [0.5, 1], "y": [0.65, 1], "pattern": "|X-x- X-x- X-x- X-x-|"}
+    ],
+    "crash": [
+      {"x": [0, 0.55], "y": [0.68, 0.88], "pattern": "|X--- ---- ---- ----|---- ---- ---- ----|"},
+      {"x": [0.55, 1], "y": [0.68, 0.88], "pattern": "|X--- ---- ---- ----|X--- ---- ---- ----|"},
+      {"x": [0, 1],    "y": [0.88, 1],    "pattern": "|X--- ---- X--- ----|X--- ---- X--- ----|"}
+    ],
+    "tom6": [
+      {"x": [0.5, 1], "pattern": "|---- ---- ---- ----|---- ---- ---- --o-|"}
+    ]
+  },
+
+  "fills": {
+    "beat": [
+      { "id": "bass-crack-beat", "x": [0, 1], "weight": 2,
+        "pattern": {"kick": "|O---|", "snare": "|ggoO|", "clap": "|---O|"} },
+      { "id": "heavy-tom-beat", "x": [0.4, 1],
+        "pattern": {"tom4": "|o-o-|", "tom6": "|---O|"} }
+    ],
+    "half": [
+      { "id": "halftime-roll-half", "x": [0, 1], "weight": 2,
+        "pattern": {"kick": "|O--o ----|", "snare": "|O--- ggoO|", "clap": "|O--- ---O|"} },
+      { "id": "dubstep-toms-half", "x": [0.4, 1],
+        "pattern": {"kick": "|O--- O---|", "tom4": "|oo-- ----|", "tom6": "|---- o-oO|"} }
+    ],
+    "bar": [
+      { "id": "bass-build-bar", "x": [0, 1], "weight": 2,
+        "pattern": {"kick": "|O--- ---- O--- ----|", "snare": "|---- ---- O--- oooO|", "clap": "|---- ---- O--- O-OO|", "crash": "|X--- ---- ---- ----|"} },
+      { "id": "sync-drop-bar", "x": [0.45, 1],
+        "pattern": {"kick": "|O--O --O- ---- O--O|", "snare": "|---- ---- O--g o-oO|", "tom6": "|---- ---- ---- --oO|"} }
+    ]
+  }
+}

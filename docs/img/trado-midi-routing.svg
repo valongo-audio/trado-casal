@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 184" width="760" height="184" role="img" aria-label="Trado MIDI routing: Trado sends MIDI notes and CC to your drum instrument, which produces audio">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1b1b21"/>
+      <stop offset="100%" stop-color="#15151a"/>
+    </linearGradient>
+    <linearGradient id="amberGlow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#eda548" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#f3c072" stop-opacity="0.95"/>
+    </linearGradient>
+    <clipPath id="tradoCardClip">
+      <rect x="0" y="0" width="232" height="114" rx="8"/>
+    </clipPath>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#eda548"/>
+    </marker>
+    <marker id="arrowSoft" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#8e8e9c"/>
+    </marker>
+  </defs>
+
+  <rect width="760" height="184" rx="10" fill="url(#bg)"/>
+
+  <!-- Top subtle labels -->
+  <text x="140" y="29" text-anchor="middle" fill="#8e8e9c" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" letter-spacing="0.06em">TRACK A · OR MIDI FX SLOT</text>
+  <text x="466" y="29" text-anchor="middle" fill="#8e8e9c" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" letter-spacing="0.06em">TRACK B · OR SAME TRACK</text>
+
+  <!-- Node 1: Trado -->
+  <g transform="translate(24, 44)">
+    <g clip-path="url(#tradoCardClip)">
+      <rect width="232" height="114" rx="8" fill="#222229"/>
+      <rect x="0" y="0" width="232" height="3" fill="url(#amberGlow)"/>
+    </g>
+    <rect width="232" height="114" rx="8" fill="none" stroke="#eda548" stroke-opacity="0.55" stroke-width="1.25"/>
+    <circle cx="18" cy="24" r="4" fill="#eda548"/>
+    <text x="29" y="28" fill="#f3efe6" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="15" font-weight="650">Trado</text>
+    <text x="216" y="27" text-anchor="end" fill="#eda548" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" letter-spacing="0.04em">VST3 / AU MIDI FX</text>
+    <text x="18" y="49" fill="#a8a8b3" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12">Step sequencer + Drummer</text>
+
+    <!-- Mini Trado grid illustration -->
+    <g transform="translate(18, 65)">
+      <!-- Row 1 (BD red) -->
+      <rect x="0" y="0" width="21" height="10" rx="2.5" fill="#e65b55"/>
+      <rect x="25" y="0" width="21" height="10" rx="2.5" fill="#2e2426"/>
+      <rect x="50" y="0" width="21" height="10" rx="2.5" fill="#2e2426"/>
+      <rect x="75" y="0" width="21" height="10" rx="2.5" fill="#2e2426"/>
+      <rect x="100" y="0" width="21" height="10" rx="2.5" fill="#e65b55"/>
+      <rect x="125" y="0" width="21" height="10" rx="2.5" fill="#2e2426"/>
+      <rect x="150" y="0" width="21" height="10" rx="2.5" fill="#e65b55" fill-opacity="0.72"/>
+      <rect x="175" y="0" width="21" height="10" rx="2.5" fill="#2e2426"/>
+      <!-- Row 2 (SD amber) -->
+      <rect x="0" y="14" width="21" height="10" rx="2.5" fill="#2d2b22"/>
+      <rect x="25" y="14" width="21" height="10" rx="2.5" fill="#2d2b22"/>
+      <rect x="50" y="14" width="21" height="10" rx="2.5" fill="#e9bf49"/>
+      <rect x="75" y="14" width="21" height="10" rx="2.5" fill="#2d2b22"/>
+      <rect x="100" y="14" width="21" height="10" rx="2.5" fill="#2d2b22"/>
+      <rect x="125" y="14" width="21" height="10" rx="2.5" fill="#2d2b22"/>
+      <rect x="150" y="14" width="21" height="10" rx="2.5" fill="#e9bf49"/>
+      <rect x="175" y="14" width="21" height="10" rx="2.5" fill="#2d2b22"/>
+      <!-- Row 3 (CH green) -->
+      <rect x="0" y="28" width="21" height="10" rx="2.5" fill="#3ec48f"/>
+      <rect x="25" y="28" width="21" height="10" rx="2.5" fill="#3ec48f" fill-opacity="0.5"/>
+      <rect x="50" y="28" width="21" height="10" rx="2.5" fill="#3ec48f"/>
+      <rect x="75" y="28" width="21" height="10" rx="2.5" fill="#3ec48f" fill-opacity="0.5"/>
+      <rect x="100" y="28" width="21" height="10" rx="2.5" fill="#3ec48f"/>
+      <rect x="125" y="28" width="21" height="10" rx="2.5" fill="#3ec48f" fill-opacity="0.5"/>
+      <rect x="150" y="28" width="21" height="10" rx="2.5" fill="#3ec48f"/>
+      <rect x="175" y="28" width="21" height="10" rx="2.5" fill="#3ac4c4"/>
+    </g>
+  </g>
+
+  <!-- Arrow 1: MIDI Notes & CC -->
+  <g>
+    <line x1="262" y1="101" x2="340" y2="101" stroke="#eda548" stroke-width="2" marker-end="url(#arrowAmber)"/>
+    <rect x="270" y="75" width="62" height="20" rx="10" fill="#2a2319" stroke="#eda548" stroke-opacity="0.45" stroke-width="1"/>
+    <text x="301" y="89" text-anchor="middle" fill="#eda548" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600">MIDI</text>
+    <text x="301" y="120" text-anchor="middle" fill="#8e8e9c" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11">notes &amp; CC</text>
+  </g>
+
+  <!-- Node 2: Drum Instrument -->
+  <g transform="translate(348, 44)">
+    <rect width="236" height="114" rx="8" fill="#222229" stroke="#383844" stroke-width="1.25"/>
+    <text x="18" y="28" fill="#f3efe6" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="15" font-weight="650">Your drum instrument</text>
+    <text x="18" y="49" fill="#a8a8b3" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12">Drum Machine, Kit, Sampler</text>
+
+    <!-- Mini drum kit pads -->
+    <g transform="translate(18, 65)">
+      <rect x="0" y="0" width="46" height="36" rx="5" fill="#292933" stroke="#e65b55" stroke-opacity="0.65"/>
+      <text x="23" y="22" text-anchor="middle" fill="#e65b55" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600">KICK</text>
+
+      <rect x="52" y="0" width="46" height="36" rx="5" fill="#292933" stroke="#e9bf49" stroke-opacity="0.65"/>
+      <text x="75" y="22" text-anchor="middle" fill="#e9bf49" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600">SNARE</text>
+
+      <rect x="104" y="0" width="46" height="36" rx="5" fill="#292933" stroke="#3ec48f" stroke-opacity="0.65"/>
+      <text x="127" y="22" text-anchor="middle" fill="#3ec48f" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600">HATS</text>
+
+      <rect x="156" y="0" width="46" height="36" rx="5" fill="#292933" stroke="#e58c42" stroke-opacity="0.65"/>
+      <text x="179" y="22" text-anchor="middle" fill="#e58c42" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600">TOMS</text>
+    </g>
+  </g>
+
+  <!-- Arrow 2: Audio -->
+  <g>
+    <line x1="590" y1="101" x2="646" y2="101" stroke="#8e8e9c" stroke-width="2" marker-end="url(#arrowSoft)"/>
+    <text x="618" y="90" text-anchor="middle" fill="#d5d1c8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600">AUDIO</text>
+  </g>
+
+  <!-- Node 3: DAW Output / Waveform -->
+  <g transform="translate(654, 64)">
+    <rect width="82" height="74" rx="8" fill="#1e1e25" stroke="#32323d" stroke-width="1.2"/>
+    <g transform="translate(14, 21)" stroke="#eda548" stroke-width="2.2" stroke-linecap="round">
+      <line x1="0" y1="12" x2="0" y2="20"/>
+      <line x1="7" y1="6" x2="7" y2="26"/>
+      <line x1="14" y1="1" x2="14" y2="31"/>
+      <line x1="21" y1="8" x2="21" y2="24"/>
+      <line x1="28" y1="3" x2="28" y2="29"/>
+      <line x1="35" y1="9" x2="35" y2="23"/>
+      <line x1="42" y1="4" x2="42" y2="28"/>
+      <line x1="49" y1="10" x2="49" y2="22"/>
+      <line x1="54" y1="13" x2="54" y2="19"/>
+    </g>
+    <text x="41" y="65" text-anchor="middle" fill="#8e8e9c" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" letter-spacing="0.06em">DAW OUT</text>
+  </g>
+</svg>

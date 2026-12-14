@@ -1,0 +1,7 @@
+{
+  "id": "dim",
+  "name": "Diminished",
+  "suffix": "°",
+  "intervals": [0, 3, 6],
+  "rank": 2
+}

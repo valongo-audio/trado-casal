@@ -1,0 +1,297 @@
+{
+ "id": "techno-stab-chords",
+ "name": "Techno stab chords",
+ "rate": "1/16",
+ "kind": "chords",
+ "energy": 4,
+ "tags": [
+  "techno",
+  "stabs",
+  "minor",
+  "dub-chord",
+  "dark"
+ ],
+ "description": "Minor chord stabs that hit and decay: a dub-techno chord, sparse and heavy. Short gaps let the kick through.",
+ "variants": [
+  {
+   "name": "Dub stab",
+   "voice": "chord",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "weights": [
+      0,
+      0,
+      100,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      100,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      60,
+      60,
+      94,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      90,
+      60,
+      60,
+      60,
+      60,
+      60
+     ]
+    },
+    "length": {
+     "length": 16,
+     "steps": [
+      45,
+      45,
+      45,
+      45,
+      45,
+      45,
+      45,
+      45,
+      45,
+      45,
+      45,
+      45,
+      45,
+      45,
+      45,
+      45
+     ]
+    }
+   }
+  },
+  {
+   "name": "Offbeat",
+   "voice": "chord",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "weights": [
+      0,
+      0,
+      100,
+      0,
+      0,
+      0,
+      100,
+      0,
+      0,
+      0,
+      100,
+      0,
+      0,
+      0,
+      100,
+      0
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      60,
+      60,
+      96,
+      60,
+      60,
+      60,
+      86,
+      60,
+      60,
+      60,
+      96,
+      60,
+      60,
+      60,
+      86,
+      60
+     ]
+    },
+    "length": {
+     "length": 16,
+     "steps": [
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40
+     ]
+    }
+   }
+  },
+  {
+   "name": "Syncopated",
+   "voice": "chord",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1
+     ],
+     "weights": [
+      100,
+      0,
+      0,
+      0,
+      0,
+      80,
+      0,
+      0,
+      100,
+      0,
+      0,
+      0,
+      0,
+      80,
+      0,
+      60
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      96,
+      60,
+      60,
+      60,
+      60,
+      84,
+      60,
+      60,
+      94,
+      60,
+      60,
+      60,
+      60,
+      84,
+      60,
+      80
+     ]
+    },
+    "length": {
+     "length": 16,
+     "steps": [
+      50,
+      60,
+      60,
+      60,
+      60,
+      45,
+      60,
+      60,
+      50,
+      60,
+      60,
+      60,
+      60,
+      45,
+      60,
+      40
+     ]
+    }
+   }
+  }
+ ],
+ "voicing": {
+  "name": "Open triad",
+  "indices": [
+   0,
+   2,
+   4
+  ]
+ },
+ "voiceLeading": true,
+ "suggested": {
+  "humanize_velocity": 4,
+  "register": [
+   48,
+   72
+  ]
+ }
+}

@@ -1,0 +1,226 @@
+{
+ "id": "rnb-warm-pad",
+ "name": "R&B warm pad",
+ "rate": "1/4",
+ "kind": "pad",
+ "energy": 2,
+ "tags": [
+  "rnb",
+  "pad",
+  "warm",
+  "ninths",
+  "smooth"
+ ],
+ "description": "A smooth pad on the ninth voicing: it holds the harmony under the keys and the vocal.",
+ "variants": [
+  {
+   "name": "Bar chords",
+   "voice": "chord",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 4,
+     "steps": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "weights": [
+      100,
+      100,
+      100,
+      100
+     ]
+    },
+    "velocity": {
+     "length": 4,
+     "steps": [
+      66,
+      66,
+      66,
+      66
+     ]
+    },
+    "length": {
+     "length": 4,
+     "steps": [
+      100,
+      100,
+      100,
+      100
+     ]
+    },
+    "hold": {
+     "length": 4,
+     "steps": [
+      1,
+      1,
+      1,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "name": "Swell",
+   "voice": "chord",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 4,
+     "steps": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "weights": [
+      100,
+      100,
+      100,
+      100
+     ]
+    },
+    "velocity": {
+     "length": 4,
+     "steps": [
+      56,
+      64,
+      72,
+      80
+     ]
+    },
+    "length": {
+     "length": 4,
+     "steps": [
+      100,
+      100,
+      100,
+      100
+     ]
+    },
+    "hold": {
+     "length": 4,
+     "steps": [
+      1,
+      1,
+      1,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "name": "Two bars",
+   "voice": "chord",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 8,
+     "steps": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "weights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+     ]
+    },
+    "velocity": {
+     "length": 8,
+     "steps": [
+      62,
+      62,
+      62,
+      62,
+      62,
+      62,
+      62,
+      62
+     ]
+    },
+    "length": {
+     "length": 8,
+     "steps": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+     ]
+    },
+    "hold": {
+     "length": 8,
+     "steps": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0
+     ]
+    }
+   }
+  }
+ ],
+ "voicing": {
+  "name": "Rootless ninth (3-5-7-9)",
+  "indices": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "strum": {
+  "name": "Pad bloom (slow swell, bass first)",
+  "order": "up",
+  "offsetsMs": [
+   0,
+   100,
+   200,
+   250,
+   250,
+   250,
+   250,
+   250
+  ],
+  "velocity": [
+   -10,
+   -6,
+   -2,
+   2,
+   6,
+   10,
+   14,
+   18
+  ]
+ },
+ "voiceLeading": true,
+ "suggested": {
+  "swing": 54,
+  "humanize_velocity": 4,
+  "register": [
+   48,
+   76
+  ]
+ }
+}

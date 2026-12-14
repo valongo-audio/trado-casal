@@ -1,0 +1,8 @@
+{
+  "id": "slow-down",
+  "name": "Slow down (top first)",
+  "order": "down",
+  "offsetsMs": [0, 30, 60, 90, 120, 150, 180, 210],
+  "velocity": [10, 6, 3, 0, 0, 0, 0, 0],
+  "rank": 2
+}

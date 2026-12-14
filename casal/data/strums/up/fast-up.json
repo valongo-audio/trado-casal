@@ -1,0 +1,8 @@
+{
+  "id": "fast-up",
+  "name": "Fast up (bass first)",
+  "order": "up",
+  "offsetsMs": [0, 8, 16, 24, 32, 40, 48, 56],
+  "velocity": [-8, -4, 0, 2, 4, 6, 8, 8],
+  "rank": 1
+}

@@ -1,0 +1,8 @@
+{
+  "id": "guitar-down-natural",
+  "name": "Guitar down-stroke, natural (bass first)",
+  "order": "up",
+  "offsetsMs": [0, 12, 22, 30, 36, 40, 43, 45],
+  "velocity": [8, 5, 3, 1, 0, -1, -2, -2],
+  "rank": 35
+}

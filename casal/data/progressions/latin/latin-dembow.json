@@ -1,0 +1,32 @@
+{
+ "id": "latin-dembow",
+ "name": "i-bVI-bIII-bVII (reggaeton)",
+ "tags": [
+  "latin",
+  "reggaeton",
+  "minor",
+  "dance-pop",
+  "loop"
+ ],
+ "scale": "Natural minor",
+ "stepsPerChord": 16,
+ "chords": [
+  {
+   "degree": 0,
+   "quality": "min"
+  },
+  {
+   "degree": 5,
+   "quality": "maj"
+  },
+  {
+   "degree": 2,
+   "quality": "maj"
+  },
+  {
+   "degree": 6,
+   "quality": "maj"
+  }
+ ],
+ "rank": 3
+}

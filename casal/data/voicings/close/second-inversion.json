@@ -1,0 +1,10 @@
+{
+  "id": "second-inversion",
+  "name": "Second inversion",
+  "indices": [
+    2,
+    3,
+    4
+  ],
+  "rank": 24
+}

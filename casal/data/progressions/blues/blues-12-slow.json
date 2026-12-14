@@ -1,0 +1,64 @@
+{
+ "id": "blues-12-slow",
+ "name": "12-bar blues, slow change (I7 x4, IV7 x2, I7 x2, V7 IV7 I7 V7)",
+ "tags": [
+  "blues",
+  "major",
+  "classic",
+  "twelve-bar",
+  "slow"
+ ],
+ "scale": "Major",
+ "stepsPerChord": 16,
+ "chords": [
+  {
+   "degree": 0,
+   "quality": "7"
+  },
+  {
+   "degree": 0,
+   "quality": "7"
+  },
+  {
+   "degree": 0,
+   "quality": "7"
+  },
+  {
+   "degree": 0,
+   "quality": "7"
+  },
+  {
+   "degree": 3,
+   "quality": "7"
+  },
+  {
+   "degree": 3,
+   "quality": "7"
+  },
+  {
+   "degree": 0,
+   "quality": "7"
+  },
+  {
+   "degree": 0,
+   "quality": "7"
+  },
+  {
+   "degree": 4,
+   "quality": "7"
+  },
+  {
+   "degree": 3,
+   "quality": "7"
+  },
+  {
+   "degree": 0,
+   "quality": "7"
+  },
+  {
+   "degree": 4,
+   "quality": "7"
+  }
+ ],
+ "rank": 2
+}

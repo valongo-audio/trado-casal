@@ -1,0 +1,415 @@
+{
+ "id": "country-travis-picking",
+ "name": "Travis picking",
+ "rate": "1/16",
+ "kind": "arpeggio",
+ "energy": 2,
+ "tags": [
+  "country",
+  "fingerpicking",
+  "travis",
+  "guitar",
+  "thumb"
+ ],
+ "description": "The thumb alternates the root and the fifth on the beats while the fingers pick the higher notes between them: the engine of country and folk-blues guitar.",
+ "variants": [
+  {
+   "name": "Travis",
+   "voice": "mono",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      1,
+      0,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1
+     ],
+     "weights": [
+      100,
+      0,
+      100,
+      100,
+      100,
+      0,
+      100,
+      100,
+      100,
+      0,
+      100,
+      100,
+      100,
+      0,
+      100,
+      100
+     ]
+    },
+    "pitchA": {
+     "length": 16,
+     "steps": [
+      0,
+      0,
+      4,
+      2,
+      2,
+      0,
+      4,
+      1,
+      0,
+      0,
+      4,
+      2,
+      2,
+      0,
+      4,
+      1
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      92,
+      64,
+      72,
+      78,
+      86,
+      64,
+      72,
+      76,
+      90,
+      64,
+      72,
+      78,
+      86,
+      64,
+      72,
+      76
+     ]
+    },
+    "length": {
+     "length": 16,
+     "steps": [
+      100,
+      80,
+      80,
+      80,
+      100,
+      80,
+      80,
+      80,
+      100,
+      80,
+      80,
+      80,
+      100,
+      80,
+      80,
+      80
+     ]
+    },
+    "octave": {
+     "length": 16,
+     "steps": [
+      2,
+      2,
+      3,
+      3,
+      2,
+      2,
+      3,
+      3,
+      2,
+      2,
+      3,
+      3,
+      2,
+      2,
+      3,
+      3
+     ]
+    }
+   }
+  },
+  {
+   "name": "Syncopated thumb",
+   "voice": "mono",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      1,
+      0
+     ],
+     "weights": [
+      100,
+      0,
+      0,
+      100,
+      100,
+      0,
+      0,
+      100,
+      100,
+      0,
+      0,
+      100,
+      100,
+      0,
+      70,
+      0
+     ]
+    },
+    "pitchA": {
+     "length": 16,
+     "steps": [
+      0,
+      0,
+      0,
+      4,
+      2,
+      0,
+      0,
+      4,
+      0,
+      0,
+      0,
+      4,
+      2,
+      0,
+      1,
+      0
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      92,
+      64,
+      64,
+      74,
+      86,
+      64,
+      64,
+      72,
+      90,
+      64,
+      64,
+      74,
+      86,
+      64,
+      70,
+      64
+     ]
+    },
+    "length": {
+     "length": 16,
+     "steps": [
+      100,
+      80,
+      80,
+      80,
+      100,
+      80,
+      80,
+      80,
+      100,
+      80,
+      80,
+      80,
+      100,
+      80,
+      80,
+      80
+     ]
+    },
+    "octave": {
+     "length": 16,
+     "steps": [
+      2,
+      2,
+      2,
+      3,
+      2,
+      2,
+      2,
+      3,
+      2,
+      2,
+      2,
+      3,
+      2,
+      2,
+      3,
+      2
+     ]
+    }
+   }
+  },
+  {
+   "name": "Slow Travis",
+   "voice": "mono",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0
+     ],
+     "weights": [
+      100,
+      0,
+      0,
+      0,
+      100,
+      0,
+      100,
+      0,
+      100,
+      0,
+      0,
+      0,
+      100,
+      0,
+      100,
+      0
+     ]
+    },
+    "pitchA": {
+     "length": 16,
+     "steps": [
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      4,
+      0,
+      2,
+      0,
+      0,
+      0,
+      4,
+      0,
+      1,
+      0
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      90,
+      64,
+      64,
+      64,
+      70,
+      64,
+      78,
+      64,
+      86,
+      64,
+      64,
+      64,
+      70,
+      64,
+      74,
+      64
+     ]
+    },
+    "length": {
+     "length": 16,
+     "steps": [
+      100,
+      80,
+      80,
+      80,
+      90,
+      80,
+      90,
+      80,
+      100,
+      80,
+      80,
+      80,
+      90,
+      80,
+      90,
+      80
+     ]
+    },
+    "octave": {
+     "length": 16,
+     "steps": [
+      2,
+      2,
+      2,
+      2,
+      3,
+      2,
+      3,
+      2,
+      2,
+      2,
+      2,
+      2,
+      3,
+      2,
+      3,
+      2
+     ]
+    }
+   }
+  }
+ ],
+ "suggested": {
+  "register": [
+   44,
+   76
+  ],
+  "humanize_velocity": 8,
+  "humanize_timing_ms": 5
+ }
+}

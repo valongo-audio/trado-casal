@@ -1,0 +1,198 @@
+{
+ "id": "pad-drone-fifth",
+ "name": "Drone pad",
+ "rate": "1/4",
+ "kind": "pad",
+ "energy": 1,
+ "tags": [
+  "pad",
+  "drone",
+  "fifth",
+  "low"
+ ],
+ "description": "The root and fifth held very long and low: no third, so it does not say major or minor. It sits under anything and gives a floor to an ambient piece.",
+ "variants": [
+  {
+   "name": "Long root and fifth",
+   "voice": "chord",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 8,
+     "steps": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "weights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+     ]
+    },
+    "velocity": {
+     "length": 8,
+     "steps": [
+      64,
+      64,
+      64,
+      64,
+      64,
+      64,
+      64,
+      64
+     ]
+    },
+    "length": {
+     "length": 8,
+     "steps": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+     ]
+    },
+    "hold": {
+     "length": 8,
+     "steps": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "name": "Breathing",
+   "voice": "chord",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 4,
+     "steps": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "weights": [
+      100,
+      100,
+      100,
+      100
+     ]
+    },
+    "velocity": {
+     "length": 4,
+     "steps": [
+      58,
+      66,
+      74,
+      66
+     ]
+    },
+    "length": {
+     "length": 4,
+     "steps": [
+      100,
+      100,
+      100,
+      100
+     ]
+    },
+    "hold": {
+     "length": 4,
+     "steps": [
+      1,
+      1,
+      1,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "name": "Pulsing quarters",
+   "voice": "chord",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 4,
+     "steps": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "weights": [
+      100,
+      100,
+      100,
+      100
+     ]
+    },
+    "velocity": {
+     "length": 4,
+     "steps": [
+      70,
+      50,
+      64,
+      50
+     ]
+    },
+    "length": {
+     "length": 4,
+     "steps": [
+      100,
+      100,
+      100,
+      100
+     ]
+    },
+    "hold": {
+     "length": 4,
+     "steps": [
+      1,
+      0,
+      1,
+      0
+     ]
+    }
+   }
+  }
+ ],
+ "voicing": {
+  "name": "Root and fifth",
+  "indices": [
+   0,
+   2
+  ]
+ },
+ "voiceLeading": false,
+ "suggested": {
+  "humanize_velocity": 3,
+  "register": [
+   36,
+   60
+  ]
+ }
+}

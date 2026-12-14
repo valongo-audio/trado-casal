@@ -1,0 +1,24 @@
+{
+ "id": "funk-minor-vamp",
+ "name": "i9-iv9 (minor funk)",
+ "tags": [
+  "funk",
+  "minor",
+  "vamp",
+  "groove",
+  "ninths"
+ ],
+ "scale": "Natural minor",
+ "stepsPerChord": 16,
+ "chords": [
+  {
+   "degree": 0,
+   "quality": "m9"
+  },
+  {
+   "degree": 3,
+   "quality": "m9"
+  }
+ ],
+ "rank": 8
+}

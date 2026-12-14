@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 16-slot note map with one row per drum slot. The first role listed on a row is its primary role.
+     Three tom rows cover the six Drummer tom roles. Clap Room and Clap Click share the Clap row. -->
+<TRADOKIT version="1" name="Reza">
+  <ROW out="36" name="Kick A" role="kick" icon="kick"/>
+  <ROW out="35" name="Kick B" role="kick_sub" icon="kick"/>
+  <ROW out="38" name="Snare A" role="snare" icon="snare"/>
+  <ROW out="40" name="Snare B" role="snare_alt" icon="snare"/>
+  <ROW out="37" name="Rimshot" role="rim" icon="rimshot"/>
+  <ROW out="39" name="Clap" role="clap clap_room clap_click" icon="clap"/>
+  <ROW out="42" name="Closed Hat" role="hat" icon="hatClosed"/>
+  <ROW out="46" name="Open Hat" role="hat_open" icon="hatOpen"/>
+  <ROW out="70" name="Shaker" role="shaker" icon="hatClosed"/>
+  <ROW out="45" name="Low Tom" role="tom6 tom5" icon="tomLow"/>
+  <ROW out="47" name="Mid Tom" role="tom3 tom4" icon="tomLowMid"/>
+  <ROW out="48" name="High Tom" role="tom2 tom1" icon="tomHigh"/>
+  <ROW out="63" name="Conga" role="perc" icon="tomLowMid"/>
+  <ROW out="56" name="Cowbell" role="cowbell" icon="rimshot"/>
+  <ROW out="49" name="Crash" role="crash" icon="crash"/>
+  <ROW out="51" name="Ride" role="ride" icon="ride"/>
+</TRADOKIT>

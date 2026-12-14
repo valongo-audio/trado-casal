@@ -1,0 +1,80 @@
+name: Bug Report
+description: Report a bug or unexpected behavior in Trado
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting an issue. Trado collects **zero telemetry** and never sends anything over the network.
+        Local diagnostic logs live on your machine only and sanitize your home directory path to `~`.
+
+  - type: input
+    id: macos_version
+    attributes:
+      label: macOS version and architecture
+      description: Output of `sw_vers` and `uname -m` (e.g. macOS 15.2, arm64 / Apple Silicon or x86_64 / Intel)
+      placeholder: "macOS 15.2 (arm64)"
+    validations:
+      required: true
+
+  - type: input
+    id: daw_version
+    attributes:
+      label: DAW and version
+      description: Host application name and exact version
+      placeholder: "Studio One 8.0 / Logic Pro 11.1 / Bitwig Studio 5.3 / Ableton Live 12.1"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: plugin_format
+    attributes:
+      label: Trado plugin format
+      description: Which plugin build were you using?
+      options:
+        - "Trado (VST3)"
+        - "Trado MIDI (AU MIDI FX)"
+        - "Both VST3 and AU MIDI FX"
+    validations:
+      required: true
+
+  - type: input
+    id: trado_version
+    attributes:
+      label: Trado version
+      description: Plugin version (also logged at the top of `trado.log`)
+      placeholder: "1.0.0"
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the actual behavior and what you expected to happen instead.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Clear, numbered steps to trigger the issue.
+      placeholder: |
+        1. Insert Trado on a track and route MIDI to...
+        2. Load song / change setting...
+        3. Press Play in the DAW...
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Sanitized local log or support bundle (optional)
+      description: |
+        If relevant, open your local log folder from Trado (`File → Open folder → Logs`, i.e. `~/Library/Application Support/Valongo Audio/Trado/Logs/`) or create a sanitized support bundle with `pazo diagnostics --profile trado`.
+        **Please review the contents before attaching** to make sure you are comfortable sharing them.
+      placeholder: "Paste relevant lines from trado.log or drag-and-drop your reviewed support bundle ZIP here."
+    validations:
+      required: false

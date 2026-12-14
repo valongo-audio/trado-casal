@@ -1,0 +1,24 @@
+{
+ "id": "funk-dorian-vamp",
+ "name": "Funk vamp (i7-IV7, Dorian)",
+ "tags": [
+  "funk",
+  "vamp",
+  "dorian",
+  "groove",
+  "sevenths"
+ ],
+ "scale": "Dorian",
+ "stepsPerChord": 16,
+ "chords": [
+  {
+   "degree": 0,
+   "quality": "m7"
+  },
+  {
+   "degree": 3,
+   "quality": "7"
+  }
+ ],
+ "rank": 3
+}

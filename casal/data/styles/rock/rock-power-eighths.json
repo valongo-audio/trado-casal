@@ -1,0 +1,226 @@
+{
+ "id": "rock-power-eighths",
+ "name": "Power chord eighths",
+ "rate": "1/8",
+ "kind": "chords",
+ "energy": 4,
+ "tags": [
+  "power",
+  "eighths",
+  "palm-mute",
+  "guitar"
+ ],
+ "description": "Guitar power chords in eighths: the downbeats ring, the offbeats are palm-muted. X low leaves the quarters, Y hardens the attack.",
+ "variants": [
+  {
+   "name": "Driving",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 8,
+     "steps": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "weights": [
+      100,
+      50,
+      100,
+      50,
+      100,
+      50,
+      100,
+      50
+     ]
+    },
+    "velocity": {
+     "length": 8,
+     "steps": [
+      100,
+      66,
+      90,
+      66,
+      97,
+      66,
+      90,
+      70
+     ]
+    },
+    "length": {
+     "length": 8,
+     "steps": [
+      85,
+      35,
+      70,
+      35,
+      85,
+      35,
+      70,
+      35
+     ]
+    }
+   },
+   "voice": "chord"
+  },
+  {
+   "name": "Palm-muted chug",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 8,
+     "steps": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "weights": [
+      100,
+      60,
+      100,
+      60,
+      100,
+      60,
+      100,
+      60
+     ]
+    },
+    "velocity": {
+     "length": 8,
+     "steps": [
+      100,
+      73,
+      71,
+      73,
+      97,
+      73,
+      71,
+      76
+     ]
+    },
+    "length": {
+     "length": 1,
+     "steps": [
+      30
+     ]
+    }
+   },
+   "voice": "chord"
+  },
+  {
+   "name": "Ring and chug",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 8,
+     "steps": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "weights": [
+      100,
+      50,
+      100,
+      50,
+      100,
+      50,
+      100,
+      50
+     ]
+    },
+    "velocity": {
+     "length": 8,
+     "steps": [
+      102,
+      64,
+      83,
+      64,
+      98,
+      64,
+      83,
+      70
+     ]
+    },
+    "length": {
+     "length": 8,
+     "steps": [
+      95,
+      30,
+      60,
+      30,
+      95,
+      30,
+      60,
+      30
+     ]
+    }
+   },
+   "voice": "chord"
+  }
+ ],
+ "voicing": {
+  "name": "Power (root, fifth, octave)",
+  "indices": [
+   0,
+   2,
+   3
+  ]
+ },
+ "strum": {
+  "name": "Guitar down-stroke, rake (bass first)",
+  "order": "up",
+  "offsetsMs": [
+   0,
+   3,
+   6,
+   9,
+   12,
+   15,
+   18,
+   21
+  ],
+  "velocity": [
+   10,
+   4,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "passing": {
+  "name": "Diatonic from below",
+  "steps": 1,
+  "degrees": -1,
+  "quality": "auto",
+  "chance": 100
+ },
+ "passingFrom": 75,
+ "voiceLeading": true,
+ "suggested": {
+  "humanize_velocity": 6,
+  "register": [
+   38,
+   62
+  ],
+  "harmony": "in key"
+ }
+}

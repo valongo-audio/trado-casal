@@ -1,0 +1,252 @@
+{
+ "id": "trance-gate",
+ "name": "Trance gate",
+ "rate": "1/16",
+ "kind": "chords",
+ "energy": 4,
+ "tags": [
+  "trance",
+  "gate",
+  "stutter",
+  "pad"
+ ],
+ "description": "A sustained chord chopped by a rhythmic gate. X low leaves the long hits, X high plays the stutter between them.",
+ "variants": [
+  {
+   "name": "Gate",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0
+     ],
+     "weights": [
+      100,
+      0,
+      0,
+      60,
+      0,
+      0,
+      100,
+      0,
+      60,
+      0,
+      0,
+      0,
+      100,
+      0,
+      60,
+      0
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      96,
+      60,
+      60,
+      76,
+      60,
+      60,
+      94,
+      60,
+      74,
+      60,
+      60,
+      60,
+      92,
+      60,
+      74,
+      60
+     ]
+    },
+    "length": {
+     "length": 1,
+     "steps": [
+      60
+     ]
+    }
+   },
+   "voice": "chord"
+  },
+  {
+   "name": "Stutter",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0
+     ],
+     "weights": [
+      100,
+      60,
+      60,
+      0,
+      100,
+      60,
+      60,
+      0,
+      100,
+      60,
+      60,
+      0,
+      100,
+      60,
+      60,
+      0
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      96,
+      76,
+      70,
+      60,
+      92,
+      76,
+      70,
+      60,
+      92,
+      76,
+      70,
+      60,
+      92,
+      76,
+      70,
+      60
+     ]
+    },
+    "length": {
+     "length": 1,
+     "steps": [
+      55
+     ]
+    }
+   },
+   "voice": "chord"
+  },
+  {
+   "name": "Half-time",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "weights": [
+      100,
+      0,
+      0,
+      0,
+      0,
+      0,
+      60,
+      0,
+      100,
+      0,
+      0,
+      0,
+      0,
+      0,
+      60,
+      0
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      98,
+      60,
+      60,
+      60,
+      60,
+      60,
+      76,
+      60,
+      96,
+      60,
+      60,
+      60,
+      60,
+      60,
+      76,
+      60
+     ]
+    },
+    "length": {
+     "length": 1,
+     "steps": [
+      85
+     ]
+    }
+   },
+   "voice": "chord"
+  }
+ ],
+ "voicing": {
+  "name": "Open",
+  "indices": [
+   0,
+   2,
+   4,
+   6
+  ]
+ },
+ "voiceLeading": true,
+ "suggested": {
+  "humanize_velocity": 3,
+  "register": [
+   48,
+   76
+  ]
+ }
+}

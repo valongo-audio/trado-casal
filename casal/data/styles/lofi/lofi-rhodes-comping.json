@@ -1,0 +1,353 @@
+{
+ "id": "lofi-rhodes-comping",
+ "name": "Lo-fi Rhodes comping",
+ "rate": "1/8",
+ "kind": "chords",
+ "energy": 2,
+ "tags": [
+  "lofi",
+  "rhodes",
+  "comping",
+  "lazy",
+  "jazzy"
+ ],
+ "description": "Soft electric-piano chords that arrive a little late and leave air between them: the bed of a lo-fi beat. The lazy strum spreads each chord and the ninth voicing keeps it warm.",
+ "variants": [
+  {
+   "name": "Lazy comp",
+   "voice": "chord",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      1,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0
+     ],
+     "weights": [
+      100,
+      0,
+      0,
+      70,
+      0,
+      80,
+      0,
+      0,
+      100,
+      0,
+      0,
+      70,
+      0,
+      0,
+      60,
+      0
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      84,
+      60,
+      60,
+      70,
+      60,
+      78,
+      60,
+      60,
+      86,
+      60,
+      60,
+      72,
+      60,
+      60,
+      76,
+      60
+     ]
+    },
+    "length": {
+     "length": 16,
+     "steps": [
+      85,
+      60,
+      60,
+      70,
+      60,
+      80,
+      60,
+      60,
+      85,
+      60,
+      60,
+      70,
+      60,
+      60,
+      75,
+      60
+     ]
+    }
+   }
+  },
+  {
+   "name": "Offbeat chops",
+   "voice": "chord",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1
+     ],
+     "weights": [
+      0,
+      100,
+      0,
+      70,
+      0,
+      90,
+      0,
+      60,
+      0,
+      100,
+      0,
+      70,
+      0,
+      90,
+      0,
+      60
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      60,
+      82,
+      60,
+      74,
+      60,
+      80,
+      60,
+      72,
+      60,
+      82,
+      60,
+      74,
+      60,
+      80,
+      60,
+      76
+     ]
+    },
+    "length": {
+     "length": 16,
+     "steps": [
+      50,
+      50,
+      50,
+      50,
+      50,
+      50,
+      50,
+      50,
+      50,
+      50,
+      50,
+      50,
+      50,
+      50,
+      50,
+      50
+     ]
+    }
+   }
+  },
+  {
+   "name": "Long then push",
+   "voice": "chord",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "weights": [
+      100,
+      0,
+      0,
+      0,
+      0,
+      0,
+      80,
+      60,
+      100,
+      0,
+      0,
+      0,
+      0,
+      0,
+      80,
+      0
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      88,
+      60,
+      60,
+      60,
+      60,
+      60,
+      78,
+      72,
+      86,
+      60,
+      60,
+      60,
+      60,
+      60,
+      80,
+      60
+     ]
+    },
+    "length": {
+     "length": 16,
+     "steps": [
+      100,
+      60,
+      60,
+      60,
+      60,
+      60,
+      70,
+      60,
+      100,
+      60,
+      60,
+      60,
+      60,
+      60,
+      70,
+      60
+     ]
+    },
+    "hold": {
+     "length": 16,
+     "steps": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  }
+ ],
+ "voicing": {
+  "name": "Rootless ninth (3-5-7-9)",
+  "indices": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "strum": {
+  "name": "Lo-fi lazy (random order)",
+  "order": "random",
+  "offsetsMs": [
+   0,
+   14,
+   30,
+   46,
+   64,
+   82,
+   100,
+   120
+  ],
+  "velocity": [
+   6,
+   0,
+   -4,
+   -6,
+   -4,
+   -2,
+   0,
+   2
+  ]
+ },
+ "passing": {
+  "name": "Chromatic from below",
+  "steps": 1,
+  "semitones": -1,
+  "quality": "same",
+  "chance": 100
+ },
+ "passingFrom": 85,
+ "voiceLeading": true,
+ "suggested": {
+  "swing": 60,
+  "humanize_velocity": 10,
+  "humanize_timing_ms": 10,
+  "register": [
+   48,
+   76
+  ]
+ }
+}

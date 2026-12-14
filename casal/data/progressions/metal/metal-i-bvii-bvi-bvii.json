@@ -1,0 +1,27 @@
+{
+ "id": "metal-i-bvii-bvi-bvii",
+ "name": "i-bVII-bVI-bVII",
+ "tags": [
+  "minor",
+  "power",
+  "driving",
+  "loop"
+ ],
+ "scale": "Natural minor",
+ "stepsPerChord": 16,
+ "chords": [
+  {
+   "degree": 0
+  },
+  {
+   "degree": 6
+  },
+  {
+   "degree": 5
+  },
+  {
+   "degree": 6
+  }
+ ],
+ "rank": 2
+}

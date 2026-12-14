@@ -1,0 +1,32 @@
+{
+ "id": "blues-slow-minor-4",
+ "name": "Slow minor blues (i7 iv7 i7 V7)",
+ "tags": [
+  "blues",
+  "minor",
+  "slow",
+  "moody",
+  "ballad"
+ ],
+ "scale": "Natural minor",
+ "stepsPerChord": 16,
+ "chords": [
+  {
+   "degree": 0,
+   "quality": "m7"
+  },
+  {
+   "degree": 3,
+   "quality": "m7"
+  },
+  {
+   "degree": 0,
+   "quality": "m7"
+  },
+  {
+   "degree": 4,
+   "quality": "7"
+  }
+ ],
+ "rank": 7
+}

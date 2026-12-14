@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic routing fixture. The repeated note exercises channel/note pairs.
+     One row per role keeps the six layer voices independent in song references. -->
+<TRADOKIT version="1" name="Layer routing fixture">
+  <ROW out="60" name="Pad 1" role="kick" ch="1"/>
+  <ROW out="60" name="Pad 2" role="kick_sub" ch="2"/>
+  <ROW out="60" name="Pad 3" role="snare" ch="3"/>
+  <ROW out="60" name="Pad 4" role="snare_alt" ch="4"/>
+  <ROW out="60" name="Pad 5" role="clap" ch="5"/>
+  <ROW out="60" name="Pad 6" role="clap_room" ch="6"/>
+  <ROW out="60" name="Pad 7" role="clap_click" ch="7"/>
+  <ROW out="60" name="Pad 8" role="hat" ch="8"/>
+  <ROW out="60" name="Pad 9" role="hat_open" ch="9"/>
+  <ROW out="60" name="Pad 10" role="shaker" ch="10"/>
+  <ROW out="60" name="Pad 11" role="tom1" ch="11"/>
+  <ROW out="60" name="Pad 12" role="tom3" ch="12"/>
+  <ROW out="60" name="Pad 13" role="tom5" ch="13"/>
+  <ROW out="60" name="Pad 14" role="crash" ch="14"/>
+  <ROW out="60" name="Pad 15" role="ride" ch="15"/>
+  <ROW out="60" name="Pad 16" role="perc" ch="16"/>
+</TRADOKIT>

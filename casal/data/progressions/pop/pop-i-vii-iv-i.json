@@ -1,0 +1,27 @@
+{
+ "id": "pop-i-vii-iv-i",
+ "name": "I-bVII-IV-I",
+ "tags": [
+  "mixolydian",
+  "loop",
+  "open",
+  "sunny"
+ ],
+ "scale": "Mixolydian",
+ "stepsPerChord": 16,
+ "chords": [
+  {
+   "degree": 0
+  },
+  {
+   "degree": 6
+  },
+  {
+   "degree": 3
+  },
+  {
+   "degree": 0
+  }
+ ],
+ "rank": 14
+}

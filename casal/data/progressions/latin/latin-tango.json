@@ -1,0 +1,32 @@
+{
+ "id": "latin-tango",
+ "name": "i-iv-V7-i (tango)",
+ "tags": [
+  "latin",
+  "tango",
+  "harmonic-minor",
+  "dramatic",
+  "classic"
+ ],
+ "scale": "Harmonic minor",
+ "stepsPerChord": 16,
+ "chords": [
+  {
+   "degree": 0,
+   "quality": "min"
+  },
+  {
+   "degree": 3,
+   "quality": "min"
+  },
+  {
+   "degree": 4,
+   "quality": "7"
+  },
+  {
+   "degree": 0,
+   "quality": "min"
+  }
+ ],
+ "rank": 4
+}

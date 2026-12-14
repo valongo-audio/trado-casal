@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- BABY Audio Tekno default MIDI configuration, with one row per voice.
+     Sources: Tekno's Default MIDI Configuration panel and its manual (the C1–F2 and C3–F4 MIDI ranges).
+     This map uses the first range and groups notes by instrument family. -->
+<TRADOKIT version="1" name="Tekno">
+  <ROW out="36" name="Kick A" role="kick"/> <!-- C1 kick a -->
+  <ROW out="37" name="Kick B" role="kick_sub" icon="kick"/> <!-- C#1 kick b -->
+  <ROW out="38" name="Snare A" role="snare"/> <!-- D1 snare a -->
+  <ROW out="39" name="Snare B" role="snare_alt" icon="snare"/> <!-- D#1 snare b -->
+  <ROW out="40" name="Hat A" role="hat"/> <!-- E1 hat a (choice) -->
+  <ROW out="41" name="Hat B" role="shaker" icon="hatClosed"/> <!-- F1 hat b -->
+  <ROW out="42" name="Hat Open" role="hat_open"/> <!-- F#1 hat op -->
+  <ROW out="43" name="Tom L" role="tom6 tom5 tom4"/> <!-- G1 tom l (choice) -->
+  <ROW out="44" name="Tom H" role="tom3 tom2 tom1"/> <!-- G#1 tom h (choice) -->
+  <ROW out="45" name="Clap" role="clap clap_room clap_click"/> <!-- A1 clap -->
+  <ROW out="46" name="Rimshot" role="rim"/> <!-- A#1 rimshot -->
+  <ROW out="47" name="Conga L" icon="tomLow"/> <!-- B1 conga l -->
+  <ROW out="48" name="Conga H" role="perc" icon="tomHigh"/> <!-- C2 conga h -->
+  <ROW out="50" name="Tonal" icon="tomHighMid"/> <!-- D2 tonal -->
+  <ROW out="51" name="Cowbell" role="cowbell" icon="rimshot"/> <!-- D#2 cowbell -->
+  <ROW out="52" name="Block" icon="rimshot"/> <!-- E2 block -->
+  <ROW out="49" name="Ride" role="ride"/> <!-- C#2 ride -->
+  <ROW out="53" name="Crash" role="crash"/> <!-- F2 crash -->
+</TRADOKIT>

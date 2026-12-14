@@ -1,0 +1,8 @@
+{
+  "id": "human-loose",
+  "name": "Human, loose",
+  "order": "random",
+  "offsetsMs": [0, 12, 24, 36, 48, 60, 72, 84],
+  "velocity": [6, 3, 0, -3, -3, 0, 3, 6],
+  "rank": 22
+}

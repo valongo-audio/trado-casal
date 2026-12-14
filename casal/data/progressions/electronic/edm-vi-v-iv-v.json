@@ -1,0 +1,27 @@
+{
+ "id": "edm-vi-v-iv-v",
+ "name": "vi-V-IV-V",
+ "tags": [
+  "major",
+  "big-room",
+  "festival",
+  "loop"
+ ],
+ "scale": "Major",
+ "stepsPerChord": 16,
+ "chords": [
+  {
+   "degree": 5
+  },
+  {
+   "degree": 4
+  },
+  {
+   "degree": 3
+  },
+  {
+   "degree": 4
+  }
+ ],
+ "rank": 15
+}

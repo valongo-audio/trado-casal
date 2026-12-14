@@ -1,0 +1,26 @@
+{
+  "id": "cinematic-roll",
+  "name": "Cinematic roll (bass first)",
+  "order": "up",
+  "offsetsMs": [
+    0,
+    35,
+    70,
+    105,
+    140,
+    175,
+    210,
+    245
+  ],
+  "velocity": [
+    -16,
+    -12,
+    -8,
+    -4,
+    0,
+    4,
+    8,
+    12
+  ],
+  "rank": 32
+}

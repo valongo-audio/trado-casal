@@ -1,0 +1,259 @@
+{
+ "id": "reggae-skank",
+ "name": "Reggae skank",
+ "rate": "1/8",
+ "kind": "chords",
+ "energy": 3,
+ "tags": [
+  "reggae",
+  "skank",
+  "offbeat",
+  "guitar",
+  "upstroke"
+ ],
+ "description": "The offbeat chop: a short chord on every \"and\", played with an upstroke so the high strings lead. The strum starts with the top note.",
+ "variants": [
+  {
+   "name": "Skank",
+   "voice": "chord",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 8,
+     "steps": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1
+     ],
+     "weights": [
+      0,
+      100,
+      0,
+      100,
+      0,
+      100,
+      0,
+      100
+     ]
+    },
+    "velocity": {
+     "length": 8,
+     "steps": [
+      60,
+      92,
+      60,
+      86,
+      60,
+      92,
+      60,
+      86
+     ]
+    },
+    "length": {
+     "length": 8,
+     "steps": [
+      35,
+      35,
+      35,
+      35,
+      35,
+      35,
+      35,
+      35
+     ]
+    }
+   }
+  },
+  {
+   "name": "Double chop",
+   "voice": "chord",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1
+     ],
+     "weights": [
+      0,
+      100,
+      0,
+      100,
+      0,
+      100,
+      0,
+      100,
+      0,
+      100,
+      0,
+      100,
+      0,
+      100,
+      0,
+      100
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      60,
+      94,
+      60,
+      84,
+      60,
+      90,
+      60,
+      84,
+      60,
+      94,
+      60,
+      84,
+      60,
+      90,
+      60,
+      84
+     ]
+    },
+    "length": {
+     "length": 16,
+     "steps": [
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30
+     ]
+    }
+   }
+  },
+  {
+   "name": "Skank and bubble",
+   "voice": "chord",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 8,
+     "steps": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1
+     ],
+     "weights": [
+      0,
+      100,
+      0,
+      100,
+      0,
+      100,
+      60,
+      60
+     ]
+    },
+    "velocity": {
+     "length": 8,
+     "steps": [
+      60,
+      92,
+      60,
+      86,
+      60,
+      92,
+      78,
+      74
+     ]
+    },
+    "length": {
+     "length": 8,
+     "steps": [
+      35,
+      35,
+      35,
+      35,
+      35,
+      35,
+      25,
+      25
+     ]
+    }
+   }
+  }
+ ],
+ "voicing": {
+  "name": "Triad",
+  "indices": [
+   0,
+   1,
+   2
+  ]
+ },
+ "strum": {
+  "name": "Fast down (top first)",
+  "order": "down",
+  "offsetsMs": [
+   0,
+   8,
+   16,
+   24,
+   32,
+   40,
+   48,
+   56
+  ],
+  "velocity": [
+   8,
+   5,
+   2,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "voiceLeading": true,
+ "suggested": {
+  "swing": 55,
+  "humanize_velocity": 6,
+  "humanize_timing_ms": 6,
+  "register": [
+   52,
+   76
+  ]
+ }
+}

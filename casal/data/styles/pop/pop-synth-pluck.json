@@ -1,0 +1,305 @@
+{
+ "id": "pop-synth-pluck",
+ "name": "Pop pluck arpeggio",
+ "rate": "1/16",
+ "kind": "arpeggio",
+ "energy": 3,
+ "tags": [
+  "pluck",
+  "synth",
+  "sixteenths",
+  "up"
+ ],
+ "description": "A bright synth-pluck arpeggio in sixteenths with an accent on every beat. X low leaves the eighth notes, X high plays all sixteenths.",
+ "variants": [
+  {
+   "name": "Up",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "weights": [
+      100,
+      45,
+      80,
+      45,
+      100,
+      45,
+      80,
+      45,
+      100,
+      45,
+      80,
+      45,
+      100,
+      45,
+      80,
+      45
+     ]
+    },
+    "pitchA": {
+     "length": 16,
+     "steps": [
+      0,
+      1,
+      2,
+      3,
+      2,
+      1,
+      2,
+      3,
+      0,
+      1,
+      2,
+      3,
+      2,
+      1,
+      2,
+      3
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      92,
+      66,
+      78,
+      66,
+      90,
+      66,
+      76,
+      66,
+      90,
+      66,
+      76,
+      66,
+      88,
+      66,
+      76,
+      66
+     ]
+    },
+    "length": {
+     "length": 1,
+     "steps": [
+      75
+     ]
+    }
+   },
+   "voice": "mono"
+  },
+  {
+   "name": "Skip",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "weights": [
+      100,
+      45,
+      80,
+      45,
+      100,
+      45,
+      80,
+      45,
+      100,
+      45,
+      80,
+      45,
+      100,
+      45,
+      80,
+      45
+     ]
+    },
+    "pitchA": {
+     "length": 16,
+     "steps": [
+      0,
+      2,
+      1,
+      3,
+      0,
+      2,
+      1,
+      3,
+      0,
+      2,
+      1,
+      3,
+      0,
+      2,
+      1,
+      3
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      92,
+      66,
+      78,
+      66,
+      90,
+      66,
+      76,
+      66,
+      90,
+      66,
+      76,
+      66,
+      88,
+      66,
+      76,
+      66
+     ]
+    },
+    "length": {
+     "length": 1,
+     "steps": [
+      70
+     ]
+    }
+   },
+   "voice": "mono"
+  },
+  {
+   "name": "Octave pulse",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "weights": [
+      100,
+      50,
+      80,
+      50,
+      100,
+      50,
+      80,
+      50,
+      100,
+      50,
+      80,
+      50,
+      100,
+      50,
+      80,
+      50
+     ]
+    },
+    "pitchA": {
+     "length": 16,
+     "steps": [
+      0,
+      3,
+      0,
+      3,
+      1,
+      3,
+      1,
+      3,
+      2,
+      3,
+      2,
+      3,
+      1,
+      3,
+      1,
+      3
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      94,
+      68,
+      80,
+      68,
+      90,
+      68,
+      78,
+      68,
+      92,
+      68,
+      78,
+      68,
+      90,
+      68,
+      78,
+      68
+     ]
+    },
+    "length": {
+     "length": 1,
+     "steps": [
+      65
+     ]
+    }
+   },
+   "voice": "mono"
+  }
+ ],
+ "suggested": {
+  "humanize_velocity": 6,
+  "register": [
+   52,
+   80
+  ]
+ }
+}

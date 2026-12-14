@@ -1,0 +1,8 @@
+{
+  "id": "human-tight",
+  "name": "Human, tight",
+  "order": "random",
+  "offsetsMs": [0, 3, 6, 9, 12, 15, 18, 21],
+  "velocity": [2, 1, 0, -1, -1, 0, 1, 2],
+  "rank": 21
+}

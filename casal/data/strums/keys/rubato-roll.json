@@ -1,0 +1,8 @@
+{
+  "id": "rubato-roll",
+  "name": "Rubato roll (slowing, bass first)",
+  "order": "up",
+  "offsetsMs": [0, 8, 20, 36, 58, 86, 120, 160],
+  "velocity": [-6, -4, -2, 0, 2, 4, 6, 8],
+  "rank": 37
+}

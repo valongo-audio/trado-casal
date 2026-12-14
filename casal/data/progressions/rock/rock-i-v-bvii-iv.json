@@ -1,0 +1,29 @@
+{
+ "id": "rock-i-v-bvii-iv",
+ "name": "I-V-bVII-IV",
+ "tags": [
+  "mixolydian",
+  "anthem",
+  "borrowed",
+  "big"
+ ],
+ "scale": "Mixolydian",
+ "stepsPerChord": 16,
+ "chords": [
+  {
+   "degree": 0
+  },
+  {
+   "degree": 4,
+   "quality": "maj",
+   "borrowed": true
+  },
+  {
+   "degree": 6
+  },
+  {
+   "degree": 3
+  }
+ ],
+ "rank": 8
+}

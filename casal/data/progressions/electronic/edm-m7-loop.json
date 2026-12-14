@@ -1,0 +1,31 @@
+{
+ "id": "edm-m7-loop",
+ "name": "i7-bVII-bVI-bVII (sevenths)",
+ "tags": [
+  "minor",
+  "sevenths",
+  "lofi-house",
+  "smooth"
+ ],
+ "scale": "Natural minor",
+ "stepsPerChord": 16,
+ "chords": [
+  {
+   "degree": 0,
+   "quality": "m7"
+  },
+  {
+   "degree": 6,
+   "quality": "maj7"
+  },
+  {
+   "degree": 5,
+   "quality": "maj7"
+  },
+  {
+   "degree": 6,
+   "quality": "maj7"
+  }
+ ],
+ "rank": 12
+}

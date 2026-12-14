@@ -1,0 +1,138 @@
+{
+  "schema": 1,
+  "type": "style",
+  "id": "latin-clave-groove-96",
+  "name": "Latin · Clave Groove (96)",
+  "description": "Warm mid-tempo urban-Latin groove built on a 3-2 son clave: cross-stick rim and low toms sit slightly behind a tumbao-inspired kick for organic sway. Complexity weaves snare accents and euclidean percussion; intensity opens hats, lifts to bright ride and adds timbale-style fills. 90-108 BPM.",
+  "tags": ["latin", "mid", "laid-back", "layers"],
+
+  "start": {"x": 0.4, "y": 0.5, "pieces": ["kick", "snare", "rim", "hihat", "ride", "toms", "perc"]},
+  "suggested": {"swing": 50, "humanize_velocity": 8, "humanize_timing_ms": 4},
+
+  "feel": {
+    "default": {"ghost": 4},
+    "roles": {
+      "kick":      {"accent": 0, "normal": 1},
+      "kick_sub":  {"accent": 0, "normal": 1},
+      "rim":       {"accent": 4, "normal": 4, "ghost": 6},
+      "snare":     {"accent": 3, "normal": 4, "ghost": 6},
+      "snare_alt": {"accent": 3, "normal": 4, "ghost": 6},
+      "hat":       {"accent": 0, "normal": 1, "ghost": 2},
+      "hat_open":  {"accent": 0, "normal": 1, "ghost": 2},
+      "ride":      {"accent": 1, "normal": 1},
+      "tom3":      {"accent": 4, "normal": 4},
+      "tom5":      {"accent": 5, "normal": 5},
+      "shaker":    {"accent": 2, "normal": 2, "ghost": 3}
+    }
+  },
+  "chance": {"default": {"ghost": 80}},
+  "choke": [["hat", "hat_open"]],
+
+  "dynamics": {
+    "y_scale": [0.7, 1.0],
+    "default": {"accent": [96, 116], "normal": [72, 92], "ghost": [26, 44]},
+    "roles": {
+      "kick":      {"accent": [104, 122], "normal": [84, 100], "ghost": [58, 74]},
+      "kick_sub":  {"accent": [96, 116],  "normal": [82, 100], "ghost": [56, 72]},
+      "rim":       {"accent": [98, 118],  "normal": [76, 94],  "ghost": [36, 52]},
+      "snare":     {"accent": [100, 120], "normal": [76, 94],  "ghost": [24, 40]},
+      "snare_alt": {"accent": [86, 104],  "normal": [58, 76],  "ghost": [26, 40]},
+      "hat":       {"accent": [78, 94],   "normal": [56, 72],  "ghost": [28, 42]},
+      "hat_open":  {"accent": [86, 104],  "normal": [70, 86]},
+      "ride":      {"accent": [88, 106],  "normal": [66, 84]},
+      "crash":     {"accent": [98, 116],  "normal": [82, 98]},
+      "tom1":      {"accent": [92, 110],  "normal": [72, 90]},
+      "tom3":      {"accent": [94, 112],  "normal": [74, 92]},
+      "tom5":      {"accent": [98, 116],  "normal": [78, 96]},
+      "shaker":    {"accent": [60, 76],   "normal": [46, 62],  "ghost": [26, 40]},
+      "perc":      {"accent": [70, 90],   "normal": [54, 74],  "ghost": [34, 50]}
+    }
+  },
+
+  "anchor": [
+    { "id": "son-clave", "x": [0, 0.28],
+      "pattern": {
+        "kick": "|O--- --o- --O- ----|O--- --o- --O- ----|",
+        "rim":  "|O--O --O- ---- ----|---- O--- --O- ----|"
+      } },
+    { "id": "tumbao-sway", "x": [0.28, 0.58],
+      "pattern": {
+        "kick": "|O--- --o- --O- --o-|O--- --o- --O- ----|",
+        "rim":  "|O--O --O- --g- ----|---g O--- --O- ---g|"
+      } },
+    { "id": "calle-groove", "x": [0.58, 0.82],
+      "pattern": {
+        "kick": "|O--o --o- --O- --o-|O--o --o- --O- -o--|",
+        "rim":  "|O--O --O- --o- --g-|---g O--g --O- --o-|"
+      } },
+    { "id": "noche-fuego", "x": [0.82, 1],
+      "pattern": {
+        "kick": "|O--o --O- --O- --o-|O--o --O- -oO- -oo-|",
+        "rim":  "|O--O -gO- --o- -g--|---g O--g --O- -go-|"
+      } }
+  ],
+
+  "roles": {
+    "kick_sub": [
+      {"x": [0, 0.58], "pattern": "|O--- ---- --O- ----|O--- ---- --O- ----|"},
+      {"x": [0.58, 1], "pattern": "|O--- --o- --O- ----|O--- --o- --O- ----|"}
+    ],
+    "snare": [
+      {"x": [0, 0.45], "y": [0.35, 1], "pattern": "|---- --o- ---- --o-|"},
+      {"x": [0.45, 1], "y": [0.35, 1], "pattern": "|---g --O- ---g --O-|---g --O- -g-g --O-|"}
+    ],
+    "snare_alt": [
+      {"x": [0.25, 1], "y": [0.3, 1], "pattern": "|---- ---g ---- ---g|"}
+    ],
+    "shaker": [
+      {"x": [0, 0.45], "pattern": "|x-x- x-x- x-x- x-x-|"},
+      {"x": [0.45, 1], "pattern": "|xgxg xgxg xgxg xgxg|"}
+    ],
+    "perc": [
+      {"x": [0.2, 1], "euclid": {"hits": 5, "steps": 16, "rotation": 3}, "hit": "ghost"}
+    ],
+    "hat": [
+      {"x": [0, 0.3],  "y": [0, 0.48],    "pattern": "|X-x- X-x- X-x- X-x-|"},
+      {"x": [0.3, 1],  "y": [0, 0.48],    "pattern": "|X-xg X-x- X-xg X-x-|"},
+      {"x": [0, 0.58], "y": [0.48, 0.65], "pattern": "|X-x- X-x- X-x- X---|"},
+      {"x": [0.58, 1], "y": [0.48, 0.65], "pattern": "|X-xg X--- X-xg X---|"}
+    ],
+    "hat_open": [
+      {"x": [0, 0.58], "y": [0.48, 0.65], "pattern": "|---- ---- ---- --x-|"},
+      {"x": [0.58, 1], "y": [0.48, 0.65], "pattern": "|---- --x- ---- --X-|"}
+    ],
+    "ride": [
+      {"x": [0, 0.45], "y": [0.65, 1], "pattern": "|X-x- X-x- X-x- X-x-|"},
+      {"x": [0.45, 1], "y": [0.65, 1], "pattern": "|X-xX --X- X-xX --X-|"}
+    ],
+    "crash": [
+      {"x": [0.3, 1], "y": [0.84, 1], "pattern": "|X--- ---- ---- ----|---- ---- ---- ----|"}
+    ],
+    "tom5": [
+      {"x": [0.35, 1], "pattern": "|---- ---- ---- --o-|---- ---- --o- --o-|"}
+    ]
+  },
+
+  "fills": {
+    "beat": [
+      { "id": "clave-rim-beat", "x": [0, 1], "weight": 2,
+        "pattern": {"rim": "|o-oO|", "tom5": "|---O|"} },
+      { "id": "timbale-tom-beat", "x": [0.4, 1],
+        "pattern": {"tom1": "|o---|", "tom3": "|-o--|", "tom5": "|--oO|"} }
+    ],
+    "half": [
+      { "id": "cascara-turn-half", "x": [0, 1], "weight": 2,
+        "pattern": {"kick": "|O--- --O-|", "rim": "|o--o o-oO|", "tom5": "|---- ---O|"} },
+      { "id": "tumbao-toms-half", "x": [0.35, 1],
+        "pattern": {"kick": "|O--- ----|", "tom1": "|oo-- ----|", "tom3": "|--oo o---|", "tom5": "|---- -ooO|"} }
+    ],
+    "bar": [
+      { "id": "son-break-hat", "x": [0, 1], "y": [0, 0.65], "weight": 2,
+        "pattern": {"kick": "|O--- --o- --O- O---|", "rim": "|O--O --O- o--o o-oO|", "hat": "|X-x- X-x- ---- ----|", "tom5": "|---- ---- ---- --oO|"} },
+      { "id": "son-break-ride", "x": [0, 1], "y": [0.65, 1], "weight": 2,
+        "pattern": {"kick": "|O--- --o- --O- O---|", "rim": "|O--O --O- o--o o-oO|", "ride": "|X-x- X-x- ---- ----|", "tom5": "|---- ---- ---- --oO|"} },
+      { "id": "perc-solo-bar", "x": [0.45, 1],
+        "pattern": {"kick": "|O--- --O- ---- O---|", "rim": "|O--O --O- ---- ----|", "tom1": "|---- ---- oo-- ----|", "tom3": "|---- ---- --oo o---|", "tom5": "|---- ---- ---- -ooO|"} }
+    ]
+  }
+}

@@ -1,0 +1,391 @@
+{
+ "id": "lofi-bass",
+ "name": "Lo-fi bass",
+ "rate": "1/8",
+ "kind": "bass",
+ "energy": 2,
+ "tags": [
+  "lofi",
+  "bass",
+  "soft",
+  "round"
+ ],
+ "description": "A round, quiet bass that plays the root on the downbeat and answers with the fifth: simple on purpose, so the chords carry the harmony. X adds the small pushes before the bar.",
+ "variants": [
+  {
+   "name": "Root and fifth",
+   "voice": "mono",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0
+     ],
+     "weights": [
+      100,
+      0,
+      0,
+      60,
+      0,
+      0,
+      100,
+      0,
+      100,
+      0,
+      0,
+      60,
+      0,
+      0,
+      100,
+      0
+     ]
+    },
+    "pitchA": {
+     "length": 16,
+     "steps": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      92,
+      64,
+      64,
+      74,
+      64,
+      64,
+      82,
+      64,
+      90,
+      64,
+      64,
+      76,
+      64,
+      64,
+      80,
+      64
+     ]
+    },
+    "length": {
+     "length": 16,
+     "steps": [
+      95,
+      80,
+      80,
+      55,
+      80,
+      80,
+      70,
+      80,
+      95,
+      80,
+      80,
+      55,
+      80,
+      80,
+      70,
+      80
+     ]
+    },
+    "octave": {
+     "length": 1,
+     "steps": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "name": "Walk lite",
+   "voice": "mono",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0
+     ],
+     "weights": [
+      100,
+      0,
+      70,
+      0,
+      100,
+      0,
+      70,
+      0,
+      100,
+      0,
+      70,
+      0,
+      100,
+      0,
+      60,
+      0
+     ]
+    },
+    "pitchA": {
+     "length": 16,
+     "steps": [
+      0,
+      0,
+      1,
+      0,
+      2,
+      0,
+      1,
+      0,
+      0,
+      0,
+      2,
+      0,
+      2,
+      0,
+      1,
+      0
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      92,
+      64,
+      76,
+      64,
+      84,
+      64,
+      76,
+      64,
+      90,
+      64,
+      76,
+      64,
+      82,
+      64,
+      74,
+      64
+     ]
+    },
+    "length": {
+     "length": 16,
+     "steps": [
+      90,
+      80,
+      60,
+      80,
+      80,
+      80,
+      60,
+      80,
+      90,
+      80,
+      60,
+      80,
+      80,
+      80,
+      60,
+      80
+     ]
+    },
+    "octave": {
+     "length": 1,
+     "steps": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "name": "Long roots",
+   "voice": "mono",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "weights": [
+      100,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      100,
+      0,
+      0,
+      0,
+      60,
+      0,
+      0,
+      0
+     ]
+    },
+    "pitchA": {
+     "length": 16,
+     "steps": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      90,
+      64,
+      64,
+      64,
+      64,
+      64,
+      64,
+      64,
+      88,
+      64,
+      64,
+      64,
+      74,
+      64,
+      64,
+      64
+     ]
+    },
+    "length": {
+     "length": 16,
+     "steps": [
+      100,
+      80,
+      80,
+      80,
+      80,
+      80,
+      80,
+      80,
+      100,
+      80,
+      80,
+      80,
+      80,
+      80,
+      80,
+      80
+     ]
+    },
+    "octave": {
+     "length": 1,
+     "steps": [
+      1
+     ]
+    },
+    "hold": {
+     "length": 16,
+     "steps": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  }
+ ],
+ "suggested": {
+  "swing": 60,
+  "register": [
+   28,
+   52
+  ],
+  "humanize_velocity": 8,
+  "humanize_timing_ms": 8
+ }
+}

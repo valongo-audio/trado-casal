@@ -1,0 +1,8 @@
+{
+  "id": "scattered",
+  "name": "Scattered (music box, random order)",
+  "order": "random",
+  "offsetsMs": [0, 30, 60, 90, 120, 150, 180, 210],
+  "velocity": [0, -4, 2, -6, 4, -2, -8, 0],
+  "rank": 38
+}

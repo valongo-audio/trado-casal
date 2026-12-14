@@ -1,0 +1,192 @@
+{
+ "id": "metal-sustained-power",
+ "name": "Metal sustained power chords",
+ "rate": "1/4",
+ "kind": "chords",
+ "energy": 4,
+ "tags": [
+  "power",
+  "sustain",
+  "anthem",
+  "feedback"
+ ],
+ "description": "Open power chords left to ring over a chorus or a break. X adds the quarter hits on beats three and four.",
+ "variants": [
+  {
+   "name": "Whole",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 4,
+     "steps": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "weights": [
+      100,
+      100,
+      100,
+      100
+     ]
+    },
+    "velocity": {
+     "length": 1,
+     "steps": [
+      108
+     ]
+    },
+    "length": {
+     "length": 1,
+     "steps": [
+      100
+     ]
+    },
+    "hold": {
+     "length": 4,
+     "steps": [
+      1,
+      1,
+      1,
+      0
+     ]
+    }
+   },
+   "voice": "chord"
+  },
+  {
+   "name": "Half and half",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 4,
+     "steps": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "weights": [
+      100,
+      100,
+      100,
+      100
+     ]
+    },
+    "velocity": {
+     "length": 4,
+     "steps": [
+      110,
+      96,
+      106,
+      96
+     ]
+    },
+    "length": {
+     "length": 1,
+     "steps": [
+      100
+     ]
+    },
+    "hold": {
+     "length": 4,
+     "steps": [
+      1,
+      0,
+      1,
+      0
+     ]
+    }
+   },
+   "voice": "chord"
+  },
+  {
+   "name": "Half and two hits",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 4,
+     "steps": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "weights": [
+      100,
+      100,
+      60,
+      70
+     ]
+    },
+    "velocity": {
+     "length": 4,
+     "steps": [
+      110,
+      96,
+      104,
+      106
+     ]
+    },
+    "length": {
+     "length": 1,
+     "steps": [
+      100
+     ]
+    },
+    "hold": {
+     "length": 4,
+     "steps": [
+      1,
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   "voice": "chord"
+  }
+ ],
+ "voicing": {
+  "name": "Power (root, fifth, octave)",
+  "indices": [
+   0,
+   2,
+   3
+  ]
+ },
+ "strum": {
+  "name": "Guitar down-stroke, rake (bass first)",
+  "order": "up",
+  "offsetsMs": [
+   0,
+   3,
+   6,
+   9,
+   12,
+   15,
+   18,
+   21
+  ],
+  "velocity": [
+   10,
+   4,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "voiceLeading": true,
+ "suggested": {
+  "humanize_velocity": 4,
+  "register": [
+   36,
+   62
+  ],
+  "harmony": "in key"
+ }
+}

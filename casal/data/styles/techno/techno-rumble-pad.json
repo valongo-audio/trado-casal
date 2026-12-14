@@ -1,0 +1,199 @@
+{
+ "id": "techno-rumble-pad",
+ "name": "Techno rumble pad",
+ "rate": "1/4",
+ "kind": "pad",
+ "energy": 2,
+ "tags": [
+  "techno",
+  "pad",
+  "dark",
+  "drone",
+  "texture"
+ ],
+ "description": "A low, dark chord held under the beat: more texture than harmony. The root and fifth keep it open.",
+ "variants": [
+  {
+   "name": "Held bar",
+   "voice": "chord",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 4,
+     "steps": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "weights": [
+      100,
+      100,
+      100,
+      100
+     ]
+    },
+    "velocity": {
+     "length": 4,
+     "steps": [
+      60,
+      60,
+      60,
+      60
+     ]
+    },
+    "length": {
+     "length": 4,
+     "steps": [
+      100,
+      100,
+      100,
+      100
+     ]
+    },
+    "hold": {
+     "length": 4,
+     "steps": [
+      1,
+      1,
+      1,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "name": "Two bars",
+   "voice": "chord",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 8,
+     "steps": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "weights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+     ]
+    },
+    "velocity": {
+     "length": 8,
+     "steps": [
+      56,
+      56,
+      56,
+      56,
+      56,
+      56,
+      56,
+      56
+     ]
+    },
+    "length": {
+     "length": 8,
+     "steps": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+     ]
+    },
+    "hold": {
+     "length": 8,
+     "steps": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "name": "Slow pulse",
+   "voice": "chord",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 4,
+     "steps": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "weights": [
+      100,
+      100,
+      100,
+      100
+     ]
+    },
+    "velocity": {
+     "length": 4,
+     "steps": [
+      66,
+      48,
+      60,
+      48
+     ]
+    },
+    "length": {
+     "length": 4,
+     "steps": [
+      100,
+      100,
+      100,
+      100
+     ]
+    },
+    "hold": {
+     "length": 4,
+     "steps": [
+      1,
+      0,
+      1,
+      0
+     ]
+    }
+   }
+  }
+ ],
+ "voicing": {
+  "name": "Root and fifth",
+  "indices": [
+   0,
+   2
+  ]
+ },
+ "voiceLeading": false,
+ "suggested": {
+  "humanize_velocity": 3,
+  "register": [
+   36,
+   60
+  ]
+ }
+}

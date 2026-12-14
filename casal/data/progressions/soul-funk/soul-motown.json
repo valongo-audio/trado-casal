@@ -1,0 +1,32 @@
+{
+ "id": "soul-motown",
+ "name": "I-vi-IV-V (Motown)",
+ "tags": [
+  "soul",
+  "fifties",
+  "sweet",
+  "major",
+  "classic"
+ ],
+ "scale": "Major",
+ "stepsPerChord": 16,
+ "chords": [
+  {
+   "degree": 0,
+   "quality": "maj"
+  },
+  {
+   "degree": 5,
+   "quality": "min"
+  },
+  {
+   "degree": 3,
+   "quality": "maj"
+  },
+  {
+   "degree": 4,
+   "quality": "maj"
+  }
+ ],
+ "rank": 2
+}

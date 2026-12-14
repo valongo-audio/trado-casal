@@ -1,0 +1,31 @@
+{
+ "id": "country-i-iv-v",
+ "name": "I-IV-V-I (country)",
+ "tags": [
+  "country",
+  "major",
+  "classic",
+  "simple"
+ ],
+ "scale": "Major",
+ "stepsPerChord": 16,
+ "chords": [
+  {
+   "degree": 0,
+   "quality": "maj"
+  },
+  {
+   "degree": 3,
+   "quality": "maj"
+  },
+  {
+   "degree": 4,
+   "quality": "maj"
+  },
+  {
+   "degree": 0,
+   "quality": "maj"
+  }
+ ],
+ "rank": 1
+}

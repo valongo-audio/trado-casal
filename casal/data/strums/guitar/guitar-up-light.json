@@ -1,0 +1,8 @@
+{
+  "id": "guitar-up-light",
+  "name": "Guitar up-stroke, light (top first)",
+  "order": "down",
+  "offsetsMs": [0, 7, 14, 21, 28, 35, 42, 49],
+  "velocity": [2, 0, -6, -14, -24, -34, -44, -50],
+  "rank": 36
+}

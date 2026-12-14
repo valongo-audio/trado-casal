@@ -1,0 +1,366 @@
+{
+ "id": "ambient-drift-pad",
+ "name": "Ambient drift pad",
+ "rate": "1/8",
+ "kind": "pad",
+ "energy": 1,
+ "tags": [
+  "ambient",
+  "pad",
+  "polyrhythm",
+  "slow",
+  "evolving"
+ ],
+ "description": "Long chords that enter at uneven places, with a Velocity of seven steps against a Gate of sixteen: every pass each chord comes in at another level, and it repeats only after fourteen bars. X adds a soft re-attack at the end of the phrase; Y lifts the whole level.",
+ "voicing": {
+  "name": "Open triad",
+  "indices": [
+   0,
+   2,
+   4
+  ]
+ },
+ "strum": {
+  "name": "Pad bloom (slow swell, bass first)",
+  "order": "up",
+  "offsetsMs": [
+   0,
+   100,
+   200,
+   250,
+   250,
+   250,
+   250,
+   250
+  ],
+  "velocity": [
+   -10,
+   -6,
+   -2,
+   2,
+   6,
+   10,
+   14,
+   18
+  ]
+ },
+ "voiceLeading": true,
+ "variants": [
+  {
+   "name": "Seven-step tide",
+   "voice": "chord",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "weights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      50,
+      50,
+      50
+     ]
+    },
+    "hold": {
+     "length": 16,
+     "steps": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0
+     ]
+    },
+    "velocity": {
+     "length": 7,
+     "steps": [
+      44,
+      58,
+      50,
+      66,
+      40,
+      54,
+      62
+     ]
+    },
+    "length": {
+     "length": 16,
+     "steps": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      95,
+      100,
+      100,
+      100,
+      95,
+      100,
+      100,
+      95,
+      100,
+      100,
+      95
+     ]
+    }
+   }
+  },
+  {
+   "name": "Long breath",
+   "voice": "chord",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "weights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60
+     ]
+    },
+    "hold": {
+     "length": 16,
+     "steps": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0
+     ]
+    },
+    "velocity": {
+     "length": 7,
+     "steps": [
+      46,
+      60,
+      52,
+      40,
+      56,
+      64,
+      48
+     ]
+    },
+    "length": {
+     "length": 16,
+     "steps": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      95,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      95
+     ]
+    }
+   }
+  },
+  {
+   "name": "Even phrase",
+   "voice": "chord",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "weights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      50,
+      50,
+      50
+     ]
+    },
+    "hold": {
+     "length": 16,
+     "steps": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      50,
+      64,
+      64,
+      64,
+      64,
+      64,
+      58,
+      64,
+      64,
+      64,
+      54,
+      64,
+      64,
+      46,
+      64,
+      64
+     ]
+    },
+    "length": {
+     "length": 16,
+     "steps": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      95,
+      100,
+      100,
+      100,
+      95,
+      100,
+      100,
+      95,
+      100,
+      100,
+      95
+     ]
+    }
+   }
+  }
+ ],
+ "suggested": {
+  "register": [
+   44,
+   80
+  ],
+  "humanize_velocity": 4
+ }
+}

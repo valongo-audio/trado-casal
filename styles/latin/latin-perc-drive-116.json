@@ -1,0 +1,141 @@
+{
+  "schema": 1,
+  "type": "style",
+  "id": "latin-perc-drive-116",
+  "name": "Latin · Perc Drive (116)",
+  "description": "Energetic songo and timba kit groove with a crisp pushed feel: cascading hats, bell ride and shaker lean slightly ahead over syncopated tumbao kicks and displaced snare accents. Complexity builds dense drumset percussion interplay; intensity moves to singing ride and timbale tom fills. 108-128 BPM.",
+  "tags": ["latin", "mid", "pushed", "layers"],
+
+  "start": {"x": 0.45, "y": 0.55, "pieces": ["kick", "snare", "rim", "hihat", "ride", "crash", "toms", "perc"]},
+  "suggested": {"swing": 50, "humanize_velocity": 7, "humanize_timing_ms": 3},
+
+  "feel": {
+    "roles": {
+      "kick":      {"accent": 0,  "normal": 0},
+      "kick_sub":  {"accent": 0,  "normal": 0},
+      "snare":     {"accent": -1, "normal": 0,  "ghost": 2},
+      "snare_alt": {"accent": -1, "normal": 0,  "ghost": 2},
+      "rim":       {"accent": -2, "normal": -1, "ghost": 0},
+      "hat":       {"accent": -2, "normal": -2, "ghost": -1},
+      "hat_open":  {"accent": -2, "normal": -2, "ghost": -1},
+      "ride":      {"accent": -2, "normal": -1},
+      "shaker":    {"accent": -2, "normal": -1, "ghost": 0}
+    }
+  },
+  "chance": {"default": {"ghost": 82}},
+  "choke": [["hat", "hat_open"]],
+
+  "dynamics": {
+    "y_scale": [0.74, 1.0],
+    "default": {"accent": [100, 120], "normal": [76, 96], "ghost": [26, 44]},
+    "roles": {
+      "kick":      {"accent": [106, 124], "normal": [86, 102], "ghost": [60, 76]},
+      "kick_sub":  {"accent": [98, 118],  "normal": [84, 102], "ghost": [58, 74]},
+      "snare":     {"accent": [106, 124], "normal": [82, 100], "ghost": [24, 40]},
+      "snare_alt": {"accent": [88, 106],  "normal": [60, 78],  "ghost": [26, 42]},
+      "rim":       {"accent": [96, 114],  "normal": [74, 92],  "ghost": [34, 50]},
+      "hat":       {"accent": [82, 98],   "normal": [60, 76],  "ghost": [32, 46]},
+      "hat_open":  {"accent": [90, 108],  "normal": [74, 90]},
+      "ride":      {"accent": [92, 112],  "normal": [70, 88]},
+      "crash":     {"accent": [102, 120], "normal": [88, 104]},
+      "tom1":      {"accent": [94, 112],  "normal": [74, 92]},
+      "tom3":      {"accent": [96, 114],  "normal": [76, 94]},
+      "tom5":      {"accent": [100, 118], "normal": [80, 98]},
+      "shaker":    {"accent": [62, 78],   "normal": [48, 64],  "ghost": [28, 42]},
+      "perc":      {"accent": [74, 94],   "normal": [56, 76],  "ghost": [34, 50]}
+    }
+  },
+
+  "anchor": [
+    { "id": "songo-base", "x": [0, 0.28],
+      "pattern": {
+        "kick":  "|---o --O- ---o --O-|",
+        "snare": "|---- O--- --g- -O--|"
+      } },
+    { "id": "timba-step", "x": [0.28, 0.58],
+      "pattern": {
+        "kick":  "|O--o --O- ---o --O-|---o --O- --O- --o-|",
+        "snare": "|---g O--g --g- -O--|--g- O--g ---g O---|"
+      } },
+    { "id": "salsa-kit", "x": [0.58, 0.82],
+      "pattern": {
+        "kick":  "|O--o --O- -o-o --O-|O--o --O- --O- -o--|",
+        "snare": "|--g- O--g --O- -O-g|--g- O--g -gO- -O--|"
+      } },
+    { "id": "descarga", "x": [0.82, 1],
+      "pattern": {
+        "kick":  "|O--o --O- -o-o --O-|O--o --O- -oO- -oo-|",
+        "snare": "|-gg- O--g --O- -O-g|-gg- O--g --O- -Oo-|"
+      } }
+  ],
+
+  "roles": {
+    "kick_sub": [
+      {"x": [0, 0.58], "pattern": "|---- --O- ---- --O-|"},
+      {"x": [0.58, 1], "pattern": "|O--- --O- ---- --O-|O--- --O- --O- ----|"}
+    ],
+    "snare_alt": [
+      {"x": [0, 0.58], "y": [0.25, 1], "pattern": "|---g ---- ---g ----|"},
+      {"x": [0.58, 1], "y": [0.25, 1], "pattern": "|---g --g- ---g --g-|"}
+    ],
+    "rim": [
+      {"x": [0, 0.5],  "pattern": "|O--O --O- ---- ----|---- O--- --O- ----|"},
+      {"x": [0.5, 1],  "pattern": "|O--O --O- --o- ----|---- O--o --O- ---o|"}
+    ],
+    "shaker": [
+      {"x": [0, 0.45], "pattern": "|x-x- x-x- x-x- x-x-|"},
+      {"x": [0.45, 1], "pattern": "|xgxg xgxg xgxg xgxg|"}
+    ],
+    "perc": [
+      {"x": [0.2, 1], "euclid": {"hits": 7, "steps": 16, "rotation": 2}, "hit": "ghost"}
+    ],
+    "hat": [
+      {"x": [0, 0.3],  "y": [0, 0.42],    "pattern": "|X-x- X-x- X-x- X-x-|"},
+      {"x": [0.3, 1],  "y": [0, 0.42],    "pattern": "|X-xX --x- X-xX --x-|"},
+      {"x": [0, 0.58], "y": [0.42, 0.58], "pattern": "|X-x- X-x- X-x- X---|"},
+      {"x": [0.58, 1], "y": [0.42, 0.58], "pattern": "|X-x- X--- X-x- X---|"}
+    ],
+    "hat_open": [
+      {"x": [0, 0.58], "y": [0.42, 0.58], "pattern": "|---- ---- ---- --X-|"},
+      {"x": [0.58, 1], "y": [0.42, 0.58], "pattern": "|---- --X- ---- --X-|"}
+    ],
+    "ride": [
+      {"x": [0, 0.4],  "y": [0.58, 1], "pattern": "|X--X --X- X--X --X-|"},
+      {"x": [0.4, 0.8], "y": [0.58, 1], "pattern": "|X-xX --X- X-xX --X-|"},
+      {"x": [0.8, 1],  "y": [0.58, 1], "pattern": "|X-xX -xX- X-xX -xX-|"}
+    ],
+    "crash": [
+      {"x": [0, 0.6], "y": [0.78, 1], "pattern": "|X--- ---- ---- ----|---- ---- ---- ----|"},
+      {"x": [0.6, 1], "y": [0.78, 1], "pattern": "|X--- ---- ---- ----|---- ---- X--- ----|"}
+    ],
+    "tom1": [
+      {"x": [0.55, 1], "pattern": "|---- ---- ---- ----|---- --o- ---- ----|"}
+    ],
+    "tom5": [
+      {"x": [0.55, 1], "pattern": "|---- ---- ---- ----|---- ---- ---- --o-|"}
+    ]
+  },
+
+  "fills": {
+    "beat": [
+      { "id": "songo-snap-beat", "x": [0, 1], "weight": 2,
+        "pattern": {"rim": "|o--O|", "snare": "|-ooO|"} },
+      { "id": "timba-tom-beat", "x": [0.4, 1],
+        "pattern": {"tom1": "|o---|", "tom3": "|-o--|", "tom5": "|--oO|"} }
+    ],
+    "half": [
+      { "id": "timbale-roll-half", "x": [0, 1], "weight": 2,
+        "pattern": {"kick": "|O--o --O-|", "rim": "|o-o- ----|", "snare": "|---- oooO|"} },
+      { "id": "descarga-toms-half", "x": [0.4, 1],
+        "pattern": {"kick": "|O--- --O-|", "tom1": "|oo-- ----|", "tom3": "|--oo o---|", "tom5": "|---- -ooO|"} }
+    ],
+    "bar": [
+      { "id": "songo-break-hat", "x": [0, 1], "y": [0, 0.58], "weight": 2,
+        "pattern": {"kick": "|O--o --O- ---o --O-|", "snare": "|---- O--- o--o oooO|", "rim": "|O--O --O- ---- ---O|", "hat": "|X-x- X-x- ---- ----|"} },
+      { "id": "songo-break-ride", "x": [0, 1], "y": [0.58, 1], "weight": 2,
+        "pattern": {"kick": "|O--o --O- ---o --O-|", "snare": "|---- O--- o--o oooO|", "rim": "|O--O --O- ---- ---O|", "ride": "|X--X --X- ---- ----|"} },
+      { "id": "timbale-corte-bar", "x": [0.5, 1],
+        "pattern": {"kick": "|O--O --O- ---- O--O|", "tom1": "|---- ---- oo-- ----|", "tom3": "|---- ---- --oo ----|", "tom5": "|---- ---- ---- o-oO|", "crash": "|X--X --X- ---- ----|"} }
+    ]
+  }
+}

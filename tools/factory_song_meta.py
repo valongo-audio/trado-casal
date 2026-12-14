@@ -1,0 +1,36 @@
+"""What each factory song is for and how intense it is (the song's `use` and `energy`, schema 7). Keyed by the song's file name without .json.
+
+use: background, ceremony, commercial, dance, game, live, party, rehearsal, study, video, workout. energy: 1 calm ... 5 intense."""
+
+META = {
+    "ballad-cinema-pulse": ("ceremony", 2),
+    "blues-back-porch": ("live", 3),
+    "breakbeat-warehouse-set": ("dance", 4),
+    "country-dirt-road": ("live", 3),
+    "disco-rooftop-floor": ("party", 4),
+    "edm-big-room-lift": ("dance", 5),
+    "electro-neon-drive": ("background", 3),
+    "funk-sunday-groove": ("party", 3),
+    "grunge": ("live", 4),
+    "hardcore-two-step-pit": ("live", 5),
+    "hip-hop-concrete-boom-bap": ("live", 3),
+    "house": ("dance", 3),
+    "house-terrace-lift": ("dance", 4),
+    "jazz-quiet-trio": ("background", 2),
+    "latin-calle-de-noche": ("dance", 4),
+    "lofi-rainy-window": ("study", 1),
+    "metal-chug-djent": ("live", 5),
+    "metal-doom-heavy": ("live", 4),
+    "metal-iron-gallop": ("live", 5),
+    "pop": ("live", 3),
+    "pop-dance-night": ("party", 4),
+    "punk-basement-opener": ("live", 5),
+    "reggae-slow-island": ("background", 2),
+    "rnb-velvet-room": ("background", 2),
+    "rock": ("live", 4),
+    "rock-odd-time-7-4": ("live", 4),
+    "rock-slow-burn": ("live", 3),
+    "soul-motown-stomp": ("party", 3),
+    "techno-warehouse-909": ("dance", 5),
+    "thrash-odd-bridge": ("live", 5),
+}

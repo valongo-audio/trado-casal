@@ -1,0 +1,212 @@
+{
+ "id": "rock-open-strum",
+ "name": "Open chord strum",
+ "rate": "1/8",
+ "kind": "chords",
+ "energy": 3,
+ "tags": [
+  "strum",
+  "acoustic",
+  "folk-rock",
+  "guitar"
+ ],
+ "description": "A strummed rhythm guitar: down on the beats, down-up in between, the ups softer. X low leaves the downstrokes, X high adds the upstrokes.",
+ "variants": [
+  {
+   "name": "D DU UDU",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 8,
+     "steps": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "weights": [
+      100,
+      40,
+      100,
+      70,
+      50,
+      75,
+      60,
+      50
+     ]
+    },
+    "velocity": {
+     "length": 8,
+     "steps": [
+      93,
+      56,
+      83,
+      71,
+      56,
+      78,
+      64,
+      58
+     ]
+    },
+    "length": {
+     "length": 1,
+     "steps": [
+      80
+     ]
+    }
+   },
+   "voice": "chord"
+  },
+  {
+   "name": "Straight eighths",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 8,
+     "steps": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "weights": [
+      100,
+      50,
+      100,
+      50,
+      100,
+      50,
+      100,
+      50
+     ]
+    },
+    "velocity": {
+     "length": 8,
+     "steps": [
+      93,
+      61,
+      83,
+      59,
+      90,
+      61,
+      82,
+      61
+     ]
+    },
+    "length": {
+     "length": 1,
+     "steps": [
+      78
+     ]
+    }
+   },
+   "voice": "chord"
+  },
+  {
+   "name": "Push strum",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 8,
+     "steps": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "weights": [
+      100,
+      35,
+      100,
+      55,
+      100,
+      40,
+      60,
+      80
+     ]
+    },
+    "velocity": {
+     "length": 8,
+     "steps": [
+      95,
+      53,
+      80,
+      70,
+      93,
+      54,
+      76,
+      87
+     ]
+    },
+    "length": {
+     "length": 1,
+     "steps": [
+      76
+     ]
+    }
+   },
+   "voice": "chord"
+  }
+ ],
+ "voicing": {
+  "name": "Closed",
+  "indices": [
+   0,
+   1,
+   2,
+   3
+  ]
+ },
+ "strum": {
+  "name": "Alternate fast (folk, bass first on the beat)",
+  "order": "alternate",
+  "offsetsMs": [
+   0,
+   10,
+   20,
+   30,
+   40,
+   50,
+   60,
+   70
+  ],
+  "velocity": [
+   8,
+   3,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "passing": {
+  "name": "Diatonic from below",
+  "steps": 1,
+  "degrees": -1,
+  "quality": "auto",
+  "chance": 100
+ },
+ "passingFrom": 80,
+ "voiceLeading": true,
+ "suggested": {
+  "humanize_velocity": 8,
+  "register": [
+   44,
+   70
+  ]
+ }
+}

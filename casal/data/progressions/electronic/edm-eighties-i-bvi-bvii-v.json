@@ -1,0 +1,28 @@
+{
+ "id": "edm-eighties-i-bvi-bvii-v",
+ "name": "i-bVI-bVII-v (eighties)",
+ "tags": [
+  "minor",
+  "eighties",
+  "synthwave",
+  "night"
+ ],
+ "scale": "Natural minor",
+ "stepsPerChord": 16,
+ "chords": [
+  {
+   "degree": 0
+  },
+  {
+   "degree": 5
+  },
+  {
+   "degree": 6
+  },
+  {
+   "degree": 4,
+   "quality": "min"
+  }
+ ],
+ "rank": 14
+}

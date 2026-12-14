@@ -1,0 +1,27 @@
+{
+ "id": "pop-i-ii-iii-iv",
+ "name": "I-ii-iii-IV",
+ "tags": [
+  "major",
+  "climb",
+  "verse",
+  "gentle"
+ ],
+ "scale": "Major",
+ "stepsPerChord": 8,
+ "chords": [
+  {
+   "degree": 0
+  },
+  {
+   "degree": 1
+  },
+  {
+   "degree": 2
+  },
+  {
+   "degree": 3
+  }
+ ],
+ "rank": 9
+}

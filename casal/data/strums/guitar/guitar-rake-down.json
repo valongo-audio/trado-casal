@@ -1,0 +1,8 @@
+{
+  "id": "guitar-rake-down",
+  "name": "Guitar down-stroke, rake (bass first)",
+  "order": "up",
+  "offsetsMs": [0, 3, 6, 9, 12, 15, 18, 21],
+  "velocity": [10, 4, 0, 0, 0, 0, 0, 0],
+  "rank": 33
+}

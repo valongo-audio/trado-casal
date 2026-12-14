@@ -1,0 +1,200 @@
+{
+ "id": "pad-gated-pulse",
+ "name": "Gated pad",
+ "rate": "1/8",
+ "kind": "pad",
+ "energy": 3,
+ "tags": [
+  "pad",
+  "gated",
+  "pulse",
+  "rhythmic"
+ ],
+ "description": "A pad chopped into short rhythmic chords: a trance gate or a pulsing keys part. Short lengths make the gaps. X fills in the weaker beats.",
+ "variants": [
+  {
+   "name": "Eighths",
+   "voice": "chord",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 8,
+     "steps": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "weights": [
+      100,
+      40,
+      70,
+      40,
+      100,
+      40,
+      70,
+      40
+     ]
+    },
+    "velocity": {
+     "length": 8,
+     "steps": [
+      92,
+      60,
+      76,
+      60,
+      88,
+      60,
+      76,
+      60
+     ]
+    },
+    "length": {
+     "length": 8,
+     "steps": [
+      45,
+      35,
+      45,
+      35,
+      45,
+      35,
+      45,
+      35
+     ]
+    }
+   }
+  },
+  {
+   "name": "Offbeat",
+   "voice": "chord",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 8,
+     "steps": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1
+     ],
+     "weights": [
+      0,
+      100,
+      0,
+      100,
+      0,
+      100,
+      0,
+      100
+     ]
+    },
+    "velocity": {
+     "length": 8,
+     "steps": [
+      60,
+      90,
+      60,
+      84,
+      60,
+      90,
+      60,
+      84
+     ]
+    },
+    "length": {
+     "length": 8,
+     "steps": [
+      45,
+      45,
+      45,
+      45,
+      45,
+      45,
+      45,
+      45
+     ]
+    }
+   }
+  },
+  {
+   "name": "Long-short",
+   "voice": "chord",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 8,
+     "steps": [
+      1,
+      0,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1
+     ],
+     "weights": [
+      100,
+      0,
+      80,
+      60,
+      100,
+      0,
+      80,
+      60
+     ]
+    },
+    "velocity": {
+     "length": 8,
+     "steps": [
+      96,
+      60,
+      80,
+      72,
+      92,
+      60,
+      80,
+      72
+     ]
+    },
+    "length": {
+     "length": 8,
+     "steps": [
+      85,
+      50,
+      35,
+      45,
+      85,
+      50,
+      35,
+      45
+     ]
+    }
+   }
+  }
+ ],
+ "voicing": {
+  "name": "Triad",
+  "indices": [
+   0,
+   1,
+   2
+  ]
+ },
+ "voiceLeading": true,
+ "suggested": {
+  "humanize_velocity": 5,
+  "register": [
+   52,
+   80
+  ]
+ }
+}

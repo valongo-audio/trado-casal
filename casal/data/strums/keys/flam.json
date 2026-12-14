@@ -1,0 +1,8 @@
+{
+  "id": "flam",
+  "name": "Flam (bass leads)",
+  "order": "up",
+  "offsetsMs": [0, 20, 20, 20, 20, 20, 20, 20],
+  "velocity": [4, 0, 0, 0, 0, 0, 0, 0],
+  "rank": 16
+}

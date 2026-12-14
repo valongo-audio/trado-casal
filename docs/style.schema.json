@@ -1,0 +1,164 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trado.local/style.schema.json",
+  "title": "Trado Drummer style (schema 1)",
+  "description": "Structure of a style file (see STYLE-AUTHORING.md). It checks shape and ranges for editors and for language models writing styles; the musical checks (tablature length, anchor coverage, choke conflicts, one bar count per level) are done by trado_stylecheck, which is the authority.",
+  "type": "object",
+  "required": ["schema", "type", "id", "name", "anchor"],
+  "properties": {
+    "schema": { "const": 1 },
+    "type": { "const": "style" },
+    "id": { "type": "string", "pattern": "^[a-z0-9_-]{1,64}$" },
+    "name": { "type": "string", "minLength": 1 },
+    "description": { "type": "string" },
+    "tags": { "type": "array", "maxItems": 12, "uniqueItems": true, "items": { "type": "string", "pattern": "^[a-z0-9-]{1,24}$" }, "description": "Words for the style window's search; the generator does not read them" },
+    "start": {
+      "type": "object",
+      "properties": {
+        "x": { "$ref": "#/$defs/unit" },
+        "y": { "$ref": "#/$defs/unit" },
+        "pieces": { "type": "array", "uniqueItems": true, "items": { "enum": ["kick", "snare", "clap", "rim", "hihat", "ride", "crash", "toms", "perc"] } }
+      },
+      "additionalProperties": false
+    },
+    "suggested": {
+      "type": "object",
+      "properties": {
+        "swing": { "type": "integer", "minimum": 50, "maximum": 75 },
+        "humanize_velocity": { "type": "integer", "minimum": 0, "maximum": 30 },
+        "humanize_timing_ms": { "type": "integer", "minimum": 0, "maximum": 20 }
+      },
+      "additionalProperties": false
+    },
+    "choke": {
+      "type": "array",
+      "items": { "type": "array", "minItems": 2, "uniqueItems": true, "items": { "$ref": "#/$defs/role" } }
+    },
+    "dynamics": {
+      "type": "object",
+      "properties": {
+        "y_scale": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number", "exclusiveMinimum": 0 } },
+        "default": { "$ref": "#/$defs/velocityRanges" },
+        "roles": { "type": "object", "propertyNames": { "$ref": "#/$defs/role" }, "additionalProperties": { "$ref": "#/$defs/velocityRanges" } }
+      },
+      "additionalProperties": false
+    },
+    "feel": {
+      "type": "object",
+      "description": "Where in time the hits sit, in ms (negative = early, positive = late), per symbol and role like dynamics. Absent = on the grid. The Drummer writes it as the step offset of each cell.",
+      "properties": {
+        "default": { "$ref": "#/$defs/shifts" },
+        "roles": { "type": "object", "propertyNames": { "$ref": "#/$defs/role" }, "additionalProperties": { "$ref": "#/$defs/shifts" } }
+      },
+      "additionalProperties": false
+    },
+    "repeat": {
+      "type": "object",
+      "description": "Note Repeat (1-4 hits per step) per symbol and role, like feel. Absent = 1.",
+      "properties": { "default": { "$ref": "#/$defs/counts" }, "roles": { "type": "object", "propertyNames": { "$ref": "#/$defs/role" }, "additionalProperties": { "$ref": "#/$defs/counts" } } },
+      "additionalProperties": false
+    },
+    "chance": {
+      "type": "object",
+      "description": "Probability in % (1-100) that a hit plays, per symbol and role, like feel. Absent = 100.",
+      "properties": { "default": { "$ref": "#/$defs/percents" }, "roles": { "type": "object", "propertyNames": { "$ref": "#/$defs/role" }, "additionalProperties": { "$ref": "#/$defs/percents" } } },
+      "additionalProperties": false
+    },
+    "flam": {
+      "type": "object",
+      "description": "A grace note before the hit, per symbol and role, like feel. Absent = no flam.",
+      "properties": { "default": { "$ref": "#/$defs/flags" }, "roles": { "type": "object", "propertyNames": { "$ref": "#/$defs/role" }, "additionalProperties": { "$ref": "#/$defs/flags" } } },
+      "additionalProperties": false
+    },
+    "anchor": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "x", "pattern"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "x": { "$ref": "#/$defs/range" },
+          "weight": { "type": "number", "exclusiveMinimum": 0 },
+          "pattern": { "$ref": "#/$defs/tabs" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "roles": {
+      "type": "object",
+      "propertyNames": { "$ref": "#/$defs/role" },
+      "additionalProperties": { "type": "array", "items": { "$ref": "#/$defs/roleLevel" } }
+    },
+    "fills": {
+      "type": "object",
+      "properties": {
+        "beat": { "type": "array", "items": { "$ref": "#/$defs/fill" } },
+        "half": { "type": "array", "items": { "$ref": "#/$defs/fill" } },
+        "bar": { "type": "array", "items": { "$ref": "#/$defs/fill" } }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "unit": { "type": "number", "minimum": 0, "maximum": 1 },
+    "range": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "$ref": "#/$defs/unit" } },
+    "role": { "enum": ["kick", "snare", "rim", "clap", "hat", "hat_open", "ride", "crash", "tom1", "tom2", "tom3", "tom4", "tom5", "tom6", "kick_sub", "snare_alt", "clap_room", "clap_click", "shaker", "perc", "cowbell"] },
+    "velocityRange": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "integer", "minimum": 1, "maximum": 127 } },
+    "velocityRanges": {
+      "type": "object",
+      "properties": { "accent": { "$ref": "#/$defs/velocityRange" }, "normal": { "$ref": "#/$defs/velocityRange" }, "ghost": { "$ref": "#/$defs/velocityRange" } },
+      "additionalProperties": false
+    },
+    "count": { "type": "integer", "minimum": 1, "maximum": 4 },
+    "counts": { "type": "object", "properties": { "accent": { "$ref": "#/$defs/count" }, "normal": { "$ref": "#/$defs/count" }, "ghost": { "$ref": "#/$defs/count" } }, "additionalProperties": false },
+    "percent": { "type": "integer", "minimum": 1, "maximum": 100 },
+    "percents": { "type": "object", "properties": { "accent": { "$ref": "#/$defs/percent" }, "normal": { "$ref": "#/$defs/percent" }, "ghost": { "$ref": "#/$defs/percent" } }, "additionalProperties": false },
+    "flags": { "type": "object", "properties": { "accent": { "type": "boolean" }, "normal": { "type": "boolean" }, "ghost": { "type": "boolean" } }, "additionalProperties": false },
+    "shift": { "type": "integer", "minimum": -30, "maximum": 30 },
+    "shifts": {
+      "type": "object",
+      "properties": { "accent": { "$ref": "#/$defs/shift" }, "normal": { "$ref": "#/$defs/shift" }, "ghost": { "$ref": "#/$defs/shift" } },
+      "additionalProperties": false
+    },
+    "tab": { "type": "string", "pattern": "^\\|([-gGoOxX ]+\\|)+$", "description": "|O--- ---- O--- ----|  one character per sixteenth; - rest, O/X accent, o/x normal, g ghost" },
+    "tabs": { "type": "object", "propertyNames": { "$ref": "#/$defs/role" }, "additionalProperties": { "$ref": "#/$defs/tab" } },
+    "euclid": {
+      "type": "object",
+      "required": ["hits"],
+      "properties": {
+        "hits": { "type": "integer", "minimum": 0, "maximum": 16 },
+        "steps": { "type": "integer", "minimum": 1, "maximum": 16, "default": 16 },
+        "rotation": { "type": "integer", "minimum": 0, "maximum": 15, "default": 0 }
+      },
+      "additionalProperties": false
+    },
+    "roleLevel": {
+      "type": "object",
+      "required": ["x"],
+      "properties": {
+        "x": { "$ref": "#/$defs/range" },
+        "y": { "$ref": "#/$defs/range" },
+        "weight": { "type": "number", "exclusiveMinimum": 0 },
+        "pattern": { "$ref": "#/$defs/tab" },
+        "euclid": { "$ref": "#/$defs/euclid" },
+        "hit": { "enum": ["accent", "normal", "ghost"], "default": "normal" }
+      },
+      "oneOf": [ { "required": ["pattern"] }, { "required": ["euclid"] } ],
+      "additionalProperties": false
+    },
+    "fill": {
+      "type": "object",
+      "required": ["id", "x", "pattern"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "x": { "$ref": "#/$defs/range" },
+        "y": { "$ref": "#/$defs/range" },
+        "weight": { "type": "number", "exclusiveMinimum": 0 },
+        "pattern": { "$ref": "#/$defs/tabs" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

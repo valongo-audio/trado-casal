@@ -1,0 +1,226 @@
+{
+ "id": "cinema-strings-sustain",
+ "name": "Cinematic strings",
+ "rate": "1/4",
+ "kind": "pad",
+ "energy": 2,
+ "tags": [
+  "cinema",
+  "strings",
+  "sustain",
+  "legato",
+  "score"
+ ],
+ "description": "A wide string section holding the chord, with the cinematic roll bringing the notes in from the bottom. For an emotional scene.",
+ "variants": [
+  {
+   "name": "Long bar",
+   "voice": "chord",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 4,
+     "steps": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "weights": [
+      100,
+      100,
+      100,
+      100
+     ]
+    },
+    "velocity": {
+     "length": 4,
+     "steps": [
+      58,
+      64,
+      70,
+      76
+     ]
+    },
+    "length": {
+     "length": 4,
+     "steps": [
+      100,
+      100,
+      100,
+      100
+     ]
+    },
+    "hold": {
+     "length": 4,
+     "steps": [
+      1,
+      1,
+      1,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "name": "Two-bar arc",
+   "voice": "chord",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 8,
+     "steps": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "weights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+     ]
+    },
+    "velocity": {
+     "length": 8,
+     "steps": [
+      48,
+      56,
+      64,
+      72,
+      80,
+      72,
+      62,
+      52
+     ]
+    },
+    "length": {
+     "length": 8,
+     "steps": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+     ]
+    },
+    "hold": {
+     "length": 8,
+     "steps": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "name": "Re-struck bar",
+   "voice": "chord",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 4,
+     "steps": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "weights": [
+      100,
+      100,
+      100,
+      100
+     ]
+    },
+    "velocity": {
+     "length": 4,
+     "steps": [
+      78,
+      60,
+      72,
+      60
+     ]
+    },
+    "length": {
+     "length": 4,
+     "steps": [
+      100,
+      100,
+      100,
+      100
+     ]
+    },
+    "hold": {
+     "length": 4,
+     "steps": [
+      1,
+      0,
+      1,
+      0
+     ]
+    }
+   }
+  }
+ ],
+ "voicing": {
+  "name": "Spread",
+  "indices": [
+   -3,
+   0,
+   2,
+   4,
+   5
+  ]
+ },
+ "strum": {
+  "name": "Cinematic roll (bass first)",
+  "order": "up",
+  "offsetsMs": [
+   0,
+   35,
+   70,
+   105,
+   140,
+   175,
+   210,
+   245
+  ],
+  "velocity": [
+   -16,
+   -12,
+   -8,
+   -4,
+   0,
+   4,
+   8,
+   12
+  ]
+ },
+ "voiceLeading": true,
+ "suggested": {
+  "humanize_velocity": 4,
+  "register": [
+   40,
+   80
+  ]
+ }
+}

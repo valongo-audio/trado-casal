@@ -1,0 +1,27 @@
+{
+ "id": "metal-i-i-bvi-bvii",
+ "name": "i-i-bVI-bVII",
+ "tags": [
+  "minor",
+  "power",
+  "build",
+  "slow"
+ ],
+ "scale": "Natural minor",
+ "stepsPerChord": 16,
+ "chords": [
+  {
+   "degree": 0,
+   "steps": 32
+  },
+  {
+   "degree": 5,
+   "steps": 16
+  },
+  {
+   "degree": 6,
+   "steps": 16
+  }
+ ],
+ "rank": 11
+}

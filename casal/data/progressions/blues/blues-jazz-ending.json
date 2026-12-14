@@ -1,0 +1,64 @@
+{
+ "id": "blues-jazz-ending",
+ "name": "Blues with a ii-V ending (I7 IV7 I7 I7 IV7 IV7 I7 I7 ii7 V7 I7 V7)",
+ "tags": [
+  "blues",
+  "major",
+  "twelve-bar",
+  "jazzy",
+  "sevenths"
+ ],
+ "scale": "Major",
+ "stepsPerChord": 16,
+ "chords": [
+  {
+   "degree": 0,
+   "quality": "7"
+  },
+  {
+   "degree": 3,
+   "quality": "7"
+  },
+  {
+   "degree": 0,
+   "quality": "7"
+  },
+  {
+   "degree": 0,
+   "quality": "7"
+  },
+  {
+   "degree": 3,
+   "quality": "7"
+  },
+  {
+   "degree": 3,
+   "quality": "7"
+  },
+  {
+   "degree": 0,
+   "quality": "7"
+  },
+  {
+   "degree": 0,
+   "quality": "7"
+  },
+  {
+   "degree": 1,
+   "quality": "m7"
+  },
+  {
+   "degree": 4,
+   "quality": "7"
+  },
+  {
+   "degree": 0,
+   "quality": "7"
+  },
+  {
+   "degree": 4,
+   "quality": "7"
+  }
+ ],
+ "rank": 8
+}

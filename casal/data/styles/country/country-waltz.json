@@ -1,0 +1,290 @@
+{
+ "id": "country-waltz",
+ "name": "Country waltz",
+ "rate": "1/16",
+ "kind": "chords",
+ "energy": 2,
+ "tags": [
+  "country",
+  "waltz",
+  "three-four",
+  "strum",
+  "oom-pah-pah"
+ ],
+ "description": "Oom-pah-pah in three: the bass note on the first beat and the chord on the second and third. Written for twelve sixteenths a bar, so use it with the waltz progression.",
+ "variants": [
+  {
+   "name": "Oom-pah-pah",
+   "voice": "chord",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 12,
+     "steps": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "weights": [
+      100,
+      0,
+      0,
+      0,
+      100,
+      0,
+      0,
+      0,
+      100,
+      0,
+      0,
+      0
+     ]
+    },
+    "velocity": {
+     "length": 12,
+     "steps": [
+      96,
+      60,
+      60,
+      60,
+      80,
+      60,
+      60,
+      60,
+      76,
+      60,
+      60,
+      60
+     ]
+    },
+    "length": {
+     "length": 12,
+     "steps": [
+      80,
+      60,
+      60,
+      60,
+      70,
+      60,
+      60,
+      60,
+      70,
+      60,
+      60,
+      60
+     ]
+    }
+   }
+  },
+  {
+   "name": "Strummed waltz",
+   "voice": "chord",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 12,
+     "steps": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1
+     ],
+     "weights": [
+      100,
+      0,
+      0,
+      0,
+      100,
+      0,
+      0,
+      60,
+      100,
+      0,
+      0,
+      60
+     ]
+    },
+    "velocity": {
+     "length": 12,
+     "steps": [
+      96,
+      60,
+      60,
+      60,
+      82,
+      60,
+      60,
+      70,
+      78,
+      60,
+      60,
+      70
+     ]
+    },
+    "length": {
+     "length": 12,
+     "steps": [
+      80,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      50,
+      60,
+      60,
+      60,
+      50
+     ]
+    }
+   }
+  },
+  {
+   "name": "Slow waltz",
+   "voice": "chord",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 12,
+     "steps": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "weights": [
+      100,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      100,
+      0,
+      0,
+      0
+     ]
+    },
+    "velocity": {
+     "length": 12,
+     "steps": [
+      92,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      76,
+      60,
+      60,
+      60
+     ]
+    },
+    "length": {
+     "length": 12,
+     "steps": [
+      100,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      90,
+      60,
+      60,
+      60
+     ]
+    },
+    "hold": {
+     "length": 12,
+     "steps": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  }
+ ],
+ "voicing": {
+  "name": "Triad",
+  "indices": [
+   0,
+   1,
+   2
+  ]
+ },
+ "strum": {
+  "name": "Medium down (top first)",
+  "order": "down",
+  "offsetsMs": [
+   0,
+   16,
+   32,
+   48,
+   64,
+   80,
+   96,
+   112
+  ],
+  "velocity": [
+   9,
+   5,
+   2,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "voiceLeading": true,
+ "suggested": {
+  "humanize_velocity": 8,
+  "register": [
+   46,
+   74
+  ]
+ }
+}

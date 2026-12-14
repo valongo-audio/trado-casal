@@ -1,0 +1,146 @@
+{
+  "schema": 1,
+  "type": "style",
+  "id": "edm-future-bounce-124",
+  "name": "EDM · Future Bounce (124)",
+  "description": "Swung club EDM with a buoyant, pushed feel: offbeat open hats, rimshots and shaker lean slightly ahead over a punchy four-on-the-floor kick while layered claps snap on 2 and 4. Complexity weaves bouncy kick pickups and euclidean percussion; intensity opens bright ride and tight builds. 120-128 BPM.",
+  "tags": ["edm", "fast", "four-on-the-floor", "swing", "pushed", "electronic", "layers"],
+
+  "start": {"x": 0.45, "y": 0.55, "pieces": ["kick", "snare", "clap", "rim", "hihat", "ride", "toms", "perc"]},
+  "suggested": {"swing": 54, "humanize_velocity": 4, "humanize_timing_ms": 2},
+
+  "feel": {
+    "roles": {
+      "kick":       {"accent": 0,  "normal": 0},
+      "kick_sub":   {"accent": 0,  "normal": 0},
+      "snare":      {"accent": 0,  "normal": 1,  "ghost": 2},
+      "snare_alt":  {"accent": 0,  "normal": 1,  "ghost": 2},
+      "clap":       {"accent": 0,  "normal": 0},
+      "clap_room":  {"accent": 3,  "normal": 3},
+      "clap_click": {"accent": -2, "normal": -2},
+      "rim":        {"accent": -2, "normal": -1, "ghost": 0},
+      "hat":        {"accent": -2, "normal": -2, "ghost": -1},
+      "hat_open":   {"accent": -2, "normal": -2, "ghost": -1},
+      "ride":       {"accent": -2, "normal": -1},
+      "shaker":     {"accent": -2, "normal": -1, "ghost": 0}
+    }
+  },
+  "chance": {"default": {"ghost": 84}},
+  "choke": [["hat", "hat_open"]],
+
+  "dynamics": {
+    "y_scale": [0.78, 1.0],
+    "default": {"accent": [104, 124], "normal": [82, 100], "ghost": [32, 50]},
+    "roles": {
+      "kick":       {"accent": [114, 127], "normal": [96, 112], "ghost": [68, 84]},
+      "kick_sub":   {"accent": [108, 126], "normal": [92, 110], "ghost": [64, 80]},
+      "snare":      {"accent": [108, 124], "normal": [86, 102], "ghost": [30, 48]},
+      "snare_alt":  {"accent": [90, 108],  "normal": [62, 80],  "ghost": [30, 46]},
+      "clap":       {"accent": [106, 124], "normal": [86, 104]},
+      "clap_room":  {"accent": [90, 108],  "normal": [76, 94]},
+      "clap_click": {"accent": [82, 98],   "normal": [66, 84]},
+      "rim":        {"accent": [88, 106],  "normal": [68, 86],  "ghost": [34, 50]},
+      "hat":        {"accent": [84, 100],  "normal": [62, 78],  "ghost": [36, 50]},
+      "hat_open":   {"accent": [94, 112],  "normal": [78, 96]},
+      "ride":       {"accent": [90, 108],  "normal": [70, 88]},
+      "crash":      {"accent": [106, 124], "normal": [92, 108]},
+      "tom3":       {"accent": [94, 112],  "normal": [74, 92]},
+      "tom5":       {"accent": [98, 116],  "normal": [78, 96]},
+      "shaker":     {"accent": [64, 80],   "normal": [50, 66],  "ghost": [30, 44]},
+      "perc":       {"accent": [74, 94],   "normal": [56, 76],  "ghost": [34, 50]}
+    }
+  },
+
+  "anchor": [
+    { "id": "bounce-club", "x": [0, 0.28],
+      "pattern": {
+        "kick": "|O--- O--- O--- O---|",
+        "clap": "|---- O--- ---- O---|"
+      } },
+    { "id": "offbeat-lift", "x": [0.28, 0.58],
+      "pattern": {
+        "kick": "|O--- O--g O--- O---|O--- O--- O--o O---|",
+        "clap": "|---- O--- ---- O---|---- O--- ---g O---|"
+      } },
+    { "id": "future-skip", "x": [0.58, 0.82],
+      "pattern": {
+        "kick": "|O--o O--- O--g O--o|O--- O--o O--- O-o-|",
+        "clap": "|---- O--g ---g O---|---- O--g ---- O--g|"
+      } },
+    { "id": "hyper-bounce", "x": [0.82, 1],
+      "pattern": {
+        "kick": "|O--o O--g O--o O--o|O--o O--g O-oo O-o-|",
+        "clap": "|---- O--g -g-g O--g|---- O--g -g-g O-o-|"
+      } }
+  ],
+
+  "roles": {
+    "kick_sub": [
+      {"x": [0, 0.58], "pattern": "|O--- O--- O--- O---|"},
+      {"x": [0.58, 1], "pattern": "|O--- O--- O--- O---|O--- O--- O--- O-o-|"}
+    ],
+    "snare": [
+      {"x": [0.2, 0.65], "y": [0.45, 1], "pattern": "|---- O--- ---- O---|"},
+      {"x": [0.65, 1],   "y": [0.45, 1], "pattern": "|---g O--g ---g O---|---g O--g -g-g O--g|"}
+    ],
+    "snare_alt": [
+      {"x": [0.3, 1], "y": [0.45, 1], "pattern": "|---g ---- ---g ----|"}
+    ],
+    "clap_room": [
+      {"x": [0, 1], "y": [0.25, 1], "pattern": "|---- o--- ---- o---|"}
+    ],
+    "clap_click": [
+      {"x": [0.25, 1], "y": [0.35, 1], "pattern": "|---- o--- ---- o---|"}
+    ],
+    "rim": [
+      {"x": [0.25, 1], "euclid": {"hits": 5, "steps": 16, "rotation": 4}, "hit": "ghost"}
+    ],
+    "shaker": [
+      {"x": [0, 0.45], "pattern": "|x-x- x-x- x-x- x-x-|"},
+      {"x": [0.45, 1], "pattern": "|xgxg xgxg xgxg xgxg|"}
+    ],
+    "perc": [
+      {"x": [0.25, 1], "euclid": {"hits": 7, "steps": 16, "rotation": 1}, "hit": "ghost"}
+    ],
+    "hat": [
+      {"x": [0, 0.3],  "y": [0, 0.64], "pattern": "|X--- X--- X--- X---|"},
+      {"x": [0.3, 0.7], "y": [0, 0.64], "pattern": "|Xg-g Xg-g Xg-g Xg-g|"},
+      {"x": [0.7, 1],  "y": [0, 0.64], "pattern": "|Xx-x Xx-x Xx-x Xx-X|"}
+    ],
+    "hat_open": [
+      {"x": [0, 1], "y": [0, 0.64], "pattern": "|--X- --X- --X- --X-|"}
+    ],
+    "ride": [
+      {"x": [0, 0.5], "y": [0.64, 1], "pattern": "|--X- --X- --X- --X-|"},
+      {"x": [0.5, 1], "y": [0.64, 1], "pattern": "|x-X- x-X- x-X- x-X-|"}
+    ],
+    "crash": [
+      {"x": [0, 0.6], "y": [0.78, 1], "pattern": "|X--- ---- ---- ----|---- ---- ---- ----|"},
+      {"x": [0.6, 1], "y": [0.78, 1], "pattern": "|X--- ---- ---- ----|---- ---- X--- ----|"}
+    ],
+    "tom5": [
+      {"x": [0.5, 1], "pattern": "|---- ---- ---- ----|---- --o- ---- --o-|"}
+    ]
+  },
+
+  "fills": {
+    "beat": [
+      { "id": "bounce-clap-beat", "x": [0, 1], "weight": 2,
+        "pattern": {"kick": "|O---|", "clap": "|o-oO|", "snare": "|--oO|"} },
+      { "id": "rim-pop-beat", "x": [0.4, 1],
+        "pattern": {"rim": "|o-o-|", "tom3": "|-o--|", "tom5": "|---O|"} }
+    ],
+    "half": [
+      { "id": "future-roll-half", "x": [0, 1], "weight": 2,
+        "pattern": {"kick": "|O--o O---|", "clap": "|o--o o-oO|", "snare": "|---- o-oO|"} },
+      { "id": "bounce-toms-half", "x": [0.4, 1],
+        "pattern": {"kick": "|O--- --O-|", "tom3": "|oo-- o---|", "tom5": "|---- -ooO|"} }
+    ],
+    "bar": [
+      { "id": "future-build-bar", "x": [0, 1], "weight": 2,
+        "pattern": {"kick": "|O--- O--- O--- O---|", "clap": "|---- O--- o--o oooO|", "snare": "|---- O--- ---- oooO|", "hat": "|X--- X--- ---- ----|", "hat_open": "|--X- --X- ---- ----|"} },
+      { "id": "sync-bounce-bar", "x": [0.45, 1],
+        "pattern": {"kick": "|O--O --O- ---- O--O|", "rim": "|o--o --o- o--o ----|", "clap": "|---- O--- ---- o-oO|"} }
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "id": "medium-down",
+  "name": "Medium down (top first)",
+  "order": "down",
+  "offsetsMs": [0, 16, 32, 48, 64, 80, 96, 112],
+  "velocity": [9, 5, 2, 0, 0, 0, 0, 0],
+  "rank": 9
+}

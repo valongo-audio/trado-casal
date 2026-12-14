@@ -1,0 +1,32 @@
+{
+ "id": "cinema-hero",
+ "name": "I-V-vi-IV (hero, long chords)",
+ "tags": [
+  "cinema",
+  "heroic",
+  "major",
+  "anthem",
+  "slow"
+ ],
+ "scale": "Major",
+ "stepsPerChord": 32,
+ "chords": [
+  {
+   "degree": 0,
+   "quality": "maj"
+  },
+  {
+   "degree": 4,
+   "quality": "maj"
+  },
+  {
+   "degree": 5,
+   "quality": "min"
+  },
+  {
+   "degree": 3,
+   "quality": "maj"
+  }
+ ],
+ "rank": 6
+}

@@ -1,0 +1,341 @@
+{
+ "id": "soul-organ-sustain",
+ "name": "Soul organ",
+ "rate": "1/8",
+ "kind": "chords",
+ "energy": 3,
+ "tags": [
+  "soul",
+  "organ",
+  "sustain",
+  "gospel",
+  "warm"
+ ],
+ "description": "A drawbar organ that holds the chord and swells at the end of the bar: the glue of a soul or gospel verse. The short gaps are the key release.",
+ "variants": [
+  {
+   "name": "Held bar",
+   "voice": "chord",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "weights": [
+      100,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      100,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      80,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      80,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60
+     ]
+    },
+    "length": {
+     "length": 16,
+     "steps": [
+      100,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      100,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60
+     ]
+    },
+    "hold": {
+     "length": 16,
+     "steps": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "name": "Swell at the end",
+   "voice": "chord",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1
+     ],
+     "weights": [
+      100,
+      0,
+      0,
+      0,
+      0,
+      0,
+      100,
+      100,
+      100,
+      0,
+      0,
+      0,
+      0,
+      0,
+      100,
+      100
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      76,
+      60,
+      60,
+      60,
+      60,
+      60,
+      84,
+      92,
+      76,
+      60,
+      60,
+      60,
+      60,
+      60,
+      84,
+      94
+     ]
+    },
+    "length": {
+     "length": 16,
+     "steps": [
+      100,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      90,
+      100,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      90
+     ]
+    },
+    "hold": {
+     "length": 16,
+     "steps": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "name": "Stabbed eighths",
+   "voice": "chord",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0
+     ],
+     "weights": [
+      100,
+      0,
+      100,
+      0,
+      100,
+      0,
+      100,
+      0,
+      100,
+      0,
+      100,
+      0,
+      100,
+      0,
+      100,
+      0
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      86,
+      60,
+      72,
+      60,
+      80,
+      60,
+      72,
+      60,
+      86,
+      60,
+      72,
+      60,
+      80,
+      60,
+      72,
+      60
+     ]
+    },
+    "length": {
+     "length": 16,
+     "steps": [
+      55,
+      60,
+      50,
+      60,
+      55,
+      60,
+      50,
+      60,
+      55,
+      60,
+      50,
+      60,
+      55,
+      60,
+      50,
+      60
+     ]
+    }
+   }
+  }
+ ],
+ "voicing": {
+  "name": "Closed",
+  "indices": [
+   0,
+   1,
+   2,
+   3
+  ]
+ },
+ "voiceLeading": true,
+ "suggested": {
+  "swing": 54,
+  "humanize_velocity": 6,
+  "register": [
+   44,
+   72
+  ]
+ }
+}

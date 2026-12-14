@@ -1,0 +1,1583 @@
+{
+ "format": "casal-song",
+ "version": 1,
+ "id": "slow-light",
+ "name": "Slow light",
+ "tags": [
+  "ambient",
+  "calm",
+  "minor",
+  "texture",
+  "drone"
+ ],
+ "description": "An ambient piece in C minor: a long pad, a few high bells, a sub note and an arpeggio so slow it reads as light. Nothing happens fast; the chords change every two or four bars.",
+ "bpm": 60,
+ "use": "background",
+ "energy": 1,
+ "key": {
+  "root": "C",
+  "scale": "Natural minor"
+ },
+ "parts": [
+  {
+   "name": "Dawn",
+   "chord": {
+    "harmonize": "diatonic",
+    "shape": "maj",
+    "stepsPerChord": 8,
+    "cells": [
+     {
+      "degree": 0,
+      "quality": "m9"
+     },
+     {
+      "degree": 5,
+      "quality": "maj9"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Drift",
+   "chord": {
+    "harmonize": "diatonic",
+    "shape": "maj",
+    "stepsPerChord": 8,
+    "cells": [
+     {
+      "degree": 0,
+      "quality": "m9",
+      "steps": 64
+     },
+     {
+      "degree": 5,
+      "quality": "maj9",
+      "steps": 64
+     }
+    ]
+   }
+  },
+  {
+   "name": "Swell",
+   "chord": {
+    "harmonize": "diatonic",
+    "shape": "maj",
+    "stepsPerChord": 8,
+    "cells": [
+     {
+      "degree": 0,
+      "quality": "min"
+     },
+     {
+      "degree": 3,
+      "quality": "min"
+     },
+     {
+      "degree": 0,
+      "quality": "min"
+     },
+     {
+      "degree": 5,
+      "quality": "maj"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Rest",
+   "chord": {
+    "harmonize": "diatonic",
+    "shape": "maj",
+    "stepsPerChord": 16,
+    "cells": [
+     {
+      "degree": 0,
+      "quality": "m9"
+     },
+     {
+      "degree": 5,
+      "quality": "maj9"
+     }
+    ]
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "name": "Chords",
+   "styles": [
+    {
+     "id": "ambient-texture-pad",
+     "name": "Ambient texture pad",
+     "rate": "1/4",
+     "kind": "pad",
+     "energy": 1,
+     "tags": [
+      "ambient",
+      "pad",
+      "texture",
+      "long",
+      "floating"
+     ],
+     "description": "A very long chord that changes slowly, with the notes entering one by one. Four bars of one chord is fine.",
+     "variants": [
+      {
+       "name": "Four bars",
+       "voice": "chord",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+         ],
+         "weights": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100
+         ]
+        },
+        "velocity": {
+         "length": 16,
+         "steps": [
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50
+         ]
+        },
+        "length": {
+         "length": 16,
+         "steps": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100
+         ]
+        },
+        "hold": {
+         "length": 16,
+         "steps": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+         ]
+        }
+       }
+      },
+      {
+       "name": "Two bars",
+       "voice": "chord",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 8,
+         "steps": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+         ],
+         "weights": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100
+         ]
+        },
+        "velocity": {
+         "length": 8,
+         "steps": [
+          48,
+          52,
+          56,
+          60,
+          60,
+          56,
+          52,
+          48
+         ]
+        },
+        "length": {
+         "length": 8,
+         "steps": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100
+         ]
+        },
+        "hold": {
+         "length": 8,
+         "steps": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+         ]
+        }
+       }
+      },
+      {
+       "name": "Breathing bar",
+       "voice": "chord",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 4,
+         "steps": [
+          1,
+          1,
+          1,
+          1
+         ],
+         "weights": [
+          100,
+          100,
+          100,
+          100
+         ]
+        },
+        "velocity": {
+         "length": 4,
+         "steps": [
+          44,
+          56,
+          68,
+          56
+         ]
+        },
+        "length": {
+         "length": 4,
+         "steps": [
+          100,
+          100,
+          100,
+          100
+         ]
+        },
+        "hold": {
+         "length": 4,
+         "steps": [
+          1,
+          1,
+          1,
+          0
+         ]
+        }
+       }
+      }
+     ],
+     "voicing": {
+      "name": "Spread",
+      "indices": [
+       -3,
+       0,
+       2,
+       4,
+       5
+      ]
+     },
+     "strum": {
+      "name": "Pad bloom (slow swell, bass first)",
+      "order": "up",
+      "offsetsMs": [
+       0,
+       100,
+       200,
+       250,
+       250,
+       250,
+       250,
+       250
+      ],
+      "velocity": [
+       -10,
+       -6,
+       -2,
+       2,
+       6,
+       10,
+       14,
+       18
+      ]
+     },
+     "voiceLeading": true,
+     "suggested": {
+      "humanize_velocity": 4,
+      "register": [
+       44,
+       80
+      ]
+     }
+    }
+   ],
+   "patterns": [
+    {
+     "recipe": {
+      "style": "ambient-texture-pad",
+      "seed": 1,
+      "x": 28,
+      "y": 28
+     },
+     "humanizeVelocity": 4,
+     "voice": {
+      "registerLow": 58,
+      "registerHigh": 74
+     }
+    },
+    {
+     "recipe": {
+      "style": "ambient-texture-pad",
+      "seed": 2,
+      "x": 45,
+      "y": 40
+     },
+     "humanizeVelocity": 4,
+     "voice": {
+      "registerLow": 58,
+      "registerHigh": 74
+     }
+    },
+    {
+     "recipe": {
+      "style": "ambient-texture-pad",
+      "seed": 3,
+      "x": 72,
+      "y": 65
+     },
+     "humanizeVelocity": 4,
+     "voice": {
+      "registerLow": 58,
+      "registerHigh": 74
+     }
+    },
+    {
+     "recipe": {
+      "style": "ambient-texture-pad",
+      "seed": 1,
+      "x": 30,
+      "y": 30
+     },
+     "humanizeVelocity": 4,
+     "voice": {
+      "registerLow": 58,
+      "registerHigh": 74
+     }
+    }
+   ]
+  },
+  {
+   "name": "Bells",
+   "styles": [
+    {
+     "id": "ambient-bell-melody",
+     "name": "Ambient bells",
+     "rate": "1/4",
+     "kind": "melody",
+     "energy": 1,
+     "tags": [
+      "ambient",
+      "bells",
+      "sparse",
+      "high",
+      "shimmer"
+     ],
+     "description": "A few high, soft bells with a lot of silence: each note rings out before the next. A melody that is more a light than a tune.",
+     "variants": [
+      {
+       "name": "Two bells",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+         ],
+         "weights": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0,
+          100,
+          0,
+          0,
+          0,
+          0,
+          60,
+          0,
+          0,
+          0,
+          0
+         ]
+        },
+        "pitchA": {
+         "length": 16,
+         "steps": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          0,
+          3,
+          0,
+          0,
+          0,
+          0
+         ]
+        },
+        "velocity": {
+         "length": 16,
+         "steps": [
+          70,
+          64,
+          64,
+          64,
+          64,
+          64,
+          62,
+          64,
+          64,
+          64,
+          64,
+          58,
+          64,
+          64,
+          64,
+          64
+         ]
+        },
+        "length": {
+         "length": 16,
+         "steps": [
+          100,
+          80,
+          80,
+          80,
+          80,
+          80,
+          100,
+          80,
+          80,
+          80,
+          80,
+          100,
+          80,
+          80,
+          80,
+          80
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          4
+         ]
+        }
+       }
+      },
+      {
+       "name": "Falling",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+         ],
+         "weights": [
+          100,
+          0,
+          0,
+          0,
+          100,
+          0,
+          0,
+          0,
+          100,
+          0,
+          0,
+          0,
+          0,
+          60,
+          0,
+          0
+         ]
+        },
+        "pitchA": {
+         "length": 16,
+         "steps": [
+          4,
+          0,
+          0,
+          0,
+          3,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+         ]
+        },
+        "velocity": {
+         "length": 16,
+         "steps": [
+          72,
+          64,
+          64,
+          64,
+          64,
+          64,
+          64,
+          64,
+          66,
+          64,
+          64,
+          64,
+          64,
+          56,
+          64,
+          64
+         ]
+        },
+        "length": {
+         "length": 16,
+         "steps": [
+          100,
+          80,
+          80,
+          80,
+          100,
+          80,
+          80,
+          80,
+          100,
+          80,
+          80,
+          80,
+          80,
+          100,
+          80,
+          80
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          4
+         ]
+        }
+       }
+      },
+      {
+       "name": "Wide",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+         ],
+         "weights": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          100,
+          0,
+          0,
+          0,
+          70,
+          0,
+          0,
+          0,
+          0,
+          60,
+          0
+         ]
+        },
+        "pitchA": {
+         "length": 16,
+         "steps": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          5,
+          0
+         ]
+        },
+        "velocity": {
+         "length": 16,
+         "steps": [
+          68,
+          64,
+          64,
+          64,
+          64,
+          66,
+          64,
+          64,
+          64,
+          60,
+          64,
+          64,
+          64,
+          64,
+          58,
+          64
+         ]
+        },
+        "length": {
+         "length": 16,
+         "steps": [
+          100,
+          80,
+          80,
+          80,
+          80,
+          100,
+          80,
+          80,
+          80,
+          100,
+          80,
+          80,
+          80,
+          80,
+          100,
+          80
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          4
+         ]
+        }
+       }
+      }
+     ],
+     "suggested": {
+      "register": [
+       72,
+       100
+      ],
+      "humanize_velocity": 10,
+      "humanize_timing_ms": 8
+     }
+    }
+   ],
+   "patterns": [
+    {
+     "recipe": {
+      "style": "ambient-bell-melody",
+      "seed": 2,
+      "x": 10,
+      "y": 10
+     },
+     "humanizeTime": 8,
+     "humanizeVelocity": 10
+    },
+    {
+     "recipe": {
+      "style": "ambient-bell-melody",
+      "seed": 3,
+      "x": 45,
+      "y": 40
+     },
+     "humanizeTime": 8,
+     "humanizeVelocity": 10
+    },
+    {
+     "recipe": {
+      "style": "ambient-bell-melody",
+      "seed": 1,
+      "x": 72,
+      "y": 65
+     },
+     "humanizeTime": 8,
+     "humanizeVelocity": 10
+    },
+    {
+     "recipe": {
+      "style": "ambient-bell-melody",
+      "seed": 2,
+      "x": 30,
+      "y": 30
+     },
+     "humanizeTime": 8,
+     "humanizeVelocity": 10
+    }
+   ]
+  },
+  {
+   "name": "Sub",
+   "styles": [
+    {
+     "id": "ambient-sub-bass",
+     "name": "Ambient sub bass",
+     "rate": "1/4",
+     "kind": "bass",
+     "energy": 1,
+     "tags": [
+      "ambient",
+      "bass",
+      "sub",
+      "drone",
+      "long"
+     ],
+     "description": "A very long sub note on the root, one a bar or one every two bars. It anchors the harmony without a rhythm.",
+     "variants": [
+      {
+       "name": "Every bar",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 8,
+         "steps": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+         ],
+         "weights": [
+          100,
+          0,
+          0,
+          0,
+          100,
+          0,
+          0,
+          0
+         ]
+        },
+        "pitchA": {
+         "length": 8,
+         "steps": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ]
+        },
+        "velocity": {
+         "length": 8,
+         "steps": [
+          80,
+          64,
+          64,
+          64,
+          76,
+          64,
+          64,
+          64
+         ]
+        },
+        "length": {
+         "length": 8,
+         "steps": [
+          100,
+          80,
+          80,
+          80,
+          100,
+          80,
+          80,
+          80
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          1
+         ]
+        },
+        "hold": {
+         "length": 8,
+         "steps": [
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0
+         ]
+        }
+       }
+      },
+      {
+       "name": "Two bars",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 8,
+         "steps": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ],
+         "weights": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ]
+        },
+        "pitchA": {
+         "length": 8,
+         "steps": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ]
+        },
+        "velocity": {
+         "length": 8,
+         "steps": [
+          80,
+          64,
+          64,
+          64,
+          64,
+          64,
+          64,
+          64
+         ]
+        },
+        "length": {
+         "length": 8,
+         "steps": [
+          100,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          1
+         ]
+        },
+        "hold": {
+         "length": 8,
+         "steps": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+         ]
+        }
+       }
+      },
+      {
+       "name": "Root and fifth",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 8,
+         "steps": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+         ],
+         "weights": [
+          100,
+          0,
+          0,
+          0,
+          100,
+          0,
+          0,
+          0
+         ]
+        },
+        "pitchA": {
+         "length": 8,
+         "steps": [
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0
+         ]
+        },
+        "velocity": {
+         "length": 8,
+         "steps": [
+          80,
+          64,
+          64,
+          64,
+          70,
+          64,
+          64,
+          64
+         ]
+        },
+        "length": {
+         "length": 8,
+         "steps": [
+          100,
+          80,
+          80,
+          80,
+          100,
+          80,
+          80,
+          80
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          1
+         ]
+        },
+        "hold": {
+         "length": 8,
+         "steps": [
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0
+         ]
+        }
+       }
+      }
+     ],
+     "suggested": {
+      "register": [
+       24,
+       48
+      ],
+      "humanize_velocity": 4
+     }
+    }
+   ],
+   "patterns": [
+    {
+     "recipe": {
+      "style": "ambient-sub-bass",
+      "seed": 3,
+      "x": 28,
+      "y": 28
+     },
+     "humanizeVelocity": 4
+    },
+    {
+     "recipe": {
+      "style": "ambient-sub-bass",
+      "seed": 1,
+      "x": 45,
+      "y": 40
+     },
+     "humanizeVelocity": 4
+    },
+    {
+     "recipe": {
+      "style": "ambient-sub-bass",
+      "seed": 2,
+      "x": 72,
+      "y": 65
+     },
+     "humanizeVelocity": 4
+    },
+    {
+     "recipe": {
+      "style": "ambient-sub-bass",
+      "seed": 3,
+      "x": 30,
+      "y": 30
+     },
+     "humanizeVelocity": 4
+    }
+   ]
+  },
+  {
+   "name": "Arp",
+   "ownHarmony": true,
+   "styles": [
+    {
+     "id": "ambient-slow-arp",
+     "name": "Ambient slow arpeggio",
+     "rate": "1/8",
+     "kind": "arpeggio",
+     "energy": 1,
+     "tags": [
+      "ambient",
+      "arpeggio",
+      "slow",
+      "evolving",
+      "shimmer"
+     ],
+     "description": "An arpeggio so slow and with so few notes that it reads as a texture. The pattern is nine steps against the sixteen of the bar, so the notes never fall in the same place twice.",
+     "variants": [
+      {
+       "name": "Nine against sixteen",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 9,
+         "steps": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0
+         ],
+         "weights": [
+          100,
+          0,
+          100,
+          0,
+          100,
+          0,
+          0,
+          100,
+          0
+         ]
+        },
+        "pitchA": {
+         "length": 9,
+         "steps": [
+          0,
+          0,
+          2,
+          0,
+          4,
+          0,
+          0,
+          2,
+          0
+         ]
+        },
+        "velocity": {
+         "length": 9,
+         "steps": [
+          70,
+          64,
+          62,
+          64,
+          66,
+          64,
+          64,
+          58,
+          64
+         ]
+        },
+        "length": {
+         "length": 9,
+         "steps": [
+          100,
+          80,
+          100,
+          80,
+          100,
+          80,
+          80,
+          100,
+          80
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          3
+         ]
+        }
+       }
+      },
+      {
+       "name": "Seven",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 7,
+         "steps": [
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0
+         ],
+         "weights": [
+          100,
+          0,
+          100,
+          0,
+          0,
+          100,
+          0
+         ]
+        },
+        "pitchA": {
+         "length": 7,
+         "steps": [
+          2,
+          0,
+          4,
+          0,
+          0,
+          1,
+          0
+         ]
+        },
+        "velocity": {
+         "length": 7,
+         "steps": [
+          68,
+          64,
+          60,
+          64,
+          64,
+          58,
+          64
+         ]
+        },
+        "length": {
+         "length": 7,
+         "steps": [
+          100,
+          80,
+          100,
+          80,
+          80,
+          100,
+          80
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          3
+         ]
+        }
+       }
+      },
+      {
+       "name": "Eleven",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 11,
+         "steps": [
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0
+         ],
+         "weights": [
+          100,
+          0,
+          0,
+          100,
+          0,
+          0,
+          100,
+          0,
+          0,
+          100,
+          0
+         ]
+        },
+        "pitchA": {
+         "length": 11,
+         "steps": [
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          4,
+          0,
+          0,
+          3,
+          0
+         ]
+        },
+        "velocity": {
+         "length": 11,
+         "steps": [
+          70,
+          64,
+          64,
+          62,
+          64,
+          64,
+          64,
+          64,
+          64,
+          56,
+          64
+         ]
+        },
+        "length": {
+         "length": 11,
+         "steps": [
+          100,
+          80,
+          80,
+          100,
+          80,
+          80,
+          100,
+          80,
+          80,
+          100,
+          80
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          3
+         ]
+        }
+       }
+      }
+     ],
+     "suggested": {
+      "register": [
+       60,
+       92
+      ],
+      "humanize_velocity": 8,
+      "humanize_timing_ms": 6
+     }
+    }
+   ],
+   "patterns": [
+    {
+     "recipe": {
+      "style": "ambient-slow-arp",
+      "seed": 1,
+      "x": 10,
+      "y": 10
+     },
+     "humanizeTime": 6,
+     "humanizeVelocity": 8,
+     "chord": {
+      "harmonize": "diatonic",
+      "shape": "maj",
+      "stepsPerChord": 16,
+      "cells": [
+       {
+        "degree": 0,
+        "quality": "m9"
+       },
+       {
+        "degree": 5,
+        "quality": "maj9"
+       }
+      ]
+     }
+    },
+    {
+     "recipe": {
+      "style": "ambient-slow-arp",
+      "seed": 2,
+      "x": 45,
+      "y": 40
+     },
+     "humanizeTime": 6,
+     "humanizeVelocity": 8,
+     "chord": {
+      "harmonize": "diatonic",
+      "shape": "maj",
+      "stepsPerChord": 16,
+      "cells": [
+       {
+        "degree": 0,
+        "quality": "m9",
+        "steps": 64
+       },
+       {
+        "degree": 5,
+        "quality": "maj9",
+        "steps": 64
+       }
+      ]
+     }
+    },
+    {
+     "recipe": {
+      "style": "ambient-slow-arp",
+      "seed": 3,
+      "x": 72,
+      "y": 65
+     },
+     "humanizeTime": 6,
+     "humanizeVelocity": 8,
+     "chord": {
+      "harmonize": "diatonic",
+      "shape": "maj",
+      "stepsPerChord": 16,
+      "cells": [
+       {
+        "degree": 0,
+        "quality": "min"
+       },
+       {
+        "degree": 3,
+        "quality": "min"
+       },
+       {
+        "degree": 0,
+        "quality": "min"
+       },
+       {
+        "degree": 5,
+        "quality": "maj"
+       }
+      ]
+     }
+    },
+    {
+     "recipe": {
+      "style": "ambient-slow-arp",
+      "seed": 1,
+      "x": 30,
+      "y": 30
+     },
+     "humanizeTime": 6,
+     "humanizeVelocity": 8,
+     "chord": {
+      "harmonize": "diatonic",
+      "shape": "maj",
+      "stepsPerChord": 32,
+      "cells": [
+       {
+        "degree": 0,
+        "quality": "m9"
+       },
+       {
+        "degree": 5,
+        "quality": "maj9"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

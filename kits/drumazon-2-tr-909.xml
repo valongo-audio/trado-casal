@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- D16 Drumazon 2 and Roland TR-909 Software Rhythm Composer share this MIDI note layout.
+     Sources: D16's Drum Map in The Trigger Outs section and Roland's How Note Numbers Select Sounds or Variations table.
+     The toms each occupy two MIDI notes. Alternate kick, snare and closed-hat triggers can be added as rows. -->
+<TRADOKIT version="1" name="Drumazon 2 / TR-909">
+  <ROW out="36" name="BD" role="kick"/>
+  <ROW out="38" name="SD" role="snare"/>
+  <ROW out="37" name="RS" role="rim snare_alt"/>
+  <ROW out="39" name="CP" role="clap clap_room clap_click"/>
+  <ROW out="42" name="CH" role="hat shaker"/>
+  <ROW out="46" name="OH" role="hat_open"/>
+  <ROW out="41" name="Tom LF" role="tom6"/>
+  <ROW out="43" name="Tom HF" role="tom5"/>
+  <ROW out="45" name="Tom L" role="tom4"/>
+  <ROW out="47" name="Tom LM" role="tom3"/>
+  <ROW out="48" name="Tom HM" role="tom2"/>
+  <ROW out="50" name="Tom H" role="tom1 perc"/>
+  <ROW out="49" name="Crash" role="crash"/>
+  <ROW out="51" name="Ride" role="ride"/>
+</TRADOKIT>

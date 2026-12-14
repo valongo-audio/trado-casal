@@ -1,0 +1,29 @@
+{
+ "id": "edm-i-bvi-bvii-v",
+ "name": "i-bVI-bVII-V",
+ "tags": [
+  "harmonic-minor",
+  "trance",
+  "tension",
+  "build"
+ ],
+ "scale": "Harmonic minor",
+ "stepsPerChord": 16,
+ "chords": [
+  {
+   "degree": 0
+  },
+  {
+   "degree": 5
+  },
+  {
+   "degree": 6
+  },
+  {
+   "degree": 4,
+   "quality": "maj",
+   "borrowed": true
+  }
+ ],
+ "rank": 9
+}

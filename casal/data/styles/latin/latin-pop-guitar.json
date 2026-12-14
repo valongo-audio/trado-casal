@@ -1,0 +1,370 @@
+{
+ "id": "latin-pop-guitar",
+ "name": "Latin pop guitar",
+ "rate": "1/16",
+ "kind": "arpeggio",
+ "energy": 3,
+ "tags": [
+  "latin",
+  "pop",
+  "guitar",
+  "arpeggio",
+  "sweet"
+ ],
+ "description": "A sweet picked guitar figure in the 3-3-2 rhythm: the bass note first, then the chord notes above it, as in a Latin pop ballad.",
+ "variants": [
+  {
+   "name": "Picked 3-3-2",
+   "voice": "mono",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0
+     ],
+     "weights": [
+      100,
+      0,
+      0,
+      100,
+      0,
+      0,
+      100,
+      0,
+      100,
+      0,
+      0,
+      100,
+      0,
+      0,
+      100,
+      0
+     ]
+    },
+    "pitchA": {
+     "length": 16,
+     "steps": [
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      4,
+      0,
+      1,
+      0,
+      0,
+      2,
+      0,
+      0,
+      4,
+      0
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      92,
+      64,
+      64,
+      78,
+      64,
+      64,
+      84,
+      64,
+      90,
+      64,
+      64,
+      76,
+      64,
+      64,
+      82,
+      64
+     ]
+    },
+    "length": {
+     "length": 16,
+     "steps": [
+      100,
+      80,
+      80,
+      80,
+      80,
+      80,
+      80,
+      80,
+      100,
+      80,
+      80,
+      80,
+      80,
+      80,
+      80,
+      80
+     ]
+    },
+    "octave": {
+     "length": 1,
+     "steps": [
+      3
+     ]
+    }
+   }
+  },
+  {
+   "name": "Rolling",
+   "voice": "mono",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0
+     ],
+     "weights": [
+      100,
+      0,
+      100,
+      0,
+      100,
+      0,
+      100,
+      0,
+      100,
+      0,
+      100,
+      0,
+      100,
+      0,
+      100,
+      0
+     ]
+    },
+    "pitchA": {
+     "length": 16,
+     "steps": [
+      0,
+      0,
+      2,
+      0,
+      4,
+      0,
+      2,
+      0,
+      1,
+      0,
+      2,
+      0,
+      4,
+      0,
+      2,
+      0
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      92,
+      64,
+      74,
+      64,
+      82,
+      64,
+      74,
+      64,
+      90,
+      64,
+      76,
+      64,
+      84,
+      64,
+      74,
+      64
+     ]
+    },
+    "length": {
+     "length": 16,
+     "steps": [
+      100,
+      80,
+      80,
+      80,
+      80,
+      80,
+      80,
+      80,
+      100,
+      80,
+      80,
+      80,
+      80,
+      80,
+      80,
+      80
+     ]
+    },
+    "octave": {
+     "length": 1,
+     "steps": [
+      3
+     ]
+    }
+   }
+  },
+  {
+   "name": "Off the beat",
+   "voice": "mono",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      1,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0
+     ],
+     "weights": [
+      100,
+      0,
+      0,
+      100,
+      0,
+      100,
+      0,
+      0,
+      100,
+      0,
+      0,
+      100,
+      0,
+      100,
+      60,
+      0
+     ]
+    },
+    "pitchA": {
+     "length": 16,
+     "steps": [
+      0,
+      0,
+      0,
+      2,
+      0,
+      4,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      4,
+      1,
+      0
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      90,
+      64,
+      64,
+      80,
+      64,
+      76,
+      64,
+      64,
+      90,
+      64,
+      64,
+      80,
+      64,
+      76,
+      70,
+      64
+     ]
+    },
+    "length": {
+     "length": 16,
+     "steps": [
+      100,
+      80,
+      80,
+      80,
+      80,
+      80,
+      80,
+      80,
+      100,
+      80,
+      80,
+      80,
+      80,
+      80,
+      80,
+      80
+     ]
+    },
+    "octave": {
+     "length": 1,
+     "steps": [
+      3
+     ]
+    }
+   }
+  }
+ ],
+ "suggested": {
+  "register": [
+   52,
+   80
+  ],
+  "humanize_velocity": 8,
+  "humanize_timing_ms": 5
+ }
+}

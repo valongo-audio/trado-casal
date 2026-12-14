@@ -1,0 +1,24 @@
+{
+ "id": "cinema-wonder-lydian",
+ "name": "Imaj7-II (wonder)",
+ "tags": [
+  "cinema",
+  "lydian",
+  "bright",
+  "wonder",
+  "vamp"
+ ],
+ "scale": "Lydian",
+ "stepsPerChord": 16,
+ "chords": [
+  {
+   "degree": 0,
+   "quality": "maj7"
+  },
+  {
+   "degree": 1,
+   "quality": "maj"
+  }
+ ],
+ "rank": 3
+}

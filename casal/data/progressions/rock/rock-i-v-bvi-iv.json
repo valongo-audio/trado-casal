@@ -1,0 +1,28 @@
+{
+ "id": "rock-i-v-bvi-iv",
+ "name": "i-v-bVI-iv",
+ "tags": [
+  "minor",
+  "dark",
+  "moody",
+  "loop"
+ ],
+ "scale": "Natural minor",
+ "stepsPerChord": 16,
+ "chords": [
+  {
+   "degree": 0
+  },
+  {
+   "degree": 4,
+   "quality": "min"
+  },
+  {
+   "degree": 5
+  },
+  {
+   "degree": 3
+  }
+ ],
+ "rank": 13
+}

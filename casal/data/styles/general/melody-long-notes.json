@@ -1,0 +1,287 @@
+{
+ "id": "melody-long-notes",
+ "name": "Long notes",
+ "rate": "1/4",
+ "kind": "melody",
+ "energy": 2,
+ "tags": [
+  "lead",
+  "sustain",
+  "slow",
+  "ballad"
+ ],
+ "description": "Half and whole notes on the chord tones: a slow lead that sings over the changes. Hold ties a note into the next step when the chord keeps it.",
+ "variants": [
+  {
+   "name": "Whole notes",
+   "voice": "mono",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 8,
+     "steps": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "weights": [
+      100,
+      0,
+      0,
+      0,
+      100,
+      0,
+      0,
+      0
+     ]
+    },
+    "pitchA": {
+     "length": 8,
+     "steps": [
+      2,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+     ]
+    },
+    "velocity": {
+     "length": 8,
+     "steps": [
+      90,
+      64,
+      64,
+      64,
+      84,
+      64,
+      64,
+      64
+     ]
+    },
+    "length": {
+     "length": 8,
+     "steps": [
+      100,
+      80,
+      80,
+      80,
+      100,
+      80,
+      80,
+      80
+     ]
+    },
+    "octave": {
+     "length": 1,
+     "steps": [
+      3
+     ]
+    },
+    "hold": {
+     "length": 8,
+     "steps": [
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "name": "Halves",
+   "voice": "mono",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 8,
+     "steps": [
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0
+     ],
+     "weights": [
+      100,
+      0,
+      100,
+      0,
+      100,
+      0,
+      100,
+      0
+     ]
+    },
+    "pitchA": {
+     "length": 8,
+     "steps": [
+      4,
+      0,
+      3,
+      0,
+      2,
+      0,
+      1,
+      0
+     ]
+    },
+    "velocity": {
+     "length": 8,
+     "steps": [
+      88,
+      64,
+      80,
+      64,
+      86,
+      64,
+      78,
+      64
+     ]
+    },
+    "length": {
+     "length": 8,
+     "steps": [
+      100,
+      80,
+      100,
+      80,
+      100,
+      80,
+      100,
+      80
+     ]
+    },
+    "octave": {
+     "length": 1,
+     "steps": [
+      3
+     ]
+    },
+    "hold": {
+     "length": 8,
+     "steps": [
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "name": "Held then moving",
+   "voice": "mono",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 8,
+     "steps": [
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1
+     ],
+     "weights": [
+      100,
+      0,
+      0,
+      100,
+      100,
+      0,
+      0,
+      70
+     ]
+    },
+    "pitchA": {
+     "length": 8,
+     "steps": [
+      2,
+      0,
+      0,
+      3,
+      4,
+      0,
+      0,
+      2
+     ]
+    },
+    "velocity": {
+     "length": 8,
+     "steps": [
+      92,
+      64,
+      64,
+      80,
+      90,
+      64,
+      64,
+      76
+     ]
+    },
+    "length": {
+     "length": 8,
+     "steps": [
+      100,
+      80,
+      80,
+      90,
+      100,
+      80,
+      80,
+      90
+     ]
+    },
+    "octave": {
+     "length": 1,
+     "steps": [
+      3
+     ]
+    },
+    "hold": {
+     "length": 8,
+     "steps": [
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0
+     ]
+    }
+   }
+  }
+ ],
+ "suggested": {
+  "register": [
+   60,
+   88
+  ],
+  "humanize_velocity": 8
+ }
+}

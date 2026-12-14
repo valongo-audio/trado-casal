@@ -1,0 +1,370 @@
+{
+ "id": "house-offbeat-arp",
+ "name": "House offbeat arpeggio",
+ "rate": "1/16",
+ "kind": "arpeggio",
+ "energy": 3,
+ "tags": [
+  "house",
+  "arpeggio",
+  "offbeat",
+  "eighths",
+  "pluck"
+ ],
+ "description": "A short arpeggio on the offbeat eighths, between the kicks, climbing through the chord across the bar. X adds the sixteenth after each offbeat; Y hardens the accents and bends weak notes to a neighbour. Light swing.",
+ "variants": [
+  {
+   "name": "Offbeat up",
+   "voice": "mono",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1
+     ],
+     "weights": [
+      0,
+      0,
+      100,
+      55,
+      0,
+      0,
+      100,
+      55,
+      0,
+      0,
+      100,
+      55,
+      0,
+      0,
+      100,
+      55
+     ]
+    },
+    "pitchA": {
+     "length": 16,
+     "steps": [
+      0,
+      0,
+      1,
+      2,
+      0,
+      0,
+      2,
+      3,
+      0,
+      0,
+      3,
+      4,
+      0,
+      0,
+      2,
+      3
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      64,
+      64,
+      100,
+      72,
+      64,
+      64,
+      96,
+      72,
+      64,
+      64,
+      100,
+      74,
+      64,
+      64,
+      94,
+      72
+     ]
+    },
+    "length": {
+     "length": 16,
+     "steps": [
+      80,
+      80,
+      50,
+      40,
+      80,
+      80,
+      50,
+      40,
+      80,
+      80,
+      50,
+      40,
+      80,
+      80,
+      50,
+      40
+     ]
+    },
+    "octave": {
+     "length": 1,
+     "steps": [
+      3
+     ]
+    }
+   }
+  },
+  {
+   "name": "Offbeat octaves",
+   "voice": "mono",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0
+     ],
+     "weights": [
+      0,
+      0,
+      100,
+      0,
+      0,
+      60,
+      100,
+      0,
+      0,
+      0,
+      100,
+      0,
+      0,
+      60,
+      100,
+      0
+     ]
+    },
+    "pitchA": {
+     "length": 16,
+     "steps": [
+      0,
+      0,
+      3,
+      0,
+      0,
+      1,
+      2,
+      0,
+      0,
+      0,
+      3,
+      0,
+      0,
+      1,
+      4,
+      0
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      64,
+      64,
+      102,
+      64,
+      64,
+      74,
+      94,
+      64,
+      64,
+      64,
+      102,
+      64,
+      64,
+      74,
+      96,
+      64
+     ]
+    },
+    "length": {
+     "length": 16,
+     "steps": [
+      80,
+      80,
+      50,
+      80,
+      80,
+      40,
+      50,
+      80,
+      80,
+      80,
+      50,
+      80,
+      80,
+      40,
+      50,
+      80
+     ]
+    },
+    "octave": {
+     "length": 1,
+     "steps": [
+      3
+     ]
+    }
+   }
+  },
+  {
+   "name": "Push into the beat",
+   "voice": "mono",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      1
+     ],
+     "weights": [
+      0,
+      0,
+      100,
+      0,
+      0,
+      0,
+      100,
+      70,
+      0,
+      0,
+      100,
+      0,
+      0,
+      0,
+      100,
+      70
+     ]
+    },
+    "pitchA": {
+     "length": 16,
+     "steps": [
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      1,
+      2,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      2,
+      3
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      64,
+      64,
+      100,
+      64,
+      64,
+      64,
+      96,
+      78,
+      64,
+      64,
+      100,
+      64,
+      64,
+      64,
+      94,
+      80
+     ]
+    },
+    "length": {
+     "length": 16,
+     "steps": [
+      80,
+      80,
+      50,
+      80,
+      80,
+      80,
+      50,
+      40,
+      80,
+      80,
+      50,
+      80,
+      80,
+      80,
+      50,
+      40
+     ]
+    },
+    "octave": {
+     "length": 1,
+     "steps": [
+      3
+     ]
+    }
+   }
+  }
+ ],
+ "suggested": {
+  "swing": 54,
+  "register": [
+   48,
+   72
+  ],
+  "humanize_velocity": 4
+ }
+}

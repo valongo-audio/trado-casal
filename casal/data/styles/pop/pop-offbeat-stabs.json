@@ -1,0 +1,260 @@
+{
+ "id": "pop-offbeat-stabs",
+ "name": "Pop offbeat stabs",
+ "rate": "1/16",
+ "kind": "chords",
+ "energy": 3,
+ "tags": [
+  "stabs",
+  "offbeat",
+  "synth",
+  "dance-pop"
+ ],
+ "description": "Short chord stabs between the beats, the pattern of a dance-pop verse: the strong stabs always play, X adds the rest of the syncopation.",
+ "variants": [
+  {
+   "name": "Tresillo stabs",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0
+     ],
+     "weights": [
+      100,
+      0,
+      0,
+      85,
+      0,
+      0,
+      90,
+      0,
+      0,
+      0,
+      80,
+      0,
+      60,
+      55,
+      60,
+      0
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      92,
+      60,
+      60,
+      80,
+      60,
+      60,
+      86,
+      60,
+      60,
+      60,
+      78,
+      60,
+      70,
+      70,
+      74,
+      60
+     ]
+    },
+    "length": {
+     "length": 1,
+     "steps": [
+      45
+     ]
+    }
+   },
+   "voice": "chord"
+  },
+  {
+   "name": "Offbeat eighths",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      1
+     ],
+     "weights": [
+      0,
+      0,
+      100,
+      0,
+      0,
+      0,
+      100,
+      0,
+      0,
+      0,
+      100,
+      0,
+      0,
+      0,
+      100,
+      50
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      60,
+      60,
+      90,
+      60,
+      60,
+      60,
+      86,
+      60,
+      60,
+      60,
+      88,
+      60,
+      60,
+      60,
+      92,
+      76
+     ]
+    },
+    "length": {
+     "length": 1,
+     "steps": [
+      40
+     ]
+    }
+   },
+   "voice": "chord"
+  },
+  {
+   "name": "Piano push",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1
+     ],
+     "weights": [
+      100,
+      0,
+      0,
+      80,
+      0,
+      0,
+      100,
+      0,
+      0,
+      70,
+      0,
+      0,
+      100,
+      0,
+      60,
+      80
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      92,
+      60,
+      60,
+      78,
+      60,
+      60,
+      90,
+      60,
+      60,
+      76,
+      60,
+      60,
+      88,
+      60,
+      72,
+      84
+     ]
+    },
+    "length": {
+     "length": 1,
+     "steps": [
+      55
+     ]
+    }
+   },
+   "voice": "chord"
+  }
+ ],
+ "voicing": {
+  "name": "Closed",
+  "indices": [
+   0,
+   1,
+   2,
+   3
+  ]
+ },
+ "passing": {
+  "name": "Diatonic from below",
+  "steps": 1,
+  "degrees": -1,
+  "quality": "auto",
+  "chance": 100
+ },
+ "passingFrom": 85,
+ "voiceLeading": true,
+ "suggested": {
+  "humanize_velocity": 6,
+  "register": [
+   50,
+   74
+  ]
+ }
+}

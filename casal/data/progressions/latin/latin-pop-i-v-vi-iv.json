@@ -1,0 +1,32 @@
+{
+ "id": "latin-pop-i-v-vi-iv",
+ "name": "I-V-vi-IV (Latin pop, slow)",
+ "tags": [
+  "latin",
+  "pop",
+  "major",
+  "ballad",
+  "sweet"
+ ],
+ "scale": "Major",
+ "stepsPerChord": 16,
+ "chords": [
+  {
+   "degree": 0,
+   "quality": "maj"
+  },
+  {
+   "degree": 4,
+   "quality": "maj"
+  },
+  {
+   "degree": 5,
+   "quality": "min"
+  },
+  {
+   "degree": 3,
+   "quality": "maj"
+  }
+ ],
+ "rank": 7
+}

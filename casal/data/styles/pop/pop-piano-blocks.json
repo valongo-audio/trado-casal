@@ -1,0 +1,226 @@
+{
+ "id": "pop-piano-blocks",
+ "name": "Pop piano blocks",
+ "rate": "1/8",
+ "kind": "chords",
+ "energy": 3,
+ "tags": [
+  "piano",
+  "block",
+  "eighths",
+  "ballad"
+ ],
+ "description": "Block chords on the piano: the beats always play, X adds the eighths in between. Ballad quarters, driving eighths and a held-and-push figure.",
+ "variants": [
+  {
+   "name": "Quarters",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 8,
+     "steps": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "weights": [
+      100,
+      45,
+      100,
+      45,
+      100,
+      45,
+      100,
+      60
+     ]
+    },
+    "velocity": {
+     "length": 8,
+     "steps": [
+      88,
+      60,
+      70,
+      60,
+      84,
+      60,
+      70,
+      68
+     ]
+    },
+    "length": {
+     "length": 8,
+     "steps": [
+      92,
+      70,
+      80,
+      70,
+      92,
+      70,
+      80,
+      75
+     ]
+    }
+   },
+   "voice": "chord"
+  },
+  {
+   "name": "Driving eighths",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 8,
+     "steps": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "weights": [
+      100,
+      70,
+      100,
+      70,
+      100,
+      70,
+      100,
+      70
+     ]
+    },
+    "velocity": {
+     "length": 8,
+     "steps": [
+      90,
+      70,
+      80,
+      70,
+      86,
+      70,
+      80,
+      72
+     ]
+    },
+    "length": {
+     "length": 1,
+     "steps": [
+      80
+     ]
+    }
+   },
+   "voice": "chord"
+  },
+  {
+   "name": "Held and push",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 8,
+     "steps": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "weights": [
+      100,
+      60,
+      60,
+      100,
+      100,
+      60,
+      60,
+      100
+     ]
+    },
+    "velocity": {
+     "length": 8,
+     "steps": [
+      90,
+      60,
+      60,
+      80,
+      86,
+      60,
+      60,
+      84
+     ]
+    },
+    "length": {
+     "length": 8,
+     "steps": [
+      95,
+      60,
+      60,
+      70,
+      95,
+      60,
+      60,
+      70
+     ]
+    }
+   },
+   "voice": "chord"
+  }
+ ],
+ "voicing": {
+  "name": "Open",
+  "indices": [
+   0,
+   2,
+   4,
+   6
+  ]
+ },
+ "strum": {
+  "name": "Human, tight",
+  "order": "random",
+  "offsetsMs": [
+   0,
+   3,
+   6,
+   9,
+   12,
+   15,
+   18,
+   21
+  ],
+  "velocity": [
+   2,
+   1,
+   0,
+   -1,
+   -1,
+   0,
+   1,
+   2
+  ]
+ },
+ "passing": {
+  "name": "Diatonic from below",
+  "steps": 1,
+  "degrees": -1,
+  "quality": "auto",
+  "chance": 100
+ },
+ "passingFrom": 80,
+ "voiceLeading": true,
+ "suggested": {
+  "humanize_velocity": 8,
+  "register": [
+   44,
+   74
+  ]
+ }
+}

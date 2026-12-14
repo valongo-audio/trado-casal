@@ -1,0 +1,2704 @@
+{
+ "format": "casal-song",
+ "version": 1,
+ "id": "grunge-f-minor-116",
+ "name": "Grunge in F minor",
+ "tags": [
+  "rock",
+  "grunge"
+ ],
+ "description": "90s grunge in F minor at 116 bpm: quiet Verse, tense Pre-Chorus, crashing Chorus and half-time sludgy Bridge with power chords, moving bass and a minor guitar lead.",
+ "bpm": 116,
+ "use": "live",
+ "energy": 5,
+ "key": {
+  "root": "F",
+  "scale": "Natural minor"
+ },
+ "parts": [
+  {
+   "name": "Verse",
+   "chord": {
+    "stepsPerChord": 8,
+    "cells": [
+     {
+      "degree": 0,
+      "quality": "power"
+     },
+     {
+      "degree": 3,
+      "quality": "power"
+     },
+     {
+      "degree": 2,
+      "quality": "power"
+     },
+     {
+      "degree": 5,
+      "quality": "power"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pre-Chorus",
+   "chord": {
+    "stepsPerChord": 8,
+    "cells": [
+     {
+      "degree": 5,
+      "quality": "power"
+     },
+     {
+      "degree": 6,
+      "quality": "power"
+     },
+     {
+      "degree": 0,
+      "quality": "power"
+     },
+     {
+      "degree": 4,
+      "quality": "power"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Chorus",
+   "chord": {
+    "stepsPerChord": 8,
+    "cells": [
+     {
+      "degree": 0,
+      "quality": "power"
+     },
+     {
+      "degree": 3,
+      "quality": "power"
+     },
+     {
+      "degree": 2,
+      "quality": "power"
+     },
+     {
+      "degree": 5,
+      "quality": "power"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Bridge",
+   "chord": {
+    "stepsPerChord": 16,
+    "cells": [
+     {
+      "degree": 3,
+      "quality": "power"
+     },
+     {
+      "degree": 5,
+      "quality": "power"
+     },
+     {
+      "degree": 2,
+      "quality": "power"
+     },
+     {
+      "degree": 6,
+      "quality": "power"
+     }
+    ]
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "name": "Chords",
+   "styles": [
+    {
+     "id": "grunge-f-minor-116-chords",
+     "name": "Grunge in F minor chords",
+     "tags": [
+      "rock",
+      "chords",
+      "from-song"
+     ],
+     "energy": 5,
+     "description": "The chords of \"Grunge in F minor\" as a style: its own patterns, one variant per distinct part. The recipe of each part picks its variant, so a reroll or the pad start from what the song plays.",
+     "kind": "chords",
+     "variants": [
+      {
+       "name": "Verse",
+       "voice": "chord",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 8,
+         "steps": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1
+         ],
+         "weights": [
+          100,
+          0,
+          100,
+          0,
+          75,
+          100,
+          0,
+          75
+         ]
+        },
+        "pitchA": {
+         "length": 1,
+         "steps": [
+          0
+         ]
+        },
+        "velocity": {
+         "length": 3,
+         "steps": [
+          72,
+          60,
+          66
+         ]
+        },
+        "length": {
+         "length": 1,
+         "steps": [
+          45
+         ]
+        }
+       }
+      },
+      {
+       "name": "Pre-Chorus",
+       "voice": "chord",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 8,
+         "steps": [
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1
+         ],
+         "weights": [
+          100,
+          75,
+          0,
+          100,
+          100,
+          75,
+          0,
+          75
+         ]
+        },
+        "pitchA": {
+         "length": 1,
+         "steps": [
+          0
+         ]
+        },
+        "velocity": {
+         "length": 4,
+         "steps": [
+          98,
+          84,
+          92,
+          88
+         ]
+        },
+        "length": {
+         "length": 1,
+         "steps": [
+          55
+         ]
+        }
+       }
+      },
+      {
+       "name": "Chorus",
+       "voice": "chord",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 8,
+         "steps": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+         ],
+         "weights": [
+          100,
+          75,
+          100,
+          75,
+          100,
+          75,
+          100,
+          75
+         ]
+        },
+        "pitchA": {
+         "length": 1,
+         "steps": [
+          0
+         ]
+        },
+        "velocity": {
+         "length": 4,
+         "steps": [
+          118,
+          100,
+          110,
+          100
+         ]
+        },
+        "length": {
+         "length": 1,
+         "steps": [
+          85
+         ]
+        }
+       }
+      },
+      {
+       "name": "Bridge",
+       "voice": "chord",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 8,
+         "steps": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+         ],
+         "weights": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100
+         ]
+        },
+        "pitchA": {
+         "length": 1,
+         "steps": [
+          0
+         ]
+        },
+        "hold": {
+         "length": 8,
+         "steps": [
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0
+         ]
+        },
+        "velocity": {
+         "length": 8,
+         "steps": [
+          116,
+          102,
+          102,
+          102,
+          110,
+          98,
+          98,
+          98
+         ]
+        },
+        "length": {
+         "length": 8,
+         "steps": [
+          100,
+          100,
+          100,
+          92,
+          100,
+          100,
+          100,
+          92
+         ]
+        }
+       }
+      }
+     ],
+     "rate": "1/8"
+    }
+   ],
+   "patterns": [
+    {
+     "recipe": {
+      "style": "grunge-f-minor-116-chords",
+      "seed": 4,
+      "x": 100,
+      "y": 50
+     },
+     "seed": 1,
+     "rate": "1/8",
+     "pitchA": "chord",
+     "voice": {
+      "mode": "chord",
+      "voicing": {
+       "name": "Closed",
+       "indices": [
+        0,
+        1,
+        2,
+        3
+       ]
+      },
+      "registerLow": 36,
+      "registerHigh": 60,
+      "voiceLeading": true,
+      "strum": {
+       "name": "Human (random order)",
+       "order": "random",
+       "offsetsMs": [
+        0,
+        6,
+        12,
+        18,
+        24,
+        30,
+        36,
+        42
+       ],
+       "velocity": [
+        4,
+        2,
+        0,
+        -2,
+        -2,
+        0,
+        2,
+        4
+       ]
+      }
+     },
+     "lanes": {
+      "gate": {
+       "length": 8,
+       "steps": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1
+       ]
+      },
+      "pitchA": {
+       "length": 1,
+       "steps": [
+        0
+       ]
+      },
+      "velocity": {
+       "length": 3,
+       "steps": [
+        72,
+        60,
+        66
+       ],
+       "on": true
+      },
+      "length": {
+       "length": 1,
+       "steps": [
+        45
+       ],
+       "on": true
+      }
+     },
+     "humanizeTime": 6,
+     "humanizeVelocity": 8
+    },
+    {
+     "recipe": {
+      "style": "grunge-f-minor-116-chords",
+      "seed": 2,
+      "x": 100,
+      "y": 50
+     },
+     "seed": 1,
+     "rate": "1/8",
+     "pitchA": "chord",
+     "voice": {
+      "mode": "chord",
+      "voicing": {
+       "name": "Closed",
+       "indices": [
+        0,
+        1,
+        2,
+        3
+       ]
+      },
+      "registerLow": 36,
+      "registerHigh": 60,
+      "voiceLeading": true,
+      "strum": {
+       "name": "Human (random order)",
+       "order": "random",
+       "offsetsMs": [
+        0,
+        6,
+        12,
+        18,
+        24,
+        30,
+        36,
+        42
+       ],
+       "velocity": [
+        4,
+        2,
+        0,
+        -2,
+        -2,
+        0,
+        2,
+        4
+       ]
+      }
+     },
+     "lanes": {
+      "gate": {
+       "length": 8,
+       "steps": [
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1
+       ]
+      },
+      "pitchA": {
+       "length": 1,
+       "steps": [
+        0
+       ]
+      },
+      "velocity": {
+       "length": 4,
+       "steps": [
+        98,
+        84,
+        92,
+        88
+       ],
+       "on": true
+      },
+      "length": {
+       "length": 1,
+       "steps": [
+        55
+       ],
+       "on": true
+      }
+     },
+     "humanizeTime": 6,
+     "humanizeVelocity": 8
+    },
+    {
+     "recipe": {
+      "style": "grunge-f-minor-116-chords",
+      "seed": 3,
+      "x": 100,
+      "y": 50
+     },
+     "seed": 1,
+     "rate": "1/8",
+     "pitchA": "chord",
+     "voice": {
+      "mode": "chord",
+      "voicing": {
+       "name": "Closed",
+       "indices": [
+        0,
+        1,
+        2,
+        3
+       ]
+      },
+      "registerLow": 36,
+      "registerHigh": 60,
+      "voiceLeading": true,
+      "strum": {
+       "name": "Human (random order)",
+       "order": "random",
+       "offsetsMs": [
+        0,
+        6,
+        12,
+        18,
+        24,
+        30,
+        36,
+        42
+       ],
+       "velocity": [
+        4,
+        2,
+        0,
+        -2,
+        -2,
+        0,
+        2,
+        4
+       ]
+      }
+     },
+     "lanes": {
+      "gate": {
+       "length": 8,
+       "steps": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ]
+      },
+      "pitchA": {
+       "length": 1,
+       "steps": [
+        0
+       ]
+      },
+      "velocity": {
+       "length": 4,
+       "steps": [
+        118,
+        100,
+        110,
+        100
+       ],
+       "on": true
+      },
+      "length": {
+       "length": 1,
+       "steps": [
+        85
+       ],
+       "on": true
+      }
+     },
+     "humanizeTime": 6,
+     "humanizeVelocity": 8
+    },
+    {
+     "recipe": {
+      "style": "grunge-f-minor-116-chords",
+      "seed": 1,
+      "x": 100,
+      "y": 50
+     },
+     "seed": 1,
+     "rate": "1/8",
+     "pitchA": "chord",
+     "voice": {
+      "mode": "chord",
+      "voicing": {
+       "name": "Closed",
+       "indices": [
+        0,
+        1,
+        2,
+        3
+       ]
+      },
+      "registerLow": 36,
+      "registerHigh": 60,
+      "voiceLeading": true,
+      "strum": {
+       "name": "Human (random order)",
+       "order": "random",
+       "offsetsMs": [
+        0,
+        6,
+        12,
+        18,
+        24,
+        30,
+        36,
+        42
+       ],
+       "velocity": [
+        4,
+        2,
+        0,
+        -2,
+        -2,
+        0,
+        2,
+        4
+       ]
+      }
+     },
+     "lanes": {
+      "gate": {
+       "length": 8,
+       "steps": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ]
+      },
+      "pitchA": {
+       "length": 1,
+       "steps": [
+        0
+       ]
+      },
+      "hold": {
+       "length": 8,
+       "steps": [
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0
+       ],
+       "on": true
+      },
+      "velocity": {
+       "length": 8,
+       "steps": [
+        116,
+        102,
+        102,
+        102,
+        110,
+        98,
+        98,
+        98
+       ],
+       "on": true
+      },
+      "length": {
+       "length": 8,
+       "steps": [
+        100,
+        100,
+        100,
+        92,
+        100,
+        100,
+        100,
+        92
+       ],
+       "on": true
+      }
+     },
+     "humanizeTime": 6,
+     "humanizeVelocity": 8
+    }
+   ]
+  },
+  {
+   "name": "Bass",
+   "styles": [
+    {
+     "id": "grunge-f-minor-116-bass",
+     "name": "Grunge in F minor bass",
+     "tags": [
+      "rock",
+      "bass",
+      "from-song"
+     ],
+     "energy": 5,
+     "description": "The bass of \"Grunge in F minor\" as a style: its own patterns, one variant per distinct part. The recipe of each part picks its variant, so a reroll or the pad start from what the song plays.",
+     "kind": "bass",
+     "variants": [
+      {
+       "name": "Verse",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+         ],
+         "weights": [
+          100,
+          100,
+          75,
+          75,
+          100,
+          100,
+          75,
+          60,
+          100,
+          100,
+          75,
+          75,
+          100,
+          75,
+          75,
+          60
+         ]
+        },
+        "pitchA": {
+         "length": 16,
+         "steps": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          2,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1
+         ]
+        },
+        "hold": {
+         "length": 16,
+         "steps": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ]
+        },
+        "length": {
+         "length": 16,
+         "steps": [
+          100,
+          90,
+          82,
+          80,
+          100,
+          90,
+          84,
+          78,
+          100,
+          90,
+          82,
+          80,
+          86,
+          80,
+          84,
+          82
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          1
+         ]
+        },
+        "velocity": {
+         "length": 16,
+         "steps": [
+          92,
+          84,
+          80,
+          84,
+          88,
+          80,
+          86,
+          82,
+          92,
+          84,
+          80,
+          84,
+          88,
+          82,
+          86,
+          84
+         ]
+        }
+       }
+      },
+      {
+       "name": "Pre-Chorus",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+         ],
+         "weights": [
+          100,
+          75,
+          0,
+          100,
+          100,
+          75,
+          0,
+          75,
+          100,
+          75,
+          100,
+          75,
+          100,
+          75,
+          100,
+          75
+         ]
+        },
+        "pitchA": {
+         "length": 16,
+         "steps": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          2,
+          1,
+          0
+         ]
+        },
+        "length": {
+         "length": 16,
+         "steps": [
+          80,
+          75,
+          70,
+          82,
+          80,
+          75,
+          70,
+          82,
+          86,
+          80,
+          84,
+          80,
+          86,
+          82,
+          84,
+          86
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          1
+         ]
+        },
+        "velocity": {
+         "length": 16,
+         "steps": [
+          104,
+          90,
+          70,
+          98,
+          102,
+          88,
+          70,
+          94,
+          106,
+          92,
+          100,
+          94,
+          108,
+          98,
+          104,
+          110
+         ]
+        }
+       }
+      },
+      {
+       "name": "Chorus",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+         ],
+         "weights": [
+          100,
+          75,
+          100,
+          75,
+          100,
+          75,
+          100,
+          75,
+          100,
+          75,
+          100,
+          75,
+          100,
+          75,
+          100,
+          75
+         ]
+        },
+        "pitchA": {
+         "length": 16,
+         "steps": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          2,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          2,
+          1
+         ]
+        },
+        "length": {
+         "length": 16,
+         "steps": [
+          88,
+          80,
+          86,
+          82,
+          88,
+          80,
+          86,
+          82,
+          88,
+          80,
+          86,
+          82,
+          88,
+          82,
+          86,
+          84
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          1
+         ]
+        },
+        "velocity": {
+         "length": 16,
+         "steps": [
+          118,
+          100,
+          110,
+          104,
+          114,
+          98,
+          116,
+          104,
+          118,
+          100,
+          112,
+          102,
+          114,
+          104,
+          118,
+          108
+         ]
+        }
+       }
+      },
+      {
+       "name": "Bridge",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+         ],
+         "weights": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          75,
+          75,
+          100,
+          100,
+          100,
+          100,
+          75,
+          75,
+          75,
+          75
+         ]
+        },
+        "pitchA": {
+         "length": 16,
+         "steps": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          2,
+          1
+         ]
+        },
+        "hold": {
+         "length": 16,
+         "steps": [
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0
+         ]
+        },
+        "length": {
+         "length": 16,
+         "steps": [
+          100,
+          100,
+          100,
+          92,
+          100,
+          92,
+          100,
+          92,
+          100,
+          100,
+          100,
+          92,
+          100,
+          92,
+          86,
+          86
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          1
+         ]
+        },
+        "velocity": {
+         "length": 16,
+         "steps": [
+          112,
+          102,
+          102,
+          102,
+          106,
+          96,
+          104,
+          96,
+          112,
+          102,
+          102,
+          102,
+          106,
+          98,
+          110,
+          104
+         ]
+        }
+       }
+      }
+     ],
+     "rate": "1/8",
+     "suggested": {
+      "register": [
+       41,
+       59
+      ],
+      "humanize_timing_ms": 4,
+      "humanize_velocity": 6
+     }
+    }
+   ],
+   "patterns": [
+    {
+     "recipe": {
+      "style": "grunge-f-minor-116-bass",
+      "seed": 4,
+      "x": 100,
+      "y": 50
+     },
+     "seed": 1,
+     "rate": "1/8",
+     "pitchA": "chord",
+     "voice": {
+      "mode": "mono",
+      "registerLow": 41,
+      "registerHigh": 59
+     },
+     "velocity": 86,
+     "lanes": {
+      "gate": {
+       "length": 16,
+       "steps": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ]
+      },
+      "pitchA": {
+       "length": 16,
+       "steps": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        2,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+       ]
+      },
+      "hold": {
+       "length": 16,
+       "steps": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "on": true
+      },
+      "length": {
+       "length": 16,
+       "steps": [
+        100,
+        90,
+        82,
+        80,
+        100,
+        90,
+        84,
+        78,
+        100,
+        90,
+        82,
+        80,
+        86,
+        80,
+        84,
+        82
+       ],
+       "on": true
+      },
+      "octave": {
+       "length": 1,
+       "steps": [
+        1
+       ],
+       "on": true
+      },
+      "velocity": {
+       "length": 16,
+       "steps": [
+        92,
+        84,
+        80,
+        84,
+        88,
+        80,
+        86,
+        82,
+        92,
+        84,
+        80,
+        84,
+        88,
+        82,
+        86,
+        84
+       ],
+       "on": true
+      }
+     },
+     "humanizeTime": 4,
+     "humanizeVelocity": 6
+    },
+    {
+     "recipe": {
+      "style": "grunge-f-minor-116-bass",
+      "seed": 2,
+      "x": 100,
+      "y": 50
+     },
+     "seed": 1,
+     "rate": "1/8",
+     "pitchA": "chord",
+     "voice": {
+      "mode": "mono",
+      "registerLow": 41,
+      "registerHigh": 59
+     },
+     "velocity": 100,
+     "lanes": {
+      "gate": {
+       "length": 16,
+       "steps": [
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ]
+      },
+      "pitchA": {
+       "length": 16,
+       "steps": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        2,
+        1,
+        0
+       ]
+      },
+      "length": {
+       "length": 16,
+       "steps": [
+        80,
+        75,
+        70,
+        82,
+        80,
+        75,
+        70,
+        82,
+        86,
+        80,
+        84,
+        80,
+        86,
+        82,
+        84,
+        86
+       ],
+       "on": true
+      },
+      "octave": {
+       "length": 1,
+       "steps": [
+        1
+       ],
+       "on": true
+      },
+      "velocity": {
+       "length": 16,
+       "steps": [
+        104,
+        90,
+        70,
+        98,
+        102,
+        88,
+        70,
+        94,
+        106,
+        92,
+        100,
+        94,
+        108,
+        98,
+        104,
+        110
+       ],
+       "on": true
+      }
+     },
+     "humanizeTime": 4,
+     "humanizeVelocity": 6
+    },
+    {
+     "recipe": {
+      "style": "grunge-f-minor-116-bass",
+      "seed": 3,
+      "x": 100,
+      "y": 50
+     },
+     "seed": 1,
+     "rate": "1/8",
+     "pitchA": "chord",
+     "voice": {
+      "mode": "mono",
+      "registerLow": 41,
+      "registerHigh": 59
+     },
+     "velocity": 112,
+     "lanes": {
+      "gate": {
+       "length": 16,
+       "steps": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ]
+      },
+      "pitchA": {
+       "length": 16,
+       "steps": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        2,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        2,
+        1
+       ]
+      },
+      "length": {
+       "length": 16,
+       "steps": [
+        88,
+        80,
+        86,
+        82,
+        88,
+        80,
+        86,
+        82,
+        88,
+        80,
+        86,
+        82,
+        88,
+        82,
+        86,
+        84
+       ],
+       "on": true
+      },
+      "octave": {
+       "length": 1,
+       "steps": [
+        1
+       ],
+       "on": true
+      },
+      "velocity": {
+       "length": 16,
+       "steps": [
+        118,
+        100,
+        110,
+        104,
+        114,
+        98,
+        116,
+        104,
+        118,
+        100,
+        112,
+        102,
+        114,
+        104,
+        118,
+        108
+       ],
+       "on": true
+      }
+     },
+     "humanizeTime": 4,
+     "humanizeVelocity": 6
+    },
+    {
+     "recipe": {
+      "style": "grunge-f-minor-116-bass",
+      "seed": 1,
+      "x": 100,
+      "y": 50
+     },
+     "seed": 1,
+     "rate": "1/8",
+     "pitchA": "chord",
+     "voice": {
+      "mode": "mono",
+      "registerLow": 41,
+      "registerHigh": 59
+     },
+     "velocity": 108,
+     "lanes": {
+      "gate": {
+       "length": 16,
+       "steps": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ]
+      },
+      "pitchA": {
+       "length": 16,
+       "steps": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        2,
+        1
+       ]
+      },
+      "hold": {
+       "length": 16,
+       "steps": [
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+       ],
+       "on": true
+      },
+      "length": {
+       "length": 16,
+       "steps": [
+        100,
+        100,
+        100,
+        92,
+        100,
+        92,
+        100,
+        92,
+        100,
+        100,
+        100,
+        92,
+        100,
+        92,
+        86,
+        86
+       ],
+       "on": true
+      },
+      "octave": {
+       "length": 1,
+       "steps": [
+        1
+       ],
+       "on": true
+      },
+      "velocity": {
+       "length": 16,
+       "steps": [
+        112,
+        102,
+        102,
+        102,
+        106,
+        96,
+        104,
+        96,
+        112,
+        102,
+        102,
+        102,
+        106,
+        98,
+        110,
+        104
+       ],
+       "on": true
+      }
+     },
+     "humanizeTime": 4,
+     "humanizeVelocity": 6
+    }
+   ]
+  },
+  {
+   "name": "Lead",
+   "styles": [
+    {
+     "id": "grunge-f-minor-116-lead",
+     "name": "Grunge in F minor lead",
+     "tags": [
+      "rock",
+      "grunge",
+      "melody",
+      "from-song"
+     ],
+     "energy": 5,
+     "description": "The minor guitar lead of \"Grunge in F minor\": sparse verse motif, rising pre-chorus, anthemic chorus hook and sustained sludgy bridge.",
+     "kind": "melody",
+     "rate": "1/8",
+     "suggested": {
+      "register": [
+       53,
+       68
+      ],
+      "humanize_timing_ms": 5,
+      "humanize_velocity": 6
+     },
+     "variants": [
+      {
+       "name": "Verse",
+       "voice": "mono",
+       "pitchA": "scale",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0
+         ],
+         "weights": [
+          0,
+          0,
+          100,
+          0,
+          100,
+          0,
+          0,
+          0,
+          0,
+          0,
+          100,
+          0,
+          75,
+          75,
+          0,
+          0
+         ]
+        },
+        "pitchA": {
+         "length": 16,
+         "steps": [
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          0,
+          2,
+          0,
+          0,
+          0
+         ]
+        },
+        "velocity": {
+         "length": 4,
+         "steps": [
+          76,
+          70,
+          82,
+          74
+         ]
+        },
+        "length": {
+         "length": 1,
+         "steps": [
+          70
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          3
+         ]
+        }
+       }
+      },
+      {
+       "name": "Pre-Chorus",
+       "voice": "mono",
+       "pitchA": "scale",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0
+         ],
+         "weights": [
+          100,
+          0,
+          75,
+          0,
+          100,
+          75,
+          0,
+          75,
+          100,
+          0,
+          75,
+          0,
+          100,
+          75,
+          75,
+          0
+         ]
+        },
+        "pitchA": {
+         "length": 16,
+         "steps": [
+          2,
+          0,
+          3,
+          0,
+          4,
+          3,
+          0,
+          2,
+          3,
+          0,
+          4,
+          0,
+          5,
+          4,
+          3,
+          0
+         ]
+        },
+        "velocity": {
+         "length": 4,
+         "steps": [
+          96,
+          84,
+          92,
+          88
+         ]
+        },
+        "length": {
+         "length": 1,
+         "steps": [
+          75
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          3
+         ]
+        }
+       }
+      },
+      {
+       "name": "Chorus",
+       "voice": "mono",
+       "pitchA": "scale",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0
+         ],
+         "weights": [
+          100,
+          100,
+          100,
+          0,
+          100,
+          100,
+          75,
+          0,
+          100,
+          100,
+          100,
+          0,
+          100,
+          100,
+          0,
+          0
+         ]
+        },
+        "pitchA": {
+         "length": 16,
+         "steps": [
+          7,
+          7,
+          7,
+          0,
+          6,
+          6,
+          4,
+          0,
+          3,
+          3,
+          3,
+          0,
+          2,
+          2,
+          0,
+          0
+         ]
+        },
+        "hold": {
+         "length": 16,
+         "steps": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+         ]
+        },
+        "length": {
+         "length": 16,
+         "steps": [
+          100,
+          100,
+          90,
+          70,
+          100,
+          90,
+          82,
+          70,
+          100,
+          100,
+          90,
+          70,
+          100,
+          90,
+          70,
+          70
+         ]
+        },
+        "velocity": {
+         "length": 16,
+         "steps": [
+          112,
+          102,
+          102,
+          60,
+          108,
+          98,
+          96,
+          60,
+          106,
+          96,
+          96,
+          60,
+          104,
+          94,
+          60,
+          60
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          3
+         ]
+        }
+       }
+      },
+      {
+       "name": "Bridge",
+       "voice": "mono",
+       "pitchA": "scale",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+         ],
+         "weights": [
+          100,
+          100,
+          100,
+          100,
+          75,
+          75,
+          0,
+          0,
+          100,
+          100,
+          100,
+          100,
+          75,
+          75,
+          75,
+          0
+         ]
+        },
+        "pitchA": {
+         "length": 16,
+         "steps": [
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          0,
+          0,
+          6,
+          6,
+          6,
+          6,
+          4,
+          4,
+          2,
+          0
+         ]
+        },
+        "hold": {
+         "length": 16,
+         "steps": [
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0
+         ]
+        },
+        "length": {
+         "length": 16,
+         "steps": [
+          100,
+          100,
+          100,
+          92,
+          100,
+          92,
+          70,
+          70,
+          100,
+          100,
+          100,
+          92,
+          100,
+          92,
+          86,
+          70
+         ]
+        },
+        "velocity": {
+         "length": 16,
+         "steps": [
+          108,
+          98,
+          98,
+          98,
+          102,
+          94,
+          60,
+          60,
+          110,
+          100,
+          100,
+          100,
+          104,
+          96,
+          98,
+          60
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          3
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "patterns": [
+    {
+     "recipe": {
+      "style": "grunge-f-minor-116-lead",
+      "seed": 4,
+      "x": 100,
+      "y": 50
+     },
+     "seed": 1,
+     "rate": "1/8",
+     "pitchA": "scale",
+     "voice": {
+      "mode": "mono",
+      "registerLow": 53,
+      "registerHigh": 68
+     },
+     "lanes": {
+      "gate": {
+       "length": 16,
+       "steps": [
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0
+       ]
+      },
+      "pitchA": {
+       "length": 16,
+       "steps": [
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3,
+        0,
+        2,
+        0,
+        0,
+        0
+       ]
+      },
+      "velocity": {
+       "length": 4,
+       "steps": [
+        76,
+        70,
+        82,
+        74
+       ],
+       "on": true
+      },
+      "length": {
+       "length": 1,
+       "steps": [
+        70
+       ],
+       "on": true
+      },
+      "octave": {
+       "length": 1,
+       "steps": [
+        3
+       ],
+       "on": true
+      }
+     },
+     "humanizeTime": 5,
+     "humanizeVelocity": 6
+    },
+    {
+     "recipe": {
+      "style": "grunge-f-minor-116-lead",
+      "seed": 2,
+      "x": 100,
+      "y": 50
+     },
+     "seed": 1,
+     "rate": "1/8",
+     "pitchA": "scale",
+     "voice": {
+      "mode": "mono",
+      "registerLow": 53,
+      "registerHigh": 68
+     },
+     "lanes": {
+      "gate": {
+       "length": 16,
+       "steps": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0
+       ]
+      },
+      "pitchA": {
+       "length": 16,
+       "steps": [
+        2,
+        0,
+        3,
+        0,
+        4,
+        3,
+        0,
+        2,
+        3,
+        0,
+        4,
+        0,
+        5,
+        4,
+        3,
+        0
+       ]
+      },
+      "velocity": {
+       "length": 4,
+       "steps": [
+        96,
+        84,
+        92,
+        88
+       ],
+       "on": true
+      },
+      "length": {
+       "length": 1,
+       "steps": [
+        75
+       ],
+       "on": true
+      },
+      "octave": {
+       "length": 1,
+       "steps": [
+        3
+       ],
+       "on": true
+      }
+     },
+     "humanizeTime": 5,
+     "humanizeVelocity": 6
+    },
+    {
+     "recipe": {
+      "style": "grunge-f-minor-116-lead",
+      "seed": 3,
+      "x": 100,
+      "y": 50
+     },
+     "seed": 1,
+     "rate": "1/8",
+     "pitchA": "scale",
+     "voice": {
+      "mode": "mono",
+      "registerLow": 53,
+      "registerHigh": 68
+     },
+     "lanes": {
+      "gate": {
+       "length": 16,
+       "steps": [
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0
+       ]
+      },
+      "pitchA": {
+       "length": 16,
+       "steps": [
+        7,
+        7,
+        7,
+        0,
+        6,
+        6,
+        4,
+        0,
+        3,
+        3,
+        3,
+        0,
+        2,
+        2,
+        0,
+        0
+       ]
+      },
+      "hold": {
+       "length": 16,
+       "steps": [
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+       ],
+       "on": true
+      },
+      "length": {
+       "length": 16,
+       "steps": [
+        100,
+        100,
+        90,
+        70,
+        100,
+        90,
+        82,
+        70,
+        100,
+        100,
+        90,
+        70,
+        100,
+        90,
+        70,
+        70
+       ],
+       "on": true
+      },
+      "velocity": {
+       "length": 16,
+       "steps": [
+        112,
+        102,
+        102,
+        60,
+        108,
+        98,
+        96,
+        60,
+        106,
+        96,
+        96,
+        60,
+        104,
+        94,
+        60,
+        60
+       ],
+       "on": true
+      },
+      "octave": {
+       "length": 1,
+       "steps": [
+        3
+       ],
+       "on": true
+      }
+     },
+     "humanizeTime": 5,
+     "humanizeVelocity": 6
+    },
+    {
+     "recipe": {
+      "style": "grunge-f-minor-116-lead",
+      "seed": 1,
+      "x": 100,
+      "y": 50
+     },
+     "seed": 1,
+     "rate": "1/8",
+     "pitchA": "scale",
+     "voice": {
+      "mode": "mono",
+      "registerLow": 53,
+      "registerHigh": 68
+     },
+     "lanes": {
+      "gate": {
+       "length": 16,
+       "steps": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+       ]
+      },
+      "pitchA": {
+       "length": 16,
+       "steps": [
+        3,
+        3,
+        3,
+        3,
+        4,
+        4,
+        0,
+        0,
+        6,
+        6,
+        6,
+        6,
+        4,
+        4,
+        2,
+        0
+       ]
+      },
+      "hold": {
+       "length": 16,
+       "steps": [
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+       ],
+       "on": true
+      },
+      "length": {
+       "length": 16,
+       "steps": [
+        100,
+        100,
+        100,
+        92,
+        100,
+        92,
+        70,
+        70,
+        100,
+        100,
+        100,
+        92,
+        100,
+        92,
+        86,
+        70
+       ],
+       "on": true
+      },
+      "velocity": {
+       "length": 16,
+       "steps": [
+        108,
+        98,
+        98,
+        98,
+        102,
+        94,
+        60,
+        60,
+        110,
+        100,
+        100,
+        100,
+        104,
+        96,
+        98,
+        60
+       ],
+       "on": true
+      },
+      "octave": {
+       "length": 1,
+       "steps": [
+        3
+       ],
+       "on": true
+      }
+     },
+     "humanizeTime": 5,
+     "humanizeVelocity": 6
+    }
+   ]
+  }
+ ]
+}

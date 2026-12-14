@@ -1,0 +1,210 @@
+{
+ "id": "rock-ballad-arp",
+ "name": "Rock ballad arpeggio",
+ "rate": "1/8",
+ "kind": "arpeggio",
+ "energy": 2,
+ "tags": [
+  "arpeggio",
+  "ballad",
+  "clean",
+  "guitar"
+ ],
+ "description": "A clean-guitar arpeggio under a ballad: root and fifth first, then up and back. X low leaves the quarter notes, X high fills the offbeats; the notes ring into each other.",
+ "variants": [
+  {
+   "name": "Up and back",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 8,
+     "steps": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "weights": [
+      100,
+      50,
+      100,
+      55,
+      100,
+      50,
+      100,
+      55
+     ]
+    },
+    "pitchA": {
+     "length": 8,
+     "steps": [
+      0,
+      1,
+      2,
+      3,
+      2,
+      1,
+      2,
+      1
+     ]
+    },
+    "velocity": {
+     "length": 8,
+     "steps": [
+      87,
+      56,
+      66,
+      61,
+      80,
+      56,
+      68,
+      59
+     ]
+    },
+    "length": {
+     "length": 1,
+     "steps": [
+      100
+     ]
+    }
+   },
+   "voice": "mono"
+  },
+  {
+   "name": "Picked 1-5-3-5",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 8,
+     "steps": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "weights": [
+      100,
+      50,
+      100,
+      50,
+      100,
+      50,
+      100,
+      50
+     ]
+    },
+    "pitchA": {
+     "length": 8,
+     "steps": [
+      0,
+      2,
+      1,
+      2,
+      0,
+      2,
+      1,
+      2
+     ]
+    },
+    "velocity": {
+     "length": 8,
+     "steps": [
+      88,
+      54,
+      70,
+      56,
+      83,
+      54,
+      70,
+      58
+     ]
+    },
+    "length": {
+     "length": 1,
+     "steps": [
+      100
+     ]
+    }
+   },
+   "voice": "mono"
+  },
+  {
+   "name": "Rolling",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 8,
+     "steps": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "weights": [
+      100,
+      55,
+      100,
+      55,
+      100,
+      55,
+      100,
+      55
+     ]
+    },
+    "pitchA": {
+     "length": 8,
+     "steps": [
+      0,
+      2,
+      3,
+      2,
+      1,
+      2,
+      3,
+      2
+     ]
+    },
+    "velocity": {
+     "length": 8,
+     "steps": [
+      85,
+      58,
+      68,
+      58,
+      80,
+      58,
+      68,
+      58
+     ]
+    },
+    "length": {
+     "length": 1,
+     "steps": [
+      100
+     ]
+    }
+   },
+   "voice": "mono"
+  }
+ ],
+ "pitchmode": "chord",
+ "suggested": {
+  "humanize_velocity": 8,
+  "register": [
+   48,
+   72
+  ]
+ }
+}

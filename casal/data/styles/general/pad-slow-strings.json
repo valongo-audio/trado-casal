@@ -1,0 +1,224 @@
+{
+ "id": "pad-slow-strings",
+ "name": "Slow strings pad",
+ "rate": "1/4",
+ "kind": "pad",
+ "energy": 2,
+ "tags": [
+  "pad",
+  "strings",
+  "swell",
+  "legato"
+ ],
+ "description": "String-like chords that swell into the next bar. The bloom strum brings the notes in one after another, quietest first.",
+ "variants": [
+  {
+   "name": "Swell in",
+   "voice": "chord",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 4,
+     "steps": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "weights": [
+      100,
+      100,
+      100,
+      100
+     ]
+    },
+    "velocity": {
+     "length": 4,
+     "steps": [
+      54,
+      62,
+      72,
+      82
+     ]
+    },
+    "length": {
+     "length": 4,
+     "steps": [
+      100,
+      100,
+      100,
+      100
+     ]
+    },
+    "hold": {
+     "length": 4,
+     "steps": [
+      1,
+      1,
+      1,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "name": "Swell out",
+   "voice": "chord",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 4,
+     "steps": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "weights": [
+      100,
+      100,
+      100,
+      100
+     ]
+    },
+    "velocity": {
+     "length": 4,
+     "steps": [
+      84,
+      72,
+      62,
+      54
+     ]
+    },
+    "length": {
+     "length": 4,
+     "steps": [
+      100,
+      100,
+      100,
+      100
+     ]
+    },
+    "hold": {
+     "length": 4,
+     "steps": [
+      1,
+      1,
+      1,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "name": "Two-bar arc",
+   "voice": "chord",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 8,
+     "steps": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "weights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+     ]
+    },
+    "velocity": {
+     "length": 8,
+     "steps": [
+      52,
+      58,
+      66,
+      74,
+      82,
+      74,
+      64,
+      54
+     ]
+    },
+    "length": {
+     "length": 8,
+     "steps": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+     ]
+    },
+    "hold": {
+     "length": 8,
+     "steps": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0
+     ]
+    }
+   }
+  }
+ ],
+ "voicing": {
+  "name": "Open",
+  "indices": [
+   0,
+   2,
+   4,
+   6
+  ]
+ },
+ "strum": {
+  "name": "Pad bloom (slow swell, bass first)",
+  "order": "up",
+  "offsetsMs": [
+   0,
+   100,
+   200,
+   250,
+   250,
+   250,
+   250,
+   250
+  ],
+  "velocity": [
+   -10,
+   -6,
+   -2,
+   2,
+   6,
+   10,
+   14,
+   18
+  ]
+ },
+ "voiceLeading": true,
+ "suggested": {
+  "humanize_velocity": 4,
+  "register": [
+   44,
+   76
+  ]
+ }
+}

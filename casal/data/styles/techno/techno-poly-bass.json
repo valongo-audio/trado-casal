@@ -1,0 +1,362 @@
+{
+ "id": "techno-poly-bass",
+ "name": "Techno three-note bass",
+ "rate": "1/16",
+ "kind": "bass",
+ "energy": 4,
+ "tags": [
+  "techno",
+  "bass",
+  "rolling",
+  "polyrhythm",
+  "octave"
+ ],
+ "description": "Root, octave and fifth in a three-note cycle over a rolling sixteen-step rhythm: the octave lands on another sixteenth every beat and the figure lines up again every three bars. X fills the rolling sixteenths; Y hardens the accents and bends weak notes. The last variant repeats every beat.",
+ "variants": [
+  {
+   "name": "Rolling three",
+   "voice": "mono",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      0,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1
+     ],
+     "weights": [
+      0,
+      60,
+      100,
+      80,
+      0,
+      60,
+      100,
+      80,
+      0,
+      60,
+      100,
+      80,
+      0,
+      60,
+      100,
+      80
+     ]
+    },
+    "pitchA": {
+     "length": 3,
+     "steps": [
+      0,
+      0,
+      2
+     ]
+    },
+    "octave": {
+     "length": 3,
+     "steps": [
+      1,
+      2,
+      1
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      64,
+      80,
+      104,
+      90,
+      64,
+      78,
+      100,
+      88,
+      64,
+      80,
+      104,
+      90,
+      64,
+      78,
+      100,
+      92
+     ]
+    },
+    "length": {
+     "length": 16,
+     "steps": [
+      80,
+      40,
+      55,
+      45,
+      80,
+      40,
+      55,
+      45,
+      80,
+      40,
+      55,
+      45,
+      80,
+      40,
+      55,
+      45
+     ]
+    }
+   }
+  },
+  {
+   "name": "Broken three",
+   "voice": "mono",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      0,
+      0,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1
+     ],
+     "weights": [
+      0,
+      0,
+      100,
+      70,
+      0,
+      60,
+      100,
+      0,
+      0,
+      0,
+      100,
+      70,
+      0,
+      60,
+      100,
+      40
+     ]
+    },
+    "pitchA": {
+     "length": 3,
+     "steps": [
+      0,
+      0,
+      2
+     ]
+    },
+    "octave": {
+     "length": 3,
+     "steps": [
+      1,
+      2,
+      1
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      64,
+      64,
+      104,
+      84,
+      64,
+      78,
+      100,
+      64,
+      64,
+      64,
+      104,
+      84,
+      64,
+      78,
+      100,
+      80
+     ]
+    },
+    "length": {
+     "length": 16,
+     "steps": [
+      80,
+      80,
+      55,
+      40,
+      80,
+      40,
+      55,
+      80,
+      80,
+      80,
+      55,
+      40,
+      80,
+      40,
+      55,
+      40
+     ]
+    }
+   }
+  },
+  {
+   "name": "Every beat",
+   "voice": "mono",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      0,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1
+     ],
+     "weights": [
+      0,
+      60,
+      100,
+      80,
+      0,
+      60,
+      100,
+      80,
+      0,
+      60,
+      100,
+      80,
+      0,
+      60,
+      100,
+      80
+     ]
+    },
+    "pitchA": {
+     "length": 16,
+     "steps": [
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      2
+     ]
+    },
+    "octave": {
+     "length": 16,
+     "steps": [
+      1,
+      1,
+      2,
+      1,
+      1,
+      1,
+      2,
+      1,
+      1,
+      1,
+      2,
+      1,
+      1,
+      1,
+      2,
+      1
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      64,
+      80,
+      104,
+      90,
+      64,
+      78,
+      100,
+      88,
+      64,
+      80,
+      104,
+      90,
+      64,
+      78,
+      100,
+      92
+     ]
+    },
+    "length": {
+     "length": 16,
+     "steps": [
+      80,
+      40,
+      55,
+      45,
+      80,
+      40,
+      55,
+      45,
+      80,
+      40,
+      55,
+      45,
+      80,
+      40,
+      55,
+      45
+     ]
+    }
+   }
+  }
+ ],
+ "suggested": {
+  "register": [
+   28,
+   52
+  ],
+  "humanize_velocity": 2
+ }
+}

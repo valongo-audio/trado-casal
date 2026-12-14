@@ -1,0 +1,39 @@
+{
+ "id": "rock-canon",
+ "name": "I-V-vi-iii-IV-I-IV-V",
+ "tags": [
+  "major",
+  "long",
+  "ballad",
+  "canon"
+ ],
+ "scale": "Major",
+ "stepsPerChord": 8,
+ "chords": [
+  {
+   "degree": 0
+  },
+  {
+   "degree": 4
+  },
+  {
+   "degree": 5
+  },
+  {
+   "degree": 2
+  },
+  {
+   "degree": 3
+  },
+  {
+   "degree": 0
+  },
+  {
+   "degree": 3
+  },
+  {
+   "degree": 4
+  }
+ ],
+ "rank": 12
+}

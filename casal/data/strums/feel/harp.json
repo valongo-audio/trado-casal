@@ -1,0 +1,8 @@
+{
+  "id": "harp",
+  "name": "Harp (bass first)",
+  "order": "up",
+  "offsetsMs": [0, 55, 110, 165, 220, 250, 250, 250],
+  "velocity": [0, 0, 0, 0, 0, 0, 0, 0],
+  "rank": 5
+}

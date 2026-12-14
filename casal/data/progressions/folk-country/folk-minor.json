@@ -1,0 +1,31 @@
+{
+ "id": "folk-minor",
+ "name": "i-bVII-bVI-bVII (folk minor)",
+ "tags": [
+  "folk",
+  "minor",
+  "wistful",
+  "loop"
+ ],
+ "scale": "Natural minor",
+ "stepsPerChord": 16,
+ "chords": [
+  {
+   "degree": 0,
+   "quality": "min"
+  },
+  {
+   "degree": 6,
+   "quality": "maj"
+  },
+  {
+   "degree": 5,
+   "quality": "maj"
+  },
+  {
+   "degree": 6,
+   "quality": "maj"
+  }
+ ],
+ "rank": 5
+}

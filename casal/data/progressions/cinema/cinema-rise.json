@@ -1,0 +1,32 @@
+{
+ "id": "cinema-rise",
+ "name": "IV-V-vi (rise)",
+ "tags": [
+  "cinema",
+  "major",
+  "build",
+  "uplifting",
+  "climb"
+ ],
+ "scale": "Major",
+ "stepsPerChord": 16,
+ "chords": [
+  {
+   "degree": 3,
+   "quality": "maj"
+  },
+  {
+   "degree": 4,
+   "quality": "maj"
+  },
+  {
+   "degree": 5,
+   "quality": "min"
+  },
+  {
+   "degree": 5,
+   "quality": "min"
+  }
+ ],
+ "rank": 4
+}

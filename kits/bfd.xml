@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- BFD Player default keymap, from the BFD Player User Guide v1.2.0 RevC, Appendix > Keymap.
+     Notes are grouped by instrument family. The five toms cover the six Drummer tom roles.
+     Side Stick also covers the clap roles, Hihat Pedal covers shaker, and High Tom 2 covers percussion. -->
+<TRADOKIT version="1" name="BFD (BFD Player)">
+  <ROW out="36" name="Kick" role="kick" icon="kick"/> <!-- Kick Hit C1 -->
+  <ROW out="38" name="Snare" role="snare" icon="snare"/> <!-- Snare Hit D1 -->
+  <ROW out="40" name="Snare Rim" role="snare_alt" icon="rimshot"/> <!-- Snare Rim Shot E1 -->
+  <ROW out="37" name="Side Stick" role="rim clap clap_room clap_click" icon="rimshot"/> <!-- Snare Side Stick C#1 -->
+  <ROW out="42" name="Hihat Closed" role="hat" icon="hatClosed"/> <!-- Hihat Closed Tip F#1 -->
+  <ROW out="44" name="Hihat Pedal" role="shaker" icon="hatClosed"/> <!-- Hihat Pedal G#1 -->
+  <ROW out="46" name="Hihat Open" role="hat_open" icon="hatOpen"/> <!-- Hihat Open Shank A#1 -->
+  <ROW out="41" name="Floor Tom 2" role="tom5 tom6" icon="tomFloorHigh"/> <!-- Floor Tom 2 Hit F1 -->
+  <ROW out="43" name="Floor Tom" role="tom4" icon="tomLow"/> <!-- Floor Tom Hit G1 -->
+  <ROW out="45" name="Mid Tom" role="tom3" icon="tomLowMid"/> <!-- Mid Tom Hit A1 -->
+  <ROW out="47" name="High Tom" role="tom2" icon="tomHighMid"/> <!-- High Tom Hit B1 -->
+  <ROW out="48" name="High Tom 2" role="tom1 perc" icon="tomHigh"/> <!-- High Tom 2 Hit C2 -->
+  <ROW out="53" name="Ride Bell" icon="ride"/> <!-- Ride 1 Bell F2 -->
+  <ROW out="51" name="Ride" role="ride" icon="ride"/> <!-- Ride 1 Bow D#2 -->
+  <ROW out="50" name="Crash 1" role="crash" icon="crash"/> <!-- Crash 1 Edge D2 -->
+  <ROW out="57" name="Crash 2" icon="crash"/> <!-- Crash 2 Edge A2 -->
+</TRADOKIT>

@@ -1,0 +1,297 @@
+{
+ "id": "poly-arp-three-four",
+ "name": "Three over four arpeggio",
+ "rate": "1/16",
+ "kind": "arpeggio",
+ "energy": 3,
+ "tags": [
+  "arpeggio",
+  "polyrhythm",
+  "three-over-four",
+  "sixteenths"
+ ],
+ "description": "Three chord notes cycling over sixteenths accented every four: the top note lands on another beat each time and the figure lines up again every three bars. X fills the sixteenths; Y hardens the accents and bends weak notes to a neighbour. The last variant is a plain bar.",
+ "variants": [
+  {
+   "name": "Three over four",
+   "voice": "mono",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "weights": [
+      100,
+      50,
+      80,
+      50,
+      100,
+      50,
+      80,
+      50,
+      100,
+      50,
+      80,
+      50,
+      100,
+      50,
+      80,
+      50
+     ]
+    },
+    "pitchA": {
+     "length": 3,
+     "steps": [
+      0,
+      1,
+      2
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      100,
+      70,
+      82,
+      70,
+      96,
+      70,
+      80,
+      70,
+      98,
+      70,
+      82,
+      70,
+      94,
+      70,
+      80,
+      70
+     ]
+    },
+    "length": {
+     "length": 1,
+     "steps": [
+      65
+     ]
+    },
+    "octave": {
+     "length": 1,
+     "steps": [
+      3
+     ]
+    }
+   }
+  },
+  {
+   "name": "Root, fifth, octave",
+   "voice": "mono",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "weights": [
+      100,
+      50,
+      80,
+      50,
+      100,
+      50,
+      80,
+      50,
+      100,
+      50,
+      80,
+      50,
+      100,
+      50,
+      80,
+      50
+     ]
+    },
+    "pitchA": {
+     "length": 3,
+     "steps": [
+      0,
+      2,
+      3
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      100,
+      70,
+      82,
+      70,
+      96,
+      70,
+      80,
+      70,
+      98,
+      70,
+      82,
+      70,
+      94,
+      70,
+      80,
+      70
+     ]
+    },
+    "length": {
+     "length": 1,
+     "steps": [
+      55
+     ]
+    },
+    "octave": {
+     "length": 1,
+     "steps": [
+      3
+     ]
+    }
+   }
+  },
+  {
+   "name": "Straight four",
+   "voice": "mono",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "weights": [
+      100,
+      50,
+      80,
+      50,
+      100,
+      50,
+      80,
+      50,
+      100,
+      50,
+      80,
+      50,
+      100,
+      50,
+      80,
+      50
+     ]
+    },
+    "pitchA": {
+     "length": 16,
+     "steps": [
+      0,
+      1,
+      2,
+      1,
+      0,
+      1,
+      2,
+      3,
+      0,
+      1,
+      2,
+      1,
+      0,
+      2,
+      3,
+      2
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      100,
+      70,
+      82,
+      70,
+      96,
+      70,
+      80,
+      70,
+      98,
+      70,
+      82,
+      70,
+      94,
+      70,
+      80,
+      70
+     ]
+    },
+    "length": {
+     "length": 1,
+     "steps": [
+      65
+     ]
+    },
+    "octave": {
+     "length": 1,
+     "steps": [
+      3
+     ]
+    }
+   }
+  }
+ ],
+ "suggested": {
+  "register": [
+   48,
+   72
+  ],
+  "humanize_velocity": 4
+ }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "bloom",
+  "name": "Pad bloom (slow swell, bass first)",
+  "order": "up",
+  "offsetsMs": [
+    0,
+    100,
+    200,
+    250,
+    250,
+    250,
+    250,
+    250
+  ],
+  "velocity": [
+    -10,
+    -6,
+    -2,
+    2,
+    6,
+    10,
+    14,
+    18
+  ],
+  "rank": 31
+}

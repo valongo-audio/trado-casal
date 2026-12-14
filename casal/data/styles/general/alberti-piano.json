@@ -1,0 +1,273 @@
+{
+ "id": "alberti-piano",
+ "name": "Alberti piano",
+ "rate": "1/8",
+ "kind": "arpeggio",
+ "energy": 2,
+ "tags": [
+  "piano",
+  "classical",
+  "ballad",
+  "alberti",
+  "left-hand",
+  "arpeggio"
+ ],
+ "description": "The left hand of a classical or ballad piano: low, high, middle, high on the eighths, legato and soft under a melody. X fills the off-beat eighths; Y hardens the accents and bends weak notes to a neighbour. The last variant rolls up and down instead.",
+ "variants": [
+  {
+   "name": "Alberti",
+   "voice": "mono",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 8,
+     "steps": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "weights": [
+      100,
+      50,
+      80,
+      50,
+      95,
+      50,
+      80,
+      50
+     ]
+    },
+    "pitchA": {
+     "length": 8,
+     "steps": [
+      0,
+      2,
+      1,
+      2,
+      0,
+      2,
+      1,
+      2
+     ]
+    },
+    "velocity": {
+     "length": 8,
+     "steps": [
+      86,
+      62,
+      72,
+      62,
+      82,
+      62,
+      70,
+      62
+     ]
+    },
+    "length": {
+     "length": 8,
+     "steps": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+     ]
+    }
+   }
+  },
+  {
+   "name": "Broken octave",
+   "voice": "mono",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "weights": [
+      100,
+      50,
+      80,
+      50,
+      95,
+      50,
+      80,
+      50,
+      100,
+      50,
+      80,
+      50,
+      95,
+      50,
+      80,
+      50
+     ]
+    },
+    "pitchA": {
+     "length": 16,
+     "steps": [
+      0,
+      3,
+      1,
+      3,
+      2,
+      3,
+      1,
+      3,
+      0,
+      3,
+      1,
+      3,
+      2,
+      4,
+      3,
+      1
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      86,
+      62,
+      72,
+      62,
+      80,
+      62,
+      70,
+      62,
+      84,
+      62,
+      72,
+      62,
+      80,
+      66,
+      72,
+      64
+     ]
+    },
+    "length": {
+     "length": 16,
+     "steps": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+     ]
+    }
+   }
+  },
+  {
+   "name": "Rolling",
+   "voice": "mono",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 8,
+     "steps": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "weights": [
+      100,
+      50,
+      80,
+      50,
+      95,
+      50,
+      80,
+      50
+     ]
+    },
+    "pitchA": {
+     "length": 8,
+     "steps": [
+      0,
+      1,
+      2,
+      3,
+      2,
+      1,
+      0,
+      1
+     ]
+    },
+    "velocity": {
+     "length": 8,
+     "steps": [
+      84,
+      62,
+      70,
+      74,
+      80,
+      64,
+      68,
+      62
+     ]
+    },
+    "length": {
+     "length": 8,
+     "steps": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+     ]
+    }
+   }
+  }
+ ],
+ "suggested": {
+  "humanize_velocity": 8,
+  "humanize_timing_ms": 6,
+  "register": [
+   48,
+   72
+  ]
+ }
+}

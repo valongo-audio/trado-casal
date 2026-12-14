@@ -1,0 +1,31 @@
+{
+ "id": "folk-ballad-vi-iv-i-v",
+ "name": "vi-IV-I-V (folk ballad)",
+ "tags": [
+  "folk",
+  "ballad",
+  "major",
+  "emotional"
+ ],
+ "scale": "Major",
+ "stepsPerChord": 16,
+ "chords": [
+  {
+   "degree": 5,
+   "quality": "min"
+  },
+  {
+   "degree": 3,
+   "quality": "maj"
+  },
+  {
+   "degree": 0,
+   "quality": "maj"
+  },
+  {
+   "degree": 4,
+   "quality": "maj"
+  }
+ ],
+ "rank": 8
+}

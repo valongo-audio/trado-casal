@@ -1,0 +1,1236 @@
+{
+ "format": "casal-song",
+ "version": 1,
+ "id": "acid-rain",
+ "name": "Acid rain",
+ "tags": [
+  "electronic",
+  "acid",
+  "303",
+  "techno",
+  "minor"
+ ],
+ "description": "Acid techno in E minor at 134: a sliding acid line over gated chords and a trance pluck arpeggio.",
+ "bpm": 134,
+ "use": "dance",
+ "energy": 5,
+ "key": {
+  "root": "E",
+  "scale": "Natural minor"
+ },
+ "parts": [
+  {
+   "name": "Intro",
+   "chord": {
+    "harmonize": "diatonic",
+    "shape": "maj",
+    "stepsPerChord": 32,
+    "cells": [
+     {
+      "degree": 0
+     },
+     {
+      "degree": 6
+     }
+    ]
+   }
+  },
+  {
+   "name": "Build",
+   "chord": {
+    "harmonize": "diatonic",
+    "shape": "maj",
+    "stepsPerChord": 16,
+    "cells": [
+     {
+      "degree": 0
+     },
+     {
+      "degree": 6
+     },
+     {
+      "degree": 5
+     },
+     {
+      "degree": 6
+     }
+    ]
+   }
+  },
+  {
+   "name": "Drop",
+   "chord": {
+    "harmonize": "diatonic",
+    "shape": "maj",
+    "stepsPerChord": 16,
+    "cells": [
+     {
+      "degree": 0
+     },
+     {
+      "degree": 5
+     },
+     {
+      "degree": 6
+     },
+     {
+      "degree": 0
+     }
+    ]
+   }
+  },
+  {
+   "name": "Break",
+   "chord": {
+    "harmonize": "diatonic",
+    "shape": "maj",
+    "stepsPerChord": 32,
+    "cells": [
+     {
+      "degree": 5
+     },
+     {
+      "degree": 6
+     },
+     {
+      "degree": 2
+     },
+     {
+      "degree": 0
+     }
+    ]
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "name": "Chords",
+   "styles": [
+    {
+     "id": "trance-gate",
+     "name": "Trance gate",
+     "rate": "1/16",
+     "kind": "chords",
+     "energy": 4,
+     "tags": [
+      "trance",
+      "gate",
+      "stutter",
+      "pad"
+     ],
+     "description": "A sustained chord chopped by a rhythmic gate. X low leaves the long hits, X high plays the stutter between them.",
+     "variants": [
+      {
+       "name": "Gate",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0
+         ],
+         "weights": [
+          100,
+          0,
+          0,
+          60,
+          0,
+          0,
+          100,
+          0,
+          60,
+          0,
+          0,
+          0,
+          100,
+          0,
+          60,
+          0
+         ]
+        },
+        "velocity": {
+         "length": 16,
+         "steps": [
+          96,
+          60,
+          60,
+          76,
+          60,
+          60,
+          94,
+          60,
+          74,
+          60,
+          60,
+          60,
+          92,
+          60,
+          74,
+          60
+         ]
+        },
+        "length": {
+         "length": 1,
+         "steps": [
+          60
+         ]
+        }
+       },
+       "voice": "chord"
+      },
+      {
+       "name": "Stutter",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0
+         ],
+         "weights": [
+          100,
+          60,
+          60,
+          0,
+          100,
+          60,
+          60,
+          0,
+          100,
+          60,
+          60,
+          0,
+          100,
+          60,
+          60,
+          0
+         ]
+        },
+        "velocity": {
+         "length": 16,
+         "steps": [
+          96,
+          76,
+          70,
+          60,
+          92,
+          76,
+          70,
+          60,
+          92,
+          76,
+          70,
+          60,
+          92,
+          76,
+          70,
+          60
+         ]
+        },
+        "length": {
+         "length": 1,
+         "steps": [
+          55
+         ]
+        }
+       },
+       "voice": "chord"
+      },
+      {
+       "name": "Half-time",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+         ],
+         "weights": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0,
+          60,
+          0,
+          100,
+          0,
+          0,
+          0,
+          0,
+          0,
+          60,
+          0
+         ]
+        },
+        "velocity": {
+         "length": 16,
+         "steps": [
+          98,
+          60,
+          60,
+          60,
+          60,
+          60,
+          76,
+          60,
+          96,
+          60,
+          60,
+          60,
+          60,
+          60,
+          76,
+          60
+         ]
+        },
+        "length": {
+         "length": 1,
+         "steps": [
+          85
+         ]
+        }
+       },
+       "voice": "chord"
+      }
+     ],
+     "voicing": {
+      "name": "Open",
+      "indices": [
+       0,
+       2,
+       4,
+       6
+      ]
+     },
+     "voiceLeading": true,
+     "suggested": {
+      "humanize_velocity": 3,
+      "register": [
+       48,
+       76
+      ]
+     }
+    }
+   ],
+   "patterns": [
+    {
+     "recipe": {
+      "style": "trance-gate",
+      "seed": 1,
+      "x": 30,
+      "y": 40
+     },
+     "humanizeVelocity": 3,
+     "voice": {
+      "registerLow": 60,
+      "registerHigh": 76
+     }
+    },
+    {
+     "recipe": {
+      "style": "trance-gate",
+      "seed": 2,
+      "x": 55,
+      "y": 60
+     },
+     "humanizeVelocity": 3,
+     "voice": {
+      "registerLow": 60,
+      "registerHigh": 76
+     }
+    },
+    {
+     "recipe": {
+      "style": "trance-gate",
+      "seed": 3,
+      "x": 85,
+      "y": 85
+     },
+     "humanizeVelocity": 3,
+     "voice": {
+      "registerLow": 60,
+      "registerHigh": 76
+     }
+    },
+    {
+     "recipe": {
+      "style": "trance-gate",
+      "seed": 4,
+      "x": 20,
+      "y": 28
+     },
+     "humanizeVelocity": 3,
+     "voice": {
+      "registerLow": 60,
+      "registerHigh": 76
+     }
+    }
+   ]
+  },
+  {
+   "name": "Bass",
+   "styles": [
+    {
+     "id": "acid-line",
+     "name": "Acid line",
+     "rate": "1/16",
+     "kind": "bass",
+     "energy": 4,
+     "tags": [
+      "acid",
+      "303",
+      "slide",
+      "squelch"
+     ],
+     "description": "A sixteenth-note acid line: accents jump an octave and some notes slide into the next with a pitch bend. Set your synth's bend range in Settings (12 reaches an octave).",
+     "variants": [
+      {
+       "name": "Root and octave",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0
+         ],
+         "weights": [
+          100,
+          0,
+          80,
+          70,
+          0,
+          60,
+          0,
+          70,
+          100,
+          0,
+          80,
+          0,
+          100,
+          70,
+          60,
+          0
+         ]
+        },
+        "pitchA": {
+         "length": 16,
+         "steps": [
+          0,
+          0,
+          3,
+          0,
+          0,
+          2,
+          0,
+          0,
+          3,
+          0,
+          0,
+          2,
+          0,
+          3,
+          0,
+          0
+         ]
+        },
+        "velocity": {
+         "length": 16,
+         "steps": [
+          110,
+          60,
+          92,
+          76,
+          60,
+          88,
+          60,
+          76,
+          108,
+          60,
+          86,
+          60,
+          106,
+          80,
+          84,
+          60
+         ]
+        },
+        "length": {
+         "length": 1,
+         "steps": [
+          48
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          1
+         ]
+        },
+        "slide": {
+         "length": 16,
+         "steps": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0
+         ]
+        }
+       },
+       "voice": "mono"
+      },
+      {
+       "name": "Offbeat acid",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1
+         ],
+         "weights": [
+          0,
+          60,
+          100,
+          0,
+          70,
+          60,
+          0,
+          70,
+          0,
+          60,
+          100,
+          0,
+          70,
+          60,
+          0,
+          100
+         ]
+        },
+        "pitchA": {
+         "length": 16,
+         "steps": [
+          0,
+          0,
+          2,
+          0,
+          3,
+          0,
+          0,
+          2,
+          0,
+          0,
+          2,
+          0,
+          3,
+          0,
+          0,
+          3
+         ]
+        },
+        "velocity": {
+         "length": 16,
+         "steps": [
+          60,
+          78,
+          106,
+          60,
+          92,
+          80,
+          60,
+          86,
+          60,
+          78,
+          104,
+          60,
+          92,
+          80,
+          60,
+          108
+         ]
+        },
+        "length": {
+         "length": 1,
+         "steps": [
+          52
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          1
+         ]
+        },
+        "slide": {
+         "length": 16,
+         "steps": [
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ]
+        }
+       },
+       "voice": "mono"
+      },
+      {
+       "name": "Straight 303",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+         ],
+         "weights": [
+          100,
+          60,
+          80,
+          60,
+          100,
+          60,
+          80,
+          60,
+          100,
+          60,
+          80,
+          60,
+          100,
+          60,
+          80,
+          60
+         ]
+        },
+        "pitchA": {
+         "length": 16,
+         "steps": [
+          0,
+          0,
+          0,
+          3,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          3,
+          0,
+          2,
+          0,
+          0
+         ]
+        },
+        "velocity": {
+         "length": 16,
+         "steps": [
+          110,
+          76,
+          86,
+          98,
+          100,
+          76,
+          86,
+          96,
+          108,
+          76,
+          86,
+          98,
+          100,
+          84,
+          86,
+          96
+         ]
+        },
+        "length": {
+         "length": 1,
+         "steps": [
+          50
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          1
+         ]
+        },
+        "slide": {
+         "length": 16,
+         "steps": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0
+         ]
+        }
+       },
+       "voice": "mono"
+      }
+     ],
+     "suggested": {
+      "register": [
+       28,
+       52
+      ],
+      "humanize_velocity": 2
+     }
+    }
+   ],
+   "patterns": [
+    {
+     "recipe": {
+      "style": "acid-line",
+      "seed": 1,
+      "x": 50,
+      "y": 50
+     },
+     "humanizeVelocity": 2
+    },
+    {
+     "recipe": {
+      "style": "acid-line",
+      "seed": 2,
+      "x": 60,
+      "y": 50
+     },
+     "humanizeVelocity": 2
+    },
+    {
+     "recipe": {
+      "style": "acid-line",
+      "seed": 3,
+      "x": 90,
+      "y": 50
+     },
+     "humanizeVelocity": 2
+    },
+    {
+     "recipe": {
+      "style": "acid-line",
+      "seed": 4,
+      "x": 30,
+      "y": 35
+     },
+     "humanizeVelocity": 2
+    }
+   ]
+  },
+  {
+   "name": "Pluck",
+   "styles": [
+    {
+     "id": "trance-pluck-arp",
+     "name": "Trance pluck arpeggio",
+     "rate": "1/16",
+     "kind": "arpeggio",
+     "energy": 4,
+     "tags": [
+      "trance",
+      "pluck",
+      "sixteenths",
+      "uplifting"
+     ],
+     "description": "A sixteenth-note pluck arpeggio, the engine of trance. X low leaves the eighths, X high plays every sixteenth.",
+     "variants": [
+      {
+       "name": "Up",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+         ],
+         "weights": [
+          100,
+          50,
+          80,
+          50,
+          100,
+          50,
+          80,
+          50,
+          100,
+          50,
+          80,
+          50,
+          100,
+          50,
+          80,
+          50
+         ]
+        },
+        "pitchA": {
+         "length": 16,
+         "steps": [
+          0,
+          1,
+          2,
+          3,
+          2,
+          1,
+          2,
+          3,
+          0,
+          1,
+          2,
+          3,
+          2,
+          1,
+          2,
+          3
+         ]
+        },
+        "velocity": {
+         "length": 16,
+         "steps": [
+          96,
+          70,
+          82,
+          70,
+          92,
+          70,
+          80,
+          70,
+          94,
+          70,
+          80,
+          70,
+          92,
+          70,
+          80,
+          70
+         ]
+        },
+        "length": {
+         "length": 1,
+         "steps": [
+          70
+         ]
+        }
+       },
+       "voice": "mono"
+      },
+      {
+       "name": "Up and octave",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+         ],
+         "weights": [
+          100,
+          50,
+          80,
+          50,
+          100,
+          50,
+          80,
+          50,
+          100,
+          50,
+          80,
+          50,
+          100,
+          50,
+          80,
+          50
+         ]
+        },
+        "pitchA": {
+         "length": 16,
+         "steps": [
+          0,
+          2,
+          3,
+          4,
+          0,
+          2,
+          3,
+          4,
+          1,
+          3,
+          4,
+          5,
+          1,
+          3,
+          4,
+          5
+         ]
+        },
+        "velocity": {
+         "length": 16,
+         "steps": [
+          96,
+          70,
+          82,
+          70,
+          92,
+          70,
+          80,
+          70,
+          94,
+          70,
+          80,
+          70,
+          92,
+          70,
+          80,
+          70
+         ]
+        },
+        "length": {
+         "length": 1,
+         "steps": [
+          70
+         ]
+        }
+       },
+       "voice": "mono"
+      },
+      {
+       "name": "Three over four",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 12,
+         "steps": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+         ],
+         "weights": [
+          100,
+          70,
+          70,
+          100,
+          70,
+          70,
+          100,
+          70,
+          70,
+          100,
+          70,
+          70
+         ]
+        },
+        "pitchA": {
+         "length": 12,
+         "steps": [
+          0,
+          1,
+          2,
+          3,
+          2,
+          1,
+          0,
+          1,
+          2,
+          3,
+          2,
+          1
+         ]
+        },
+        "velocity": {
+         "length": 12,
+         "steps": [
+          96,
+          70,
+          70,
+          86,
+          70,
+          70,
+          92,
+          70,
+          70,
+          86,
+          70,
+          70
+         ]
+        },
+        "length": {
+         "length": 1,
+         "steps": [
+          70
+         ]
+        }
+       },
+       "voice": "mono"
+      }
+     ],
+     "suggested": {
+      "humanize_velocity": 4,
+      "register": [
+       52,
+       82
+      ]
+     }
+    }
+   ],
+   "patterns": [
+    {
+     "recipe": {
+      "style": "trance-pluck-arp",
+      "seed": 1,
+      "x": 30,
+      "y": 40
+     },
+     "humanizeVelocity": 4,
+     "lanes": {
+      "octave": {
+       "length": 1,
+       "on": true,
+       "steps": [
+        3
+       ]
+      },
+      "transpose": {
+       "length": 1,
+       "on": true,
+       "steps": [
+        36
+       ]
+      }
+     }
+    },
+    {
+     "recipe": {
+      "style": "trance-pluck-arp",
+      "seed": 2,
+      "x": 55,
+      "y": 60
+     },
+     "humanizeVelocity": 4,
+     "lanes": {
+      "octave": {
+       "length": 1,
+       "on": true,
+       "steps": [
+        3
+       ]
+      }
+     }
+    },
+    {
+     "recipe": {
+      "style": "trance-pluck-arp",
+      "seed": 3,
+      "x": 90,
+      "y": 85
+     },
+     "humanizeVelocity": 4,
+     "lanes": {
+      "octave": {
+       "length": 1,
+       "on": true,
+       "steps": [
+        3
+       ]
+      },
+      "transpose": {
+       "length": 1,
+       "on": true,
+       "steps": [
+        36
+       ]
+      }
+     }
+    },
+    {
+     "recipe": {
+      "style": "trance-pluck-arp",
+      "seed": 4,
+      "x": 25,
+      "y": 35
+     },
+     "humanizeVelocity": 4,
+     "lanes": {
+      "octave": {
+       "length": 1,
+       "on": true,
+       "steps": [
+        3
+       ]
+      },
+      "transpose": {
+       "length": 1,
+       "on": true,
+       "steps": [
+        36
+       ]
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

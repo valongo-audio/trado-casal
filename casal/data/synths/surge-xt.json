@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "id": "surge-xt",
+  "name": "Surge XT",
+  "bendRange": 2,
+  "slideMode": "pitch-bend",
+  "defaultCc": [
+    { "cc": 1, "name": "Intensity", "neutral": 0 },
+    { "cc": 74, "name": "Character", "neutral": 0 }
+  ],
+  "rank": 2
+}

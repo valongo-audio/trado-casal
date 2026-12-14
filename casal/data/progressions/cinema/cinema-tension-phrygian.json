@@ -1,0 +1,24 @@
+{
+ "id": "cinema-tension-phrygian",
+ "name": "i-bII (tension)",
+ "tags": [
+  "cinema",
+  "tension",
+  "phrygian",
+  "dark",
+  "vamp"
+ ],
+ "scale": "Phrygian",
+ "stepsPerChord": 32,
+ "chords": [
+  {
+   "degree": 0,
+   "quality": "min"
+  },
+  {
+   "degree": 1,
+   "quality": "maj"
+  }
+ ],
+ "rank": 2
+}

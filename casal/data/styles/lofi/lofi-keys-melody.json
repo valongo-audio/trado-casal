@@ -1,0 +1,371 @@
+{
+ "id": "lofi-keys-melody",
+ "name": "Lo-fi keys melody",
+ "rate": "1/8",
+ "kind": "melody",
+ "energy": 2,
+ "tags": [
+  "lofi",
+  "melody",
+  "keys",
+  "sparse",
+  "dreamy"
+ ],
+ "description": "A few soft notes on the chord tones, with a step above for colour: the little tune a lo-fi piano plays over the loop. X adds notes around the main ones.",
+ "variants": [
+  {
+   "name": "Dreamy line",
+   "voice": "mono",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0
+     ],
+     "weights": [
+      100,
+      0,
+      0,
+      70,
+      0,
+      0,
+      100,
+      0,
+      100,
+      0,
+      0,
+      60,
+      100,
+      0,
+      0,
+      0
+     ]
+    },
+    "pitchA": {
+     "length": 16,
+     "steps": [
+      4,
+      0,
+      0,
+      3,
+      0,
+      0,
+      2,
+      0,
+      4,
+      0,
+      0,
+      3,
+      2,
+      0,
+      0,
+      0
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      80,
+      64,
+      64,
+      68,
+      64,
+      64,
+      76,
+      64,
+      82,
+      64,
+      64,
+      66,
+      74,
+      64,
+      64,
+      64
+     ]
+    },
+    "length": {
+     "length": 16,
+     "steps": [
+      100,
+      80,
+      80,
+      70,
+      80,
+      80,
+      90,
+      80,
+      90,
+      80,
+      80,
+      70,
+      100,
+      80,
+      80,
+      80
+     ]
+    },
+    "octave": {
+     "length": 1,
+     "steps": [
+      3
+     ]
+    }
+   }
+  },
+  {
+   "name": "Question",
+   "voice": "mono",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "weights": [
+      100,
+      0,
+      100,
+      0,
+      100,
+      0,
+      0,
+      0,
+      100,
+      0,
+      100,
+      0,
+      100,
+      0,
+      0,
+      0
+     ]
+    },
+    "pitchA": {
+     "length": 16,
+     "steps": [
+      2,
+      0,
+      3,
+      0,
+      4,
+      0,
+      0,
+      0,
+      3,
+      0,
+      2,
+      0,
+      1,
+      0,
+      0,
+      0
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      78,
+      64,
+      70,
+      64,
+      84,
+      64,
+      64,
+      64,
+      76,
+      64,
+      68,
+      64,
+      72,
+      64,
+      64,
+      64
+     ]
+    },
+    "length": {
+     "length": 16,
+     "steps": [
+      90,
+      80,
+      70,
+      80,
+      100,
+      80,
+      80,
+      80,
+      90,
+      80,
+      70,
+      80,
+      100,
+      80,
+      80,
+      80
+     ]
+    },
+    "octave": {
+     "length": 1,
+     "steps": [
+      3
+     ]
+    }
+   }
+  },
+  {
+   "name": "Single notes",
+   "voice": "mono",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "weights": [
+      100,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      70,
+      100,
+      0,
+      0,
+      0,
+      0,
+      0,
+      60,
+      0
+     ]
+    },
+    "pitchA": {
+     "length": 16,
+     "steps": [
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      82,
+      64,
+      64,
+      64,
+      64,
+      64,
+      64,
+      70,
+      80,
+      64,
+      64,
+      64,
+      64,
+      64,
+      68,
+      64
+     ]
+    },
+    "length": {
+     "length": 16,
+     "steps": [
+      100,
+      80,
+      80,
+      80,
+      80,
+      80,
+      80,
+      80,
+      100,
+      80,
+      80,
+      80,
+      80,
+      80,
+      80,
+      80
+     ]
+    },
+    "octave": {
+     "length": 1,
+     "steps": [
+      3
+     ]
+    }
+   }
+  }
+ ],
+ "suggested": {
+  "swing": 60,
+  "register": [
+   60,
+   88
+  ],
+  "humanize_velocity": 12,
+  "humanize_timing_ms": 12
+ }
+}

@@ -1,0 +1,345 @@
+{
+ "id": "hiphop-rhodes-chords",
+ "name": "Hip-hop keys chords",
+ "rate": "1/8",
+ "kind": "chords",
+ "energy": 3,
+ "tags": [
+  "hiphop",
+  "keys",
+  "boom-bap",
+  "chords",
+  "dusty"
+ ],
+ "description": "Dusty keys that hit on a few beats and let the drums talk: a boom-bap chord part. The lazy strum drags the notes of each chord a little.",
+ "variants": [
+  {
+   "name": "Two hits",
+   "voice": "chord",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "weights": [
+      100,
+      0,
+      0,
+      0,
+      0,
+      0,
+      100,
+      0,
+      0,
+      0,
+      0,
+      0,
+      100,
+      0,
+      0,
+      0
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      90,
+      60,
+      60,
+      60,
+      60,
+      60,
+      84,
+      60,
+      60,
+      60,
+      60,
+      60,
+      88,
+      60,
+      60,
+      60
+     ]
+    },
+    "length": {
+     "length": 16,
+     "steps": [
+      90,
+      60,
+      60,
+      60,
+      60,
+      60,
+      80,
+      60,
+      60,
+      60,
+      60,
+      60,
+      90,
+      60,
+      60,
+      60
+     ]
+    }
+   }
+  },
+  {
+   "name": "Push",
+   "voice": "chord",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0
+     ],
+     "weights": [
+      100,
+      0,
+      0,
+      70,
+      0,
+      0,
+      0,
+      0,
+      100,
+      0,
+      0,
+      70,
+      0,
+      0,
+      60,
+      0
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      90,
+      60,
+      60,
+      74,
+      60,
+      60,
+      60,
+      60,
+      88,
+      60,
+      60,
+      74,
+      60,
+      60,
+      80,
+      60
+     ]
+    },
+    "length": {
+     "length": 16,
+     "steps": [
+      85,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      85,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60
+     ]
+    }
+   }
+  },
+  {
+   "name": "Long chords",
+   "voice": "chord",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "weights": [
+      100,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      100,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      88,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      86,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60
+     ]
+    },
+    "length": {
+     "length": 16,
+     "steps": [
+      100,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      100,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60
+     ]
+    },
+    "hold": {
+     "length": 16,
+     "steps": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0
+     ]
+    }
+   }
+  }
+ ],
+ "voicing": {
+  "name": "Rootless ninth (3-5-7-9)",
+  "indices": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "strum": {
+  "name": "Lo-fi lazy (random order)",
+  "order": "random",
+  "offsetsMs": [
+   0,
+   14,
+   30,
+   46,
+   64,
+   82,
+   100,
+   120
+  ],
+  "velocity": [
+   6,
+   0,
+   -4,
+   -6,
+   -4,
+   -2,
+   0,
+   2
+  ]
+ },
+ "voiceLeading": true,
+ "suggested": {
+  "swing": 58,
+  "humanize_velocity": 8,
+  "humanize_timing_ms": 8,
+  "register": [
+   48,
+   76
+  ]
+ }
+}

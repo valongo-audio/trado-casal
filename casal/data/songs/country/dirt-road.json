@@ -1,0 +1,2295 @@
+{
+ "format": "casal-song",
+ "version": 1,
+ "id": "dirt-road",
+ "name": "Dirt road",
+ "tags": [
+  "country",
+  "acoustic",
+  "major",
+  "steel",
+  "two-step"
+ ],
+ "description": "A country song in G major: strummed guitar, Travis picking, a two-step bass, a pedal steel and a banjo roll. Verse and chorus are the classic I, IV, V; the bridge borrows the minor four.",
+ "bpm": 108,
+ "use": "live",
+ "energy": 3,
+ "key": {
+  "root": "G",
+  "scale": "Major"
+ },
+ "parts": [
+  {
+   "name": "Intro",
+   "chord": {
+    "harmonize": "diatonic",
+    "shape": "maj",
+    "stepsPerChord": 8,
+    "cells": [
+     {
+      "degree": 0,
+      "quality": "maj"
+     },
+     {
+      "degree": 3,
+      "quality": "maj"
+     },
+     {
+      "degree": 4,
+      "quality": "maj"
+     },
+     {
+      "degree": 0,
+      "quality": "maj"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Verse",
+   "chord": {
+    "harmonize": "diatonic",
+    "shape": "maj",
+    "stepsPerChord": 8,
+    "cells": [
+     {
+      "degree": 0,
+      "quality": "maj"
+     },
+     {
+      "degree": 4,
+      "quality": "maj"
+     },
+     {
+      "degree": 5,
+      "quality": "min"
+     },
+     {
+      "degree": 3,
+      "quality": "maj"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Chorus",
+   "chord": {
+    "harmonize": "diatonic",
+    "shape": "maj",
+    "stepsPerChord": 8,
+    "cells": [
+     {
+      "degree": 0,
+      "quality": "maj"
+     },
+     {
+      "degree": 3,
+      "quality": "maj"
+     },
+     {
+      "degree": 4,
+      "quality": "maj"
+     },
+     {
+      "degree": 0,
+      "quality": "maj"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Bridge",
+   "chord": {
+    "harmonize": "diatonic",
+    "shape": "maj",
+    "stepsPerChord": 8,
+    "cells": [
+     {
+      "degree": 0,
+      "quality": "maj"
+     },
+     {
+      "degree": 0,
+      "quality": "7"
+     },
+     {
+      "degree": 3,
+      "quality": "maj"
+     },
+     {
+      "degree": 3,
+      "quality": "min"
+     }
+    ]
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "name": "Chords",
+   "styles": [
+    {
+     "id": "folk-strum-down-up",
+     "name": "Folk strum",
+     "rate": "1/8",
+     "kind": "chords",
+     "energy": 3,
+     "tags": [
+      "folk",
+      "strum",
+      "acoustic",
+      "down-up",
+      "campfire"
+     ],
+     "description": "A guitar strummed down and up on the eighths: strong on the beats, light on the upstrokes. The alternate strum changes direction on every step.",
+     "variants": [
+      {
+       "name": "Down-down-up",
+       "voice": "chord",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 8,
+         "steps": [
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1
+         ],
+         "weights": [
+          100,
+          0,
+          80,
+          70,
+          0,
+          80,
+          60,
+          60
+         ]
+        },
+        "velocity": {
+         "length": 8,
+         "steps": [
+          92,
+          60,
+          80,
+          70,
+          60,
+          84,
+          68,
+          72
+         ]
+        },
+        "length": {
+         "length": 8,
+         "steps": [
+          70,
+          60,
+          60,
+          50,
+          60,
+          60,
+          50,
+          50
+         ]
+        }
+       }
+      },
+      {
+       "name": "Steady eighths",
+       "voice": "chord",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 8,
+         "steps": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+         ],
+         "weights": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100
+         ]
+        },
+        "velocity": {
+         "length": 8,
+         "steps": [
+          92,
+          66,
+          80,
+          66,
+          88,
+          66,
+          80,
+          66
+         ]
+        },
+        "length": {
+         "length": 8,
+         "steps": [
+          60,
+          45,
+          60,
+          45,
+          60,
+          45,
+          60,
+          45
+         ]
+        }
+       }
+      },
+      {
+       "name": "Folk-pop",
+       "voice": "chord",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 8,
+         "steps": [
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1
+         ],
+         "weights": [
+          100,
+          0,
+          0,
+          80,
+          90,
+          0,
+          70,
+          60
+         ]
+        },
+        "velocity": {
+         "length": 8,
+         "steps": [
+          94,
+          60,
+          60,
+          76,
+          84,
+          60,
+          80,
+          70
+         ]
+        },
+        "length": {
+         "length": 8,
+         "steps": [
+          70,
+          60,
+          60,
+          50,
+          60,
+          60,
+          50,
+          50
+         ]
+        }
+       }
+      }
+     ],
+     "voicing": {
+      "name": "Open triad",
+      "indices": [
+       0,
+       2,
+       4
+      ]
+     },
+     "strum": {
+      "name": "Alternate (bass first on the beat)",
+      "order": "alternate",
+      "offsetsMs": [
+       0,
+       14,
+       28,
+       42,
+       56,
+       70,
+       84,
+       98
+      ],
+      "velocity": [
+       6,
+       3,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "voiceLeading": true,
+     "suggested": {
+      "humanize_velocity": 8,
+      "humanize_timing_ms": 5,
+      "register": [
+       46,
+       74
+      ]
+     }
+    }
+   ],
+   "patterns": [
+    {
+     "recipe": {
+      "style": "folk-strum-down-up",
+      "seed": 1,
+      "x": 28,
+      "y": 28
+     },
+     "humanizeTime": 5,
+     "humanizeVelocity": 8,
+     "voice": {
+      "registerLow": 54,
+      "registerHigh": 68
+     }
+    },
+    {
+     "recipe": {
+      "style": "folk-strum-down-up",
+      "seed": 2,
+      "x": 45,
+      "y": 40
+     },
+     "humanizeTime": 5,
+     "humanizeVelocity": 8,
+     "voice": {
+      "registerLow": 54,
+      "registerHigh": 68
+     }
+    },
+    {
+     "recipe": {
+      "style": "folk-strum-down-up",
+      "seed": 3,
+      "x": 72,
+      "y": 65
+     },
+     "humanizeTime": 5,
+     "humanizeVelocity": 8,
+     "voice": {
+      "registerLow": 54,
+      "registerHigh": 68
+     }
+    },
+    {
+     "recipe": {
+      "style": "folk-strum-down-up",
+      "seed": 1,
+      "x": 34,
+      "y": 45
+     },
+     "humanizeTime": 5,
+     "humanizeVelocity": 8,
+     "voice": {
+      "registerLow": 54,
+      "registerHigh": 68
+     }
+    }
+   ]
+  },
+  {
+   "name": "Picking",
+   "ownHarmony": true,
+   "styles": [
+    {
+     "id": "country-travis-picking",
+     "name": "Travis picking",
+     "rate": "1/16",
+     "kind": "arpeggio",
+     "energy": 2,
+     "tags": [
+      "country",
+      "fingerpicking",
+      "travis",
+      "guitar",
+      "thumb"
+     ],
+     "description": "The thumb alternates the root and the fifth on the beats while the fingers pick the higher notes between them: the engine of country and folk-blues guitar.",
+     "variants": [
+      {
+       "name": "Travis",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1
+         ],
+         "weights": [
+          100,
+          0,
+          100,
+          100,
+          100,
+          0,
+          100,
+          100,
+          100,
+          0,
+          100,
+          100,
+          100,
+          0,
+          100,
+          100
+         ]
+        },
+        "pitchA": {
+         "length": 16,
+         "steps": [
+          0,
+          0,
+          4,
+          2,
+          2,
+          0,
+          4,
+          1,
+          0,
+          0,
+          4,
+          2,
+          2,
+          0,
+          4,
+          1
+         ]
+        },
+        "velocity": {
+         "length": 16,
+         "steps": [
+          92,
+          64,
+          72,
+          78,
+          86,
+          64,
+          72,
+          76,
+          90,
+          64,
+          72,
+          78,
+          86,
+          64,
+          72,
+          76
+         ]
+        },
+        "length": {
+         "length": 16,
+         "steps": [
+          100,
+          80,
+          80,
+          80,
+          100,
+          80,
+          80,
+          80,
+          100,
+          80,
+          80,
+          80,
+          100,
+          80,
+          80,
+          80
+         ]
+        },
+        "octave": {
+         "length": 16,
+         "steps": [
+          2,
+          2,
+          3,
+          3,
+          2,
+          2,
+          3,
+          3,
+          2,
+          2,
+          3,
+          3,
+          2,
+          2,
+          3,
+          3
+         ]
+        }
+       }
+      },
+      {
+       "name": "Syncopated thumb",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0
+         ],
+         "weights": [
+          100,
+          0,
+          0,
+          100,
+          100,
+          0,
+          0,
+          100,
+          100,
+          0,
+          0,
+          100,
+          100,
+          0,
+          70,
+          0
+         ]
+        },
+        "pitchA": {
+         "length": 16,
+         "steps": [
+          0,
+          0,
+          0,
+          4,
+          2,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          4,
+          2,
+          0,
+          1,
+          0
+         ]
+        },
+        "velocity": {
+         "length": 16,
+         "steps": [
+          92,
+          64,
+          64,
+          74,
+          86,
+          64,
+          64,
+          72,
+          90,
+          64,
+          64,
+          74,
+          86,
+          64,
+          70,
+          64
+         ]
+        },
+        "length": {
+         "length": 16,
+         "steps": [
+          100,
+          80,
+          80,
+          80,
+          100,
+          80,
+          80,
+          80,
+          100,
+          80,
+          80,
+          80,
+          100,
+          80,
+          80,
+          80
+         ]
+        },
+        "octave": {
+         "length": 16,
+         "steps": [
+          2,
+          2,
+          2,
+          3,
+          2,
+          2,
+          2,
+          3,
+          2,
+          2,
+          2,
+          3,
+          2,
+          2,
+          3,
+          2
+         ]
+        }
+       }
+      },
+      {
+       "name": "Slow Travis",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0
+         ],
+         "weights": [
+          100,
+          0,
+          0,
+          0,
+          100,
+          0,
+          100,
+          0,
+          100,
+          0,
+          0,
+          0,
+          100,
+          0,
+          100,
+          0
+         ]
+        },
+        "pitchA": {
+         "length": 16,
+         "steps": [
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          4,
+          0,
+          2,
+          0,
+          0,
+          0,
+          4,
+          0,
+          1,
+          0
+         ]
+        },
+        "velocity": {
+         "length": 16,
+         "steps": [
+          90,
+          64,
+          64,
+          64,
+          70,
+          64,
+          78,
+          64,
+          86,
+          64,
+          64,
+          64,
+          70,
+          64,
+          74,
+          64
+         ]
+        },
+        "length": {
+         "length": 16,
+         "steps": [
+          100,
+          80,
+          80,
+          80,
+          90,
+          80,
+          90,
+          80,
+          100,
+          80,
+          80,
+          80,
+          90,
+          80,
+          90,
+          80
+         ]
+        },
+        "octave": {
+         "length": 16,
+         "steps": [
+          2,
+          2,
+          2,
+          2,
+          3,
+          2,
+          3,
+          2,
+          2,
+          2,
+          2,
+          2,
+          3,
+          2,
+          3,
+          2
+         ]
+        }
+       }
+      }
+     ],
+     "suggested": {
+      "register": [
+       44,
+       76
+      ],
+      "humanize_velocity": 8,
+      "humanize_timing_ms": 5
+     }
+    }
+   ],
+   "patterns": [
+    {
+     "recipe": {
+      "style": "country-travis-picking",
+      "seed": 2,
+      "x": 28,
+      "y": 28
+     },
+     "humanizeTime": 5,
+     "humanizeVelocity": 8,
+     "chord": {
+      "harmonize": "diatonic",
+      "shape": "maj",
+      "stepsPerChord": 16,
+      "cells": [
+       {
+        "degree": 0,
+        "quality": "maj"
+       },
+       {
+        "degree": 3,
+        "quality": "maj"
+       },
+       {
+        "degree": 4,
+        "quality": "maj"
+       },
+       {
+        "degree": 0,
+        "quality": "maj"
+       }
+      ]
+     }
+    },
+    {
+     "recipe": {
+      "style": "country-travis-picking",
+      "seed": 3,
+      "x": 45,
+      "y": 40
+     },
+     "humanizeTime": 5,
+     "humanizeVelocity": 8,
+     "chord": {
+      "harmonize": "diatonic",
+      "shape": "maj",
+      "stepsPerChord": 16,
+      "cells": [
+       {
+        "degree": 0,
+        "quality": "maj"
+       },
+       {
+        "degree": 4,
+        "quality": "maj"
+       },
+       {
+        "degree": 5,
+        "quality": "min"
+       },
+       {
+        "degree": 3,
+        "quality": "maj"
+       }
+      ]
+     }
+    },
+    {
+     "recipe": {
+      "style": "country-travis-picking",
+      "seed": 1,
+      "x": 72,
+      "y": 65
+     },
+     "humanizeTime": 5,
+     "humanizeVelocity": 8,
+     "chord": {
+      "harmonize": "diatonic",
+      "shape": "maj",
+      "stepsPerChord": 16,
+      "cells": [
+       {
+        "degree": 0,
+        "quality": "maj"
+       },
+       {
+        "degree": 3,
+        "quality": "maj"
+       },
+       {
+        "degree": 4,
+        "quality": "maj"
+       },
+       {
+        "degree": 0,
+        "quality": "maj"
+       }
+      ]
+     }
+    },
+    {
+     "recipe": {
+      "style": "country-travis-picking",
+      "seed": 2,
+      "x": 34,
+      "y": 45
+     },
+     "humanizeTime": 5,
+     "humanizeVelocity": 8,
+     "chord": {
+      "harmonize": "diatonic",
+      "shape": "maj",
+      "stepsPerChord": 16,
+      "cells": [
+       {
+        "degree": 0,
+        "quality": "maj"
+       },
+       {
+        "degree": 0,
+        "quality": "7"
+       },
+       {
+        "degree": 3,
+        "quality": "maj"
+       },
+       {
+        "degree": 3,
+        "quality": "min"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "Bass",
+   "styles": [
+    {
+     "id": "country-two-step-bass",
+     "name": "Country two-step bass",
+     "rate": "1/8",
+     "kind": "bass",
+     "energy": 3,
+     "tags": [
+      "country",
+      "bass",
+      "two-step",
+      "root-fifth",
+      "walking"
+     ],
+     "description": "The root on the beat and the fifth on the next: the oom-pah of a country bass. One variant dips to the low fifth before the next bar.",
+     "variants": [
+      {
+       "name": "Root and fifth",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 8,
+         "steps": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0
+         ],
+         "weights": [
+          100,
+          0,
+          100,
+          0,
+          100,
+          0,
+          100,
+          0
+         ]
+        },
+        "pitchA": {
+         "length": 8,
+         "steps": [
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          2,
+          0
+         ]
+        },
+        "velocity": {
+         "length": 8,
+         "steps": [
+          98,
+          64,
+          88,
+          64,
+          96,
+          64,
+          86,
+          64
+         ]
+        },
+        "length": {
+         "length": 8,
+         "steps": [
+          90,
+          80,
+          90,
+          80,
+          90,
+          80,
+          90,
+          80
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          1
+         ]
+        }
+       }
+      },
+      {
+       "name": "Walking to the change",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0
+         ],
+         "weights": [
+          100,
+          0,
+          100,
+          0,
+          100,
+          0,
+          100,
+          0,
+          100,
+          0,
+          100,
+          0,
+          100,
+          0,
+          100,
+          0
+         ]
+        },
+        "pitchA": {
+         "length": 16,
+         "steps": [
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          1,
+          0
+         ]
+        },
+        "velocity": {
+         "length": 16,
+         "steps": [
+          98,
+          64,
+          88,
+          64,
+          96,
+          64,
+          86,
+          64,
+          98,
+          64,
+          88,
+          64,
+          96,
+          64,
+          84,
+          64
+         ]
+        },
+        "length": {
+         "length": 16,
+         "steps": [
+          90,
+          80,
+          90,
+          80,
+          90,
+          80,
+          90,
+          80,
+          90,
+          80,
+          90,
+          80,
+          90,
+          80,
+          70,
+          80
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          1
+         ]
+        }
+       }
+      },
+      {
+       "name": "Half-time",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 8,
+         "steps": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0
+         ],
+         "weights": [
+          100,
+          0,
+          0,
+          0,
+          100,
+          0,
+          60,
+          0
+         ]
+        },
+        "pitchA": {
+         "length": 8,
+         "steps": [
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          1,
+          0
+         ]
+        },
+        "velocity": {
+         "length": 8,
+         "steps": [
+          98,
+          64,
+          64,
+          64,
+          90,
+          64,
+          76,
+          64
+         ]
+        },
+        "length": {
+         "length": 8,
+         "steps": [
+          100,
+          80,
+          80,
+          80,
+          100,
+          80,
+          80,
+          80
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          1
+         ]
+        }
+       }
+      }
+     ],
+     "suggested": {
+      "register": [
+       28,
+       52
+      ],
+      "humanize_velocity": 6,
+      "humanize_timing_ms": 5
+     }
+    }
+   ],
+   "patterns": [
+    {
+     "recipe": {
+      "style": "country-two-step-bass",
+      "seed": 3,
+      "x": 28,
+      "y": 28
+     },
+     "humanizeTime": 5,
+     "humanizeVelocity": 6
+    },
+    {
+     "recipe": {
+      "style": "country-two-step-bass",
+      "seed": 1,
+      "x": 45,
+      "y": 40
+     },
+     "humanizeTime": 5,
+     "humanizeVelocity": 6
+    },
+    {
+     "recipe": {
+      "style": "country-two-step-bass",
+      "seed": 2,
+      "x": 72,
+      "y": 65
+     },
+     "humanizeTime": 5,
+     "humanizeVelocity": 6
+    },
+    {
+     "recipe": {
+      "style": "country-two-step-bass",
+      "seed": 3,
+      "x": 34,
+      "y": 45
+     },
+     "humanizeTime": 5,
+     "humanizeVelocity": 6
+    }
+   ]
+  },
+  {
+   "name": "Steel",
+   "styles": [
+    {
+     "id": "country-steel-line",
+     "name": "Pedal steel line",
+     "rate": "1/8",
+     "kind": "melody",
+     "energy": 2,
+     "tags": [
+      "country",
+      "pedal-steel",
+      "melody",
+      "sustain",
+      "sweet"
+     ],
+     "description": "A pedal steel that holds a chord tone and moves up to the next one: long, sweet notes that glide the third and fifth into place.",
+     "variants": [
+      {
+       "name": "Slow pull",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+         ],
+         "weights": [
+          100,
+          0,
+          0,
+          0,
+          100,
+          0,
+          0,
+          0,
+          100,
+          0,
+          0,
+          0,
+          70,
+          0,
+          0,
+          0
+         ]
+        },
+        "pitchA": {
+         "length": 16,
+         "steps": [
+          1,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0
+         ]
+        },
+        "velocity": {
+         "length": 16,
+         "steps": [
+          84,
+          64,
+          64,
+          64,
+          88,
+          64,
+          64,
+          64,
+          84,
+          64,
+          64,
+          64,
+          80,
+          64,
+          64,
+          64
+         ]
+        },
+        "length": {
+         "length": 16,
+         "steps": [
+          100,
+          80,
+          80,
+          80,
+          100,
+          80,
+          80,
+          80,
+          100,
+          80,
+          80,
+          80,
+          100,
+          80,
+          80,
+          80
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          3
+         ]
+        },
+        "hold": {
+         "length": 16,
+         "steps": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+         ]
+        }
+       }
+      },
+      {
+       "name": "Answer line",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+         ],
+         "weights": [
+          100,
+          0,
+          0,
+          100,
+          0,
+          0,
+          70,
+          0,
+          100,
+          0,
+          0,
+          0,
+          100,
+          0,
+          0,
+          0
+         ]
+        },
+        "pitchA": {
+         "length": 16,
+         "steps": [
+          2,
+          0,
+          0,
+          4,
+          0,
+          0,
+          3,
+          0,
+          2,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+         ]
+        },
+        "velocity": {
+         "length": 16,
+         "steps": [
+          86,
+          64,
+          64,
+          80,
+          64,
+          64,
+          76,
+          64,
+          86,
+          64,
+          64,
+          64,
+          78,
+          64,
+          64,
+          64
+         ]
+        },
+        "length": {
+         "length": 16,
+         "steps": [
+          100,
+          80,
+          80,
+          90,
+          80,
+          80,
+          90,
+          80,
+          100,
+          80,
+          80,
+          80,
+          100,
+          80,
+          80,
+          80
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          3
+         ]
+        },
+        "hold": {
+         "length": 16,
+         "steps": [
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+         ]
+        }
+       }
+      },
+      {
+       "name": "Sustained fifth",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ],
+         "weights": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          100,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ]
+        },
+        "pitchA": {
+         "length": 16,
+         "steps": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ]
+        },
+        "velocity": {
+         "length": 16,
+         "steps": [
+          82,
+          64,
+          64,
+          64,
+          64,
+          64,
+          64,
+          64,
+          86,
+          64,
+          64,
+          64,
+          64,
+          64,
+          64,
+          64
+         ]
+        },
+        "length": {
+         "length": 16,
+         "steps": [
+          100,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          100,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          3
+         ]
+        },
+        "hold": {
+         "length": 16,
+         "steps": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+         ]
+        }
+       }
+      }
+     ],
+     "suggested": {
+      "register": [
+       60,
+       88
+      ],
+      "humanize_velocity": 8
+     }
+    }
+   ],
+   "patterns": [
+    {
+     "recipe": {
+      "style": "country-steel-line",
+      "seed": 1,
+      "x": 10,
+      "y": 15
+     },
+     "humanizeVelocity": 8
+    },
+    {
+     "recipe": {
+      "style": "country-steel-line",
+      "seed": 2,
+      "x": 45,
+      "y": 40
+     },
+     "humanizeVelocity": 8
+    },
+    {
+     "recipe": {
+      "style": "country-steel-line",
+      "seed": 3,
+      "x": 60,
+      "y": 55
+     },
+     "humanizeVelocity": 8
+    },
+    {
+     "recipe": {
+      "style": "country-steel-line",
+      "seed": 1,
+      "x": 34,
+      "y": 45
+     },
+     "humanizeVelocity": 8
+    }
+   ]
+  },
+  {
+   "name": "Banjo",
+   "ownHarmony": true,
+   "styles": [
+    {
+     "id": "country-banjo-roll",
+     "name": "Banjo roll",
+     "rate": "1/16",
+     "kind": "arpeggio",
+     "energy": 4,
+     "tags": [
+      "country",
+      "bluegrass",
+      "banjo",
+      "roll",
+      "sixteenths"
+     ],
+     "description": "A bluegrass roll: eight sixteenths in a repeating three-three-two grouping over the chord notes. Bright and fast, it fills the bar without any space.",
+     "variants": [
+      {
+       "name": "Forward roll",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+         ],
+         "weights": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100
+         ]
+        },
+        "pitchA": {
+         "length": 16,
+         "steps": [
+          2,
+          1,
+          0,
+          2,
+          1,
+          0,
+          2,
+          1,
+          2,
+          1,
+          0,
+          2,
+          1,
+          0,
+          2,
+          1
+         ]
+        },
+        "velocity": {
+         "length": 16,
+         "steps": [
+          96,
+          80,
+          84,
+          90,
+          78,
+          82,
+          90,
+          76,
+          96,
+          80,
+          84,
+          90,
+          78,
+          82,
+          90,
+          76
+         ]
+        },
+        "length": {
+         "length": 16,
+         "steps": [
+          70,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          70,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          3
+         ]
+        }
+       }
+      },
+      {
+       "name": "Backward roll",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+         ],
+         "weights": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100
+         ]
+        },
+        "pitchA": {
+         "length": 16,
+         "steps": [
+          0,
+          1,
+          2,
+          0,
+          1,
+          2,
+          0,
+          1,
+          0,
+          1,
+          2,
+          0,
+          1,
+          2,
+          0,
+          1
+         ]
+        },
+        "velocity": {
+         "length": 16,
+         "steps": [
+          96,
+          80,
+          84,
+          90,
+          78,
+          82,
+          90,
+          76,
+          96,
+          80,
+          84,
+          90,
+          78,
+          82,
+          90,
+          76
+         ]
+        },
+        "length": {
+         "length": 16,
+         "steps": [
+          70,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          70,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          3
+         ]
+        }
+       }
+      },
+      {
+       "name": "Alternating thumb",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+         ],
+         "weights": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100
+         ]
+        },
+        "pitchA": {
+         "length": 16,
+         "steps": [
+          0,
+          2,
+          1,
+          0,
+          2,
+          0,
+          1,
+          2,
+          0,
+          2,
+          1,
+          0,
+          2,
+          0,
+          1,
+          2
+         ]
+        },
+        "velocity": {
+         "length": 16,
+         "steps": [
+          96,
+          78,
+          84,
+          90,
+          96,
+          78,
+          84,
+          90,
+          96,
+          78,
+          84,
+          90,
+          96,
+          78,
+          84,
+          90
+         ]
+        },
+        "length": {
+         "length": 16,
+         "steps": [
+          70,
+          60,
+          60,
+          60,
+          70,
+          60,
+          60,
+          60,
+          70,
+          60,
+          60,
+          60,
+          70,
+          60,
+          60,
+          60
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          3
+         ]
+        }
+       }
+      }
+     ],
+     "suggested": {
+      "register": [
+       52,
+       80
+      ],
+      "humanize_velocity": 6,
+      "humanize_timing_ms": 4
+     }
+    }
+   ],
+   "patterns": [
+    {
+     "recipe": {
+      "style": "country-banjo-roll",
+      "seed": 2,
+      "x": 10,
+      "y": 15
+     },
+     "humanizeTime": 4,
+     "humanizeVelocity": 6,
+     "chord": {
+      "harmonize": "diatonic",
+      "shape": "maj",
+      "stepsPerChord": 16,
+      "cells": [
+       {
+        "degree": 0,
+        "quality": "maj"
+       },
+       {
+        "degree": 3,
+        "quality": "maj"
+       },
+       {
+        "degree": 4,
+        "quality": "maj"
+       },
+       {
+        "degree": 0,
+        "quality": "maj"
+       }
+      ]
+     }
+    },
+    {
+     "recipe": {
+      "style": "country-banjo-roll",
+      "seed": 3,
+      "x": 30,
+      "y": 30
+     },
+     "humanizeTime": 4,
+     "humanizeVelocity": 6,
+     "chord": {
+      "harmonize": "diatonic",
+      "shape": "maj",
+      "stepsPerChord": 16,
+      "cells": [
+       {
+        "degree": 0,
+        "quality": "maj"
+       },
+       {
+        "degree": 4,
+        "quality": "maj"
+       },
+       {
+        "degree": 5,
+        "quality": "min"
+       },
+       {
+        "degree": 3,
+        "quality": "maj"
+       }
+      ]
+     }
+    },
+    {
+     "recipe": {
+      "style": "country-banjo-roll",
+      "seed": 1,
+      "x": 72,
+      "y": 65
+     },
+     "humanizeTime": 4,
+     "humanizeVelocity": 6,
+     "chord": {
+      "harmonize": "diatonic",
+      "shape": "maj",
+      "stepsPerChord": 16,
+      "cells": [
+       {
+        "degree": 0,
+        "quality": "maj"
+       },
+       {
+        "degree": 3,
+        "quality": "maj"
+       },
+       {
+        "degree": 4,
+        "quality": "maj"
+       },
+       {
+        "degree": 0,
+        "quality": "maj"
+       }
+      ]
+     }
+    },
+    {
+     "recipe": {
+      "style": "country-banjo-roll",
+      "seed": 2,
+      "x": 25,
+      "y": 30
+     },
+     "humanizeTime": 4,
+     "humanizeVelocity": 6,
+     "chord": {
+      "harmonize": "diatonic",
+      "shape": "maj",
+      "stepsPerChord": 16,
+      "cells": [
+       {
+        "degree": 0,
+        "quality": "maj"
+       },
+       {
+        "degree": 0,
+        "quality": "7"
+       },
+       {
+        "degree": 3,
+        "quality": "maj"
+       },
+       {
+        "degree": 3,
+        "quality": "min"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

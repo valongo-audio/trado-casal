@@ -1,0 +1,47 @@
+{
+ "id": "blues-8-bar",
+ "name": "8-bar blues (I7 V7 IV7 IV7 I7 V7 I7 V7)",
+ "tags": [
+  "blues",
+  "major",
+  "eight-bar",
+  "shuffle"
+ ],
+ "scale": "Major",
+ "stepsPerChord": 16,
+ "chords": [
+  {
+   "degree": 0,
+   "quality": "7"
+  },
+  {
+   "degree": 4,
+   "quality": "7"
+  },
+  {
+   "degree": 3,
+   "quality": "7"
+  },
+  {
+   "degree": 3,
+   "quality": "7"
+  },
+  {
+   "degree": 0,
+   "quality": "7"
+  },
+  {
+   "degree": 4,
+   "quality": "7"
+  },
+  {
+   "degree": 0,
+   "quality": "7"
+  },
+  {
+   "degree": 4,
+   "quality": "7"
+  }
+ ],
+ "rank": 4
+}

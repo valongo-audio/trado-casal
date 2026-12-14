@@ -1,0 +1,20 @@
+{
+ "id": "funk-one-chord-m9",
+ "name": "Funk one chord (m9)",
+ "tags": [
+  "funk",
+  "vamp",
+  "one-chord",
+  "groove",
+  "ninths"
+ ],
+ "scale": "Dorian",
+ "stepsPerChord": 32,
+ "chords": [
+  {
+   "degree": 0,
+   "quality": "m9"
+  }
+ ],
+ "rank": 4
+}

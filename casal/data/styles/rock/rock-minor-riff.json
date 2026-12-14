@@ -1,0 +1,227 @@
+{
+ "id": "rock-minor-riff",
+ "name": "Minor pentatonic riff",
+ "rate": "1/8",
+ "kind": "melody",
+ "energy": 4,
+ "tags": [
+  "riff",
+  "pentatonic",
+  "minor",
+  "lead"
+ ],
+ "description": "A bluesy guitar riff on the minor pentatonic (degrees 1, b3, 4, 5, b7 of a minor or dorian key). X low leaves the core notes, X high adds the rest; Y adds neighbour notes and attack.",
+ "variants": [
+  {
+   "name": "Riff A",
+   "pitchA": "scale",
+   "lanes": {
+    "gate": {
+     "length": 8,
+     "steps": [
+      1,
+      0,
+      1,
+      1,
+      0,
+      1,
+      0,
+      1
+     ],
+     "weights": [
+      100,
+      0,
+      100,
+      90,
+      0,
+      60,
+      0,
+      50
+     ]
+    },
+    "pitchA": {
+     "length": 8,
+     "steps": [
+      0,
+      0,
+      2,
+      3,
+      0,
+      3,
+      0,
+      4
+     ]
+    },
+    "velocity": {
+     "length": 8,
+     "steps": [
+      97,
+      56,
+      83,
+      90,
+      56,
+      80,
+      56,
+      93
+     ]
+    },
+    "length": {
+     "length": 1,
+     "steps": [
+      70
+     ]
+    },
+    "octave": {
+     "length": 1,
+     "steps": [
+      3
+     ]
+    }
+   },
+   "voice": "mono"
+  },
+  {
+   "name": "Riff B",
+   "pitchA": "scale",
+   "lanes": {
+    "gate": {
+     "length": 8,
+     "steps": [
+      1,
+      1,
+      0,
+      1,
+      1,
+      0,
+      1,
+      0
+     ],
+     "weights": [
+      100,
+      60,
+      0,
+      100,
+      90,
+      0,
+      50,
+      0
+     ]
+    },
+    "pitchA": {
+     "length": 8,
+     "steps": [
+      0,
+      2,
+      0,
+      3,
+      4,
+      0,
+      6,
+      0
+     ]
+    },
+    "velocity": {
+     "length": 8,
+     "steps": [
+      97,
+      83,
+      56,
+      88,
+      95,
+      56,
+      85,
+      56
+     ]
+    },
+    "length": {
+     "length": 1,
+     "steps": [
+      70
+     ]
+    },
+    "octave": {
+     "length": 1,
+     "steps": [
+      3
+     ]
+    }
+   },
+   "voice": "mono"
+  },
+  {
+   "name": "Slow bend line",
+   "pitchA": "scale",
+   "lanes": {
+    "gate": {
+     "length": 8,
+     "steps": [
+      1,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0
+     ],
+     "weights": [
+      100,
+      0,
+      0,
+      100,
+      0,
+      60,
+      50,
+      0
+     ]
+    },
+    "pitchA": {
+     "length": 8,
+     "steps": [
+      4,
+      0,
+      0,
+      3,
+      0,
+      2,
+      0,
+      0
+     ]
+    },
+    "velocity": {
+     "length": 8,
+     "steps": [
+      93,
+      56,
+      56,
+      83,
+      56,
+      78,
+      88,
+      56
+     ]
+    },
+    "length": {
+     "length": 1,
+     "steps": [
+      90
+     ]
+    },
+    "octave": {
+     "length": 1,
+     "steps": [
+      3
+     ]
+    }
+   },
+   "voice": "mono"
+  }
+ ],
+ "suggested": {
+  "humanize_velocity": 8,
+  "register": [
+   52,
+   80
+  ]
+ }
+}

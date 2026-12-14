@@ -1,0 +1,1835 @@
+{
+ "format": "casal-song",
+ "version": 1,
+ "id": "rainy-window",
+ "name": "Rainy window",
+ "tags": [
+  "lofi",
+  "study",
+  "chill",
+  "jazzy",
+  "major"
+ ],
+ "description": "A slow lo-fi loop in F major: lazy Rhodes chords, a round bass, a soft guitar and a few notes of melody. Swung and a little behind the beat.",
+ "bpm": 76,
+ "use": "study",
+ "energy": 1,
+ "key": {
+  "root": "F",
+  "scale": "Major"
+ },
+ "parts": [
+  {
+   "name": "Intro",
+   "chord": {
+    "harmonize": "diatonic",
+    "shape": "maj",
+    "stepsPerChord": 8,
+    "cells": [
+     {
+      "degree": 1,
+      "quality": "m7"
+     },
+     {
+      "degree": 4,
+      "quality": "7"
+     },
+     {
+      "degree": 0,
+      "quality": "maj7"
+     },
+     {
+      "degree": 0,
+      "quality": "maj7"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Loop",
+   "chord": {
+    "harmonize": "diatonic",
+    "shape": "maj",
+    "stepsPerChord": 8,
+    "cells": [
+     {
+      "degree": 3,
+      "quality": "maj7"
+     },
+     {
+      "degree": 2,
+      "quality": "m7"
+     },
+     {
+      "degree": 1,
+      "quality": "m7"
+     },
+     {
+      "degree": 0,
+      "quality": "maj7"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Turn",
+   "chord": {
+    "harmonize": "diatonic",
+    "shape": "maj",
+    "stepsPerChord": 8,
+    "cells": [
+     {
+      "degree": 1,
+      "quality": "m7"
+     },
+     {
+      "degree": 4,
+      "quality": "7"
+     },
+     {
+      "degree": 0,
+      "quality": "maj7"
+     },
+     {
+      "degree": 5,
+      "quality": "m7"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Break",
+   "chord": {
+    "harmonize": "diatonic",
+    "shape": "maj",
+    "stepsPerChord": 16,
+    "cells": [
+     {
+      "degree": 1,
+      "quality": "m7"
+     },
+     {
+      "degree": 4,
+      "quality": "7"
+     },
+     {
+      "degree": 0,
+      "quality": "maj7"
+     },
+     {
+      "degree": 5,
+      "quality": "m7"
+     }
+    ]
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "name": "Chords",
+   "styles": [
+    {
+     "id": "lofi-rhodes-comping",
+     "name": "Lo-fi Rhodes comping",
+     "rate": "1/8",
+     "kind": "chords",
+     "energy": 2,
+     "tags": [
+      "lofi",
+      "rhodes",
+      "comping",
+      "lazy",
+      "jazzy"
+     ],
+     "description": "Soft electric-piano chords that arrive a little late and leave air between them: the bed of a lo-fi beat. The lazy strum spreads each chord and the ninth voicing keeps it warm.",
+     "variants": [
+      {
+       "name": "Lazy comp",
+       "voice": "chord",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0
+         ],
+         "weights": [
+          100,
+          0,
+          0,
+          70,
+          0,
+          80,
+          0,
+          0,
+          100,
+          0,
+          0,
+          70,
+          0,
+          0,
+          60,
+          0
+         ]
+        },
+        "velocity": {
+         "length": 16,
+         "steps": [
+          84,
+          60,
+          60,
+          70,
+          60,
+          78,
+          60,
+          60,
+          86,
+          60,
+          60,
+          72,
+          60,
+          60,
+          76,
+          60
+         ]
+        },
+        "length": {
+         "length": 16,
+         "steps": [
+          85,
+          60,
+          60,
+          70,
+          60,
+          80,
+          60,
+          60,
+          85,
+          60,
+          60,
+          70,
+          60,
+          60,
+          75,
+          60
+         ]
+        }
+       }
+      },
+      {
+       "name": "Offbeat chops",
+       "voice": "chord",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1
+         ],
+         "weights": [
+          0,
+          100,
+          0,
+          70,
+          0,
+          90,
+          0,
+          60,
+          0,
+          100,
+          0,
+          70,
+          0,
+          90,
+          0,
+          60
+         ]
+        },
+        "velocity": {
+         "length": 16,
+         "steps": [
+          60,
+          82,
+          60,
+          74,
+          60,
+          80,
+          60,
+          72,
+          60,
+          82,
+          60,
+          74,
+          60,
+          80,
+          60,
+          76
+         ]
+        },
+        "length": {
+         "length": 16,
+         "steps": [
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50
+         ]
+        }
+       }
+      },
+      {
+       "name": "Long then push",
+       "voice": "chord",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+         ],
+         "weights": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0,
+          80,
+          60,
+          100,
+          0,
+          0,
+          0,
+          0,
+          0,
+          80,
+          0
+         ]
+        },
+        "velocity": {
+         "length": 16,
+         "steps": [
+          88,
+          60,
+          60,
+          60,
+          60,
+          60,
+          78,
+          72,
+          86,
+          60,
+          60,
+          60,
+          60,
+          60,
+          80,
+          60
+         ]
+        },
+        "length": {
+         "length": 16,
+         "steps": [
+          100,
+          60,
+          60,
+          60,
+          60,
+          60,
+          70,
+          60,
+          100,
+          60,
+          60,
+          60,
+          60,
+          60,
+          70,
+          60
+         ]
+        },
+        "hold": {
+         "length": 16,
+         "steps": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+         ]
+        }
+       }
+      }
+     ],
+     "voicing": {
+      "name": "Rootless ninth (3-5-7-9)",
+      "indices": [
+       1,
+       2,
+       3,
+       4
+      ]
+     },
+     "strum": {
+      "name": "Lo-fi lazy (random order)",
+      "order": "random",
+      "offsetsMs": [
+       0,
+       14,
+       30,
+       46,
+       64,
+       82,
+       100,
+       120
+      ],
+      "velocity": [
+       6,
+       0,
+       -4,
+       -6,
+       -4,
+       -2,
+       0,
+       2
+      ]
+     },
+     "passing": {
+      "name": "Chromatic from below",
+      "steps": 1,
+      "semitones": -1,
+      "quality": "same",
+      "chance": 100
+     },
+     "passingFrom": 85,
+     "voiceLeading": true,
+     "suggested": {
+      "swing": 60,
+      "humanize_velocity": 10,
+      "humanize_timing_ms": 10,
+      "register": [
+       48,
+       76
+      ]
+     }
+    }
+   ],
+   "patterns": [
+    {
+     "recipe": {
+      "style": "lofi-rhodes-comping",
+      "seed": 1,
+      "x": 28,
+      "y": 28
+     },
+     "swing": 60,
+     "humanizeTime": 10,
+     "humanizeVelocity": 10,
+     "voice": {
+      "registerLow": 56,
+      "registerHigh": 70
+     }
+    },
+    {
+     "recipe": {
+      "style": "lofi-rhodes-comping",
+      "seed": 2,
+      "x": 45,
+      "y": 40
+     },
+     "swing": 60,
+     "humanizeTime": 10,
+     "humanizeVelocity": 10,
+     "voice": {
+      "registerLow": 56,
+      "registerHigh": 70
+     }
+    },
+    {
+     "recipe": {
+      "style": "lofi-rhodes-comping",
+      "seed": 3,
+      "x": 72,
+      "y": 65
+     },
+     "swing": 60,
+     "humanizeTime": 10,
+     "humanizeVelocity": 10,
+     "voice": {
+      "registerLow": 56,
+      "registerHigh": 70
+     }
+    },
+    {
+     "recipe": {
+      "style": "lofi-rhodes-comping",
+      "seed": 1,
+      "x": 34,
+      "y": 45
+     },
+     "swing": 60,
+     "humanizeTime": 10,
+     "humanizeVelocity": 10,
+     "voice": {
+      "registerLow": 56,
+      "registerHigh": 70
+     }
+    }
+   ]
+  },
+  {
+   "name": "Bass",
+   "styles": [
+    {
+     "id": "lofi-bass",
+     "name": "Lo-fi bass",
+     "rate": "1/8",
+     "kind": "bass",
+     "energy": 2,
+     "tags": [
+      "lofi",
+      "bass",
+      "soft",
+      "round"
+     ],
+     "description": "A round, quiet bass that plays the root on the downbeat and answers with the fifth: simple on purpose, so the chords carry the harmony. X adds the small pushes before the bar.",
+     "variants": [
+      {
+       "name": "Root and fifth",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0
+         ],
+         "weights": [
+          100,
+          0,
+          0,
+          60,
+          0,
+          0,
+          100,
+          0,
+          100,
+          0,
+          0,
+          60,
+          0,
+          0,
+          100,
+          0
+         ]
+        },
+        "pitchA": {
+         "length": 16,
+         "steps": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0
+         ]
+        },
+        "velocity": {
+         "length": 16,
+         "steps": [
+          92,
+          64,
+          64,
+          74,
+          64,
+          64,
+          82,
+          64,
+          90,
+          64,
+          64,
+          76,
+          64,
+          64,
+          80,
+          64
+         ]
+        },
+        "length": {
+         "length": 16,
+         "steps": [
+          95,
+          80,
+          80,
+          55,
+          80,
+          80,
+          70,
+          80,
+          95,
+          80,
+          80,
+          55,
+          80,
+          80,
+          70,
+          80
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          1
+         ]
+        }
+       }
+      },
+      {
+       "name": "Walk lite",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0
+         ],
+         "weights": [
+          100,
+          0,
+          70,
+          0,
+          100,
+          0,
+          70,
+          0,
+          100,
+          0,
+          70,
+          0,
+          100,
+          0,
+          60,
+          0
+         ]
+        },
+        "pitchA": {
+         "length": 16,
+         "steps": [
+          0,
+          0,
+          1,
+          0,
+          2,
+          0,
+          1,
+          0,
+          0,
+          0,
+          2,
+          0,
+          2,
+          0,
+          1,
+          0
+         ]
+        },
+        "velocity": {
+         "length": 16,
+         "steps": [
+          92,
+          64,
+          76,
+          64,
+          84,
+          64,
+          76,
+          64,
+          90,
+          64,
+          76,
+          64,
+          82,
+          64,
+          74,
+          64
+         ]
+        },
+        "length": {
+         "length": 16,
+         "steps": [
+          90,
+          80,
+          60,
+          80,
+          80,
+          80,
+          60,
+          80,
+          90,
+          80,
+          60,
+          80,
+          80,
+          80,
+          60,
+          80
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          1
+         ]
+        }
+       }
+      },
+      {
+       "name": "Long roots",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+         ],
+         "weights": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          100,
+          0,
+          0,
+          0,
+          60,
+          0,
+          0,
+          0
+         ]
+        },
+        "pitchA": {
+         "length": 16,
+         "steps": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0
+         ]
+        },
+        "velocity": {
+         "length": 16,
+         "steps": [
+          90,
+          64,
+          64,
+          64,
+          64,
+          64,
+          64,
+          64,
+          88,
+          64,
+          64,
+          64,
+          74,
+          64,
+          64,
+          64
+         ]
+        },
+        "length": {
+         "length": 16,
+         "steps": [
+          100,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          100,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          1
+         ]
+        },
+        "hold": {
+         "length": 16,
+         "steps": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ]
+        }
+       }
+      }
+     ],
+     "suggested": {
+      "swing": 60,
+      "register": [
+       28,
+       52
+      ],
+      "humanize_velocity": 8,
+      "humanize_timing_ms": 8
+     }
+    }
+   ],
+   "patterns": [
+    {
+     "recipe": {
+      "style": "lofi-bass",
+      "seed": 2,
+      "x": 28,
+      "y": 28
+     },
+     "swing": 60,
+     "humanizeTime": 8,
+     "humanizeVelocity": 8
+    },
+    {
+     "recipe": {
+      "style": "lofi-bass",
+      "seed": 3,
+      "x": 45,
+      "y": 40
+     },
+     "swing": 60,
+     "humanizeTime": 8,
+     "humanizeVelocity": 8
+    },
+    {
+     "recipe": {
+      "style": "lofi-bass",
+      "seed": 1,
+      "x": 72,
+      "y": 65
+     },
+     "swing": 60,
+     "humanizeTime": 8,
+     "humanizeVelocity": 8
+    },
+    {
+     "recipe": {
+      "style": "lofi-bass",
+      "seed": 2,
+      "x": 34,
+      "y": 45
+     },
+     "swing": 60,
+     "humanizeTime": 8,
+     "humanizeVelocity": 8
+    }
+   ]
+  },
+  {
+   "name": "Guitar",
+   "styles": [
+    {
+     "id": "lofi-guitar-arp",
+     "name": "Lo-fi guitar arpeggio",
+     "rate": "1/8",
+     "kind": "arpeggio",
+     "energy": 2,
+     "tags": [
+      "lofi",
+      "guitar",
+      "arpeggio",
+      "clean",
+      "soft"
+     ],
+     "description": "A clean guitar picking the chord slowly, with a velocity that wanders like a hand that is not quite steady.",
+     "variants": [
+      {
+       "name": "Slow picking",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0
+         ],
+         "weights": [
+          100,
+          0,
+          100,
+          0,
+          100,
+          0,
+          100,
+          0,
+          100,
+          0,
+          100,
+          0,
+          100,
+          0,
+          100,
+          0
+         ]
+        },
+        "pitchA": {
+         "length": 16,
+         "steps": [
+          0,
+          0,
+          1,
+          0,
+          2,
+          0,
+          1,
+          0,
+          0,
+          0,
+          2,
+          0,
+          4,
+          0,
+          2,
+          0
+         ]
+        },
+        "velocity": {
+         "length": 16,
+         "steps": [
+          86,
+          64,
+          70,
+          64,
+          76,
+          64,
+          68,
+          64,
+          84,
+          64,
+          72,
+          64,
+          78,
+          64,
+          66,
+          64
+         ]
+        },
+        "length": {
+         "length": 16,
+         "steps": [
+          100,
+          80,
+          90,
+          80,
+          90,
+          80,
+          90,
+          80,
+          100,
+          80,
+          90,
+          80,
+          90,
+          80,
+          90,
+          80
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          3
+         ]
+        }
+       }
+      },
+      {
+       "name": "Thumb and fingers",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0
+         ],
+         "weights": [
+          100,
+          0,
+          0,
+          100,
+          100,
+          0,
+          100,
+          0,
+          100,
+          0,
+          0,
+          100,
+          100,
+          0,
+          100,
+          0
+         ]
+        },
+        "pitchA": {
+         "length": 16,
+         "steps": [
+          0,
+          0,
+          0,
+          2,
+          1,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          2,
+          4,
+          0,
+          2,
+          0
+         ]
+        },
+        "velocity": {
+         "length": 16,
+         "steps": [
+          88,
+          64,
+          64,
+          70,
+          74,
+          64,
+          70,
+          64,
+          86,
+          64,
+          64,
+          68,
+          76,
+          64,
+          68,
+          64
+         ]
+        },
+        "length": {
+         "length": 16,
+         "steps": [
+          100,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          100,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          3
+         ]
+        }
+       }
+      },
+      {
+       "name": "Rolling",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+         ],
+         "weights": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          0,
+          0,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          0,
+          0
+         ]
+        },
+        "pitchA": {
+         "length": 16,
+         "steps": [
+          0,
+          1,
+          2,
+          4,
+          2,
+          1,
+          0,
+          0,
+          0,
+          1,
+          2,
+          4,
+          2,
+          1,
+          0,
+          0
+         ]
+        },
+        "velocity": {
+         "length": 16,
+         "steps": [
+          84,
+          66,
+          72,
+          66,
+          76,
+          64,
+          64,
+          64,
+          82,
+          64,
+          70,
+          64,
+          74,
+          62,
+          64,
+          64
+         ]
+        },
+        "length": {
+         "length": 16,
+         "steps": [
+          100,
+          90,
+          90,
+          90,
+          90,
+          90,
+          80,
+          80,
+          100,
+          90,
+          90,
+          90,
+          90,
+          90,
+          80,
+          80
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          3
+         ]
+        }
+       }
+      }
+     ],
+     "suggested": {
+      "swing": 58,
+      "register": [
+       52,
+       80
+      ],
+      "humanize_velocity": 10,
+      "humanize_timing_ms": 10
+     }
+    }
+   ],
+   "patterns": [
+    {
+     "recipe": {
+      "style": "lofi-guitar-arp",
+      "seed": 3,
+      "x": 28,
+      "y": 28
+     },
+     "swing": 58,
+     "humanizeTime": 10,
+     "humanizeVelocity": 10
+    },
+    {
+     "recipe": {
+      "style": "lofi-guitar-arp",
+      "seed": 1,
+      "x": 45,
+      "y": 40
+     },
+     "swing": 58,
+     "humanizeTime": 10,
+     "humanizeVelocity": 10
+    },
+    {
+     "recipe": {
+      "style": "lofi-guitar-arp",
+      "seed": 2,
+      "x": 72,
+      "y": 65
+     },
+     "swing": 58,
+     "humanizeTime": 10,
+     "humanizeVelocity": 10
+    },
+    {
+     "recipe": {
+      "style": "lofi-guitar-arp",
+      "seed": 3,
+      "x": 28,
+      "y": 28
+     },
+     "swing": 58,
+     "humanizeTime": 10,
+     "humanizeVelocity": 10
+    }
+   ]
+  },
+  {
+   "name": "Melody",
+   "styles": [
+    {
+     "id": "lofi-keys-melody",
+     "name": "Lo-fi keys melody",
+     "rate": "1/8",
+     "kind": "melody",
+     "energy": 2,
+     "tags": [
+      "lofi",
+      "melody",
+      "keys",
+      "sparse",
+      "dreamy"
+     ],
+     "description": "A few soft notes on the chord tones, with a step above for colour: the little tune a lo-fi piano plays over the loop. X adds notes around the main ones.",
+     "variants": [
+      {
+       "name": "Dreamy line",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0
+         ],
+         "weights": [
+          100,
+          0,
+          0,
+          70,
+          0,
+          0,
+          100,
+          0,
+          100,
+          0,
+          0,
+          60,
+          100,
+          0,
+          0,
+          0
+         ]
+        },
+        "pitchA": {
+         "length": 16,
+         "steps": [
+          4,
+          0,
+          0,
+          3,
+          0,
+          0,
+          2,
+          0,
+          4,
+          0,
+          0,
+          3,
+          2,
+          0,
+          0,
+          0
+         ]
+        },
+        "velocity": {
+         "length": 16,
+         "steps": [
+          80,
+          64,
+          64,
+          68,
+          64,
+          64,
+          76,
+          64,
+          82,
+          64,
+          64,
+          66,
+          74,
+          64,
+          64,
+          64
+         ]
+        },
+        "length": {
+         "length": 16,
+         "steps": [
+          100,
+          80,
+          80,
+          70,
+          80,
+          80,
+          90,
+          80,
+          90,
+          80,
+          80,
+          70,
+          100,
+          80,
+          80,
+          80
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          3
+         ]
+        }
+       }
+      },
+      {
+       "name": "Question",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0
+         ],
+         "weights": [
+          100,
+          0,
+          100,
+          0,
+          100,
+          0,
+          0,
+          0,
+          100,
+          0,
+          100,
+          0,
+          100,
+          0,
+          0,
+          0
+         ]
+        },
+        "pitchA": {
+         "length": 16,
+         "steps": [
+          2,
+          0,
+          3,
+          0,
+          4,
+          0,
+          0,
+          0,
+          3,
+          0,
+          2,
+          0,
+          1,
+          0,
+          0,
+          0
+         ]
+        },
+        "velocity": {
+         "length": 16,
+         "steps": [
+          78,
+          64,
+          70,
+          64,
+          84,
+          64,
+          64,
+          64,
+          76,
+          64,
+          68,
+          64,
+          72,
+          64,
+          64,
+          64
+         ]
+        },
+        "length": {
+         "length": 16,
+         "steps": [
+          90,
+          80,
+          70,
+          80,
+          100,
+          80,
+          80,
+          80,
+          90,
+          80,
+          70,
+          80,
+          100,
+          80,
+          80,
+          80
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          3
+         ]
+        }
+       }
+      },
+      {
+       "name": "Single notes",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+         ],
+         "weights": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          70,
+          100,
+          0,
+          0,
+          0,
+          0,
+          0,
+          60,
+          0
+         ]
+        },
+        "pitchA": {
+         "length": 16,
+         "steps": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ]
+        },
+        "velocity": {
+         "length": 16,
+         "steps": [
+          82,
+          64,
+          64,
+          64,
+          64,
+          64,
+          64,
+          70,
+          80,
+          64,
+          64,
+          64,
+          64,
+          64,
+          68,
+          64
+         ]
+        },
+        "length": {
+         "length": 16,
+         "steps": [
+          100,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          100,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          3
+         ]
+        }
+       }
+      }
+     ],
+     "suggested": {
+      "swing": 60,
+      "register": [
+       60,
+       88
+      ],
+      "humanize_velocity": 12,
+      "humanize_timing_ms": 12
+     }
+    }
+   ],
+   "patterns": [
+    {
+     "recipe": {
+      "style": "lofi-keys-melody",
+      "seed": 1,
+      "x": 10,
+      "y": 20
+     },
+     "swing": 60,
+     "humanizeTime": 12,
+     "humanizeVelocity": 12
+    },
+    {
+     "recipe": {
+      "style": "lofi-keys-melody",
+      "seed": 2,
+      "x": 34,
+      "y": 45
+     },
+     "swing": 60,
+     "humanizeTime": 12,
+     "humanizeVelocity": 12
+    },
+    {
+     "recipe": {
+      "style": "lofi-keys-melody",
+      "seed": 3,
+      "x": 72,
+      "y": 65
+     },
+     "swing": 60,
+     "humanizeTime": 12,
+     "humanizeVelocity": 12
+    },
+    {
+     "recipe": {
+      "style": "lofi-keys-melody",
+      "seed": 1,
+      "x": 34,
+      "y": 45
+     },
+     "swing": 60,
+     "humanizeTime": 12,
+     "humanizeVelocity": 12
+    }
+   ]
+  }
+ ]
+}

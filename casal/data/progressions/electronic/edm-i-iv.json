@@ -1,0 +1,23 @@
+{
+ "id": "edm-i-iv",
+ "name": "i-iv vamp",
+ "tags": [
+  "dorian",
+  "house",
+  "groove",
+  "loop"
+ ],
+ "scale": "Dorian",
+ "stepsPerChord": 32,
+ "chords": [
+  {
+   "degree": 0,
+   "quality": "m7"
+  },
+  {
+   "degree": 3,
+   "quality": "7"
+  }
+ ],
+ "rank": 7
+}

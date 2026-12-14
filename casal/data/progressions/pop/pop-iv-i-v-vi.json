@@ -1,0 +1,27 @@
+{
+ "id": "pop-iv-i-v-vi",
+ "name": "IV-I-V-vi",
+ "tags": [
+  "major",
+  "loop",
+  "lift",
+  "modern"
+ ],
+ "scale": "Major",
+ "stepsPerChord": 16,
+ "chords": [
+  {
+   "degree": 3
+  },
+  {
+   "degree": 0
+  },
+  {
+   "degree": 4
+  },
+  {
+   "degree": 5
+  }
+ ],
+ "rank": 3
+}

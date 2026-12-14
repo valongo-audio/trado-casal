@@ -1,0 +1,386 @@
+{
+ "id": "acid-line",
+ "name": "Acid line",
+ "rate": "1/16",
+ "kind": "bass",
+ "energy": 4,
+ "tags": [
+  "acid",
+  "303",
+  "slide",
+  "squelch"
+ ],
+ "description": "A sixteenth-note acid line: accents jump an octave and some notes slide into the next with a pitch bend. Set your synth's bend range in Settings (12 reaches an octave).",
+ "variants": [
+  {
+   "name": "Root and octave",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      1,
+      0,
+      1,
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0
+     ],
+     "weights": [
+      100,
+      0,
+      80,
+      70,
+      0,
+      60,
+      0,
+      70,
+      100,
+      0,
+      80,
+      0,
+      100,
+      70,
+      60,
+      0
+     ]
+    },
+    "pitchA": {
+     "length": 16,
+     "steps": [
+      0,
+      0,
+      3,
+      0,
+      0,
+      2,
+      0,
+      0,
+      3,
+      0,
+      0,
+      2,
+      0,
+      3,
+      0,
+      0
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      110,
+      60,
+      92,
+      76,
+      60,
+      88,
+      60,
+      76,
+      108,
+      60,
+      86,
+      60,
+      106,
+      80,
+      84,
+      60
+     ]
+    },
+    "length": {
+     "length": 1,
+     "steps": [
+      48
+     ]
+    },
+    "octave": {
+     "length": 1,
+     "steps": [
+      1
+     ]
+    },
+    "slide": {
+     "length": 16,
+     "steps": [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0
+     ]
+    }
+   },
+   "voice": "mono"
+  },
+  {
+   "name": "Offbeat acid",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      0,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0,
+      1
+     ],
+     "weights": [
+      0,
+      60,
+      100,
+      0,
+      70,
+      60,
+      0,
+      70,
+      0,
+      60,
+      100,
+      0,
+      70,
+      60,
+      0,
+      100
+     ]
+    },
+    "pitchA": {
+     "length": 16,
+     "steps": [
+      0,
+      0,
+      2,
+      0,
+      3,
+      0,
+      0,
+      2,
+      0,
+      0,
+      2,
+      0,
+      3,
+      0,
+      0,
+      3
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      60,
+      78,
+      106,
+      60,
+      92,
+      80,
+      60,
+      86,
+      60,
+      78,
+      104,
+      60,
+      92,
+      80,
+      60,
+      108
+     ]
+    },
+    "length": {
+     "length": 1,
+     "steps": [
+      52
+     ]
+    },
+    "octave": {
+     "length": 1,
+     "steps": [
+      1
+     ]
+    },
+    "slide": {
+     "length": 16,
+     "steps": [
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   "voice": "mono"
+  },
+  {
+   "name": "Straight 303",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "weights": [
+      100,
+      60,
+      80,
+      60,
+      100,
+      60,
+      80,
+      60,
+      100,
+      60,
+      80,
+      60,
+      100,
+      60,
+      80,
+      60
+     ]
+    },
+    "pitchA": {
+     "length": 16,
+     "steps": [
+      0,
+      0,
+      0,
+      3,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      3,
+      0,
+      2,
+      0,
+      0
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      110,
+      76,
+      86,
+      98,
+      100,
+      76,
+      86,
+      96,
+      108,
+      76,
+      86,
+      98,
+      100,
+      84,
+      86,
+      96
+     ]
+    },
+    "length": {
+     "length": 1,
+     "steps": [
+      50
+     ]
+    },
+    "octave": {
+     "length": 1,
+     "steps": [
+      1
+     ]
+    },
+    "slide": {
+     "length": 16,
+     "steps": [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0
+     ]
+    }
+   },
+   "voice": "mono"
+  }
+ ],
+ "suggested": {
+  "register": [
+   28,
+   52
+  ],
+  "humanize_velocity": 2
+ }
+}

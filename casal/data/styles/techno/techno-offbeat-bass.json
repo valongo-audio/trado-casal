@@ -1,0 +1,390 @@
+{
+ "id": "techno-offbeat-bass",
+ "name": "Techno offbeat bass",
+ "rate": "1/16",
+ "kind": "bass",
+ "energy": 4,
+ "tags": [
+  "techno",
+  "bass",
+  "offbeat",
+  "sub",
+  "rolling"
+ ],
+ "description": "A sub bass on the offbeat between kicks, plus a short note before the bar: the weight of a techno track. X adds the two quiet sixteenths.",
+ "variants": [
+  {
+   "name": "Offbeat sub",
+   "voice": "mono",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      1
+     ],
+     "weights": [
+      0,
+      0,
+      100,
+      0,
+      0,
+      0,
+      100,
+      0,
+      0,
+      0,
+      100,
+      0,
+      0,
+      0,
+      100,
+      50
+     ]
+    },
+    "pitchA": {
+     "length": 16,
+     "steps": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      64,
+      64,
+      100,
+      64,
+      64,
+      64,
+      100,
+      64,
+      64,
+      64,
+      100,
+      64,
+      64,
+      64,
+      100,
+      80
+     ]
+    },
+    "length": {
+     "length": 16,
+     "steps": [
+      80,
+      80,
+      60,
+      80,
+      80,
+      80,
+      60,
+      80,
+      80,
+      80,
+      60,
+      80,
+      80,
+      80,
+      60,
+      30
+     ]
+    },
+    "octave": {
+     "length": 1,
+     "steps": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "name": "Triplet gallop",
+   "voice": "mono",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1
+     ],
+     "weights": [
+      0,
+      0,
+      100,
+      100,
+      0,
+      0,
+      100,
+      100,
+      0,
+      0,
+      100,
+      100,
+      0,
+      0,
+      100,
+      100
+     ]
+    },
+    "pitchA": {
+     "length": 16,
+     "steps": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      64,
+      64,
+      100,
+      86,
+      64,
+      64,
+      100,
+      86,
+      64,
+      64,
+      100,
+      86,
+      64,
+      64,
+      100,
+      90
+     ]
+    },
+    "length": {
+     "length": 16,
+     "steps": [
+      80,
+      80,
+      50,
+      30,
+      80,
+      80,
+      50,
+      30,
+      80,
+      80,
+      50,
+      30,
+      80,
+      80,
+      50,
+      30
+     ]
+    },
+    "octave": {
+     "length": 1,
+     "steps": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "name": "Long root",
+   "voice": "mono",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "weights": [
+      0,
+      0,
+      100,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      100,
+      0,
+      0,
+      0,
+      70,
+      0
+     ]
+    },
+    "pitchA": {
+     "length": 16,
+     "steps": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      64,
+      64,
+      100,
+      64,
+      64,
+      64,
+      64,
+      64,
+      64,
+      64,
+      98,
+      64,
+      64,
+      64,
+      84,
+      64
+     ]
+    },
+    "length": {
+     "length": 16,
+     "steps": [
+      80,
+      80,
+      100,
+      80,
+      80,
+      80,
+      80,
+      80,
+      80,
+      80,
+      100,
+      80,
+      80,
+      80,
+      60,
+      80
+     ]
+    },
+    "octave": {
+     "length": 1,
+     "steps": [
+      1
+     ]
+    },
+    "hold": {
+     "length": 16,
+     "steps": [
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  }
+ ],
+ "suggested": {
+  "register": [
+   24,
+   48
+  ],
+  "humanize_velocity": 2
+ }
+}

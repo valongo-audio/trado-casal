@@ -1,0 +1,23 @@
+{
+ "id": "edm-two-chords",
+ "name": "i-bVII (two chords)",
+ "tags": [
+  "minor",
+  "techno",
+  "slow",
+  "loop"
+ ],
+ "scale": "Natural minor",
+ "stepsPerChord": 16,
+ "chords": [
+  {
+   "degree": 0,
+   "steps": 32
+  },
+  {
+   "degree": 6,
+   "steps": 32
+  }
+ ],
+ "rank": 6
+}

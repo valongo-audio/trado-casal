@@ -1,0 +1,34 @@
+{
+ "id": "metal-i-bvii-bvi-bvii-v",
+ "name": "i-bVII-bVI-bVII-bVI-V",
+ "tags": [
+  "minor",
+  "power",
+  "long",
+  "bridge"
+ ],
+ "scale": "Natural minor",
+ "stepsPerChord": 8,
+ "chords": [
+  {
+   "degree": 0
+  },
+  {
+   "degree": 6
+  },
+  {
+   "degree": 5
+  },
+  {
+   "degree": 6
+  },
+  {
+   "degree": 5
+  },
+  {
+   "degree": 4,
+   "borrowed": true
+  }
+ ],
+ "rank": 13
+}

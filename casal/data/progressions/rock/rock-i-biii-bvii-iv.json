@@ -1,0 +1,28 @@
+{
+ "id": "rock-i-biii-bvii-iv",
+ "name": "i-bIII-bVII-IV",
+ "tags": [
+  "minor",
+  "anthem",
+  "borrowed"
+ ],
+ "scale": "Natural minor",
+ "stepsPerChord": 16,
+ "chords": [
+  {
+   "degree": 0
+  },
+  {
+   "degree": 2
+  },
+  {
+   "degree": 6
+  },
+  {
+   "degree": 3,
+   "quality": "maj",
+   "borrowed": true
+  }
+ ],
+ "rank": 7
+}

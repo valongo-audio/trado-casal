@@ -1,0 +1,32 @@
+{
+ "id": "cinema-mystery",
+ "name": "i-bIII-iv-bII (mystery)",
+ "tags": [
+  "cinema",
+  "mystery",
+  "minor",
+  "dark",
+  "tension"
+ ],
+ "scale": "Phrygian",
+ "stepsPerChord": 32,
+ "chords": [
+  {
+   "degree": 0,
+   "quality": "min"
+  },
+  {
+   "degree": 2,
+   "quality": "maj"
+  },
+  {
+   "degree": 3,
+   "quality": "min"
+  },
+  {
+   "degree": 1,
+   "quality": "maj"
+  }
+ ],
+ "rank": 7
+}

@@ -1,0 +1,24 @@
+{
+ "id": "latin-phrygian",
+ "name": "i-bII (Spanish Phrygian)",
+ "tags": [
+  "latin",
+  "phrygian",
+  "vamp",
+  "dark",
+  "flamenco"
+ ],
+ "scale": "Phrygian",
+ "stepsPerChord": 16,
+ "chords": [
+  {
+   "degree": 0,
+   "quality": "min"
+  },
+  {
+   "degree": 1,
+   "quality": "maj"
+  }
+ ],
+ "rank": 2
+}

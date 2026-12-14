@@ -1,0 +1,27 @@
+{
+ "id": "rock-i-bvii-i-iv",
+ "name": "i-bVII-i-iv",
+ "tags": [
+  "minor",
+  "groove",
+  "riff",
+  "loop"
+ ],
+ "scale": "Natural minor",
+ "stepsPerChord": 8,
+ "chords": [
+  {
+   "degree": 0
+  },
+  {
+   "degree": 6
+  },
+  {
+   "degree": 0
+  },
+  {
+   "degree": 3
+  }
+ ],
+ "rank": 14
+}

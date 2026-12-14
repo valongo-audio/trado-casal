@@ -1,0 +1,32 @@
+{
+ "id": "bluegrass-i-iv-i-v",
+ "name": "I-IV-I-V (bluegrass, quick)",
+ "tags": [
+  "country",
+  "bluegrass",
+  "major",
+  "drive",
+  "simple"
+ ],
+ "scale": "Major",
+ "stepsPerChord": 8,
+ "chords": [
+  {
+   "degree": 0,
+   "quality": "maj"
+  },
+  {
+   "degree": 3,
+   "quality": "maj"
+  },
+  {
+   "degree": 0,
+   "quality": "maj"
+  },
+  {
+   "degree": 4,
+   "quality": "maj"
+  }
+ ],
+ "rank": 7
+}

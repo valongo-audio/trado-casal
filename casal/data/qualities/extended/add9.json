@@ -1,0 +1,7 @@
+{
+  "id": "add9",
+  "name": "Add nine",
+  "suffix": "add9",
+  "intervals": [0, 4, 7, 14],
+  "rank": 16
+}

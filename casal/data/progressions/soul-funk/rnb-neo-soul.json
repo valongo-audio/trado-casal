@@ -1,0 +1,32 @@
+{
+ "id": "rnb-neo-soul",
+ "name": "IVmaj7-iii7-ii7-Imaj7 (neo-soul)",
+ "tags": [
+  "rnb",
+  "sevenths",
+  "smooth",
+  "major",
+  "descending"
+ ],
+ "scale": "Major",
+ "stepsPerChord": 16,
+ "chords": [
+  {
+   "degree": 3,
+   "quality": "maj7"
+  },
+  {
+   "degree": 2,
+   "quality": "m7"
+  },
+  {
+   "degree": 1,
+   "quality": "m7"
+  },
+  {
+   "degree": 0,
+   "quality": "maj7"
+  }
+ ],
+ "rank": 6
+}

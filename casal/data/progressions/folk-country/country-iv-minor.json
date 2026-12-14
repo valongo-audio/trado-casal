@@ -1,0 +1,31 @@
+{
+ "id": "country-iv-minor",
+ "name": "I-I7-IV-iv (country borrowed iv)",
+ "tags": [
+  "country",
+  "borrowed",
+  "major",
+  "wistful"
+ ],
+ "scale": "Major",
+ "stepsPerChord": 16,
+ "chords": [
+  {
+   "degree": 0,
+   "quality": "maj"
+  },
+  {
+   "degree": 0,
+   "quality": "7"
+  },
+  {
+   "degree": 3,
+   "quality": "maj"
+  },
+  {
+   "degree": 3,
+   "quality": "min"
+  }
+ ],
+ "rank": 6
+}

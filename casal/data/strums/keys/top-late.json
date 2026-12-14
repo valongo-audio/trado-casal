@@ -1,0 +1,8 @@
+{
+  "id": "top-late",
+  "name": "Top note late",
+  "order": "down",
+  "offsetsMs": [40, 0, 0, 0, 0, 0, 0, 0],
+  "velocity": [6, 0, 0, 0, 0, 0, 0, 0],
+  "rank": 17
+}

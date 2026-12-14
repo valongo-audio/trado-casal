@@ -1,0 +1,8 @@
+{
+  "id": "ballad-down",
+  "name": "Ballad down (very slow, top first)",
+  "order": "down",
+  "offsetsMs": [0, 45, 90, 135, 180, 225, 250, 250],
+  "velocity": [10, 6, 3, 0, 0, 0, 0, 0],
+  "rank": 11
+}

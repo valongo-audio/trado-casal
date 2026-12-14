@@ -1,0 +1,27 @@
+{
+ "id": "edm-i-vi-iii-vii",
+ "name": "i-bVI-bIII-bVII",
+ "tags": [
+  "minor",
+  "loop",
+  "uplifting",
+  "trance"
+ ],
+ "scale": "Natural minor",
+ "stepsPerChord": 16,
+ "chords": [
+  {
+   "degree": 0
+  },
+  {
+   "degree": 5
+  },
+  {
+   "degree": 2
+  },
+  {
+   "degree": 6
+  }
+ ],
+ "rank": 0
+}

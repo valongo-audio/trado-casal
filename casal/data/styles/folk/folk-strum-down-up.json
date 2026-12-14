@@ -1,0 +1,226 @@
+{
+ "id": "folk-strum-down-up",
+ "name": "Folk strum",
+ "rate": "1/8",
+ "kind": "chords",
+ "energy": 3,
+ "tags": [
+  "folk",
+  "strum",
+  "acoustic",
+  "down-up",
+  "campfire"
+ ],
+ "description": "A guitar strummed down and up on the eighths: strong on the beats, light on the upstrokes. The alternate strum changes direction on every step.",
+ "variants": [
+  {
+   "name": "Down-down-up",
+   "voice": "chord",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 8,
+     "steps": [
+      1,
+      0,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1
+     ],
+     "weights": [
+      100,
+      0,
+      80,
+      70,
+      0,
+      80,
+      60,
+      60
+     ]
+    },
+    "velocity": {
+     "length": 8,
+     "steps": [
+      92,
+      60,
+      80,
+      70,
+      60,
+      84,
+      68,
+      72
+     ]
+    },
+    "length": {
+     "length": 8,
+     "steps": [
+      70,
+      60,
+      60,
+      50,
+      60,
+      60,
+      50,
+      50
+     ]
+    }
+   }
+  },
+  {
+   "name": "Steady eighths",
+   "voice": "chord",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 8,
+     "steps": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "weights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+     ]
+    },
+    "velocity": {
+     "length": 8,
+     "steps": [
+      92,
+      66,
+      80,
+      66,
+      88,
+      66,
+      80,
+      66
+     ]
+    },
+    "length": {
+     "length": 8,
+     "steps": [
+      60,
+      45,
+      60,
+      45,
+      60,
+      45,
+      60,
+      45
+     ]
+    }
+   }
+  },
+  {
+   "name": "Folk-pop",
+   "voice": "chord",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 8,
+     "steps": [
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      1,
+      1
+     ],
+     "weights": [
+      100,
+      0,
+      0,
+      80,
+      90,
+      0,
+      70,
+      60
+     ]
+    },
+    "velocity": {
+     "length": 8,
+     "steps": [
+      94,
+      60,
+      60,
+      76,
+      84,
+      60,
+      80,
+      70
+     ]
+    },
+    "length": {
+     "length": 8,
+     "steps": [
+      70,
+      60,
+      60,
+      50,
+      60,
+      60,
+      50,
+      50
+     ]
+    }
+   }
+  }
+ ],
+ "voicing": {
+  "name": "Open triad",
+  "indices": [
+   0,
+   2,
+   4
+  ]
+ },
+ "strum": {
+  "name": "Alternate (bass first on the beat)",
+  "order": "alternate",
+  "offsetsMs": [
+   0,
+   14,
+   28,
+   42,
+   56,
+   70,
+   84,
+   98
+  ],
+  "velocity": [
+   6,
+   3,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "voiceLeading": true,
+ "suggested": {
+  "humanize_velocity": 8,
+  "humanize_timing_ms": 5,
+  "register": [
+   46,
+   74
+  ]
+ }
+}

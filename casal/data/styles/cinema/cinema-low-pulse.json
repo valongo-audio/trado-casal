@@ -1,0 +1,262 @@
+{
+ "id": "cinema-low-pulse",
+ "name": "Cinematic low pulse",
+ "rate": "1/8",
+ "kind": "bass",
+ "energy": 3,
+ "tags": [
+  "cinema",
+  "bass",
+  "pulse",
+  "low",
+  "tension"
+ ],
+ "description": "A low pulse on the root: eighths that grow and fade like a heartbeat. The long variant waits and strikes once a bar.",
+ "variants": [
+  {
+   "name": "Eighth pulse",
+   "voice": "mono",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 8,
+     "steps": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "weights": [
+      100,
+      60,
+      60,
+      60,
+      100,
+      60,
+      60,
+      60
+     ]
+    },
+    "pitchA": {
+     "length": 8,
+     "steps": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "velocity": {
+     "length": 8,
+     "steps": [
+      100,
+      72,
+      88,
+      72,
+      92,
+      64,
+      80,
+      64
+     ]
+    },
+    "length": {
+     "length": 8,
+     "steps": [
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60
+     ]
+    },
+    "octave": {
+     "length": 1,
+     "steps": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "name": "Heartbeat",
+   "voice": "mono",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 8,
+     "steps": [
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0
+     ],
+     "weights": [
+      100,
+      100,
+      0,
+      0,
+      100,
+      100,
+      0,
+      0
+     ]
+    },
+    "pitchA": {
+     "length": 8,
+     "steps": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "velocity": {
+     "length": 8,
+     "steps": [
+      100,
+      84,
+      64,
+      64,
+      96,
+      80,
+      64,
+      64
+     ]
+    },
+    "length": {
+     "length": 8,
+     "steps": [
+      50,
+      40,
+      80,
+      80,
+      50,
+      40,
+      80,
+      80
+     ]
+    },
+    "octave": {
+     "length": 1,
+     "steps": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "name": "One a bar",
+   "voice": "mono",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 8,
+     "steps": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "weights": [
+      100,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "pitchA": {
+     "length": 8,
+     "steps": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "velocity": {
+     "length": 8,
+     "steps": [
+      100,
+      64,
+      64,
+      64,
+      64,
+      64,
+      64,
+      64
+     ]
+    },
+    "length": {
+     "length": 8,
+     "steps": [
+      100,
+      80,
+      80,
+      80,
+      80,
+      80,
+      80,
+      80
+     ]
+    },
+    "octave": {
+     "length": 1,
+     "steps": [
+      1
+     ]
+    },
+    "hold": {
+     "length": 8,
+     "steps": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0
+     ]
+    }
+   }
+  }
+ ],
+ "suggested": {
+  "register": [
+   24,
+   48
+  ],
+  "humanize_velocity": 4
+ }
+}

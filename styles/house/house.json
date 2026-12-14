@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "type": "style",
+  "id": "house",
+  "name": "House",
+  "description": "Four on the floor: kick on every beat, clap on 2 and 4, open hat on the offbeat. Complexity adds sixteenth hats, rim and percussion; intensity brings snare, ride and crash.",
+  "tags": ["house", "electronic", "fast", "four-on-the-floor"],
+
+  "start": {"x": 0.3, "y": 0.5, "pieces": ["kick", "clap", "hihat"]},
+  "suggested": {"swing": 56, "humanize_velocity": 3, "humanize_timing_ms": 1},
+  "choke": [["hat", "hat_open"]],
+
+  "dynamics": {
+    "y_scale": [0.75, 1.0],
+    "default": {"accent": [106, 120], "normal": [92, 106], "ghost": [60, 76]},
+    "roles": {
+      "kick": {"accent": [114, 124], "normal": [102, 112], "ghost": [70, 84]},
+      "clap": {"accent": [104, 118], "normal": [94, 104], "ghost": [62, 76]},
+      "hat": {"accent": [86, 98], "normal": [72, 84], "ghost": [56, 68]},
+      "hat_open": {"accent": [90, 102], "normal": [82, 94]},
+      "ride": {"accent": [84, 96], "normal": [72, 84]}
+    }
+  },
+
+  "anchor": [
+    { "id": "fourfloor", "x": [0, 0.7],
+      "pattern": {
+        "kick": "|O--- O--- O--- O---|",
+        "clap": "|---- O--- ---- O---|"
+      } },
+    { "id": "jack", "x": [0.7, 1],
+      "pattern": {
+        "kick": "|O--- O--- O--- O---|O--- O--- O--- O---|",
+        "clap": "|---- O--- ---- O---|---- O--- ---- O--g|"
+      } }
+  ],
+
+  "roles": {
+    "hat": [
+      {"x": [0.15, 0.25], "y": [0, 0.7], "pattern": "|---x ---x ---x ---x|"},
+      {"x": [0.25, 0.6], "y": [0, 0.7], "pattern": "|xg-x xg-x xg-x xg-x|"},
+      {"x": [0.6, 1], "y": [0, 0.7], "pattern": "|xx-X xx-X xx-X xx-X|"}
+    ],
+    "ride": [
+      {"x": [0, 0.6], "y": [0.7, 1], "pattern": "|x-x- x-x- x-x- x-x-|"},
+      {"x": [0.6, 1], "y": [0.7, 1], "pattern": "|x-xx x-xx x-xx x-xx|"}
+    ],
+    "hat_open": [
+      {"x": [0, 1], "pattern": "|--x- --x- --x- --x-|"}
+    ],
+    "snare": [
+      {"x": [0, 0.7], "y": [0.6, 1], "pattern": "|---- O--- ---- O---|"},
+      {"x": [0.7, 1], "y": [0.6, 1], "pattern": "|---g O--- ---g O---|"}
+    ],
+    "rim": [
+      {"x": [0.4, 1], "euclid": {"hits": 5, "steps": 16, "rotation": 3}, "hit": "normal"}
+    ],
+    "crash": [
+      {"x": [0, 1], "y": [0.85, 1], "pattern": "|X--- ---- ---- ----|"}
+    ],
+    "tom2": [
+      {"x": [0.75, 1], "euclid": {"hits": 3, "steps": 16, "rotation": 2}, "hit": "ghost"}
+    ]
+  },
+
+  "fills": {
+    "beat": [
+      { "id": "cut", "x": [0, 1],
+        "pattern": {"clap": "|O---|"} },
+      { "id": "clap-roll", "x": [0.4, 1],
+        "pattern": {"kick": "|O---|", "clap": "|O-oO|"} }
+    ],
+    "half": [
+      { "id": "clap-build", "x": [0, 1],
+        "pattern": {"kick": "|O--- O---|", "clap": "|o-o- OooO|"} },
+      { "id": "toms", "x": [0.6, 1],
+        "pattern": {"kick": "|O--- O---|", "clap": "|---- O---|", "tom1": "|--o- ----|", "tom3": "|---- --o-|", "tom5": "|---- ---O|"} }
+    ],
+    "bar": [
+      { "id": "drop-hat", "x": [0, 1], "y": [0, 0.7],
+        "pattern": {"hat_open": "|--x- --x- --x- --x-|", "clap": "|---- O--- ---- O---|", "hat": "|x--- x--- x--- x---|"} },
+      { "id": "drop-ride", "x": [0, 1], "y": [0.7, 1],
+        "pattern": {"hat_open": "|--x- --x- --x- --x-|", "clap": "|---- O--- ---- O---|", "ride": "|x-x- x-x- x-x- x-x-|"} },
+      { "id": "clap-build-hat", "x": [0.3, 1], "y": [0, 0.7],
+        "pattern": {"kick": "|O--- O--- O--- O---|", "clap": "|o--- o--- o-o- oooO|", "hat": "|x--- x--- x--- x---|"} },
+      { "id": "clap-build-ride", "x": [0.3, 1], "y": [0.7, 1],
+        "pattern": {"kick": "|O--- O--- O--- O---|", "clap": "|o--- o--- o-o- oooO|", "ride": "|x-x- x-x- x-x- x-x-|"} }
+    ]
+  }
+}

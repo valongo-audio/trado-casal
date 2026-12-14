@@ -1,0 +1,9 @@
+{
+  "schema": 1, "type": "style", "id": "Broken Style", "name": "Broken", "tempo": 120,
+  "anchor": [
+    { "id": "a", "x": [0, 0.4],
+      "pattern": { "kick": "|X--- ---- X--- ----|", "snare": "|---- X--- ---- X--|", "cowbell": "|x---|" } },
+    { "id": "b", "x": [0.6, 1], "pattern": { "kick": "|X--- ---- X--- ----|" } }
+  ],
+  "fills": { "beat": [ { "id": "f", "x": [0, 1], "pattern": { "snare": "|xxx|" } } ] }
+}

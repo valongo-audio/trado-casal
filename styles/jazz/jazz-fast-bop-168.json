@@ -1,0 +1,128 @@
+{
+  "schema": 1,
+  "type": "style",
+  "id": "jazz-fast-bop-168",
+  "name": "Jazz · Fast Bop (168)",
+  "description": "Up-tempo bebop swing with a crisp, pushed feel: driving ride and tight pedal hat lean forward on top of the beat while snare and kick drop syncopated accents. Complexity builds classic bass-drum bombs and tom exchanges; intensity lifts ride energy and splash hits. 150-190 BPM.",
+  "tags": ["jazz", "fast", "swing", "pushed", "layers"],
+
+  "start": {"x": 0.4, "y": 0.55, "pieces": ["kick", "snare", "hihat", "ride", "crash", "toms", "perc"]},
+  "suggested": {"swing": 62, "humanize_velocity": 10, "humanize_timing_ms": 4},
+
+  "feel": {
+    "roles": {
+      "kick":      {"accent": -1, "normal": 0},
+      "snare":     {"accent": -2, "normal": -2, "ghost": 0},
+      "snare_alt": {"accent": -2, "normal": -2, "ghost": 0},
+      "hat":       {"accent": -1, "normal": -1, "ghost": 0},
+      "hat_open":  {"accent": -1, "normal": -1, "ghost": 0},
+      "ride":      {"accent": -3, "normal": -2, "ghost": -1},
+      "tom1":      {"accent": -2, "normal": -1},
+      "tom4":      {"accent": -1, "normal": 0},
+      "tom5":      {"accent": -1, "normal": 0}
+    }
+  },
+  "flam": {"roles": {"tom1": {"accent": true}}},
+  "chance": {"default": {"ghost": 66}},
+  "choke": [["hat", "hat_open"]],
+
+  "dynamics": {
+    "y_scale": [0.7, 1.0],
+    "default": {"accent": [94, 114], "normal": [68, 88], "ghost": [24, 42]},
+    "roles": {
+      "kick":      {"accent": [94, 114], "normal": [66, 84], "ghost": [40, 56]},
+      "snare":     {"accent": [98, 118], "normal": [72, 92], "ghost": [24, 40]},
+      "snare_alt": {"accent": [84, 102], "normal": [56, 74], "ghost": [26, 40]},
+      "hat":       {"accent": [80, 96],  "normal": [58, 74], "ghost": [30, 44]},
+      "hat_open":  {"accent": [86, 104], "normal": [68, 84]},
+      "ride":      {"accent": [92, 112], "normal": [70, 88], "ghost": [38, 54]},
+      "crash":     {"accent": [98, 118], "normal": [82, 98]},
+      "tom1":      {"accent": [88, 106], "normal": [68, 86]},
+      "tom4":      {"accent": [90, 108], "normal": [70, 88]},
+      "tom5":      {"accent": [94, 112], "normal": [74, 92]},
+      "perc":      {"accent": [64, 82],  "normal": [48, 66], "ghost": [28, 44]}
+    }
+  },
+
+  "anchor": [
+    { "id": "walk", "x": [0, 0.28],
+      "pattern": {
+        "kick":  "|o--- ---- o--- ----|",
+        "snare": "|---- --o- ---- ---g|"
+      } },
+    { "id": "bombs", "x": [0.28, 0.58],
+      "pattern": {
+        "kick":  "|o--- ---O o--- ----|o--- ---- o--O ----|",
+        "snare": "|--g- --o- ---g --o-|--g- o--- ---g --o-|"
+      } },
+    { "id": "trading", "x": [0.58, 0.82],
+      "pattern": {
+        "kick":  "|o--O ---- o--- --O-|o--- --O- o--g ---O|",
+        "snare": "|---g o--g --O- ---g|--O- ---g o--g --O-|"
+      } },
+    { "id": "burn", "x": [0.82, 1],
+      "pattern": {
+        "kick":  "|O--O --o- O--g --O-|o--O --O- O--g --O-|",
+        "snare": "|--o- O--g --O- o--g|O--g --O- --o- O--g|"
+      } }
+  ],
+
+  "roles": {
+    "snare_alt": [
+      {"x": [0.2, 0.6], "y": [0.25, 1], "pattern": "|---g ---- ---g ----|"},
+      {"x": [0.6, 1],   "y": [0.25, 1], "pattern": "|---g --g- ---g --g-|"}
+    ],
+    "perc": [
+      {"x": [0.45, 1], "euclid": {"hits": 3, "steps": 16, "rotation": 4}, "hit": "ghost"}
+    ],
+    "ride": [
+      {"x": [0, 0.3],   "y": [0, 0.55], "pattern": "|X--- X--x X--- X--x|"},
+      {"x": [0.3, 0.7], "y": [0, 0.55], "pattern": "|X--- X--x X--g X--x|X--- X--x X--x X---|"},
+      {"x": [0.7, 1],   "y": [0, 0.55], "pattern": "|X--x X--x X--x X--x|X--x X-gx X--x X--x|"},
+      {"x": [0, 0.3],   "y": [0.55, 1], "pattern": "|X--- X--X X--- X--X|"},
+      {"x": [0.3, 0.7], "y": [0.55, 1], "pattern": "|X--x X--X X--x X--X|X--x X--X X--x X-xX|"},
+      {"x": [0.7, 1],   "y": [0.55, 1], "pattern": "|X--x X-xX X--x X-xX|X-xX X--X X--x X-xX|"}
+    ],
+    "hat": [
+      {"x": [0, 1], "y": [0, 0.65], "pattern": "|---- X--- ---- X---|"},
+      {"x": [0, 1], "y": [0.65, 1], "pattern": "|---- X--- ---- X---|"}
+    ],
+    "hat_open": [
+      {"x": [0.4, 1], "y": [0.65, 1], "pattern": "|---- ---- ---- ---x|"}
+    ],
+    "crash": [
+      {"x": [0.3, 0.75], "y": [0.85, 1], "pattern": "|X--- ---- ---- ----|---- ---- ---- ----|"},
+      {"x": [0.75, 1],   "y": [0.85, 1], "pattern": "|X--- ---- ---- ----|---- ---- --X- ----|"}
+    ],
+    "tom1": [
+      {"x": [0.55, 1], "y": [0.5, 1], "pattern": "|---- ---- ---- ----|---- --O- ---- ----|"}
+    ],
+    "tom4": [
+      {"x": [0.65, 1], "y": [0.5, 1], "pattern": "|---- ---- ---- ----|---- ---- --o- ----|"}
+    ],
+    "tom5": [
+      {"x": [0.65, 1], "y": [0.5, 1], "pattern": "|---- ---- ---- ----|---- ---- ---- --o-|"}
+    ]
+  },
+
+  "fills": {
+    "beat": [
+      { "id": "bop-crack-beat", "x": [0, 1], "weight": 2,
+        "pattern": {"kick": "|O---|", "snare": "|--oO|"} },
+      { "id": "bop-toms-beat", "x": [0.4, 1],
+        "pattern": {"tom1": "|O---|", "tom4": "|--o-|", "tom5": "|---O|"} }
+    ],
+    "half": [
+      { "id": "bop-trade-half", "x": [0, 1], "weight": 2,
+        "pattern": {"hat": "|---- X---|", "snare": "|o--O --oO|", "kick": "|--O- ----|"} },
+      { "id": "bop-cascade-half", "x": [0.4, 1],
+        "pattern": {"hat": "|---- X---|", "tom1": "|O--o ----|", "snare": "|---- o---|", "tom4": "|---- --o-|", "tom5": "|---- ---O|"} }
+    ],
+    "bar": [
+      { "id": "bop-fours-bar", "x": [0, 1], "weight": 2,
+        "pattern": {"ride": "|X--- X--X ---- ----|", "hat": "|---- X--- ---- X---|", "kick": "|O--- ---O ---- ---O|", "snare": "|--o- ---- o--O --oO|", "tom1": "|---- ---- --O- ----|"} },
+      { "id": "bebop-bombs-bar", "x": [0.45, 1],
+        "pattern": {"hat": "|---- X--- ---- X---|", "kick": "|O--O ---O --O- ---O|", "snare": "|--o- o--O --o- o--O|", "tom1": "|---- --O- ---- ----|", "tom5": "|---- ---- ---- --oO|"} }
+    ]
+  }
+}

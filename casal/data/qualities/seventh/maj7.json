@@ -1,0 +1,7 @@
+{
+  "id": "maj7",
+  "name": "Major seventh",
+  "suffix": "maj7",
+  "intervals": [0, 4, 7, 11],
+  "rank": 10
+}

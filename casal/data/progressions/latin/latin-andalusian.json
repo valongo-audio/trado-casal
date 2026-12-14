@@ -1,0 +1,32 @@
+{
+ "id": "latin-andalusian",
+ "name": "i-bVII-bVI-V (Andalusian cadence)",
+ "tags": [
+  "latin",
+  "andalusian",
+  "minor",
+  "dramatic",
+  "descending"
+ ],
+ "scale": "Natural minor",
+ "stepsPerChord": 16,
+ "chords": [
+  {
+   "degree": 0,
+   "quality": "min"
+  },
+  {
+   "degree": 6,
+   "quality": "maj"
+  },
+  {
+   "degree": 5,
+   "quality": "maj"
+  },
+  {
+   "degree": 4,
+   "quality": "maj"
+  }
+ ],
+ "rank": 1
+}

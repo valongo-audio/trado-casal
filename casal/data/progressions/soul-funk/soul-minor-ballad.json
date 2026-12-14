@@ -1,0 +1,32 @@
+{
+ "id": "soul-minor-ballad",
+ "name": "i7-bVI-bIII-bVII (soul ballad)",
+ "tags": [
+  "soul",
+  "minor",
+  "ballad",
+  "moody",
+  "sevenths"
+ ],
+ "scale": "Natural minor",
+ "stepsPerChord": 16,
+ "chords": [
+  {
+   "degree": 0,
+   "quality": "m7"
+  },
+  {
+   "degree": 5,
+   "quality": "maj7"
+  },
+  {
+   "degree": 2,
+   "quality": "maj7"
+  },
+  {
+   "degree": 6,
+   "quality": "7"
+  }
+ ],
+ "rank": 9
+}

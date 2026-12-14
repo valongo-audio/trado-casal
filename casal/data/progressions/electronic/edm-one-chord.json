@@ -1,0 +1,18 @@
+{
+ "id": "edm-one-chord",
+ "name": "One chord vamp",
+ "tags": [
+  "minor",
+  "techno",
+  "hypnotic",
+  "loop"
+ ],
+ "scale": "Natural minor",
+ "stepsPerChord": 32,
+ "chords": [
+  {
+   "degree": 0
+  }
+ ],
+ "rank": 5
+}

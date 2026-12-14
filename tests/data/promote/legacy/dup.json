@@ -1,0 +1,15 @@
+{
+  "schema": 2,
+  "type": "style",
+  "id": "rock-dup-100",
+  "name": "Rock · Fixture Duplicate (100)",
+  "description": "Same skeleton as the factory style but one extra kick step: a duplicate of a factory style.",
+  "tags": ["rock", "mid", "layers"],
+  "start": {"x": 0.4, "y": 0.5, "pieces": ["kick", "snare", "hihat"]},
+  "anchor": [
+    {"id": "base", "x": [0, 1], "pattern": {"kick": "|O--- ---- O--- --o-|", "snare": "|---- O--- ---- O---|"}}
+  ],
+  "roles": {
+    "hat": [{"x": [0, 1], "pattern": "|X-x- X-x- X-x- X-x-|"}]
+  }
+}

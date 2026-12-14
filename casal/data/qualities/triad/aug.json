@@ -1,0 +1,7 @@
+{
+  "id": "aug",
+  "name": "Augmented",
+  "suffix": "+",
+  "intervals": [0, 4, 8],
+  "rank": 3
+}

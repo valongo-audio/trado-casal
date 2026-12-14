@@ -1,0 +1,63 @@
+{
+ "id": "blues-minor-12",
+ "name": "Minor blues (i7 iv7 i7 i7 iv7 iv7 i7 i7 bVI7 V7 i7 V7)",
+ "tags": [
+  "blues",
+  "minor",
+  "twelve-bar",
+  "moody"
+ ],
+ "scale": "Natural minor",
+ "stepsPerChord": 16,
+ "chords": [
+  {
+   "degree": 0,
+   "quality": "m7"
+  },
+  {
+   "degree": 3,
+   "quality": "m7"
+  },
+  {
+   "degree": 0,
+   "quality": "m7"
+  },
+  {
+   "degree": 0,
+   "quality": "m7"
+  },
+  {
+   "degree": 3,
+   "quality": "m7"
+  },
+  {
+   "degree": 3,
+   "quality": "m7"
+  },
+  {
+   "degree": 0,
+   "quality": "m7"
+  },
+  {
+   "degree": 0,
+   "quality": "m7"
+  },
+  {
+   "degree": 5,
+   "quality": "7"
+  },
+  {
+   "degree": 4,
+   "quality": "7"
+  },
+  {
+   "degree": 0,
+   "quality": "m7"
+  },
+  {
+   "degree": 4,
+   "quality": "7"
+  }
+ ],
+ "rank": 3
+}

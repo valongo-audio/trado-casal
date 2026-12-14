@@ -1,0 +1,99 @@
+name: macOS plugins
+
+'on':
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: macos-15
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+
+      - name: Ensure Ninja is available
+        run: |
+          if ! command -v ninja >/dev/null; then
+            brew install ninja
+          fi
+          ninja --version
+
+      - name: Build Universal plugins and Pazo helpers
+        run: make build-universal
+
+      - name: Check both architectures in the installed plugins and Pazo helpers
+        run: |
+          plugins="$HOME/Library/Audio/Plug-Ins"
+          valongo_bin="$HOME/Library/Application Support/Valongo Audio/bin"
+          lipo "$plugins/VST3/Trado.vst3/Contents/MacOS/Trado" -verify_arch x86_64 arm64
+          lipo "$plugins/VST3/Casal.vst3/Contents/MacOS/Casal" -verify_arch x86_64 arm64
+          lipo "$plugins/Components/Trado MIDI.component/Contents/MacOS/Trado MIDI" -verify_arch x86_64 arm64
+          lipo "$plugins/Components/Casal MIDI.component/Contents/MacOS/Casal MIDI" -verify_arch x86_64 arm64
+          lipo "$valongo_bin/pazo-link" -verify_arch x86_64 arm64
+          lipo "$valongo_bin/pazo-midi" -verify_arch x86_64 arm64
+
+      - name: Run offline CTest suite
+        run: |
+          python3 --version
+          make test TEST_BUILD_DIR=build-universal
+
+      - name: Download pluginval v1.0.4
+        env:
+          PLUGINVAL_SHA256: 3c4c533bda0c5059eea3ddaea752d757ee2025041f0f47e6bcb0e87f6082b29f
+        run: |
+          archive="$RUNNER_TEMP/pluginval_macOS.zip"
+          curl --fail --show-error --silent --location --retry 3 --output "$archive" \
+            https://github.com/Tracktion/pluginval/releases/download/v1.0.4/pluginval_macOS.zip
+          shasum -a 256 -c <<< "$PLUGINVAL_SHA256  $archive"
+          ditto -x -k "$archive" "$RUNNER_TEMP/pluginval"
+
+      - name: Validate Trado and Casal with pluginval level 5
+        run: |
+          pluginval="$RUNNER_TEMP/pluginval/pluginval.app/Contents/MacOS/pluginval"
+          plugins="$HOME/Library/Audio/Plug-Ins"
+          "$pluginval" --strictness-level 5 --validate "$plugins/VST3/Trado.vst3"
+          "$pluginval" --strictness-level 5 --validate "$plugins/VST3/Casal.vst3"
+          "$pluginval" --strictness-level 5 --validate "$plugins/Components/Trado MIDI.component"
+          "$pluginval" --strictness-level 5 --validate "$plugins/Components/Casal MIDI.component"
+
+      - name: Validate both Audio Unit MIDI FX with auval
+        run: |
+          killall -9 AudioComponentRegistrar || true
+          auval -v aumi Trdm Vlng
+          auval -v aumi Csam Vlng
+
+      - name: Package Trado macOS beta ZIP and smoke-test install.sh
+        run: |
+          bash tools/package-trado-macos.sh build-universal Release dist --require-universal
+          smoke_unpack="$RUNNER_TEMP/trado-beta-unpack"
+          smoke_home="$RUNNER_TEMP/trado-beta-home"
+          rm -rf "$smoke_unpack" "$smoke_home"
+          mkdir -p "$smoke_unpack" "$smoke_home"
+          ditto -x -k dist/Trado-macOS-beta.zip "$smoke_unpack"
+          bash "$smoke_unpack/Trado-macOS-beta/install.sh" --prefix-home "$smoke_home"
+          codesign --verify --strict "$smoke_home/Library/Audio/Plug-Ins/VST3/Trado.vst3"
+          codesign --verify --strict "$smoke_home/Library/Audio/Plug-Ins/Components/Trado MIDI.component"
+          lipo "$smoke_home/Library/Audio/Plug-Ins/VST3/Trado.vst3/Contents/MacOS/Trado" -verify_arch x86_64 arm64
+          lipo "$smoke_home/Library/Audio/Plug-Ins/Components/Trado MIDI.component/Contents/MacOS/Trado MIDI" -verify_arch x86_64 arm64
+          lipo "$smoke_home/Library/Application Support/Valongo Audio/bin/pazo-link" -verify_arch x86_64 arm64
+          lipo "$smoke_home/Library/Application Support/Valongo Audio/bin/pazo-midi" -verify_arch x86_64 arm64
+
+      - name: Upload Trado macOS beta package
+        uses: actions/upload-artifact@v4
+        with:
+          name: Trado-macOS-beta
+          path: |
+            dist/Trado-macOS-beta.zip
+            dist/Trado-macOS-beta.zip.sha256
+          if-no-files-found: error

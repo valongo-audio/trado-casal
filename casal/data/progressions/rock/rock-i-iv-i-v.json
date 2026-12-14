@@ -1,0 +1,27 @@
+{
+ "id": "rock-i-iv-i-v",
+ "name": "I-IV-I-V",
+ "tags": [
+  "major",
+  "blues-rock",
+  "open",
+  "loop"
+ ],
+ "scale": "Major",
+ "stepsPerChord": 8,
+ "chords": [
+  {
+   "degree": 0
+  },
+  {
+   "degree": 3
+  },
+  {
+   "degree": 0
+  },
+  {
+   "degree": 4
+  }
+ ],
+ "rank": 10
+}

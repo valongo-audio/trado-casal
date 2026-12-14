@@ -1,0 +1,26 @@
+{
+  "id": "arp-up",
+  "name": "Arpeggio up",
+  "kind": "arpeggio",
+  "energy": 3,
+  "description": "An arpeggio that climbs the chord.",
+  "tags": [
+    "ascending"
+  ],
+  "voice": "mono",
+  "pitchA": "chord",
+  "lanes": {
+    "gate": {
+      "length": 8,
+      "steps": [1, 1, 1, 1, 1, 1, 1, 1]
+    },
+    "pitchA": {
+      "length": 8,
+      "steps": [0, 1, 2, 3, 0, 1, 2, 3]
+    },
+    "length": {
+      "length": 8,
+      "steps": [70, 70, 70, 70, 70, 70, 70, 70]
+    }
+  }
+}

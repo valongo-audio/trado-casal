@@ -1,0 +1,27 @@
+{
+ "id": "rock-i-bvii-iv",
+ "name": "I-bVII-IV (Mixolydian)",
+ "tags": [
+  "mixolydian",
+  "loop",
+  "open",
+  "anthem"
+ ],
+ "scale": "Mixolydian",
+ "stepsPerChord": 16,
+ "chords": [
+  {
+   "degree": 0
+  },
+  {
+   "degree": 6
+  },
+  {
+   "degree": 3
+  },
+  {
+   "degree": 0
+  }
+ ],
+ "rank": 0
+}

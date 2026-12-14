@@ -1,0 +1,2024 @@
+{
+ "format": "casal-song",
+ "version": 1,
+ "id": "minor-riff",
+ "name": "Minor riff",
+ "tags": [
+  "rock",
+  "minor",
+  "riff",
+  "groove",
+  "blues-rock"
+ ],
+ "description": "A mid-tempo A minor rock groove built on a pentatonic riff: heavy power chords and a pushing bass under it, a sparse verse and a big chorus that borrows the major IV.",
+ "bpm": 112,
+ "use": "live",
+ "energy": 4,
+ "key": {
+  "root": "A",
+  "scale": "Natural minor"
+ },
+ "parts": [
+  {
+   "name": "Riff",
+   "chord": {
+    "harmonize": "diatonic",
+    "shape": "maj",
+    "stepsPerChord": 8,
+    "cells": [
+     {
+      "degree": 0
+     },
+     {
+      "degree": 6
+     },
+     {
+      "degree": 5
+     },
+     {
+      "degree": 6
+     }
+    ]
+   }
+  },
+  {
+   "name": "Verse",
+   "chord": {
+    "harmonize": "diatonic",
+    "shape": "maj",
+    "stepsPerChord": 16,
+    "cells": [
+     {
+      "degree": 0
+     },
+     {
+      "degree": 6
+     },
+     {
+      "degree": 5
+     },
+     {
+      "degree": 6
+     }
+    ]
+   }
+  },
+  {
+   "name": "Chorus",
+   "chord": {
+    "harmonize": "diatonic",
+    "shape": "maj",
+    "stepsPerChord": 8,
+    "cells": [
+     {
+      "degree": 0
+     },
+     {
+      "degree": 2
+     },
+     {
+      "degree": 6
+     },
+     {
+      "degree": 3,
+      "quality": "maj"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Solo",
+   "chord": {
+    "harmonize": "diatonic",
+    "shape": "maj",
+    "stepsPerChord": 8,
+    "cells": [
+     {
+      "degree": 0
+     },
+     {
+      "degree": 6
+     },
+     {
+      "degree": 5
+     },
+     {
+      "degree": 6
+     }
+    ]
+   }
+  },
+  {
+   "name": "Outro",
+   "chord": {
+    "harmonize": "diatonic",
+    "shape": "maj",
+    "stepsPerChord": 16,
+    "cells": [
+     {
+      "degree": 0
+     }
+    ]
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "name": "Chords",
+   "styles": [
+    {
+     "id": "rock-power-eighths",
+     "name": "Power chord eighths",
+     "rate": "1/8",
+     "kind": "chords",
+     "energy": 4,
+     "tags": [
+      "power",
+      "eighths",
+      "palm-mute",
+      "guitar"
+     ],
+     "description": "Guitar power chords in eighths: the downbeats ring, the offbeats are palm-muted. X low leaves the quarters, Y hardens the attack.",
+     "variants": [
+      {
+       "name": "Driving",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 8,
+         "steps": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+         ],
+         "weights": [
+          100,
+          50,
+          100,
+          50,
+          100,
+          50,
+          100,
+          50
+         ]
+        },
+        "velocity": {
+         "length": 8,
+         "steps": [
+          100,
+          66,
+          90,
+          66,
+          97,
+          66,
+          90,
+          70
+         ]
+        },
+        "length": {
+         "length": 8,
+         "steps": [
+          85,
+          35,
+          70,
+          35,
+          85,
+          35,
+          70,
+          35
+         ]
+        }
+       },
+       "voice": "chord"
+      },
+      {
+       "name": "Palm-muted chug",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 8,
+         "steps": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+         ],
+         "weights": [
+          100,
+          60,
+          100,
+          60,
+          100,
+          60,
+          100,
+          60
+         ]
+        },
+        "velocity": {
+         "length": 8,
+         "steps": [
+          100,
+          73,
+          71,
+          73,
+          97,
+          73,
+          71,
+          76
+         ]
+        },
+        "length": {
+         "length": 1,
+         "steps": [
+          30
+         ]
+        }
+       },
+       "voice": "chord"
+      },
+      {
+       "name": "Ring and chug",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 8,
+         "steps": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+         ],
+         "weights": [
+          100,
+          50,
+          100,
+          50,
+          100,
+          50,
+          100,
+          50
+         ]
+        },
+        "velocity": {
+         "length": 8,
+         "steps": [
+          102,
+          64,
+          83,
+          64,
+          98,
+          64,
+          83,
+          70
+         ]
+        },
+        "length": {
+         "length": 8,
+         "steps": [
+          95,
+          30,
+          60,
+          30,
+          95,
+          30,
+          60,
+          30
+         ]
+        }
+       },
+       "voice": "chord"
+      }
+     ],
+     "voicing": {
+      "name": "Power (root, fifth, octave)",
+      "indices": [
+       0,
+       2,
+       3
+      ]
+     },
+     "strum": {
+      "name": "Guitar down-stroke, rake (bass first)",
+      "order": "up",
+      "offsetsMs": [
+       0,
+       3,
+       6,
+       9,
+       12,
+       15,
+       18,
+       21
+      ],
+      "velocity": [
+       10,
+       4,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "passing": {
+      "name": "Diatonic from below",
+      "steps": 1,
+      "degrees": -1,
+      "quality": "auto",
+      "chance": 100
+     },
+     "passingFrom": 75,
+     "voiceLeading": true,
+     "suggested": {
+      "humanize_velocity": 6,
+      "register": [
+       38,
+       62
+      ],
+      "harmony": "in key"
+     }
+    },
+    {
+     "id": "rock-sustained-chords",
+     "name": "Sustained rock chords",
+     "rate": "1/4",
+     "kind": "chords",
+     "energy": 2,
+     "tags": [
+      "sustain",
+      "halves",
+      "wide",
+      "anthem"
+     ],
+     "description": "Whole and half-note chords left to ring, the backdrop of a chorus or a ballad. The last variant adds two quarter hits that enter as X rises.",
+     "variants": [
+      {
+       "name": "Whole notes",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 4,
+         "steps": [
+          1,
+          1,
+          1,
+          1
+         ],
+         "weights": [
+          100,
+          100,
+          100,
+          100
+         ]
+        },
+        "velocity": {
+         "length": 1,
+         "steps": [
+          90
+         ]
+        },
+        "length": {
+         "length": 1,
+         "steps": [
+          100
+         ]
+        },
+        "hold": {
+         "length": 4,
+         "steps": [
+          1,
+          1,
+          1,
+          0
+         ]
+        }
+       },
+       "voice": "chord"
+      },
+      {
+       "name": "Half notes",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 4,
+         "steps": [
+          1,
+          1,
+          1,
+          1
+         ],
+         "weights": [
+          100,
+          100,
+          100,
+          100
+         ]
+        },
+        "velocity": {
+         "length": 4,
+         "steps": [
+          93,
+          64,
+          83,
+          64
+         ]
+        },
+        "length": {
+         "length": 1,
+         "steps": [
+          100
+         ]
+        },
+        "hold": {
+         "length": 4,
+         "steps": [
+          1,
+          0,
+          1,
+          0
+         ]
+        }
+       },
+       "voice": "chord"
+      },
+      {
+       "name": "Half and two quarters",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 4,
+         "steps": [
+          1,
+          1,
+          1,
+          1
+         ],
+         "weights": [
+          100,
+          100,
+          60,
+          75
+         ]
+        },
+        "velocity": {
+         "length": 4,
+         "steps": [
+          93,
+          64,
+          83,
+          78
+         ]
+        },
+        "length": {
+         "length": 1,
+         "steps": [
+          100
+         ]
+        },
+        "hold": {
+         "length": 4,
+         "steps": [
+          1,
+          0,
+          0,
+          0
+         ]
+        }
+       },
+       "voice": "chord"
+      }
+     ],
+     "voicing": {
+      "name": "Open",
+      "indices": [
+       0,
+       2,
+       4,
+       6
+      ]
+     },
+     "strum": {
+      "name": "Guitar down-stroke, fast (bass first)",
+      "order": "up",
+      "offsetsMs": [
+       0,
+       8,
+       16,
+       24,
+       32,
+       40,
+       48,
+       56
+      ],
+      "velocity": [
+       8,
+       5,
+       2,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "passing": {
+      "name": "Secondary dominant",
+      "steps": 1,
+      "semitones": 7,
+      "quality": "7",
+      "chance": 100
+     },
+     "passingFrom": 85,
+     "voiceLeading": true,
+     "suggested": {
+      "humanize_velocity": 6,
+      "register": [
+       44,
+       74
+      ]
+     }
+    }
+   ],
+   "patterns": [
+    {
+     "recipe": {
+      "style": "rock-power-eighths",
+      "seed": 4,
+      "x": 55,
+      "y": 60
+     },
+     "humanizeVelocity": 6,
+     "voice": {
+      "registerLow": 60,
+      "registerHigh": 74
+     }
+    },
+    {
+     "recipe": {
+      "style": "rock-power-eighths",
+      "seed": 1,
+      "x": 30,
+      "y": 40
+     },
+     "humanizeVelocity": 6,
+     "voice": {
+      "registerLow": 60,
+      "registerHigh": 74
+     }
+    },
+    {
+     "recipe": {
+      "style": "rock-power-eighths",
+      "seed": 2,
+      "x": 90,
+      "y": 85
+     },
+     "humanizeVelocity": 6,
+     "voice": {
+      "registerLow": 60,
+      "registerHigh": 74
+     }
+    },
+    {
+     "recipe": {
+      "style": "rock-power-eighths",
+      "seed": 3,
+      "x": 45,
+      "y": 55
+     },
+     "humanizeVelocity": 6,
+     "voice": {
+      "registerLow": 60,
+      "registerHigh": 74
+     }
+    },
+    {
+     "recipe": {
+      "style": "rock-sustained-chords",
+      "seed": 2,
+      "x": 30,
+      "y": 55
+     },
+     "humanizeVelocity": 6,
+     "voice": {
+      "registerLow": 60,
+      "registerHigh": 74
+     }
+    }
+   ]
+  },
+  {
+   "name": "Bass",
+   "styles": [
+    {
+     "id": "rock-push-sixteenths",
+     "name": "Rock push",
+     "rate": "1/16",
+     "kind": "bass",
+     "energy": 4,
+     "tags": [
+      "syncopated",
+      "anticipation",
+      "driving",
+      "pick"
+     ],
+     "description": "A pushing rock bass: anticipated eighths and sixteenth pickups around the beats, thirds and fifths between the roots. X low leaves the beats, X high adds the pickups.",
+     "variants": [
+      {
+       "name": "Push",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 32,
+         "steps": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+         ],
+         "weights": [
+          100,
+          100,
+          75,
+          55,
+          55,
+          75,
+          75,
+          75,
+          100,
+          100,
+          55,
+          55,
+          100,
+          100,
+          75,
+          75,
+          100,
+          100,
+          75,
+          75,
+          100,
+          75,
+          75,
+          75,
+          75,
+          75,
+          75,
+          75,
+          100,
+          100,
+          75,
+          75
+         ]
+        },
+        "pitchA": {
+         "length": 32,
+         "steps": [
+          0,
+          0,
+          0,
+          2,
+          2,
+          2,
+          0,
+          0,
+          1,
+          1,
+          2,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ]
+        },
+        "octave": {
+         "length": 32,
+         "steps": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+         ]
+        },
+        "transpose": {
+         "length": 32,
+         "steps": [
+          24,
+          24,
+          24,
+          12,
+          12,
+          24,
+          24,
+          24,
+          24,
+          24,
+          12,
+          12,
+          24,
+          24,
+          24,
+          24,
+          24,
+          24,
+          24,
+          24,
+          24,
+          24,
+          24,
+          24,
+          24,
+          24,
+          24,
+          24,
+          24,
+          24,
+          24,
+          24
+         ]
+        },
+        "velocity": {
+         "length": 32,
+         "steps": [
+          98,
+          90,
+          86,
+          80,
+          72,
+          72,
+          86,
+          78,
+          98,
+          90,
+          80,
+          72,
+          86,
+          78,
+          86,
+          78,
+          98,
+          90,
+          86,
+          78,
+          86,
+          86,
+          78,
+          86,
+          78,
+          78,
+          86,
+          78,
+          86,
+          78,
+          86,
+          78
+         ]
+        },
+        "length": {
+         "length": 32,
+         "steps": [
+          100,
+          92,
+          72,
+          100,
+          92,
+          72,
+          100,
+          92,
+          100,
+          92,
+          100,
+          92,
+          100,
+          92,
+          100,
+          92,
+          100,
+          92,
+          100,
+          92,
+          72,
+          100,
+          92,
+          100,
+          100,
+          92,
+          100,
+          92,
+          100,
+          92,
+          100,
+          92
+         ]
+        },
+        "hold": {
+         "length": 32,
+         "steps": [
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0
+         ]
+        }
+       }
+      },
+      {
+       "name": "Syncopated",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 32,
+         "steps": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+         ],
+         "weights": [
+          100,
+          100,
+          75,
+          75,
+          75,
+          75,
+          75,
+          75,
+          100,
+          100,
+          75,
+          75,
+          75,
+          75,
+          75,
+          75,
+          100,
+          100,
+          75,
+          75,
+          75,
+          75,
+          75,
+          75,
+          100,
+          100,
+          75,
+          75,
+          75,
+          38,
+          75,
+          75
+         ]
+        },
+        "pitchA": {
+         "length": 32,
+         "steps": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          2,
+          0,
+          0,
+          0,
+          2,
+          2,
+          2
+         ]
+        },
+        "octave": {
+         "length": 32,
+         "steps": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+         ]
+        },
+        "transpose": {
+         "length": 32,
+         "steps": [
+          24,
+          24,
+          24,
+          24,
+          24,
+          24,
+          24,
+          24,
+          12,
+          12,
+          24,
+          24,
+          24,
+          24,
+          24,
+          24,
+          24,
+          24,
+          24,
+          24,
+          24,
+          24,
+          24,
+          24,
+          12,
+          12,
+          24,
+          24,
+          24,
+          12,
+          24,
+          24
+         ]
+        },
+        "velocity": {
+         "length": 32,
+         "steps": [
+          98,
+          90,
+          86,
+          86,
+          78,
+          72,
+          86,
+          78,
+          98,
+          90,
+          86,
+          86,
+          78,
+          72,
+          86,
+          78,
+          98,
+          90,
+          86,
+          86,
+          78,
+          72,
+          86,
+          78,
+          98,
+          90,
+          86,
+          86,
+          78,
+          66,
+          86,
+          78
+         ]
+        },
+        "length": {
+         "length": 32,
+         "steps": [
+          100,
+          92,
+          72,
+          100,
+          92,
+          72,
+          100,
+          92,
+          100,
+          92,
+          72,
+          100,
+          92,
+          72,
+          100,
+          92,
+          100,
+          92,
+          72,
+          100,
+          92,
+          72,
+          100,
+          92,
+          100,
+          92,
+          72,
+          100,
+          92,
+          72,
+          100,
+          92
+         ]
+        },
+        "hold": {
+         "length": 32,
+         "steps": [
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0
+         ]
+        }
+       }
+      },
+      {
+       "name": "Hook",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 32,
+         "steps": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+         ],
+         "weights": [
+          100,
+          100,
+          75,
+          55,
+          55,
+          75,
+          75,
+          75,
+          100,
+          100,
+          75,
+          75,
+          55,
+          55,
+          75,
+          75,
+          100,
+          100,
+          75,
+          55,
+          55,
+          75,
+          75,
+          75,
+          100,
+          100,
+          75,
+          75,
+          100,
+          100,
+          55,
+          55
+         ]
+        },
+        "pitchA": {
+         "length": 32,
+         "steps": [
+          0,
+          0,
+          0,
+          2,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          2
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          1
+         ]
+        },
+        "transpose": {
+         "length": 32,
+         "steps": [
+          24,
+          24,
+          24,
+          12,
+          12,
+          24,
+          24,
+          24,
+          24,
+          24,
+          24,
+          24,
+          24,
+          24,
+          24,
+          24,
+          24,
+          24,
+          24,
+          12,
+          12,
+          24,
+          24,
+          24,
+          24,
+          24,
+          24,
+          24,
+          24,
+          24,
+          12,
+          12
+         ]
+        },
+        "velocity": {
+         "length": 32,
+         "steps": [
+          98,
+          90,
+          86,
+          80,
+          72,
+          72,
+          86,
+          78,
+          98,
+          90,
+          86,
+          78,
+          80,
+          72,
+          86,
+          78,
+          98,
+          90,
+          86,
+          80,
+          72,
+          72,
+          86,
+          78,
+          98,
+          90,
+          86,
+          78,
+          86,
+          78,
+          80,
+          72
+         ]
+        },
+        "length": {
+         "length": 32,
+         "steps": [
+          100,
+          92,
+          72,
+          100,
+          92,
+          72,
+          100,
+          92,
+          100,
+          92,
+          100,
+          92,
+          100,
+          92,
+          100,
+          92,
+          100,
+          92,
+          72,
+          100,
+          92,
+          72,
+          100,
+          92,
+          100,
+          92,
+          100,
+          92,
+          100,
+          92,
+          100,
+          92
+         ]
+        },
+        "hold": {
+         "length": 32,
+         "steps": [
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0
+         ]
+        }
+       }
+      }
+     ],
+     "suggested": {
+      "register": [
+       28,
+       52
+      ],
+      "humanize_velocity": 6
+     }
+    }
+   ],
+   "patterns": [
+    {
+     "recipe": {
+      "style": "rock-push-sixteenths",
+      "seed": 1,
+      "x": 50,
+      "y": 50
+     },
+     "humanizeVelocity": 6,
+     "chord": {
+      "harmonize": "diatonic",
+      "shape": "maj",
+      "stepsPerChord": 16,
+      "cells": [
+       {
+        "degree": 0
+       },
+       {
+        "degree": 6
+       },
+       {
+        "degree": 5
+       },
+       {
+        "degree": 6
+       }
+      ]
+     }
+    },
+    {
+     "recipe": {
+      "style": "rock-push-sixteenths",
+      "seed": 2,
+      "x": 50,
+      "y": 45
+     },
+     "humanizeVelocity": 6,
+     "chord": {
+      "harmonize": "diatonic",
+      "shape": "maj",
+      "stepsPerChord": 32,
+      "cells": [
+       {
+        "degree": 0
+       },
+       {
+        "degree": 6
+       },
+       {
+        "degree": 5
+       },
+       {
+        "degree": 6
+       }
+      ]
+     }
+    },
+    {
+     "recipe": {
+      "style": "rock-push-sixteenths",
+      "seed": 3,
+      "x": 80,
+      "y": 50
+     },
+     "humanizeVelocity": 6,
+     "chord": {
+      "harmonize": "diatonic",
+      "shape": "maj",
+      "stepsPerChord": 16,
+      "cells": [
+       {
+        "degree": 0
+       },
+       {
+        "degree": 2
+       },
+       {
+        "degree": 6
+       },
+       {
+        "degree": 3,
+        "quality": "maj"
+       }
+      ]
+     }
+    },
+    {
+     "recipe": {
+      "style": "rock-push-sixteenths",
+      "seed": 2,
+      "x": 50,
+      "y": 50
+     },
+     "humanizeVelocity": 6,
+     "chord": {
+      "harmonize": "diatonic",
+      "shape": "maj",
+      "stepsPerChord": 16,
+      "cells": [
+       {
+        "degree": 0
+       },
+       {
+        "degree": 6
+       },
+       {
+        "degree": 5
+       },
+       {
+        "degree": 6
+       }
+      ]
+     }
+    },
+    {
+     "recipe": {
+      "style": "rock-push-sixteenths",
+      "seed": 1,
+      "x": 50,
+      "y": 40
+     },
+     "humanizeVelocity": 6,
+     "chord": {
+      "harmonize": "diatonic",
+      "shape": "maj",
+      "stepsPerChord": 64,
+      "cells": [
+       {
+        "degree": 0
+       }
+      ]
+     }
+    }
+   ],
+   "ownHarmony": true
+  },
+  {
+   "name": "Riff",
+   "styles": [
+    {
+     "id": "rock-minor-riff",
+     "name": "Minor pentatonic riff",
+     "rate": "1/8",
+     "kind": "melody",
+     "energy": 4,
+     "tags": [
+      "riff",
+      "pentatonic",
+      "minor",
+      "lead"
+     ],
+     "description": "A bluesy guitar riff on the minor pentatonic (degrees 1, b3, 4, 5, b7 of a minor or dorian key). X low leaves the core notes, X high adds the rest; Y adds neighbour notes and attack.",
+     "variants": [
+      {
+       "name": "Riff A",
+       "pitchA": "scale",
+       "lanes": {
+        "gate": {
+         "length": 8,
+         "steps": [
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1
+         ],
+         "weights": [
+          100,
+          0,
+          100,
+          90,
+          0,
+          60,
+          0,
+          50
+         ]
+        },
+        "pitchA": {
+         "length": 8,
+         "steps": [
+          0,
+          0,
+          2,
+          3,
+          0,
+          3,
+          0,
+          4
+         ]
+        },
+        "velocity": {
+         "length": 8,
+         "steps": [
+          97,
+          56,
+          83,
+          90,
+          56,
+          80,
+          56,
+          93
+         ]
+        },
+        "length": {
+         "length": 1,
+         "steps": [
+          70
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          3
+         ]
+        }
+       },
+       "voice": "mono"
+      },
+      {
+       "name": "Riff B",
+       "pitchA": "scale",
+       "lanes": {
+        "gate": {
+         "length": 8,
+         "steps": [
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0
+         ],
+         "weights": [
+          100,
+          60,
+          0,
+          100,
+          90,
+          0,
+          50,
+          0
+         ]
+        },
+        "pitchA": {
+         "length": 8,
+         "steps": [
+          0,
+          2,
+          0,
+          3,
+          4,
+          0,
+          6,
+          0
+         ]
+        },
+        "velocity": {
+         "length": 8,
+         "steps": [
+          97,
+          83,
+          56,
+          88,
+          95,
+          56,
+          85,
+          56
+         ]
+        },
+        "length": {
+         "length": 1,
+         "steps": [
+          70
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          3
+         ]
+        }
+       },
+       "voice": "mono"
+      },
+      {
+       "name": "Slow bend line",
+       "pitchA": "scale",
+       "lanes": {
+        "gate": {
+         "length": 8,
+         "steps": [
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0
+         ],
+         "weights": [
+          100,
+          0,
+          0,
+          100,
+          0,
+          60,
+          50,
+          0
+         ]
+        },
+        "pitchA": {
+         "length": 8,
+         "steps": [
+          4,
+          0,
+          0,
+          3,
+          0,
+          2,
+          0,
+          0
+         ]
+        },
+        "velocity": {
+         "length": 8,
+         "steps": [
+          93,
+          56,
+          56,
+          83,
+          56,
+          78,
+          88,
+          56
+         ]
+        },
+        "length": {
+         "length": 1,
+         "steps": [
+          90
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          3
+         ]
+        }
+       },
+       "voice": "mono"
+      }
+     ],
+     "suggested": {
+      "humanize_velocity": 8,
+      "register": [
+       52,
+       80
+      ]
+     }
+    }
+   ],
+   "patterns": [
+    {
+     "recipe": {
+      "style": "rock-minor-riff",
+      "seed": 3,
+      "x": 60,
+      "y": 60
+     },
+     "humanizeVelocity": 8,
+     "chord": {
+      "harmonize": "diatonic",
+      "shape": "maj",
+      "stepsPerChord": 8,
+      "cells": [
+       {
+        "degree": 0
+       },
+       {
+        "degree": 6
+       },
+       {
+        "degree": 5
+       },
+       {
+        "degree": 6
+       }
+      ]
+     }
+    },
+    {
+     "recipe": {
+      "style": "rock-minor-riff",
+      "seed": 6,
+      "x": 20,
+      "y": 35
+     },
+     "humanizeVelocity": 8,
+     "chord": {
+      "harmonize": "diatonic",
+      "shape": "maj",
+      "stepsPerChord": 16,
+      "cells": [
+       {
+        "degree": 0
+       },
+       {
+        "degree": 6
+       },
+       {
+        "degree": 5
+       },
+       {
+        "degree": 6
+       }
+      ]
+     }
+    },
+    {
+     "recipe": {
+      "style": "rock-minor-riff",
+      "seed": 2,
+      "x": 70,
+      "y": 75
+     },
+     "humanizeVelocity": 8,
+     "chord": {
+      "harmonize": "diatonic",
+      "shape": "maj",
+      "stepsPerChord": 8,
+      "cells": [
+       {
+        "degree": 0
+       },
+       {
+        "degree": 2
+       },
+       {
+        "degree": 6
+       },
+       {
+        "degree": 3,
+        "quality": "maj"
+       }
+      ]
+     }
+    },
+    {
+     "recipe": {
+      "style": "rock-minor-riff",
+      "seed": 1,
+      "x": 85,
+      "y": 85
+     },
+     "humanizeVelocity": 8,
+     "chord": {
+      "harmonize": "diatonic",
+      "shape": "maj",
+      "stepsPerChord": 8,
+      "cells": [
+       {
+        "degree": 0
+       },
+       {
+        "degree": 6
+       },
+       {
+        "degree": 5
+       },
+       {
+        "degree": 6
+       }
+      ]
+     }
+    },
+    {
+     "recipe": {
+      "style": "rock-minor-riff",
+      "seed": 3,
+      "x": 25,
+      "y": 35
+     },
+     "humanizeVelocity": 8,
+     "chord": {
+      "harmonize": "diatonic",
+      "shape": "maj",
+      "stepsPerChord": 32,
+      "cells": [
+       {
+        "degree": 0
+       }
+      ]
+     }
+    }
+   ],
+   "ownHarmony": true
+  }
+ ]
+}

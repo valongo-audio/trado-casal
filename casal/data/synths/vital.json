@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "id": "vital",
+  "name": "Vital",
+  "bendRange": 2,
+  "slideMode": "pitch-bend",
+  "defaultCc": [
+    { "cc": 1, "name": "Brightness", "neutral": 0 },
+    { "cc": 74, "name": "Space", "neutral": 0 }
+  ],
+  "rank": 1
+}

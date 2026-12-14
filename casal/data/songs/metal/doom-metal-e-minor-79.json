@@ -1,0 +1,2833 @@
+{
+ "format": "casal-song",
+ "version": 1,
+ "id": "doom-metal-e-minor-79",
+ "name": "Doom metal in E minor",
+ "tags": [
+  "metal",
+  "doom"
+ ],
+ "description": "Slow, heavy doom metal in E minor at 79 bpm: Intro, Verse, syncopated Bridge and crushing Outro with sustained chords, moving doom bass and a mournful lead.",
+ "bpm": 79,
+ "use": "live",
+ "energy": 4,
+ "key": {
+  "root": "E",
+  "scale": "Natural minor"
+ },
+ "parts": [
+  {
+   "name": "Intro",
+   "chord": {
+    "stepsPerChord": 16,
+    "cells": [
+     {
+      "degree": 0
+     },
+     {
+      "degree": 5
+     }
+    ]
+   }
+  },
+  {
+   "name": "Verse",
+   "chord": {
+    "stepsPerChord": 16,
+    "cells": [
+     {
+      "degree": 0
+     },
+     {
+      "degree": 6
+     },
+     {
+      "degree": 5
+     },
+     {
+      "degree": 2
+     }
+    ]
+   }
+  },
+  {
+   "name": "Bridge",
+   "chord": {
+    "stepsPerChord": 16,
+    "cells": [
+     {
+      "degree": 5
+     },
+     {
+      "degree": 6
+     },
+     {
+      "degree": 0
+     }
+    ]
+   }
+  },
+  {
+   "name": "Outro",
+   "chord": {
+    "stepsPerChord": 16,
+    "cells": [
+     {
+      "degree": 0
+     },
+     {
+      "degree": 5
+     },
+     {
+      "degree": 3
+     },
+     {
+      "degree": 4
+     }
+    ]
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "name": "Chords",
+   "styles": [
+    {
+     "id": "doom-metal-e-minor-79-chords",
+     "name": "Doom metal in E minor chords",
+     "tags": [
+      "metal",
+      "chords",
+      "from-song"
+     ],
+     "energy": 4,
+     "description": "The chords of \"Doom metal in E minor\" as a style: its own patterns, one variant per distinct part. The recipe of each part picks its variant, so a reroll or the pad start from what the song plays.",
+     "kind": "chords",
+     "variants": [
+      {
+       "name": "Intro",
+       "voice": "chord",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 8,
+         "steps": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+         ],
+         "weights": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100
+         ]
+        },
+        "pitchA": {
+         "length": 1,
+         "steps": [
+          0
+         ]
+        },
+        "hold": {
+         "length": 8,
+         "steps": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+         ]
+        },
+        "velocity": {
+         "length": 8,
+         "steps": [
+          104,
+          92,
+          92,
+          92,
+          92,
+          92,
+          92,
+          92
+         ]
+        },
+        "length": {
+         "length": 8,
+         "steps": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          92
+         ]
+        }
+       }
+      },
+      {
+       "name": "Verse",
+       "voice": "chord",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 8,
+         "steps": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+         ],
+         "weights": [
+          100,
+          0,
+          0,
+          0,
+          100,
+          0,
+          0,
+          0
+         ]
+        },
+        "pitchA": {
+         "length": 1,
+         "steps": [
+          0
+         ]
+        },
+        "velocity": {
+         "length": 2,
+         "steps": [
+          112,
+          90
+         ]
+        },
+        "length": {
+         "length": 1,
+         "steps": [
+          95
+         ]
+        }
+       }
+      },
+      {
+       "name": "Bridge",
+       "voice": "chord",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 8,
+         "steps": [
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0
+         ],
+         "weights": [
+          100,
+          0,
+          0,
+          100,
+          0,
+          0,
+          100,
+          0
+         ]
+        },
+        "pitchA": {
+         "length": 1,
+         "steps": [
+          0
+         ]
+        },
+        "velocity": {
+         "length": 3,
+         "steps": [
+          118,
+          96,
+          104
+         ]
+        },
+        "length": {
+         "length": 1,
+         "steps": [
+          90
+         ]
+        }
+       }
+      },
+      {
+       "name": "Outro",
+       "voice": "chord",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 8,
+         "steps": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0
+         ],
+         "weights": [
+          100,
+          0,
+          75,
+          0,
+          100,
+          0,
+          75,
+          0
+         ]
+        },
+        "pitchA": {
+         "length": 1,
+         "steps": [
+          0
+         ]
+        },
+        "velocity": {
+         "length": 4,
+         "steps": [
+          120,
+          98,
+          112,
+          102
+         ]
+        },
+        "length": {
+         "length": 1,
+         "steps": [
+          92
+         ]
+        }
+       }
+      }
+     ],
+     "rate": "1/8"
+    }
+   ],
+   "patterns": [
+    {
+     "recipe": {
+      "style": "doom-metal-e-minor-79-chords",
+      "seed": 4,
+      "x": 100,
+      "y": 50
+     },
+     "rate": "1/8",
+     "pitchA": "chord",
+     "voice": {
+      "mode": "chord",
+      "voicing": {
+       "name": "Closed",
+       "indices": [
+        0,
+        1,
+        2,
+        3
+       ]
+      },
+      "registerLow": 36,
+      "registerHigh": 60,
+      "voiceLeading": false,
+      "strum": "none"
+     },
+     "lanes": {
+      "gate": {
+       "length": 8,
+       "steps": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ]
+      },
+      "pitchA": {
+       "length": 1,
+       "steps": [
+        0
+       ]
+      },
+      "hold": {
+       "length": 8,
+       "steps": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+       ],
+       "on": true
+      },
+      "velocity": {
+       "length": 8,
+       "steps": [
+        104,
+        92,
+        92,
+        92,
+        92,
+        92,
+        92,
+        92
+       ],
+       "on": true
+      },
+      "length": {
+       "length": 8,
+       "steps": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        92
+       ],
+       "on": true
+      }
+     }
+    },
+    {
+     "recipe": {
+      "style": "doom-metal-e-minor-79-chords",
+      "seed": 2,
+      "x": 100,
+      "y": 50
+     },
+     "rate": "1/8",
+     "pitchA": "chord",
+     "voice": {
+      "mode": "chord",
+      "voicing": {
+       "name": "Closed",
+       "indices": [
+        0,
+        1,
+        2,
+        3
+       ]
+      },
+      "registerLow": 36,
+      "registerHigh": 60,
+      "voiceLeading": false,
+      "strum": "none"
+     },
+     "lanes": {
+      "gate": {
+       "length": 8,
+       "steps": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+       ]
+      },
+      "pitchA": {
+       "length": 1,
+       "steps": [
+        0
+       ]
+      },
+      "velocity": {
+       "length": 2,
+       "steps": [
+        112,
+        90
+       ],
+       "on": true
+      },
+      "length": {
+       "length": 1,
+       "steps": [
+        95
+       ],
+       "on": true
+      }
+     }
+    },
+    {
+     "recipe": {
+      "style": "doom-metal-e-minor-79-chords",
+      "seed": 3,
+      "x": 100,
+      "y": 50
+     },
+     "rate": "1/8",
+     "pitchA": "chord",
+     "voice": {
+      "mode": "chord",
+      "voicing": {
+       "name": "Closed",
+       "indices": [
+        0,
+        1,
+        2,
+        3
+       ]
+      },
+      "registerLow": 36,
+      "registerHigh": 60,
+      "voiceLeading": false,
+      "strum": "none"
+     },
+     "lanes": {
+      "gate": {
+       "length": 8,
+       "steps": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0
+       ]
+      },
+      "pitchA": {
+       "length": 1,
+       "steps": [
+        0
+       ]
+      },
+      "velocity": {
+       "length": 3,
+       "steps": [
+        118,
+        96,
+        104
+       ],
+       "on": true
+      },
+      "length": {
+       "length": 1,
+       "steps": [
+        90
+       ],
+       "on": true
+      }
+     }
+    },
+    {
+     "recipe": {
+      "style": "doom-metal-e-minor-79-chords",
+      "seed": 1,
+      "x": 100,
+      "y": 50
+     },
+     "rate": "1/8",
+     "pitchA": "chord",
+     "voice": {
+      "mode": "chord",
+      "voicing": {
+       "name": "Closed",
+       "indices": [
+        0,
+        1,
+        2,
+        3
+       ]
+      },
+      "registerLow": 36,
+      "registerHigh": 60,
+      "voiceLeading": false,
+      "strum": "none"
+     },
+     "lanes": {
+      "gate": {
+       "length": 8,
+       "steps": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0
+       ]
+      },
+      "pitchA": {
+       "length": 1,
+       "steps": [
+        0
+       ]
+      },
+      "velocity": {
+       "length": 4,
+       "steps": [
+        120,
+        98,
+        112,
+        102
+       ],
+       "on": true
+      },
+      "length": {
+       "length": 1,
+       "steps": [
+        92
+       ],
+       "on": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Bass",
+   "styles": [
+    {
+     "id": "doom-metal-e-minor-79-bass",
+     "name": "Doom metal in E minor bass",
+     "tags": [
+      "metal",
+      "bass",
+      "from-song"
+     ],
+     "energy": 4,
+     "description": "The bass of \"Doom metal in E minor\" as a style: its own patterns, one variant per distinct part. The recipe of each part picks its variant, so a reroll or the pad start from what the song plays.",
+     "kind": "bass",
+     "variants": [
+      {
+       "name": "Intro",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+         ],
+         "weights": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          75,
+          75,
+          75,
+          75
+         ]
+        },
+        "pitchA": {
+         "length": 16,
+         "steps": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          2,
+          1,
+          1
+         ]
+        },
+        "hold": {
+         "length": 16,
+         "steps": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0
+         ]
+        },
+        "length": {
+         "length": 16,
+         "steps": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          92,
+          100,
+          100,
+          100,
+          92,
+          100,
+          92,
+          100,
+          92
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          1
+         ]
+        },
+        "velocity": {
+         "length": 16,
+         "steps": [
+          102,
+          92,
+          92,
+          92,
+          92,
+          92,
+          92,
+          92,
+          100,
+          92,
+          92,
+          92,
+          94,
+          88,
+          96,
+          90
+         ]
+        }
+       }
+      },
+      {
+       "name": "Verse",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+         ],
+         "weights": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          75,
+          100,
+          100,
+          100,
+          100,
+          75,
+          75,
+          75,
+          75
+         ]
+        },
+        "pitchA": {
+         "length": 16,
+         "steps": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          2,
+          2
+         ]
+        },
+        "hold": {
+         "length": 16,
+         "steps": [
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0
+         ]
+        },
+        "length": {
+         "length": 16,
+         "steps": [
+          100,
+          100,
+          100,
+          92,
+          100,
+          100,
+          92,
+          85,
+          100,
+          100,
+          100,
+          92,
+          100,
+          92,
+          100,
+          92
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          1
+         ]
+        },
+        "velocity": {
+         "length": 16,
+         "steps": [
+          114,
+          104,
+          104,
+          104,
+          108,
+          100,
+          100,
+          96,
+          112,
+          104,
+          104,
+          104,
+          104,
+          96,
+          108,
+          100
+         ]
+        }
+       }
+      },
+      {
+       "name": "Bridge",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+         ],
+         "weights": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          75,
+          75,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          75,
+          60
+         ]
+        },
+        "pitchA": {
+         "length": 16,
+         "steps": [
+          0,
+          0,
+          0,
+          2,
+          2,
+          2,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          2,
+          0
+         ]
+        },
+        "hold": {
+         "length": 16,
+         "steps": [
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0
+         ]
+        },
+        "length": {
+         "length": 16,
+         "steps": [
+          100,
+          100,
+          92,
+          100,
+          100,
+          92,
+          100,
+          92,
+          100,
+          100,
+          92,
+          100,
+          100,
+          92,
+          88,
+          88
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          1
+         ]
+        },
+        "velocity": {
+         "length": 16,
+         "steps": [
+          118,
+          108,
+          108,
+          106,
+          98,
+          98,
+          110,
+          102,
+          118,
+          108,
+          108,
+          108,
+          100,
+          100,
+          112,
+          104
+         ]
+        }
+       }
+      },
+      {
+       "name": "Outro",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+         ],
+         "weights": [
+          100,
+          100,
+          75,
+          75,
+          100,
+          100,
+          75,
+          75,
+          100,
+          100,
+          75,
+          75,
+          100,
+          100,
+          75,
+          75
+         ]
+        },
+        "pitchA": {
+         "length": 16,
+         "steps": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          2,
+          0,
+          0,
+          1,
+          1,
+          2,
+          2,
+          1,
+          1
+         ]
+        },
+        "hold": {
+         "length": 16,
+         "steps": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0
+         ]
+        },
+        "length": {
+         "length": 16,
+         "steps": [
+          100,
+          92,
+          100,
+          92,
+          100,
+          92,
+          100,
+          92,
+          100,
+          92,
+          100,
+          92,
+          100,
+          92,
+          100,
+          92
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          1
+         ]
+        },
+        "velocity": {
+         "length": 16,
+         "steps": [
+          118,
+          108,
+          108,
+          100,
+          114,
+          104,
+          110,
+          102,
+          118,
+          108,
+          110,
+          102,
+          114,
+          104,
+          112,
+          104
+         ]
+        }
+       }
+      }
+     ],
+     "rate": "1/8",
+     "suggested": {
+      "register": [
+       40,
+       55
+      ],
+      "humanize_velocity": 4
+     }
+    }
+   ],
+   "patterns": [
+    {
+     "recipe": {
+      "style": "doom-metal-e-minor-79-bass",
+      "seed": 4,
+      "x": 100,
+      "y": 50
+     },
+     "rate": "1/8",
+     "pitchA": "chord",
+     "voice": {
+      "mode": "mono",
+      "registerLow": 40,
+      "registerHigh": 55
+     },
+     "velocity": 96,
+     "humanizeVelocity": 4,
+     "lanes": {
+      "gate": {
+       "length": 16,
+       "steps": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ]
+      },
+      "pitchA": {
+       "length": 16,
+       "steps": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        2,
+        1,
+        1
+       ]
+      },
+      "hold": {
+       "length": 16,
+       "steps": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0
+       ],
+       "on": true
+      },
+      "length": {
+       "length": 16,
+       "steps": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        92,
+        100,
+        100,
+        100,
+        92,
+        100,
+        92,
+        100,
+        92
+       ],
+       "on": true
+      },
+      "octave": {
+       "length": 1,
+       "steps": [
+        1
+       ],
+       "on": true
+      },
+      "velocity": {
+       "length": 16,
+       "steps": [
+        102,
+        92,
+        92,
+        92,
+        92,
+        92,
+        92,
+        92,
+        100,
+        92,
+        92,
+        92,
+        94,
+        88,
+        96,
+        90
+       ],
+       "on": true
+      }
+     }
+    },
+    {
+     "recipe": {
+      "style": "doom-metal-e-minor-79-bass",
+      "seed": 2,
+      "x": 100,
+      "y": 50
+     },
+     "rate": "1/8",
+     "pitchA": "chord",
+     "voice": {
+      "mode": "mono",
+      "registerLow": 40,
+      "registerHigh": 55
+     },
+     "velocity": 100,
+     "humanizeVelocity": 4,
+     "lanes": {
+      "gate": {
+       "length": 16,
+       "steps": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ]
+      },
+      "pitchA": {
+       "length": 16,
+       "steps": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        2,
+        2
+       ]
+      },
+      "hold": {
+       "length": 16,
+       "steps": [
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0
+       ],
+       "on": true
+      },
+      "length": {
+       "length": 16,
+       "steps": [
+        100,
+        100,
+        100,
+        92,
+        100,
+        100,
+        92,
+        85,
+        100,
+        100,
+        100,
+        92,
+        100,
+        92,
+        100,
+        92
+       ],
+       "on": true
+      },
+      "octave": {
+       "length": 1,
+       "steps": [
+        1
+       ],
+       "on": true
+      },
+      "velocity": {
+       "length": 16,
+       "steps": [
+        114,
+        104,
+        104,
+        104,
+        108,
+        100,
+        100,
+        96,
+        112,
+        104,
+        104,
+        104,
+        104,
+        96,
+        108,
+        100
+       ],
+       "on": true
+      }
+     }
+    },
+    {
+     "recipe": {
+      "style": "doom-metal-e-minor-79-bass",
+      "seed": 3,
+      "x": 100,
+      "y": 50
+     },
+     "rate": "1/8",
+     "pitchA": "chord",
+     "voice": {
+      "mode": "mono",
+      "registerLow": 40,
+      "registerHigh": 55
+     },
+     "velocity": 108,
+     "humanizeVelocity": 4,
+     "lanes": {
+      "gate": {
+       "length": 16,
+       "steps": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ]
+      },
+      "pitchA": {
+       "length": 16,
+       "steps": [
+        0,
+        0,
+        0,
+        2,
+        2,
+        2,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        2,
+        0
+       ]
+      },
+      "hold": {
+       "length": 16,
+       "steps": [
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+       ],
+       "on": true
+      },
+      "length": {
+       "length": 16,
+       "steps": [
+        100,
+        100,
+        92,
+        100,
+        100,
+        92,
+        100,
+        92,
+        100,
+        100,
+        92,
+        100,
+        100,
+        92,
+        88,
+        88
+       ],
+       "on": true
+      },
+      "octave": {
+       "length": 1,
+       "steps": [
+        1
+       ],
+       "on": true
+      },
+      "velocity": {
+       "length": 16,
+       "steps": [
+        118,
+        108,
+        108,
+        106,
+        98,
+        98,
+        110,
+        102,
+        118,
+        108,
+        108,
+        108,
+        100,
+        100,
+        112,
+        104
+       ],
+       "on": true
+      }
+     }
+    },
+    {
+     "recipe": {
+      "style": "doom-metal-e-minor-79-bass",
+      "seed": 1,
+      "x": 100,
+      "y": 50
+     },
+     "rate": "1/8",
+     "pitchA": "chord",
+     "voice": {
+      "mode": "mono",
+      "registerLow": 40,
+      "registerHigh": 55
+     },
+     "velocity": 112,
+     "humanizeVelocity": 4,
+     "lanes": {
+      "gate": {
+       "length": 16,
+       "steps": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ]
+      },
+      "pitchA": {
+       "length": 16,
+       "steps": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        2,
+        0,
+        0,
+        1,
+        1,
+        2,
+        2,
+        1,
+        1
+       ]
+      },
+      "hold": {
+       "length": 16,
+       "steps": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0
+       ],
+       "on": true
+      },
+      "length": {
+       "length": 16,
+       "steps": [
+        100,
+        92,
+        100,
+        92,
+        100,
+        92,
+        100,
+        92,
+        100,
+        92,
+        100,
+        92,
+        100,
+        92,
+        100,
+        92
+       ],
+       "on": true
+      },
+      "octave": {
+       "length": 1,
+       "steps": [
+        1
+       ],
+       "on": true
+      },
+      "velocity": {
+       "length": 16,
+       "steps": [
+        118,
+        108,
+        108,
+        100,
+        114,
+        104,
+        110,
+        102,
+        118,
+        108,
+        110,
+        102,
+        114,
+        104,
+        112,
+        104
+       ],
+       "on": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Lead",
+   "styles": [
+    {
+     "id": "doom-metal-e-minor-79-lead",
+     "name": "Doom metal in E minor lead",
+     "tags": [
+      "metal",
+      "doom",
+      "melody",
+      "from-song"
+     ],
+     "energy": 4,
+     "description": "The mournful doom lead of \"Doom metal in E minor\": slow sustained intervals over the heavy chords and bass.",
+     "kind": "melody",
+     "rate": "1/8",
+     "suggested": {
+      "register": [
+       52,
+       67
+      ],
+      "humanize_velocity": 4
+     },
+     "variants": [
+      {
+       "name": "Intro",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+         ],
+         "weights": [
+          100,
+          100,
+          100,
+          100,
+          0,
+          0,
+          75,
+          75,
+          100,
+          100,
+          100,
+          100,
+          0,
+          0,
+          0,
+          0
+         ]
+        },
+        "pitchA": {
+         "length": 16,
+         "steps": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          2,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+         ]
+        },
+        "hold": {
+         "length": 16,
+         "steps": [
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+         ]
+        },
+        "length": {
+         "length": 16,
+         "steps": [
+          100,
+          100,
+          100,
+          90,
+          70,
+          70,
+          100,
+          90,
+          100,
+          100,
+          100,
+          90,
+          70,
+          70,
+          70,
+          70
+         ]
+        },
+        "velocity": {
+         "length": 16,
+         "steps": [
+          86,
+          78,
+          78,
+          78,
+          60,
+          60,
+          82,
+          76,
+          84,
+          76,
+          76,
+          76,
+          60,
+          60,
+          60,
+          60
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          3
+         ]
+        }
+       }
+      },
+      {
+       "name": "Verse",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0
+         ],
+         "weights": [
+          100,
+          100,
+          100,
+          0,
+          75,
+          75,
+          0,
+          75,
+          100,
+          100,
+          100,
+          0,
+          75,
+          75,
+          60,
+          0
+         ]
+        },
+        "pitchA": {
+         "length": 16,
+         "steps": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          2,
+          2,
+          2,
+          2,
+          0,
+          1,
+          1,
+          0,
+          0
+         ]
+        },
+        "hold": {
+         "length": 16,
+         "steps": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+         ]
+        },
+        "length": {
+         "length": 16,
+         "steps": [
+          100,
+          100,
+          90,
+          70,
+          100,
+          90,
+          70,
+          84,
+          100,
+          100,
+          90,
+          70,
+          100,
+          90,
+          85,
+          70
+         ]
+        },
+        "velocity": {
+         "length": 16,
+         "steps": [
+          98,
+          88,
+          88,
+          60,
+          92,
+          84,
+          60,
+          88,
+          96,
+          88,
+          88,
+          60,
+          90,
+          84,
+          86,
+          60
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          3
+         ]
+        }
+       }
+      },
+      {
+       "name": "Bridge",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+         ],
+         "weights": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          75,
+          75,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          75,
+          0
+         ]
+        },
+        "pitchA": {
+         "length": 16,
+         "steps": [
+          2,
+          2,
+          2,
+          3,
+          3,
+          3,
+          2,
+          2,
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          0,
+          0
+         ]
+        },
+        "hold": {
+         "length": 16,
+         "steps": [
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0
+         ]
+        },
+        "length": {
+         "length": 16,
+         "steps": [
+          100,
+          100,
+          92,
+          100,
+          100,
+          92,
+          100,
+          92,
+          100,
+          100,
+          92,
+          100,
+          100,
+          92,
+          88,
+          70
+         ]
+        },
+        "velocity": {
+         "length": 16,
+         "steps": [
+          104,
+          94,
+          94,
+          108,
+          98,
+          98,
+          98,
+          90,
+          100,
+          92,
+          92,
+          104,
+          94,
+          94,
+          96,
+          60
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          3
+         ]
+        }
+       }
+      },
+      {
+       "name": "Outro",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 16,
+         "steps": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+         ],
+         "weights": [
+          100,
+          100,
+          75,
+          75,
+          100,
+          100,
+          75,
+          75,
+          100,
+          100,
+          100,
+          100,
+          75,
+          75,
+          75,
+          75
+         ]
+        },
+        "pitchA": {
+         "length": 16,
+         "steps": [
+          3,
+          3,
+          2,
+          2,
+          1,
+          1,
+          2,
+          2,
+          0,
+          0,
+          0,
+          0,
+          2,
+          2,
+          2,
+          2
+         ]
+        },
+        "hold": {
+         "length": 16,
+         "steps": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0
+         ]
+        },
+        "length": {
+         "length": 16,
+         "steps": [
+          100,
+          92,
+          100,
+          92,
+          100,
+          92,
+          100,
+          92,
+          100,
+          100,
+          100,
+          92,
+          100,
+          100,
+          100,
+          92
+         ]
+        },
+        "velocity": {
+         "length": 16,
+         "steps": [
+          110,
+          98,
+          104,
+          94,
+          100,
+          90,
+          104,
+          94,
+          108,
+          96,
+          96,
+          96,
+          102,
+          92,
+          92,
+          92
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          3
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "patterns": [
+    {
+     "recipe": {
+      "style": "doom-metal-e-minor-79-lead",
+      "seed": 4,
+      "x": 100,
+      "y": 50
+     },
+     "rate": "1/8",
+     "pitchA": "chord",
+     "voice": {
+      "mode": "mono",
+      "registerLow": 52,
+      "registerHigh": 67
+     },
+     "humanizeVelocity": 4,
+     "lanes": {
+      "gate": {
+       "length": 16,
+       "steps": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+       ]
+      },
+      "pitchA": {
+       "length": 16,
+       "steps": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+       ]
+      },
+      "hold": {
+       "length": 16,
+       "steps": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "on": true
+      },
+      "length": {
+       "length": 16,
+       "steps": [
+        100,
+        100,
+        100,
+        90,
+        70,
+        70,
+        100,
+        90,
+        100,
+        100,
+        100,
+        90,
+        70,
+        70,
+        70,
+        70
+       ],
+       "on": true
+      },
+      "velocity": {
+       "length": 16,
+       "steps": [
+        86,
+        78,
+        78,
+        78,
+        60,
+        60,
+        82,
+        76,
+        84,
+        76,
+        76,
+        76,
+        60,
+        60,
+        60,
+        60
+       ],
+       "on": true
+      },
+      "octave": {
+       "length": 1,
+       "steps": [
+        3
+       ],
+       "on": true
+      }
+     }
+    },
+    {
+     "recipe": {
+      "style": "doom-metal-e-minor-79-lead",
+      "seed": 2,
+      "x": 100,
+      "y": 50
+     },
+     "rate": "1/8",
+     "pitchA": "chord",
+     "voice": {
+      "mode": "mono",
+      "registerLow": 52,
+      "registerHigh": 67
+     },
+     "humanizeVelocity": 4,
+     "lanes": {
+      "gate": {
+       "length": 16,
+       "steps": [
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0
+       ]
+      },
+      "pitchA": {
+       "length": 16,
+       "steps": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        2,
+        2,
+        2,
+        2,
+        0,
+        1,
+        1,
+        0,
+        0
+       ]
+      },
+      "hold": {
+       "length": 16,
+       "steps": [
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+       ],
+       "on": true
+      },
+      "length": {
+       "length": 16,
+       "steps": [
+        100,
+        100,
+        90,
+        70,
+        100,
+        90,
+        70,
+        84,
+        100,
+        100,
+        90,
+        70,
+        100,
+        90,
+        85,
+        70
+       ],
+       "on": true
+      },
+      "velocity": {
+       "length": 16,
+       "steps": [
+        98,
+        88,
+        88,
+        60,
+        92,
+        84,
+        60,
+        88,
+        96,
+        88,
+        88,
+        60,
+        90,
+        84,
+        86,
+        60
+       ],
+       "on": true
+      },
+      "octave": {
+       "length": 1,
+       "steps": [
+        3
+       ],
+       "on": true
+      }
+     }
+    },
+    {
+     "recipe": {
+      "style": "doom-metal-e-minor-79-lead",
+      "seed": 3,
+      "x": 100,
+      "y": 50
+     },
+     "rate": "1/8",
+     "pitchA": "chord",
+     "voice": {
+      "mode": "mono",
+      "registerLow": 52,
+      "registerHigh": 67
+     },
+     "humanizeVelocity": 4,
+     "lanes": {
+      "gate": {
+       "length": 16,
+       "steps": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+       ]
+      },
+      "pitchA": {
+       "length": 16,
+       "steps": [
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        2,
+        2,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        0,
+        0
+       ]
+      },
+      "hold": {
+       "length": 16,
+       "steps": [
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+       ],
+       "on": true
+      },
+      "length": {
+       "length": 16,
+       "steps": [
+        100,
+        100,
+        92,
+        100,
+        100,
+        92,
+        100,
+        92,
+        100,
+        100,
+        92,
+        100,
+        100,
+        92,
+        88,
+        70
+       ],
+       "on": true
+      },
+      "velocity": {
+       "length": 16,
+       "steps": [
+        104,
+        94,
+        94,
+        108,
+        98,
+        98,
+        98,
+        90,
+        100,
+        92,
+        92,
+        104,
+        94,
+        94,
+        96,
+        60
+       ],
+       "on": true
+      },
+      "octave": {
+       "length": 1,
+       "steps": [
+        3
+       ],
+       "on": true
+      }
+     }
+    },
+    {
+     "recipe": {
+      "style": "doom-metal-e-minor-79-lead",
+      "seed": 1,
+      "x": 100,
+      "y": 50
+     },
+     "rate": "1/8",
+     "pitchA": "chord",
+     "voice": {
+      "mode": "mono",
+      "registerLow": 52,
+      "registerHigh": 67
+     },
+     "humanizeVelocity": 4,
+     "lanes": {
+      "gate": {
+       "length": 16,
+       "steps": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ]
+      },
+      "pitchA": {
+       "length": 16,
+       "steps": [
+        3,
+        3,
+        2,
+        2,
+        1,
+        1,
+        2,
+        2,
+        0,
+        0,
+        0,
+        0,
+        2,
+        2,
+        2,
+        2
+       ]
+      },
+      "hold": {
+       "length": 16,
+       "steps": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0
+       ],
+       "on": true
+      },
+      "length": {
+       "length": 16,
+       "steps": [
+        100,
+        92,
+        100,
+        92,
+        100,
+        92,
+        100,
+        92,
+        100,
+        100,
+        100,
+        92,
+        100,
+        100,
+        100,
+        92
+       ],
+       "on": true
+      },
+      "velocity": {
+       "length": 16,
+       "steps": [
+        110,
+        98,
+        104,
+        94,
+        100,
+        90,
+        104,
+        94,
+        108,
+        96,
+        96,
+        96,
+        102,
+        92,
+        92,
+        92
+       ],
+       "on": true
+      },
+      "octave": {
+       "length": 1,
+       "steps": [
+        3
+       ],
+       "on": true
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

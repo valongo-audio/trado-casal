@@ -1,0 +1,143 @@
+{
+  "schema": 1,
+  "type": "style",
+  "id": "edm-big-room-128",
+  "name": "EDM · Big Room (128)",
+  "description": "Festival four-on-the-floor EDM with a crisp pushed feel: hats, click clap and ride lean ahead over a booming sub kick while wide room claps broaden the backbeat. Complexity builds percussion and snare risers; intensity adds open hats and festival builds. 124-132 BPM.",
+  "tags": ["edm", "fast", "four-on-the-floor", "pushed", "electronic", "layers"],
+
+  "start": {"x": 0.45, "y": 0.6, "pieces": ["kick", "snare", "clap", "hihat", "ride", "crash", "toms", "perc"]},
+  "suggested": {"swing": 50, "humanize_velocity": 3, "humanize_timing_ms": 1},
+
+  "feel": {
+    "roles": {
+      "kick":       {"accent": 0,  "normal": 0},
+      "kick_sub":   {"accent": 0,  "normal": 0},
+      "snare":      {"accent": 0,  "normal": 0,  "ghost": -1},
+      "snare_alt":  {"accent": 0,  "normal": 0,  "ghost": -1},
+      "clap":       {"accent": 0,  "normal": 0},
+      "clap_room":  {"accent": 3,  "normal": 3},
+      "clap_click": {"accent": -2, "normal": -2},
+      "hat":        {"accent": -2, "normal": -2, "ghost": -1},
+      "hat_open":   {"accent": -2, "normal": -2, "ghost": -1},
+      "ride":       {"accent": -2, "normal": -1},
+      "shaker":     {"accent": -2, "normal": -1, "ghost": 0}
+    }
+  },
+  "repeat": {"roles": {"snare": {"ghost": 2}}},
+  "chance": {"default": {"ghost": 86}},
+  "choke": [["hat", "hat_open"]],
+
+  "dynamics": {
+    "y_scale": [0.8, 1.0],
+    "default": {"accent": [106, 126], "normal": [84, 102], "ghost": [34, 52]},
+    "roles": {
+      "kick":       {"accent": [116, 127], "normal": [98, 114], "ghost": [70, 86]},
+      "kick_sub":   {"accent": [112, 127], "normal": [96, 112], "ghost": [68, 84]},
+      "snare":      {"accent": [110, 126], "normal": [88, 104], "ghost": [36, 54]},
+      "snare_alt":  {"accent": [92, 110],  "normal": [64, 82],  "ghost": [32, 48]},
+      "clap":       {"accent": [108, 126], "normal": [88, 106]},
+      "clap_room":  {"accent": [94, 112],  "normal": [78, 96]},
+      "clap_click": {"accent": [84, 100],  "normal": [68, 86]},
+      "hat":        {"accent": [86, 102],  "normal": [64, 80],  "ghost": [38, 52]},
+      "hat_open":   {"accent": [96, 114],  "normal": [80, 98]},
+      "ride":       {"accent": [92, 110],  "normal": [72, 90]},
+      "crash":      {"accent": [110, 127], "normal": [94, 110]},
+      "tom2":       {"accent": [96, 114],  "normal": [76, 94]},
+      "tom5":       {"accent": [102, 120], "normal": [82, 100]},
+      "shaker":     {"accent": [66, 82],   "normal": [52, 68],  "ghost": [32, 46]},
+      "perc":       {"accent": [74, 94],   "normal": [58, 78],  "ghost": [36, 52]}
+    }
+  },
+
+  "anchor": [
+    { "id": "mainstage", "x": [0, 0.28],
+      "pattern": {
+        "kick": "|O--- O--- O--- O---|",
+        "clap": "|---- O--- ---- O---|"
+      } },
+    { "id": "anthem-lift", "x": [0.28, 0.58],
+      "pattern": {
+        "kick": "|O--- O--- O--- O---|O--- O--- O--- O--o|",
+        "clap": "|---- O--- ---- O---|---- O--- ---- O--g|"
+      } },
+    { "id": "festival-drive", "x": [0.58, 0.84],
+      "pattern": {
+        "kick": "|O--- O--g O--- O---|O--- O--- O--o O-o-|",
+        "clap": "|---- O--- ---g O---|---- O--g ---g O---|"
+      } },
+    { "id": "peak-drop", "x": [0.84, 1],
+      "pattern": {
+        "kick": "|O--o O--- O--o O---|O--o O--- O-oo O-oo|",
+        "clap": "|---- O--g ---g O--g|---- O--g -g-g O-o-|"
+      } }
+  ],
+
+  "roles": {
+    "kick_sub": [
+      {"x": [0, 0.58], "pattern": "|O--- O--- O--- O---|"},
+      {"x": [0.58, 1], "pattern": "|O--- O--- O--- O---|O--- O--- O--o O---|"}
+    ],
+    "snare": [
+      {"x": [0, 0.55], "y": [0.4, 1], "pattern": "|---- O--- ---- O---|"},
+      {"x": [0.55, 1], "y": [0.4, 1], "pattern": "|---- O--- ---- O---|---- O--- ---- O-g-|"}
+    ],
+    "snare_alt": [
+      {"x": [0.3, 1], "y": [0.4, 1], "pattern": "|---g ---- ---g ----|"}
+    ],
+    "clap_room": [
+      {"x": [0, 1], "y": [0.25, 1], "pattern": "|---- o--- ---- o---|"}
+    ],
+    "clap_click": [
+      {"x": [0.2, 1], "y": [0.35, 1], "pattern": "|---- o--- ---- o---|"}
+    ],
+    "shaker": [
+      {"x": [0, 0.4],  "pattern": "|x-x- x-x- x-x- x-x-|"},
+      {"x": [0.4, 1],  "pattern": "|xgxg xgxg xgxg xgxg|"}
+    ],
+    "perc": [
+      {"x": [0.25, 1], "euclid": {"hits": 7, "steps": 16, "rotation": 3}, "hit": "ghost"}
+    ],
+    "hat": [
+      {"x": [0, 0.3],  "y": [0, 0.62], "pattern": "|X--- X--- X--- X---|"},
+      {"x": [0.3, 0.7], "y": [0, 0.62], "pattern": "|Xg-g Xg-g Xg-g Xg-g|"},
+      {"x": [0.7, 1],  "y": [0, 0.62], "pattern": "|Xx-x Xx-x Xx-x Xx-X|"}
+    ],
+    "hat_open": [
+      {"x": [0, 1], "y": [0, 0.62], "pattern": "|--X- --X- --X- --X-|"}
+    ],
+    "ride": [
+      {"x": [0, 0.5], "y": [0.62, 1], "pattern": "|--X- --X- --X- --X-|"},
+      {"x": [0.5, 1], "y": [0.62, 1], "pattern": "|x-X- x-X- x-X- x-X-|"}
+    ],
+    "crash": [
+      {"x": [0, 0.55], "y": [0.68, 0.88], "pattern": "|X--- ---- ---- ----|---- ---- ---- ----|"},
+      {"x": [0.55, 1], "y": [0.68, 0.88], "pattern": "|X--- ---- ---- ----|X--- ---- ---- ----|"},
+      {"x": [0, 1],    "y": [0.88, 1],    "pattern": "|X--- ---- X--- ----|X--- ---- X--- ----|"}
+    ],
+    "tom5": [
+      {"x": [0.5, 1], "pattern": "|---- ---- ---- ----|---- ---- --o- --o-|"}
+    ]
+  },
+
+  "fills": {
+    "beat": [
+      { "id": "bigroom-snare-beat", "x": [0, 1], "weight": 2,
+        "pattern": {"snare": "|ooOO|", "clap": "|o-oO|"} },
+      { "id": "drop-tom-beat", "x": [0.4, 1],
+        "pattern": {"kick": "|O---|", "tom2": "|-o--|", "tom5": "|--oO|"} }
+    ],
+    "half": [
+      { "id": "festival-riser-half", "x": [0, 1], "weight": 2,
+        "pattern": {"snare": "|o-o- oooO|", "clap": "|o-o- o-oO|"} },
+      { "id": "sub-drop-half", "x": [0.45, 1],
+        "pattern": {"kick": "|O--O --O-|", "snare": "|---- ggoO|", "tom5": "|--o- --oO|"} }
+    ],
+    "bar": [
+      { "id": "bigroom-build-bar", "x": [0, 1], "weight": 2,
+        "pattern": {"kick": "|O--- O--- ---- ----|", "snare": "|o--- o-o- oooo OOOO|", "clap": "|o--- o-o- o-o- o-oO|"} },
+      { "id": "drop-cut-bar", "x": [0.45, 1],
+        "pattern": {"kick": "|O--- O--- O--- ----|", "clap": "|---- O--- o-o- ----|", "snare": "|---- ---- --oo O--O|", "crash": "|X--- ---- ---- ----|"} }
+    ]
+  }
+}

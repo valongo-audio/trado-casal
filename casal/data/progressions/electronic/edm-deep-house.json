@@ -1,0 +1,31 @@
+{
+ "id": "edm-deep-house",
+ "name": "Deep house m9-IV",
+ "tags": [
+  "dorian",
+  "deep-house",
+  "smooth",
+  "ninths"
+ ],
+ "scale": "Dorian",
+ "stepsPerChord": 16,
+ "chords": [
+  {
+   "degree": 0,
+   "quality": "m9"
+  },
+  {
+   "degree": 3,
+   "quality": "maj9"
+  },
+  {
+   "degree": 0,
+   "quality": "m9"
+  },
+  {
+   "degree": 6,
+   "quality": "maj7"
+  }
+ ],
+ "rank": 8
+}

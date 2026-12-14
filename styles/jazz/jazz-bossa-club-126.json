@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "type": "style",
+  "id": "jazz-bossa-club-126",
+  "name": "Jazz · Bossa Club (126)",
+  "description": "Silky straight-eighth Brazilian bossa nova with a relaxed club feel: surdo-style kick anchors a two-bar cross-stick clave slightly behind the beat while shaker and snare whisper underneath. Complexity enriches samba-jazz syncopation; intensity opens hats and brightens the ride. 114-136 BPM.",
+  "tags": ["jazz", "fast", "laid-back", "layers"],
+
+  "start": {"x": 0.4, "y": 0.45, "pieces": ["kick", "snare", "rim", "hihat", "ride", "toms", "perc"]},
+  "suggested": {"swing": 50, "humanize_velocity": 8, "humanize_timing_ms": 4},
+
+  "feel": {
+    "default": {"ghost": 3},
+    "roles": {
+      "kick":      {"accent": 0, "normal": 1},
+      "rim":       {"accent": 4, "normal": 4, "ghost": 6},
+      "snare":     {"accent": 3, "normal": 4, "ghost": 6},
+      "snare_alt": {"accent": 3, "normal": 4, "ghost": 6},
+      "hat":       {"accent": 2, "normal": 2, "ghost": 3},
+      "hat_open":  {"accent": 2, "normal": 2, "ghost": 3},
+      "ride":      {"accent": 2, "normal": 2},
+      "shaker":    {"accent": 1, "normal": 2, "ghost": 3}
+    }
+  },
+  "chance": {"default": {"ghost": 76}},
+  "choke": [["hat", "hat_open"]],
+
+  "dynamics": {
+    "y_scale": [0.68, 1.0],
+    "default": {"accent": [90, 110], "normal": [66, 86], "ghost": [24, 40]},
+    "roles": {
+      "kick":      {"accent": [94, 112], "normal": [74, 90], "ghost": [48, 64]},
+      "rim":       {"accent": [92, 110], "normal": [70, 88], "ghost": [34, 50]},
+      "snare":     {"accent": [86, 104], "normal": [62, 80], "ghost": [22, 38]},
+      "snare_alt": {"accent": [76, 94],  "normal": [52, 68], "ghost": [24, 38]},
+      "hat":       {"accent": [74, 90],  "normal": [52, 68], "ghost": [26, 40]},
+      "hat_open":  {"accent": [82, 98],  "normal": [64, 80]},
+      "ride":      {"accent": [84, 102], "normal": [62, 80]},
+      "crash":     {"accent": [92, 110], "normal": [76, 94]},
+      "tom3":      {"accent": [86, 104], "normal": [66, 84]},
+      "tom5":      {"accent": [90, 108], "normal": [70, 88]},
+      "shaker":    {"accent": [58, 74],  "normal": [44, 58], "ghost": [24, 38]},
+      "perc":      {"accent": [66, 84],  "normal": [50, 68], "ghost": [30, 46]}
+    }
+  },
+
+  "anchor": [
+    { "id": "bossa-core", "x": [0, 0.28],
+      "pattern": {
+        "kick": "|O--o O--o O--o O--o|O--o O--o O--o O--o|",
+        "rim":  "|O--O --O- ---- O--O|---- O--O ---- O---|"
+      } },
+    { "id": "bossa-sway", "x": [0.28, 0.58],
+      "pattern": {
+        "kick": "|O--o O--o O--o O--o|O--o O--o O--o O-go|",
+        "rim":  "|O--O --O- --g- O--O|--g- O--O --g- O---|"
+      } },
+    { "id": "samba-jazz", "x": [0.58, 0.82],
+      "pattern": {
+        "kick": "|O--o O--o O--o O-oo|O--o O--o O--o O-go|",
+        "rim":  "|O--O --O- --o- O--O|--o- O--O --o- O--g|"
+      } },
+    { "id": "club-drive", "x": [0.82, 1],
+      "pattern": {
+        "kick": "|O-go O--o O-go O-oo|O--o O-go O--o O-oo|",
+        "rim":  "|O--O -gO- --o- O--O|-go- O--O --o- O-o-|"
+      } }
+  ],
+
+  "roles": {
+    "snare": [
+      {"x": [0, 0.5],  "y": [0, 1], "pattern": "|--g- --g- --g- --g-|"},
+      {"x": [0.5, 1],  "y": [0, 1], "pattern": "|-gg- -gg- -gg- -gg-|-gg- -gg- -go- -gg-|"}
+    ],
+    "snare_alt": [
+      {"x": [0.25, 1], "y": [0.25, 1], "pattern": "|---- --g- ---- --g-|"}
+    ],
+    "shaker": [
+      {"x": [0, 0.45], "pattern": "|x-x- x-x- x-x- x-x-|"},
+      {"x": [0.45, 1], "pattern": "|xgxg xgxg xgxg xgxg|"}
+    ],
+    "perc": [
+      {"x": [0.3, 1], "euclid": {"hits": 5, "steps": 16, "rotation": 2}, "hit": "ghost"}
+    ],
+    "hat": [
+      {"x": [0, 0.3],  "y": [0, 0.42],    "pattern": "|X-x- X-x- X-x- X-x-|"},
+      {"x": [0.3, 1],  "y": [0, 0.42],    "pattern": "|Xgxg Xgxg Xgxg Xgxg|"},
+      {"x": [0, 0.58], "y": [0.42, 0.56], "pattern": "|X-x- X-x- X-x- X---|"},
+      {"x": [0.58, 1], "y": [0.42, 0.56], "pattern": "|Xgxg Xg-g Xgxg Xg-g|"}
+    ],
+    "hat_open": [
+      {"x": [0, 0.58], "y": [0.42, 0.56], "pattern": "|---- ---- ---- --x-|"},
+      {"x": [0.58, 1], "y": [0.42, 0.56], "pattern": "|---- --x- ---- --X-|"}
+    ],
+    "ride": [
+      {"x": [0, 0.4],  "y": [0.56, 1], "pattern": "|X-x- X-x- X-x- X-x-|"},
+      {"x": [0.4, 0.8], "y": [0.56, 1], "pattern": "|X-xg X-x- X-xg X-x-|"},
+      {"x": [0.8, 1],  "y": [0.56, 1], "pattern": "|X-xg X-xX X-xg X-xX|"}
+    ],
+    "crash": [
+      {"x": [0.3, 1], "y": [0.85, 1], "pattern": "|X--- ---- ---- ----|---- ---- ---- ----|"}
+    ],
+    "tom3": [
+      {"x": [0.6, 1], "pattern": "|---- ---- ---- ----|---- ---- --o- ----|"}
+    ],
+    "tom5": [
+      {"x": [0.6, 1], "pattern": "|---- ---- ---- ----|---- ---- ---- --o-|"}
+    ]
+  },
+
+  "fills": {
+    "beat": [
+      { "id": "bossa-rim-beat", "x": [0, 1], "weight": 2,
+        "pattern": {"kick": "|O--o|", "rim": "|o-oO|"} },
+      { "id": "surdo-tom-beat", "x": [0.4, 1],
+        "pattern": {"tom3": "|o-o-|", "tom5": "|---O|"} }
+    ],
+    "half": [
+      { "id": "clave-turn-half", "x": [0, 1], "weight": 2,
+        "pattern": {"kick": "|O--o O--o|", "rim": "|O--O --oO|"} },
+      { "id": "samba-toms-half", "x": [0.35, 1],
+        "pattern": {"kick": "|O--o O---|", "snare": "|o-o- ----|", "tom3": "|---- o-o-|", "tom5": "|---- ---O|"} }
+    ],
+    "bar": [
+      { "id": "bossa-break-hat", "x": [0, 1], "y": [0, 0.56], "weight": 2,
+        "pattern": {"kick": "|O--o O--o O--o O---|", "rim": "|O--O --O- ---- ----|", "snare": "|---- ---- o-o- oooO|", "hat": "|X-x- X-x- ---- ----|"} },
+      { "id": "bossa-break-ride", "x": [0, 1], "y": [0.56, 1], "weight": 2,
+        "pattern": {"kick": "|O--o O--o O--o O---|", "rim": "|O--O --O- ---- ----|", "snare": "|---- ---- o-o- oooO|", "ride": "|X-x- X-x- ---- ----|"} },
+      { "id": "club-toms-bar", "x": [0.45, 1],
+        "pattern": {"kick": "|O--o O--o O--- O---|", "rim": "|O--O --O- ---- ----|", "tom3": "|---- ---- o--o ----|", "tom5": "|---- ---- ---- o-oO|"} }
+    ]
+  }
+}

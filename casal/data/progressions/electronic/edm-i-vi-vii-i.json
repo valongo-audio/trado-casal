@@ -1,0 +1,27 @@
+{
+ "id": "edm-i-vi-vii-i",
+ "name": "i-bVI-bVII-i",
+ "tags": [
+  "minor",
+  "lift",
+  "epic",
+  "anthem"
+ ],
+ "scale": "Natural minor",
+ "stepsPerChord": 16,
+ "chords": [
+  {
+   "degree": 0
+  },
+  {
+   "degree": 5
+  },
+  {
+   "degree": 6
+  },
+  {
+   "degree": 0
+  }
+ ],
+ "rank": 2
+}

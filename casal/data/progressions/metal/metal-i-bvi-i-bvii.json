@@ -1,0 +1,27 @@
+{
+ "id": "metal-i-bvi-i-bvii",
+ "name": "i-bVI-i-bVII",
+ "tags": [
+  "minor",
+  "power",
+  "gallop",
+  "riff"
+ ],
+ "scale": "Natural minor",
+ "stepsPerChord": 8,
+ "chords": [
+  {
+   "degree": 0
+  },
+  {
+   "degree": 5
+  },
+  {
+   "degree": 0
+  },
+  {
+   "degree": 6
+  }
+ ],
+ "rank": 7
+}

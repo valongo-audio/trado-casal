@@ -1,0 +1,7 @@
+{
+  "id": "dim7",
+  "name": "Diminished seventh",
+  "suffix": "°7",
+  "intervals": [0, 3, 6, 9],
+  "rank": 14
+}

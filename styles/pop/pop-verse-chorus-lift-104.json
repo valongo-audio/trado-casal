@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "type": "style",
+  "id": "pop-verse-chorus-lift-104",
+  "name": "Pop · Verse-to-chorus lift (104 bpm)",
+  "description": "A measured verse opens into a denser chorus: X adds kick pickups, ghosts and sixteenth hats; Y brightens the pulse and brings in open hat, ride and crash.",
+  "tags": ["pop", "mid", "straight", "layers"],
+  "start": {"x": 0.3, "y": 0.48, "pieces": ["kick", "snare", "hihat", "ride", "crash", "toms"]},
+  "suggested": {"swing": 50, "humanize_velocity": 7, "humanize_timing_ms": 4},
+  "choke": [["hat", "hat_open"]],
+  "dynamics": {
+    "y_scale": [0.75, 1.0],
+    "default": {"accent": [100, 120], "normal": [70, 100], "ghost": [30, 55]},
+    "roles": {
+      "kick_sub": {"accent": [98, 118], "normal": [86, 104], "ghost": [60, 76]},
+      "snare_alt": {"accent": [90, 108], "normal": [60, 78], "ghost": [30, 44]},
+      "shaker": {"accent": [64, 80], "normal": [50, 64], "ghost": [30, 44]},
+      "kick": {"accent": [100, 122], "normal": [70, 100], "ghost": [45, 70]},
+      "snare": {"accent": [96, 122], "normal": [55, 96], "ghost": [20, 55]},
+      "hat": {"accent": [82, 118], "normal": [53, 82], "ghost": [32, 53]},
+      "hat_open": {"accent": [95, 115], "normal": [74, 95]},
+      "ride": {"accent": [105, 127], "normal": [90, 105]},
+      "crash": {"accent": [100, 127], "normal": [75, 100]},
+      "tom3": {"accent": [110, 127], "normal": [89, 110], "ghost": [55, 89]}
+    }
+  },
+  "anchor": [
+    {"id": "verse", "x": [0, 0.5], "pattern": {
+      "kick": "|O--- ---- O--- --o-|O--- --o- O--- ----|",
+      "snare": "|---- O--- ---- O---|---- O--- --g- O---|"
+    }},
+    {"id": "chorus", "x": [0.5, 1], "pattern": {
+      "kick": "|O--o ---- O--- -o--|O--- --o- O-o- -o--|",
+      "snare": "|---- O--- --g- O---|---- O--g --g- O-o-|"
+    }}
+  ],
+  "roles": {
+    "kick_sub": [{"x": [0, 0.5], "pattern": "|X--- ---- X--- ----|X--- ---- X--- ----|"}, {"x": [0.5, 1], "pattern": "|X--- ---- X--- ----|X--- ---- X--- ----|"}],
+    "snare_alt": [{"x": [0, 0.5], "y": [0.3, 1], "pattern": "|---g ---- ---g ----|---g ---- ---g ----|"}, {"x": [0.5, 1], "y": [0.3, 1], "pattern": "|---- ---- ---g ----|---g ---- ---g ----|"}],
+    "shaker": [{"x": [0, 0.5], "pattern": "|x-x- x-x- x-x- x-x-|"}, {"x": [0.5, 1], "pattern": "|xgxg xgxg xgxg xgxg|"}],
+    "hat": [
+      {"x": [0, 0.55], "y": [0, 0.65], "pattern": "|X-x- X-x- X-x- X-x-|"},
+      {"x": [0.55, 1], "y": [0, 0.65], "pattern": "|Xxxx Xxxx Xxxx Xxxx|"}
+    ],
+    "hat_open": [{"x": [0, 1], "y": [0.65, 0.85], "pattern": "|--x- --x- --x- --x-|"}],
+    "ride": [{"x": [0, 1], "y": [0.65, 1], "pattern": "|X-x- X-x- X-x- X-x-|"}],
+    "crash": [{"x": [0, 1], "y": [0.88, 1], "pattern": "|X--- ---- ---- ----|"}]
+  },
+  "fills": {
+    "beat": [{"id": "snare-pickup", "x": [0, 1], "pattern": {"snare": "|o-oO|"}}],
+    "half": [{"id": "snare-tom-answer", "x": [0.3, 1], "pattern": {"snare": "|o-oo o-oO|", "tom3": "|---- --o-|"}}],
+    "bar": [{"id": "snare-to-toms", "x": [0.55, 1], "pattern": {
+      "snare": "|o--o o-oo o-oo o-oO|",
+      "tom1": "|---- ---- o--- ----|",
+      "tom3": "|---- ---- ---- o---|",
+      "tom5": "|---- ---- ---- --o-|"
+    }}]
+  }
+}

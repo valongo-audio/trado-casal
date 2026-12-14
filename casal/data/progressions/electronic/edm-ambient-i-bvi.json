@@ -1,0 +1,25 @@
+{
+ "id": "edm-ambient-i-bvi",
+ "name": "Ambient i-bVI",
+ "tags": [
+  "minor",
+  "ambient",
+  "slow",
+  "pad"
+ ],
+ "scale": "Natural minor",
+ "stepsPerChord": 32,
+ "chords": [
+  {
+   "degree": 0,
+   "quality": "m9",
+   "steps": 64
+  },
+  {
+   "degree": 5,
+   "quality": "maj9",
+   "steps": 64
+  }
+ ],
+ "rank": 13
+}

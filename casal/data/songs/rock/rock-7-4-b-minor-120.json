@@ -1,0 +1,2393 @@
+{
+ "format": "casal-song",
+ "version": 1,
+ "id": "rock-7-4-b-minor-120",
+ "name": "Rock in 7/4, B minor",
+ "tags": [
+  "rock",
+  "odd-meter"
+ ],
+ "description": "Odd-meter rock in 7/4 (14 steps at 1/8) in B minor at 120 bpm: Riff 7/4, Changes 7/4, Bridge 7/4 and Outro 7/4 with chords, moving bass and a 7/4 guitar lead. Set the host to 7/4 to hear the bar line.",
+ "bpm": 120,
+ "use": "live",
+ "energy": 3,
+ "key": {
+  "root": "B",
+  "scale": "Natural minor"
+ },
+ "parts": [
+  {
+   "name": "Riff 7/4",
+   "chord": {
+    "stepsPerChord": 14,
+    "cells": [
+     {
+      "degree": 0,
+      "quality": "m7",
+      "steps": 14
+     }
+    ]
+   }
+  },
+  {
+   "name": "Changes 7/4",
+   "chord": {
+    "stepsPerChord": 14,
+    "cells": [
+     {
+      "degree": 0,
+      "quality": "m7",
+      "steps": 28
+     },
+     {
+      "degree": 3,
+      "quality": "m7",
+      "steps": 14
+     },
+     {
+      "degree": 0,
+      "quality": "m7",
+      "steps": 14
+     }
+    ]
+   }
+  },
+  {
+   "name": "Bridge 7/4",
+   "chord": {
+    "stepsPerChord": 14,
+    "cells": [
+     {
+      "degree": 4,
+      "quality": "m7",
+      "steps": 14
+     },
+     {
+      "degree": 3,
+      "quality": "m7",
+      "steps": 14
+     },
+     {
+      "degree": 0,
+      "quality": "m7",
+      "steps": 14
+     },
+     {
+      "degree": 6,
+      "quality": "maj",
+      "steps": 14
+     }
+    ]
+   }
+  },
+  {
+   "name": "Outro 7/4",
+   "chord": {
+    "stepsPerChord": 14,
+    "cells": [
+     {
+      "degree": 5,
+      "quality": "maj7",
+      "steps": 14
+     },
+     {
+      "degree": 4,
+      "quality": "m7",
+      "steps": 14
+     },
+     {
+      "degree": 3,
+      "quality": "m7",
+      "steps": 14
+     },
+     {
+      "degree": 0,
+      "quality": "m7",
+      "steps": 14
+     }
+    ]
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "name": "Chords",
+   "styles": [
+    {
+     "id": "rock-7-4-b-minor-120-chords",
+     "name": "Rock in 7/4, B minor chords",
+     "tags": [
+      "rock",
+      "chords",
+      "from-song"
+     ],
+     "energy": 3,
+     "description": "The chords of \"Rock in 7/4, B minor\" as a style: its own patterns, one variant per distinct part. The recipe of each part picks its variant, so a reroll or the pad start from what the song plays.",
+     "kind": "chords",
+     "variants": [
+      {
+       "name": "Riff 7/4",
+       "voice": "chord",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 14,
+         "steps": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ],
+         "weights": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0,
+          100,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ]
+        },
+        "pitchA": {
+         "length": 1,
+         "steps": [
+          0
+         ]
+        },
+        "velocity": {
+         "length": 1,
+         "steps": [
+          84
+         ]
+        }
+       }
+      },
+      {
+       "name": "Changes 7/4",
+       "voice": "chord",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 14,
+         "steps": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+         ],
+         "weights": [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0,
+          100,
+          0,
+          0,
+          0,
+          100,
+          0,
+          0,
+          0
+         ]
+        },
+        "pitchA": {
+         "length": 1,
+         "steps": [
+          0
+         ]
+        },
+        "velocity": {
+         "length": 1,
+         "steps": [
+          96
+         ]
+        }
+       }
+      },
+      {
+       "name": "Bridge 7/4",
+       "voice": "chord",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 14,
+         "steps": [
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0
+         ],
+         "weights": [
+          100,
+          0,
+          0,
+          75,
+          0,
+          0,
+          100,
+          0,
+          0,
+          0,
+          100,
+          0,
+          75,
+          0
+         ]
+        },
+        "pitchA": {
+         "length": 1,
+         "steps": [
+          0
+         ]
+        },
+        "velocity": {
+         "length": 4,
+         "steps": [
+          104,
+          88,
+          98,
+          92
+         ]
+        },
+        "length": {
+         "length": 1,
+         "steps": [
+          75
+         ]
+        }
+       }
+      },
+      {
+       "name": "Outro 7/4",
+       "voice": "chord",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 14,
+         "steps": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+         ],
+         "weights": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          75,
+          75,
+          75,
+          75
+         ]
+        },
+        "pitchA": {
+         "length": 1,
+         "steps": [
+          0
+         ]
+        },
+        "hold": {
+         "length": 14,
+         "steps": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0
+         ]
+        },
+        "velocity": {
+         "length": 14,
+         "steps": [
+          100,
+          90,
+          90,
+          90,
+          90,
+          90,
+          96,
+          88,
+          88,
+          88,
+          92,
+          84,
+          84,
+          84
+         ]
+        },
+        "length": {
+         "length": 14,
+         "steps": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          92,
+          100,
+          100,
+          100,
+          92,
+          100,
+          100,
+          100,
+          92
+         ]
+        }
+       }
+      }
+     ],
+     "rate": "1/8"
+    }
+   ],
+   "patterns": [
+    {
+     "recipe": {
+      "style": "rock-7-4-b-minor-120-chords",
+      "seed": 4,
+      "x": 100,
+      "y": 50
+     },
+     "seed": 1,
+     "rate": "1/8",
+     "pitchA": "chord",
+     "voice": {
+      "mode": "chord",
+      "voicing": {
+       "name": "Drop 2",
+       "indices": [
+        -2,
+        0,
+        1,
+        3
+       ]
+      },
+      "registerLow": 48,
+      "registerHigh": 72,
+      "voiceLeading": true,
+      "strum": {
+       "name": "Human (random order)",
+       "order": "random",
+       "offsetsMs": [
+        0,
+        6,
+        12,
+        18,
+        24,
+        30,
+        36,
+        42
+       ],
+       "velocity": [
+        4,
+        2,
+        0,
+        -2,
+        -2,
+        0,
+        2,
+        4
+       ]
+      }
+     },
+     "velocity": 84,
+     "lanes": {
+      "gate": {
+       "length": 14,
+       "steps": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      },
+      "pitchA": {
+       "length": 1,
+       "steps": [
+        0
+       ]
+      },
+      "velocity": {
+       "length": 1,
+       "steps": [
+        84
+       ],
+       "on": true
+      }
+     },
+     "humanizeTime": 6,
+     "humanizeVelocity": 8
+    },
+    {
+     "recipe": {
+      "style": "rock-7-4-b-minor-120-chords",
+      "seed": 2,
+      "x": 100,
+      "y": 50
+     },
+     "seed": 1,
+     "rate": "1/8",
+     "pitchA": "chord",
+     "voice": {
+      "mode": "chord",
+      "voicing": {
+       "name": "Drop 2",
+       "indices": [
+        -2,
+        0,
+        1,
+        3
+       ]
+      },
+      "registerLow": 48,
+      "registerHigh": 72,
+      "voiceLeading": true,
+      "strum": {
+       "name": "Human (random order)",
+       "order": "random",
+       "offsetsMs": [
+        0,
+        6,
+        12,
+        18,
+        24,
+        30,
+        36,
+        42
+       ],
+       "velocity": [
+        4,
+        2,
+        0,
+        -2,
+        -2,
+        0,
+        2,
+        4
+       ]
+      }
+     },
+     "velocity": 96,
+     "lanes": {
+      "gate": {
+       "length": 14,
+       "steps": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+       ]
+      },
+      "pitchA": {
+       "length": 1,
+       "steps": [
+        0
+       ]
+      },
+      "velocity": {
+       "length": 1,
+       "steps": [
+        96
+       ],
+       "on": true
+      }
+     },
+     "humanizeTime": 6,
+     "humanizeVelocity": 8
+    },
+    {
+     "recipe": {
+      "style": "rock-7-4-b-minor-120-chords",
+      "seed": 3,
+      "x": 100,
+      "y": 50
+     },
+     "seed": 1,
+     "rate": "1/8",
+     "pitchA": "chord",
+     "voice": {
+      "mode": "chord",
+      "voicing": {
+       "name": "Drop 2",
+       "indices": [
+        -2,
+        0,
+        1,
+        3
+       ]
+      },
+      "registerLow": 48,
+      "registerHigh": 72,
+      "voiceLeading": true,
+      "strum": {
+       "name": "Human (random order)",
+       "order": "random",
+       "offsetsMs": [
+        0,
+        6,
+        12,
+        18,
+        24,
+        30,
+        36,
+        42
+       ],
+       "velocity": [
+        4,
+        2,
+        0,
+        -2,
+        -2,
+        0,
+        2,
+        4
+       ]
+      }
+     },
+     "velocity": 100,
+     "lanes": {
+      "gate": {
+       "length": 14,
+       "steps": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0
+       ]
+      },
+      "pitchA": {
+       "length": 1,
+       "steps": [
+        0
+       ]
+      },
+      "velocity": {
+       "length": 4,
+       "steps": [
+        104,
+        88,
+        98,
+        92
+       ],
+       "on": true
+      },
+      "length": {
+       "length": 1,
+       "steps": [
+        75
+       ],
+       "on": true
+      }
+     },
+     "humanizeTime": 6,
+     "humanizeVelocity": 8
+    },
+    {
+     "recipe": {
+      "style": "rock-7-4-b-minor-120-chords",
+      "seed": 1,
+      "x": 100,
+      "y": 50
+     },
+     "seed": 1,
+     "rate": "1/8",
+     "pitchA": "chord",
+     "voice": {
+      "mode": "chord",
+      "voicing": {
+       "name": "Drop 2",
+       "indices": [
+        -2,
+        0,
+        1,
+        3
+       ]
+      },
+      "registerLow": 48,
+      "registerHigh": 72,
+      "voiceLeading": true,
+      "strum": {
+       "name": "Human (random order)",
+       "order": "random",
+       "offsetsMs": [
+        0,
+        6,
+        12,
+        18,
+        24,
+        30,
+        36,
+        42
+       ],
+       "velocity": [
+        4,
+        2,
+        0,
+        -2,
+        -2,
+        0,
+        2,
+        4
+       ]
+      }
+     },
+     "velocity": 94,
+     "lanes": {
+      "gate": {
+       "length": 14,
+       "steps": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ]
+      },
+      "pitchA": {
+       "length": 1,
+       "steps": [
+        0
+       ]
+      },
+      "hold": {
+       "length": 14,
+       "steps": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0
+       ],
+       "on": true
+      },
+      "velocity": {
+       "length": 14,
+       "steps": [
+        100,
+        90,
+        90,
+        90,
+        90,
+        90,
+        96,
+        88,
+        88,
+        88,
+        92,
+        84,
+        84,
+        84
+       ],
+       "on": true
+      },
+      "length": {
+       "length": 14,
+       "steps": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        92,
+        100,
+        100,
+        100,
+        92,
+        100,
+        100,
+        100,
+        92
+       ],
+       "on": true
+      }
+     },
+     "humanizeTime": 6,
+     "humanizeVelocity": 8
+    }
+   ]
+  },
+  {
+   "name": "Bass",
+   "styles": [
+    {
+     "id": "rock-7-4-b-minor-120-bass",
+     "name": "Rock in 7/4, B minor bass",
+     "tags": [
+      "rock",
+      "bass",
+      "from-song"
+     ],
+     "energy": 3,
+     "description": "The bass of \"Rock in 7/4, B minor\" as a style: its own patterns, one variant per distinct part. The recipe of each part picks its variant, so a reroll or the pad start from what the song plays.",
+     "kind": "bass",
+     "variants": [
+      {
+       "name": "Riff 7/4",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 14,
+         "steps": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0
+         ],
+         "weights": [
+          100,
+          0,
+          100,
+          0,
+          75,
+          100,
+          0,
+          75,
+          0,
+          100,
+          0,
+          100,
+          100,
+          0
+         ]
+        },
+        "pitchA": {
+         "length": 14,
+         "steps": [
+          0,
+          0,
+          4,
+          0,
+          4,
+          0,
+          6,
+          0,
+          4,
+          2,
+          0,
+          4,
+          0,
+          0
+         ]
+        },
+        "velocity": {
+         "length": 3,
+         "steps": [
+          104,
+          80,
+          92
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          1
+         ]
+        }
+       }
+      },
+      {
+       "name": "Changes 7/4",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 14,
+         "steps": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0
+         ],
+         "weights": [
+          100,
+          0,
+          100,
+          0,
+          75,
+          100,
+          0,
+          75,
+          0,
+          100,
+          0,
+          100,
+          100,
+          0
+         ]
+        },
+        "pitchA": {
+         "length": 14,
+         "steps": [
+          0,
+          0,
+          4,
+          0,
+          4,
+          0,
+          6,
+          0,
+          4,
+          2,
+          0,
+          4,
+          0,
+          0
+         ]
+        },
+        "velocity": {
+         "length": 3,
+         "steps": [
+          100,
+          76,
+          88
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          1
+         ]
+        }
+       }
+      },
+      {
+       "name": "Bridge 7/4",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 14,
+         "steps": [
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1
+         ],
+         "weights": [
+          100,
+          0,
+          75,
+          100,
+          0,
+          75,
+          100,
+          0,
+          75,
+          0,
+          100,
+          0,
+          75,
+          75
+         ]
+        },
+        "pitchA": {
+         "length": 14,
+         "steps": [
+          0,
+          0,
+          2,
+          0,
+          0,
+          1,
+          2,
+          0,
+          0,
+          0,
+          3,
+          0,
+          2,
+          1
+         ]
+        },
+        "velocity": {
+         "length": 7,
+         "steps": [
+          108,
+          82,
+          94,
+          102,
+          80,
+          96,
+          92
+         ]
+        },
+        "length": {
+         "length": 1,
+         "steps": [
+          82
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          1
+         ]
+        }
+       }
+      },
+      {
+       "name": "Outro 7/4",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 14,
+         "steps": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+         ],
+         "weights": [
+          100,
+          100,
+          100,
+          100,
+          75,
+          75,
+          100,
+          100,
+          100,
+          100,
+          75,
+          75,
+          75,
+          75
+         ]
+        },
+        "pitchA": {
+         "length": 14,
+         "steps": [
+          0,
+          0,
+          0,
+          0,
+          2,
+          2,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          2,
+          2
+         ]
+        },
+        "hold": {
+         "length": 14,
+         "steps": [
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0
+         ]
+        },
+        "length": {
+         "length": 14,
+         "steps": [
+          100,
+          100,
+          100,
+          92,
+          100,
+          92,
+          100,
+          100,
+          100,
+          92,
+          100,
+          92,
+          100,
+          92
+         ]
+        },
+        "velocity": {
+         "length": 14,
+         "steps": [
+          104,
+          94,
+          94,
+          94,
+          96,
+          88,
+          102,
+          92,
+          92,
+          92,
+          94,
+          86,
+          98,
+          90
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          1
+         ]
+        }
+       }
+      }
+     ],
+     "rate": "1/8",
+     "suggested": {
+      "register": [
+       40,
+       58
+      ],
+      "humanize_timing_ms": 4,
+      "humanize_velocity": 6
+     }
+    }
+   ],
+   "patterns": [
+    {
+     "recipe": {
+      "style": "rock-7-4-b-minor-120-bass",
+      "seed": 4,
+      "x": 100,
+      "y": 50
+     },
+     "seed": 1,
+     "rate": "1/8",
+     "pitchA": "chord",
+     "voice": {
+      "mode": "mono",
+      "registerLow": 40,
+      "registerHigh": 58
+     },
+     "lanes": {
+      "gate": {
+       "length": 14,
+       "steps": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0
+       ]
+      },
+      "pitchA": {
+       "length": 14,
+       "steps": [
+        0,
+        0,
+        4,
+        0,
+        4,
+        0,
+        6,
+        0,
+        4,
+        2,
+        0,
+        4,
+        0,
+        0
+       ]
+      },
+      "velocity": {
+       "length": 3,
+       "steps": [
+        104,
+        80,
+        92
+       ],
+       "on": true
+      },
+      "octave": {
+       "length": 1,
+       "steps": [
+        1
+       ],
+       "on": true
+      }
+     },
+     "humanizeTime": 4,
+     "humanizeVelocity": 6
+    },
+    {
+     "recipe": {
+      "style": "rock-7-4-b-minor-120-bass",
+      "seed": 2,
+      "x": 100,
+      "y": 50
+     },
+     "seed": 1,
+     "rate": "1/8",
+     "pitchA": "chord",
+     "voice": {
+      "mode": "mono",
+      "registerLow": 40,
+      "registerHigh": 58
+     },
+     "lanes": {
+      "gate": {
+       "length": 14,
+       "steps": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0
+       ]
+      },
+      "pitchA": {
+       "length": 14,
+       "steps": [
+        0,
+        0,
+        4,
+        0,
+        4,
+        0,
+        6,
+        0,
+        4,
+        2,
+        0,
+        4,
+        0,
+        0
+       ]
+      },
+      "velocity": {
+       "length": 3,
+       "steps": [
+        100,
+        76,
+        88
+       ],
+       "on": true
+      },
+      "octave": {
+       "length": 1,
+       "steps": [
+        1
+       ],
+       "on": true
+      }
+     },
+     "humanizeTime": 4,
+     "humanizeVelocity": 6
+    },
+    {
+     "recipe": {
+      "style": "rock-7-4-b-minor-120-bass",
+      "seed": 3,
+      "x": 100,
+      "y": 50
+     },
+     "seed": 1,
+     "rate": "1/8",
+     "pitchA": "chord",
+     "voice": {
+      "mode": "mono",
+      "registerLow": 40,
+      "registerHigh": 58
+     },
+     "lanes": {
+      "gate": {
+       "length": 14,
+       "steps": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1
+       ]
+      },
+      "pitchA": {
+       "length": 14,
+       "steps": [
+        0,
+        0,
+        2,
+        0,
+        0,
+        1,
+        2,
+        0,
+        0,
+        0,
+        3,
+        0,
+        2,
+        1
+       ]
+      },
+      "velocity": {
+       "length": 7,
+       "steps": [
+        108,
+        82,
+        94,
+        102,
+        80,
+        96,
+        92
+       ],
+       "on": true
+      },
+      "length": {
+       "length": 1,
+       "steps": [
+        82
+       ],
+       "on": true
+      },
+      "octave": {
+       "length": 1,
+       "steps": [
+        1
+       ],
+       "on": true
+      }
+     },
+     "humanizeTime": 4,
+     "humanizeVelocity": 6
+    },
+    {
+     "recipe": {
+      "style": "rock-7-4-b-minor-120-bass",
+      "seed": 1,
+      "x": 100,
+      "y": 50
+     },
+     "seed": 1,
+     "rate": "1/8",
+     "pitchA": "chord",
+     "voice": {
+      "mode": "mono",
+      "registerLow": 40,
+      "registerHigh": 58
+     },
+     "lanes": {
+      "gate": {
+       "length": 14,
+       "steps": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ]
+      },
+      "pitchA": {
+       "length": 14,
+       "steps": [
+        0,
+        0,
+        0,
+        0,
+        2,
+        2,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        2,
+        2
+       ]
+      },
+      "hold": {
+       "length": 14,
+       "steps": [
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0
+       ],
+       "on": true
+      },
+      "length": {
+       "length": 14,
+       "steps": [
+        100,
+        100,
+        100,
+        92,
+        100,
+        92,
+        100,
+        100,
+        100,
+        92,
+        100,
+        92,
+        100,
+        92
+       ],
+       "on": true
+      },
+      "velocity": {
+       "length": 14,
+       "steps": [
+        104,
+        94,
+        94,
+        94,
+        96,
+        88,
+        102,
+        92,
+        92,
+        92,
+        94,
+        86,
+        98,
+        90
+       ],
+       "on": true
+      },
+      "octave": {
+       "length": 1,
+       "steps": [
+        1
+       ],
+       "on": true
+      }
+     },
+     "humanizeTime": 4,
+     "humanizeVelocity": 6
+    }
+   ]
+  },
+  {
+   "name": "Lead",
+   "styles": [
+    {
+     "id": "rock-7-4-b-minor-120-lead",
+     "name": "Rock in 7/4, B minor lead",
+     "tags": [
+      "rock",
+      "odd-meter",
+      "melody",
+      "from-song"
+     ],
+     "energy": 3,
+     "description": "The 7/4 guitar lead of \"Rock in 7/4, B minor\": sparse motif, phrasing across the changes, driving bridge hook and sustained outro.",
+     "kind": "melody",
+     "rate": "1/8",
+     "suggested": {
+      "register": [
+       52,
+       71
+      ],
+      "humanize_timing_ms": 5,
+      "humanize_velocity": 6
+     },
+     "variants": [
+      {
+       "name": "Riff 7/4",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 14,
+         "steps": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+         ],
+         "weights": [
+          0,
+          0,
+          100,
+          0,
+          0,
+          0,
+          100,
+          75,
+          0,
+          0,
+          75,
+          0,
+          0,
+          0
+         ]
+        },
+        "pitchA": {
+         "length": 14,
+         "steps": [
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          3,
+          2,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+         ]
+        },
+        "velocity": {
+         "length": 4,
+         "steps": [
+          86,
+          78,
+          92,
+          82
+         ]
+        },
+        "length": {
+         "length": 1,
+         "steps": [
+          72
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          3
+         ]
+        }
+       }
+      },
+      {
+       "name": "Changes 7/4",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 14,
+         "steps": [
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0
+         ],
+         "weights": [
+          100,
+          0,
+          75,
+          0,
+          0,
+          75,
+          100,
+          0,
+          75,
+          0,
+          100,
+          0,
+          75,
+          0
+         ]
+        },
+        "pitchA": {
+         "length": 14,
+         "steps": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          2,
+          3,
+          0,
+          2,
+          0,
+          1,
+          0,
+          0,
+          0
+         ]
+        },
+        "velocity": {
+         "length": 7,
+         "steps": [
+          94,
+          76,
+          86,
+          82,
+          92,
+          88,
+          84
+         ]
+        },
+        "length": {
+         "length": 1,
+         "steps": [
+          75
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          3
+         ]
+        }
+       }
+      },
+      {
+       "name": "Bridge 7/4",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 14,
+         "steps": [
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0
+         ],
+         "weights": [
+          100,
+          100,
+          75,
+          0,
+          75,
+          0,
+          100,
+          100,
+          75,
+          0,
+          100,
+          75,
+          75,
+          0
+         ]
+        },
+        "pitchA": {
+         "length": 14,
+         "steps": [
+          2,
+          2,
+          3,
+          0,
+          2,
+          0,
+          1,
+          1,
+          2,
+          0,
+          3,
+          2,
+          1,
+          0
+         ]
+        },
+        "hold": {
+         "length": 14,
+         "steps": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ]
+        },
+        "velocity": {
+         "length": 7,
+         "steps": [
+          104,
+          92,
+          98,
+          86,
+          100,
+          96,
+          90
+         ]
+        },
+        "length": {
+         "length": 1,
+         "steps": [
+          84
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          3
+         ]
+        }
+       }
+      },
+      {
+       "name": "Outro 7/4",
+       "voice": "mono",
+       "pitchA": "chord",
+       "lanes": {
+        "gate": {
+         "length": 14,
+         "steps": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+         ],
+         "weights": [
+          100,
+          100,
+          100,
+          100,
+          0,
+          0,
+          100,
+          100,
+          100,
+          100,
+          75,
+          75,
+          0,
+          0
+         ]
+        },
+        "pitchA": {
+         "length": 14,
+         "steps": [
+          3,
+          3,
+          3,
+          3,
+          0,
+          0,
+          2,
+          2,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+         ]
+        },
+        "hold": {
+         "length": 14,
+         "steps": [
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0
+         ]
+        },
+        "length": {
+         "length": 14,
+         "steps": [
+          100,
+          100,
+          100,
+          92,
+          70,
+          70,
+          100,
+          92,
+          100,
+          92,
+          100,
+          92,
+          70,
+          70
+         ]
+        },
+        "velocity": {
+         "length": 14,
+         "steps": [
+          98,
+          90,
+          90,
+          90,
+          60,
+          60,
+          94,
+          86,
+          92,
+          84,
+          88,
+          80,
+          60,
+          60
+         ]
+        },
+        "octave": {
+         "length": 1,
+         "steps": [
+          3
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "patterns": [
+    {
+     "recipe": {
+      "style": "rock-7-4-b-minor-120-lead",
+      "seed": 4,
+      "x": 100,
+      "y": 50
+     },
+     "seed": 1,
+     "rate": "1/8",
+     "pitchA": "chord",
+     "voice": {
+      "mode": "mono",
+      "registerLow": 52,
+      "registerHigh": 71
+     },
+     "lanes": {
+      "gate": {
+       "length": 14,
+       "steps": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+       ]
+      },
+      "pitchA": {
+       "length": 14,
+       "steps": [
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        3,
+        2,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+       ]
+      },
+      "velocity": {
+       "length": 4,
+       "steps": [
+        86,
+        78,
+        92,
+        82
+       ],
+       "on": true
+      },
+      "length": {
+       "length": 1,
+       "steps": [
+        72
+       ],
+       "on": true
+      },
+      "octave": {
+       "length": 1,
+       "steps": [
+        3
+       ],
+       "on": true
+      }
+     },
+     "humanizeTime": 5,
+     "humanizeVelocity": 6
+    },
+    {
+     "recipe": {
+      "style": "rock-7-4-b-minor-120-lead",
+      "seed": 2,
+      "x": 100,
+      "y": 50
+     },
+     "seed": 1,
+     "rate": "1/8",
+     "pitchA": "chord",
+     "voice": {
+      "mode": "mono",
+      "registerLow": 52,
+      "registerHigh": 71
+     },
+     "lanes": {
+      "gate": {
+       "length": 14,
+       "steps": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0
+       ]
+      },
+      "pitchA": {
+       "length": 14,
+       "steps": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        2,
+        3,
+        0,
+        2,
+        0,
+        1,
+        0,
+        0,
+        0
+       ]
+      },
+      "velocity": {
+       "length": 7,
+       "steps": [
+        94,
+        76,
+        86,
+        82,
+        92,
+        88,
+        84
+       ],
+       "on": true
+      },
+      "length": {
+       "length": 1,
+       "steps": [
+        75
+       ],
+       "on": true
+      },
+      "octave": {
+       "length": 1,
+       "steps": [
+        3
+       ],
+       "on": true
+      }
+     },
+     "humanizeTime": 5,
+     "humanizeVelocity": 6
+    },
+    {
+     "recipe": {
+      "style": "rock-7-4-b-minor-120-lead",
+      "seed": 3,
+      "x": 100,
+      "y": 50
+     },
+     "seed": 1,
+     "rate": "1/8",
+     "pitchA": "chord",
+     "voice": {
+      "mode": "mono",
+      "registerLow": 52,
+      "registerHigh": 71
+     },
+     "lanes": {
+      "gate": {
+       "length": 14,
+       "steps": [
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0
+       ]
+      },
+      "pitchA": {
+       "length": 14,
+       "steps": [
+        2,
+        2,
+        3,
+        0,
+        2,
+        0,
+        1,
+        1,
+        2,
+        0,
+        3,
+        2,
+        1,
+        0
+       ]
+      },
+      "hold": {
+       "length": 14,
+       "steps": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "on": true
+      },
+      "velocity": {
+       "length": 7,
+       "steps": [
+        104,
+        92,
+        98,
+        86,
+        100,
+        96,
+        90
+       ],
+       "on": true
+      },
+      "length": {
+       "length": 1,
+       "steps": [
+        84
+       ],
+       "on": true
+      },
+      "octave": {
+       "length": 1,
+       "steps": [
+        3
+       ],
+       "on": true
+      }
+     },
+     "humanizeTime": 5,
+     "humanizeVelocity": 6
+    },
+    {
+     "recipe": {
+      "style": "rock-7-4-b-minor-120-lead",
+      "seed": 1,
+      "x": 100,
+      "y": 50
+     },
+     "seed": 1,
+     "rate": "1/8",
+     "pitchA": "chord",
+     "voice": {
+      "mode": "mono",
+      "registerLow": 52,
+      "registerHigh": 71
+     },
+     "lanes": {
+      "gate": {
+       "length": 14,
+       "steps": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0
+       ]
+      },
+      "pitchA": {
+       "length": 14,
+       "steps": [
+        3,
+        3,
+        3,
+        3,
+        0,
+        0,
+        2,
+        2,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+       ]
+      },
+      "hold": {
+       "length": 14,
+       "steps": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+       ],
+       "on": true
+      },
+      "length": {
+       "length": 14,
+       "steps": [
+        100,
+        100,
+        100,
+        92,
+        70,
+        70,
+        100,
+        92,
+        100,
+        92,
+        100,
+        92,
+        70,
+        70
+       ],
+       "on": true
+      },
+      "velocity": {
+       "length": 14,
+       "steps": [
+        98,
+        90,
+        90,
+        90,
+        60,
+        60,
+        94,
+        86,
+        92,
+        84,
+        88,
+        80,
+        60,
+        60
+       ],
+       "on": true
+      },
+      "octave": {
+       "length": 1,
+       "steps": [
+        3
+       ],
+       "on": true
+      }
+     },
+     "humanizeTime": 5,
+     "humanizeVelocity": 6
+    }
+   ]
+  }
+ ]
+}

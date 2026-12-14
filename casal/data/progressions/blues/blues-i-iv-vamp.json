@@ -1,0 +1,24 @@
+{
+ "id": "blues-i-iv-vamp",
+ "name": "I7-IV7 vamp",
+ "tags": [
+  "blues",
+  "vamp",
+  "major",
+  "shuffle",
+  "simple"
+ ],
+ "scale": "Major",
+ "stepsPerChord": 16,
+ "chords": [
+  {
+   "degree": 0,
+   "quality": "7"
+  },
+  {
+   "degree": 3,
+   "quality": "7"
+  }
+ ],
+ "rank": 5
+}

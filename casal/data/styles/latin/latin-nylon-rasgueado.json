@@ -1,0 +1,322 @@
+{
+ "id": "latin-nylon-rasgueado",
+ "name": "Nylon rasgueado",
+ "rate": "1/16",
+ "kind": "chords",
+ "energy": 3,
+ "tags": [
+  "latin",
+  "guitar",
+  "nylon",
+  "rasgueado",
+  "strum"
+ ],
+ "description": "A nylon guitar strummed in a flamenco-like pattern: a fast down-stroke on the accents and lighter strokes between. The rake makes the strings ring in turn.",
+ "variants": [
+  {
+   "name": "Rasgueado",
+   "voice": "chord",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      1,
+      0,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0
+     ],
+     "weights": [
+      100,
+      0,
+      70,
+      80,
+      0,
+      70,
+      80,
+      0,
+      100,
+      0,
+      70,
+      80,
+      0,
+      70,
+      80,
+      0
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      100,
+      60,
+      76,
+      86,
+      60,
+      78,
+      88,
+      60,
+      98,
+      60,
+      76,
+      86,
+      60,
+      78,
+      88,
+      60
+     ]
+    },
+    "length": {
+     "length": 16,
+     "steps": [
+      60,
+      60,
+      40,
+      40,
+      60,
+      40,
+      40,
+      60,
+      60,
+      60,
+      40,
+      40,
+      60,
+      40,
+      40,
+      60
+     ]
+    }
+   }
+  },
+  {
+   "name": "Tresillo strum",
+   "voice": "chord",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0
+     ],
+     "weights": [
+      100,
+      0,
+      0,
+      100,
+      0,
+      0,
+      100,
+      0,
+      100,
+      0,
+      0,
+      100,
+      0,
+      0,
+      100,
+      0
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      100,
+      60,
+      60,
+      88,
+      60,
+      60,
+      92,
+      60,
+      98,
+      60,
+      60,
+      88,
+      60,
+      60,
+      92,
+      60
+     ]
+    },
+    "length": {
+     "length": 16,
+     "steps": [
+      70,
+      60,
+      60,
+      50,
+      60,
+      60,
+      70,
+      60,
+      70,
+      60,
+      60,
+      50,
+      60,
+      60,
+      70,
+      60
+     ]
+    }
+   }
+  },
+  {
+   "name": "Ballad strum",
+   "voice": "chord",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1
+     ],
+     "weights": [
+      100,
+      0,
+      0,
+      0,
+      100,
+      0,
+      0,
+      100,
+      100,
+      0,
+      0,
+      0,
+      100,
+      0,
+      0,
+      100
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      96,
+      60,
+      60,
+      60,
+      80,
+      60,
+      60,
+      86,
+      94,
+      60,
+      60,
+      60,
+      80,
+      60,
+      60,
+      86
+     ]
+    },
+    "length": {
+     "length": 16,
+     "steps": [
+      100,
+      60,
+      60,
+      60,
+      80,
+      60,
+      60,
+      70,
+      100,
+      60,
+      60,
+      60,
+      80,
+      60,
+      60,
+      70
+     ]
+    }
+   }
+  }
+ ],
+ "voicing": {
+  "name": "Open triad",
+  "indices": [
+   0,
+   2,
+   4
+  ]
+ },
+ "strum": {
+  "name": "Guitar down-stroke, rake (bass first)",
+  "order": "up",
+  "offsetsMs": [
+   0,
+   3,
+   6,
+   9,
+   12,
+   15,
+   18,
+   21
+  ],
+  "velocity": [
+   10,
+   4,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "voiceLeading": true,
+ "suggested": {
+  "humanize_velocity": 8,
+  "humanize_timing_ms": 5,
+  "register": [
+   48,
+   76
+  ]
+ }
+}

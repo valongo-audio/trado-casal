@@ -1,0 +1,251 @@
+{
+ "id": "metal-tremolo-pedal",
+ "name": "Metal tremolo pedal",
+ "rate": "1/16",
+ "kind": "chords",
+ "energy": 5,
+ "tags": [
+  "tremolo",
+  "pedal",
+  "black-metal",
+  "sixteenths"
+ ],
+ "description": "Tremolo-picked power chords: a wall of sixteenths with a slight accent on the beats. X low leaves the eighths.",
+ "variants": [
+  {
+   "name": "Wall",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "weights": [
+      100,
+      50,
+      70,
+      50,
+      100,
+      50,
+      70,
+      50,
+      100,
+      50,
+      70,
+      50,
+      100,
+      50,
+      70,
+      50
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      104,
+      96,
+      100,
+      96,
+      104,
+      96,
+      100,
+      96,
+      104,
+      96,
+      100,
+      96,
+      104,
+      96,
+      100,
+      96
+     ]
+    },
+    "length": {
+     "length": 1,
+     "steps": [
+      55
+     ]
+    }
+   },
+   "voice": "chord"
+  },
+  {
+   "name": "Blast eighths",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0
+     ],
+     "weights": [
+      100,
+      0,
+      100,
+      0,
+      100,
+      0,
+      100,
+      0,
+      100,
+      0,
+      100,
+      0,
+      100,
+      0,
+      100,
+      0
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      108,
+      60,
+      102,
+      60,
+      108,
+      60,
+      102,
+      60,
+      108,
+      60,
+      102,
+      60,
+      108,
+      60,
+      102,
+      60
+     ]
+    },
+    "length": {
+     "length": 1,
+     "steps": [
+      70
+     ]
+    }
+   },
+   "voice": "chord"
+  },
+  {
+   "name": "Wall and stop",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0
+     ],
+     "weights": [
+      100,
+      50,
+      70,
+      50,
+      100,
+      50,
+      70,
+      50,
+      100,
+      50,
+      70,
+      50,
+      100,
+      0,
+      0,
+      0
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      104,
+      96,
+      100,
+      96,
+      104,
+      96,
+      100,
+      96,
+      104,
+      96,
+      100,
+      96,
+      106,
+      60,
+      60,
+      60
+     ]
+    },
+    "length": {
+     "length": 1,
+     "steps": [
+      55
+     ]
+    }
+   },
+   "voice": "chord"
+  }
+ ],
+ "voicing": {
+  "name": "Power (root, fifth, octave)",
+  "indices": [
+   0,
+   2,
+   3
+  ]
+ },
+ "voiceLeading": true,
+ "suggested": {
+  "humanize_velocity": 3,
+  "register": [
+   40,
+   64
+  ]
+ }
+}

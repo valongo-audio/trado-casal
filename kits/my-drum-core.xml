@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- MY DRUM CORE default map (MY_DRUM_CORE_Default.ffmidimap).
+     Notes are grouped by instrument family. Four tom rows cover the six Drummer tom roles.
+     Cross Stick also covers the clap roles and Hihat Closed covers shaker. -->
+<TRADOKIT version="1" name="MY DRUM CORE">
+  <ROW out="36" name="Kick" role="kick" icon="kick"/>
+  <ROW out="38" name="Snare" role="snare" icon="snare"/>
+  <ROW out="40" name="Snare Rim" role="snare_alt" icon="rimshot"/>
+  <ROW out="37" name="Cross Stick" role="rim clap clap_room clap_click" icon="rimshot"/>
+  <ROW out="51" name="Hihat Closed" role="hat shaker" icon="hatClosed"/>
+  <ROW out="53" name="Hihat Open" role="hat_open" icon="hatOpen"/>
+  <ROW out="47" name="Floor Tom 2" role="tom6" icon="tomLow"/>
+  <ROW out="45" name="Floor Tom 1" role="tom5" icon="tomFloorHigh"/>
+  <ROW out="43" name="Rack Tom 2" role="tom3 tom4" icon="tomLowMid"/>
+  <ROW out="42" name="Rack Tom 1" role="tom2 tom1" icon="tomHighMid"/>
+  <ROW out="78" name="Perc" role="perc" icon="tomLowMid"/>
+  <ROW out="67" name="Ride" role="ride" icon="ride"/>
+  <ROW out="60" name="Crash" role="crash" icon="crash"/>
+</TRADOKIT>

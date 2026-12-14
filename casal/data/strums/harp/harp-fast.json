@@ -1,0 +1,8 @@
+{
+  "id": "harp-fast",
+  "name": "Harp glissando (fast, bass first)",
+  "order": "up",
+  "offsetsMs": [0, 25, 50, 75, 100, 125, 150, 175],
+  "velocity": [0, 0, 0, 0, 0, 0, 0, 0],
+  "rank": 19
+}

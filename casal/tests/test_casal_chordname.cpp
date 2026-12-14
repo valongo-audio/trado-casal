@@ -1,0 +1,59 @@
+#include "check.h"
+
+#include "CasalChordName.h"
+
+namespace
+{
+const casal::QualityTable& table() { return casal::factoryQualities(); }
+std::string name (std::initializer_list<int> notes)
+{
+    std::vector<int> v (notes);
+    const auto found = casal::identifyChord (v.data(), (int) v.size(), table());
+    return found ? casal::chordNameText (*found, table()) : std::string ("?");
+}
+} // namespace
+
+TEST (casal_chord_names_triads_and_sevenths_in_any_octave_and_order)
+{
+    CHECK (name ({ 60, 64, 67 }) == "C");
+    CHECK (name ({ 62, 65, 69 }) == "Dm");
+    CHECK (name ({ 67, 71, 74, 77 }) == "G7");
+    CHECK (name ({ 62, 65, 69, 72 }) == "Dm7");
+    CHECK (name ({ 60, 64, 67, 71 }) == "Cmaj7");
+    CHECK (name ({ 76, 60, 67, 72, 64 }) == "C");                 // octaves and repeats do not matter
+    CHECK (name ({ 59, 62, 65 }) == "B\xC2\xB0" || name ({ 59, 62, 65 }).rfind ("B", 0) == 0); // a diminished triad on B
+}
+
+TEST (casal_chord_names_say_the_inversion_and_the_omitted_fifth)
+{
+    CHECK (name ({ 52, 60, 67 }) == "C/E");                          // the bass is the third
+    CHECK (name ({ 52, 60, 67, 71 }) == "Cmaj7/E");                // Cmaj7 over its third
+    CHECK (name ({ 53, 62, 69, 72 }) == "F6");                      // F A C D is F6 and Dm7/F: the bass as the root wins
+    CHECK (name ({ 60, 64, 70 }) == "C7(no5)");                      // a dominant seventh with no fifth
+    CHECK (name ({ 60, 63, 70 }) == "Cm7(no5)");
+    CHECK (name ({ 60, 67 }) != "?");                               // a power chord is a chord
+}
+
+TEST (casal_chord_names_give_up_politely)
+{
+    CHECK (name ({ 60 }) == "?" && name ({ 60, 72 }) == "?");         // one pitch class is not a chord
+    CHECK (name ({ 60, 61, 62, 63, 64, 65 }) == "?");                // a cluster nothing in the table names
+    CHECK (! casal::identifyChord (nullptr, 0, table()).has_value());
+}
+
+TEST (casal_notes_are_spelled_by_the_key)
+{
+    CHECK (casal::prefersFlats (0, 1));        // C minor: Ab and Bb
+    CHECK (casal::prefersFlats (5, 0));        // F major
+    CHECK (casal::prefersFlats (3, 0));        // Eb major
+    CHECK (! casal::prefersFlats (0, 0));      // C major: no accidentals, sharps by default
+    CHECK (! casal::prefersFlats (9, 1));      // A minor
+    CHECK (! casal::prefersFlats (2, 0));      // D major (F#, C#)
+    CHECK (! casal::prefersFlats (6, 0));      // F# major stays sharp
+    CHECK (std::string (casal::pitchClassName (8, true)) == "Ab" && std::string (casal::pitchClassName (8, false)) == "G#");
+    CHECK (std::string (casal::tonicName (10)) == "Bb" && std::string (casal::tonicName (6)) == "F#");
+    // The chord lane of C natural minor writes VI as Ab and VII as Bb.
+    CHECK (casal::chordLabel (table(), casal::kBaseNote, 1, 5, 0, casal::Diatonic, 0, casal::prefersFlats (0, 1)).name == "Ab");
+    CHECK (casal::chordLabel (table(), casal::kBaseNote, 1, 6, 0, casal::Diatonic, 0, casal::prefersFlats (0, 1)).name == "Bb");
+    CHECK (casal::chordLabel (table(), casal::kBaseNote, 1, 5, 0, casal::Diatonic, 0).name == "G#");   // the default is unchanged
+}

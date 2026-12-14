@@ -1,0 +1,1559 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://casal.invalid/song.schema.json",
+  "title": "Casal song",
+  "description": "A .casalsong: parts (name, common chords) and tracks (one per instance), or the 32 patterns of a single track. Anything invalid rejects the whole file.",
+  "type": "object",
+  "required": [
+    "format",
+    "version"
+  ],
+  "oneOf": [
+    {
+      "required": [
+        "tracks"
+      ]
+    },
+    {
+      "required": [
+        "patterns"
+      ]
+    }
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "format": {
+      "const": "casal-song"
+    },
+    "version": {
+      "const": 1
+    },
+    "active": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 32
+    },
+    "patterns": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 32,
+      "items": {
+        "$ref": "#/$defs/pattern"
+      },
+      "description": "Shorthand for a song of one track called \"Track 1\": use `tracks` instead when the song has several instruments."
+    },
+    "tracks": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 16,
+      "description": "One track per instance of Casal (bass, chords, violin...). Names are unique.",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "patterns"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "ownHarmony": {
+            "type": "boolean",
+            "description": "true: the track keeps the chord lanes of its own patterns; false (default): it plays the chord lane of each part."
+          },
+          "active": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 32
+          },
+          "settings": {
+            "type": "object",
+            "additionalProperties": false,
+            "description": "Optional. What changes the MIDI the track generates besides its patterns; absent = the instance keeps its own. Nothing about the synth or the live performance.",
+            "properties": {
+              "advance": {
+                "enum": [
+                  "clock",
+                  "midi-notes",
+                  "reset-notes"
+                ]
+              },
+              "slide": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "mode": {
+                    "enum": [
+                      "pitch-bend",
+                      "portamento"
+                    ]
+                  },
+                  "bendRange": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 24
+                  },
+                  "portamento": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 127
+                  }
+                }
+              }
+            }
+          },
+          "voiceLock": {
+            "type": "object",
+            "description": "Optional. One voice for every part of the track: each pattern plays this instead of its own `voice` and `pitchA`, which it keeps.",
+            "required": ["pitchA", "voice"],
+            "additionalProperties": false,
+            "properties": {
+              "pitchA": {
+                "$ref": "#/$defs/pattern/properties/pitchA"
+              },
+              "voice": {
+                "$ref": "#/$defs/pattern/properties/voice"
+              }
+            }
+          },
+          "patterns": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 32,
+            "items": {
+              "$ref": "#/$defs/pattern"
+            }
+          },
+          "styles": {
+            "$ref": "data.schema.json#/properties/styles",
+            "description": "The styles this track's recipes use: a recipe's `style` may only name one of these."
+          }
+        }
+      }
+    },
+    "parts": {
+      "type": "array",
+      "maxItems": 32,
+      "description": "The parts of the song, common to every track: a name and the chord lane that the tracks without ownHarmony play. Part i is the i-th pattern of every track.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 32
+          },
+          "chord": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "harmonize": {
+                "enum": [
+                  "diatonic",
+                  "fixedShape"
+                ]
+              },
+              "shape": {
+                "type": "string",
+                "minLength": 1
+              },
+              "stepsPerChord": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 64
+              },
+              "cells": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 64,
+                "items": {
+                  "type": "object",
+                  "oneOf": [
+                    {
+                      "required": [
+                        "degree"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "chromatic"
+                      ]
+                    }
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "degree": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 11
+                    },
+                    "chromatic": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 11,
+                      "description": "Chromatic root in semitones above the key tonic (0..11), for borrowed chords and secondary dominants."
+                    },
+                    "quality": {
+                      "type": "string",
+                      "description": "\"auto\" or a quality id."
+                    },
+                    "steps": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 64,
+                      "description": "How many steps this chord lasts; left out = the lane's stepsPerChord."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "key": {
+            "$ref": "#/$defs/key",
+            "description": "A modulation: this part is in this key (in every track)."
+          },
+          "alternatives": {
+            "type": "array",
+            "maxItems": 8,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Ids of progressions that also fit this part: the browser offers them first under 'For this part'."
+          },
+          "bars": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 64,
+            "description": "How many bars this part lasts when the instance plays the song in Song mode (common to every track); left out = the chord lane's length in whole bars."
+          }
+        }
+      }
+    },
+    "key": {
+      "$ref": "#/$defs/key",
+      "description": "The key of every part that does not say its own; it replaces the root and scale of the patterns of every track."
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Only for a template song of the browser (casal/data/songs): its id. Ignored when you write a song for the user."
+    },
+    "name": {
+      "type": "string",
+      "description": "The title of the song: shown on the song button and in the Presets window. Always write one."
+    },
+    "bpm": {
+      "type": "integer",
+      "minimum": 30,
+      "maximum": 300,
+      "description": "The tempo the song was made for: information only, to show and to filter by. Casal follows the host's tempo."
+    },
+    "use": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 24,
+      "description": "What the song is for, one word: background, live, dance, rehearsal, video, game, workout, ceremony, party, study, commercial (or your own)."
+    },
+    "energy": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5,
+      "description": "1 calm, 2 easy, 3 medium, 4 driving, 5 intense."
+    },
+    "tags": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "type": "string"
+      },
+      "description": "Words to find the song again in the Presets window (genre, mood, instruments)."
+    },
+    "description": {
+      "type": "string",
+      "description": "One or two sentences on what the song is, shown in the Presets window."
+    },
+    "qualities": {
+      "$ref": "data.schema.json#/properties/qualities",
+      "description": "The custom chord qualities the song uses (the factory ones are named by id and need no copy)."
+    },
+    "progressions": {
+      "$ref": "data.schema.json#/properties/progressions",
+      "description": "The progressions the parts propose in `alternatives` (a song carries them: an alternative may only name one of these)."
+    },
+    "styles": {
+      "$ref": "data.schema.json#/properties/styles",
+      "description": "For a song of one track written with `patterns`: its styles. With `tracks`, each track carries its own `styles`."
+    }
+  },
+  "$defs": {
+    "pattern": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 32,
+          "description": "The name of the part (Verse, Chorus...), up to 32 characters. Optional."
+        },
+        "recipe": {
+          "type": "object",
+          "description": "Applied first; the keys below then win.",
+          "required": [
+            "style"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "style": {
+              "type": "string",
+              "minLength": 1
+            },
+            "seed": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2147483647
+            },
+            "x": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "y": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            }
+          }
+        },
+        "root": {
+          "enum": [
+            "C",
+            "C#",
+            "D",
+            "D#",
+            "E",
+            "F",
+            "F#",
+            "G",
+            "G#",
+            "A",
+            "A#",
+            "B"
+          ]
+        },
+        "scale": {
+          "enum": [
+            "Major",
+            "Natural minor",
+            "Harmonic minor",
+            "Melodic minor",
+            "Dorian",
+            "Phrygian",
+            "Lydian",
+            "Mixolydian",
+            "Locrian",
+            "Major pentatonic",
+            "Minor pentatonic",
+            "Blues",
+            "Whole tone",
+            "Chromatic"
+          ]
+        },
+        "rate": {
+          "enum": [
+            "1/4",
+            "1/8",
+            "1/16",
+            "1/32",
+            "1/8T",
+            "1/16T"
+          ]
+        },
+        "swing": {
+          "type": "integer",
+          "minimum": 50,
+          "maximum": 75
+        },
+        "humanizeTime": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 20,
+          "description": "Humanize timing: each step is delayed by 0 to this many ms (only late), repeatably. Optional, default 0."
+        },
+        "humanizeVelocity": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 30,
+          "description": "Humanize velocity: each note's velocity moves by up to +/- this much, repeatably. Optional, default 0."
+        },
+        "velocity": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 127
+        },
+        "seed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        },
+        "pitchA": {
+          "enum": [
+            "scale",
+            "chord"
+          ]
+        },
+        "pitchB": {
+          "enum": [
+            "scale",
+            "chord"
+          ]
+        },
+        "voice": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "mode": {
+              "enum": [
+                "mono",
+                "chord"
+              ]
+            },
+            "voicing": {
+              "$ref": "data.schema.json#/$defs/voicingBlock",
+              "description": "Written inside the voice, with its name and its notes (not by id)."
+            },
+            "registerLow": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 126
+            },
+            "registerHigh": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 127
+            },
+            "voiceLeading": {
+              "type": "boolean"
+            },
+            "strum": {
+              "oneOf": [
+                {
+                  "$ref": "data.schema.json#/$defs/strumBlock"
+                },
+                {
+                  "const": "none"
+                }
+              ]
+            },
+            "passing": {
+              "oneOf": [
+                {
+                  "$ref": "data.schema.json#/$defs/passingBlock"
+                },
+                {
+                  "const": "none"
+                }
+              ]
+            }
+          }
+        },
+        "chord": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "harmonize": {
+              "enum": [
+                "diatonic",
+                "fixedShape"
+              ]
+            },
+            "shape": {
+              "type": "string",
+              "minLength": 1
+            },
+            "stepsPerChord": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 64
+            },
+            "cells": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 64,
+              "items": {
+                "type": "object",
+                "oneOf": [
+                  {
+                    "required": [
+                      "degree"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "chromatic"
+                    ]
+                  }
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "degree": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 11
+                  },
+                  "chromatic": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 11,
+                    "description": "Chromatic root in semitones above the key tonic (0..11), for borrowed chords and secondary dominants."
+                  },
+                  "quality": {
+                    "type": "string",
+                    "description": "\"auto\" or a quality id."
+                  },
+                  "steps": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 64,
+                    "description": "How many steps this chord lasts; left out = the lane's stepsPerChord."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "lanes": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "gate": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "length": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 32
+                },
+                "steps": {
+                  "type": "array",
+                  "maxItems": 32,
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "description": "Up to 32 values; the rest take the lane's neutral value."
+                },
+                "locks": {
+                  "type": "array",
+                  "maxItems": 32,
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 31
+                  },
+                  "description": "Step numbers (0-31) of the cells the user locked: Randomize, Reset and Generate leave them alone. Optional."
+                },
+                "direction": {
+                  "enum": [
+                    "forward",
+                    "reverse",
+                    "pingpong",
+                    "random"
+                  ],
+                  "description": "How this lane walks its steps: forward (default), reverse, pingpong or random (repeatable). Optional."
+                },
+                "rotate": {
+                  "type": "integer",
+                  "minimum": -31,
+                  "maximum": 31,
+                  "description": "Rotation of the lane in steps: it starts reading from this many steps later (negative: earlier). Optional, default 0."
+                },
+                "on": {
+                  "const": true,
+                  "description": "Optional: these four lanes are always on (Casal writes true when it saves)."
+                }
+              }
+            },
+            "pitchA": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "length": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 32
+                },
+                "steps": {
+                  "type": "array",
+                  "maxItems": 32,
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 24
+                  },
+                  "description": "Up to 32 values; the rest take the lane's neutral value."
+                },
+                "locks": {
+                  "type": "array",
+                  "maxItems": 32,
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 31
+                  },
+                  "description": "Step numbers (0-31) of the cells the user locked: Randomize, Reset and Generate leave them alone. Optional."
+                },
+                "direction": {
+                  "enum": [
+                    "forward",
+                    "reverse",
+                    "pingpong",
+                    "random"
+                  ],
+                  "description": "How this lane walks its steps: forward (default), reverse, pingpong or random (repeatable). Optional."
+                },
+                "rotate": {
+                  "type": "integer",
+                  "minimum": -31,
+                  "maximum": 31,
+                  "description": "Rotation of the lane in steps: it starts reading from this many steps later (negative: earlier). Optional, default 0."
+                },
+                "rate": {
+                  "enum": [
+                    "/4",
+                    "/2",
+                    "x1",
+                    "x2",
+                    "x4"
+                  ],
+                  "description": "Speed of this lane against the steps: /4, /2, x1 (default), x2 or x4. Only the lanes that modulate (pitchA, probAB, pitchB, octave, transpose, velocity, offset, cc1-cc3) can have it. Optional."
+                },
+                "on": {
+                  "const": true,
+                  "description": "Optional: these four lanes are always on (Casal writes true when it saves)."
+                }
+              }
+            },
+            "probAB": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "length": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 32
+                },
+                "steps": {
+                  "type": "array",
+                  "maxItems": 32,
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "description": "Up to 32 values; the rest take the lane's neutral value."
+                },
+                "locks": {
+                  "type": "array",
+                  "maxItems": 32,
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 31
+                  },
+                  "description": "Step numbers (0-31) of the cells the user locked: Randomize, Reset and Generate leave them alone. Optional."
+                },
+                "direction": {
+                  "enum": [
+                    "forward",
+                    "reverse",
+                    "pingpong",
+                    "random"
+                  ],
+                  "description": "How this lane walks its steps: forward (default), reverse, pingpong or random (repeatable). Optional."
+                },
+                "rotate": {
+                  "type": "integer",
+                  "minimum": -31,
+                  "maximum": 31,
+                  "description": "Rotation of the lane in steps: it starts reading from this many steps later (negative: earlier). Optional, default 0."
+                },
+                "rate": {
+                  "enum": [
+                    "/4",
+                    "/2",
+                    "x1",
+                    "x2",
+                    "x4"
+                  ],
+                  "description": "Speed of this lane against the steps: /4, /2, x1 (default), x2 or x4. Only the lanes that modulate (pitchA, probAB, pitchB, octave, transpose, velocity, offset, cc1-cc3) can have it. Optional."
+                },
+                "on": {
+                  "const": true,
+                  "description": "Optional: these four lanes are always on (Casal writes true when it saves)."
+                }
+              }
+            },
+            "pitchB": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "length": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 32
+                },
+                "steps": {
+                  "type": "array",
+                  "maxItems": 32,
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 24
+                  },
+                  "description": "Up to 32 values; the rest take the lane's neutral value."
+                },
+                "locks": {
+                  "type": "array",
+                  "maxItems": 32,
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 31
+                  },
+                  "description": "Step numbers (0-31) of the cells the user locked: Randomize, Reset and Generate leave them alone. Optional."
+                },
+                "direction": {
+                  "enum": [
+                    "forward",
+                    "reverse",
+                    "pingpong",
+                    "random"
+                  ],
+                  "description": "How this lane walks its steps: forward (default), reverse, pingpong or random (repeatable). Optional."
+                },
+                "rotate": {
+                  "type": "integer",
+                  "minimum": -31,
+                  "maximum": 31,
+                  "description": "Rotation of the lane in steps: it starts reading from this many steps later (negative: earlier). Optional, default 0."
+                },
+                "rate": {
+                  "enum": [
+                    "/4",
+                    "/2",
+                    "x1",
+                    "x2",
+                    "x4"
+                  ],
+                  "description": "Speed of this lane against the steps: /4, /2, x1 (default), x2 or x4. Only the lanes that modulate (pitchA, probAB, pitchB, octave, transpose, velocity, offset, cc1-cc3) can have it. Optional."
+                },
+                "on": {
+                  "const": true,
+                  "description": "Optional: these four lanes are always on (Casal writes true when it saves)."
+                }
+              }
+            },
+            "hold": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "length": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 32
+                },
+                "on": {
+                  "type": "boolean",
+                  "description": "Optional lanes are hidden (off) until true. gate, pitchA, probAB and pitchB are always on."
+                },
+                "steps": {
+                  "type": "array",
+                  "maxItems": 32,
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "description": "Up to 32 values; the rest take the lane's neutral value."
+                },
+                "locks": {
+                  "type": "array",
+                  "maxItems": 32,
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 31
+                  },
+                  "description": "Step numbers (0-31) of the cells the user locked: Randomize, Reset and Generate leave them alone. Optional."
+                },
+                "direction": {
+                  "enum": [
+                    "forward",
+                    "reverse",
+                    "pingpong",
+                    "random"
+                  ],
+                  "description": "How this lane walks its steps: forward (default), reverse, pingpong or random (repeatable). Optional."
+                },
+                "rotate": {
+                  "type": "integer",
+                  "minimum": -31,
+                  "maximum": 31,
+                  "description": "Rotation of the lane in steps: it starts reading from this many steps later (negative: earlier). Optional, default 0."
+                }
+              }
+            },
+            "slide": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "length": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 32
+                },
+                "on": {
+                  "type": "boolean",
+                  "description": "Optional lanes are hidden (off) until true. gate, pitchA, probAB and pitchB are always on."
+                },
+                "steps": {
+                  "type": "array",
+                  "maxItems": 32,
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "description": "Up to 32 values; the rest take the lane's neutral value."
+                },
+                "locks": {
+                  "type": "array",
+                  "maxItems": 32,
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 31
+                  },
+                  "description": "Step numbers (0-31) of the cells the user locked: Randomize, Reset and Generate leave them alone. Optional."
+                },
+                "direction": {
+                  "enum": [
+                    "forward",
+                    "reverse",
+                    "pingpong",
+                    "random"
+                  ],
+                  "description": "How this lane walks its steps: forward (default), reverse, pingpong or random (repeatable). Optional."
+                },
+                "rotate": {
+                  "type": "integer",
+                  "minimum": -31,
+                  "maximum": 31,
+                  "description": "Rotation of the lane in steps: it starts reading from this many steps later (negative: earlier). Optional, default 0."
+                }
+              }
+            },
+            "length": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "length": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 32
+                },
+                "on": {
+                  "type": "boolean",
+                  "description": "Optional lanes are hidden (off) until true. gate, pitchA, probAB and pitchB are always on."
+                },
+                "steps": {
+                  "type": "array",
+                  "maxItems": 32,
+                  "items": {
+                    "type": "integer",
+                    "minimum": 5,
+                    "maximum": 100
+                  },
+                  "description": "Up to 32 values; the rest take the lane's neutral value."
+                },
+                "locks": {
+                  "type": "array",
+                  "maxItems": 32,
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 31
+                  },
+                  "description": "Step numbers (0-31) of the cells the user locked: Randomize, Reset and Generate leave them alone. Optional."
+                },
+                "direction": {
+                  "enum": [
+                    "forward",
+                    "reverse",
+                    "pingpong",
+                    "random"
+                  ],
+                  "description": "How this lane walks its steps: forward (default), reverse, pingpong or random (repeatable). Optional."
+                },
+                "rotate": {
+                  "type": "integer",
+                  "minimum": -31,
+                  "maximum": 31,
+                  "description": "Rotation of the lane in steps: it starts reading from this many steps later (negative: earlier). Optional, default 0."
+                }
+              }
+            },
+            "ratchet": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "length": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 32
+                },
+                "on": {
+                  "type": "boolean",
+                  "description": "Optional lanes are hidden (off) until true. gate, pitchA, probAB and pitchB are always on."
+                },
+                "steps": {
+                  "type": "array",
+                  "maxItems": 32,
+                  "items": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 8
+                  },
+                  "description": "Up to 32 values; the rest take the lane's neutral value."
+                },
+                "locks": {
+                  "type": "array",
+                  "maxItems": 32,
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 31
+                  },
+                  "description": "Step numbers (0-31) of the cells the user locked: Randomize, Reset and Generate leave them alone. Optional."
+                },
+                "direction": {
+                  "enum": [
+                    "forward",
+                    "reverse",
+                    "pingpong",
+                    "random"
+                  ],
+                  "description": "How this lane walks its steps: forward (default), reverse, pingpong or random (repeatable). Optional."
+                },
+                "rotate": {
+                  "type": "integer",
+                  "minimum": -31,
+                  "maximum": 31,
+                  "description": "Rotation of the lane in steps: it starts reading from this many steps later (negative: earlier). Optional, default 0."
+                }
+              }
+            },
+            "chance": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "length": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 32
+                },
+                "on": {
+                  "type": "boolean",
+                  "description": "Optional lanes are hidden (off) until true. gate, pitchA, probAB and pitchB are always on."
+                },
+                "steps": {
+                  "type": "array",
+                  "maxItems": 32,
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "description": "Up to 32 values; the rest take the lane's neutral value."
+                },
+                "locks": {
+                  "type": "array",
+                  "maxItems": 32,
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 31
+                  },
+                  "description": "Step numbers (0-31) of the cells the user locked: Randomize, Reset and Generate leave them alone. Optional."
+                },
+                "direction": {
+                  "enum": [
+                    "forward",
+                    "reverse",
+                    "pingpong",
+                    "random"
+                  ],
+                  "description": "How this lane walks its steps: forward (default), reverse, pingpong or random (repeatable). Optional."
+                },
+                "rotate": {
+                  "type": "integer",
+                  "minimum": -31,
+                  "maximum": 31,
+                  "description": "Rotation of the lane in steps: it starts reading from this many steps later (negative: earlier). Optional, default 0."
+                }
+              }
+            },
+            "octave": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "length": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 32
+                },
+                "on": {
+                  "type": "boolean",
+                  "description": "Optional lanes are hidden (off) until true. gate, pitchA, probAB and pitchB are always on."
+                },
+                "steps": {
+                  "type": "array",
+                  "maxItems": 32,
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 4
+                  },
+                  "description": "Up to 32 values; the rest take the lane's neutral value."
+                },
+                "locks": {
+                  "type": "array",
+                  "maxItems": 32,
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 31
+                  },
+                  "description": "Step numbers (0-31) of the cells the user locked: Randomize, Reset and Generate leave them alone. Optional."
+                },
+                "direction": {
+                  "enum": [
+                    "forward",
+                    "reverse",
+                    "pingpong",
+                    "random"
+                  ],
+                  "description": "How this lane walks its steps: forward (default), reverse, pingpong or random (repeatable). Optional."
+                },
+                "rotate": {
+                  "type": "integer",
+                  "minimum": -31,
+                  "maximum": 31,
+                  "description": "Rotation of the lane in steps: it starts reading from this many steps later (negative: earlier). Optional, default 0."
+                },
+                "rate": {
+                  "enum": [
+                    "/4",
+                    "/2",
+                    "x1",
+                    "x2",
+                    "x4"
+                  ],
+                  "description": "Speed of this lane against the steps: /4, /2, x1 (default), x2 or x4. Only the lanes that modulate (pitchA, probAB, pitchB, octave, transpose, velocity, offset, cc1-cc3) can have it. Optional."
+                }
+              }
+            },
+            "transpose": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "length": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 32
+                },
+                "on": {
+                  "type": "boolean",
+                  "description": "Optional lanes are hidden (off) until true. gate, pitchA, probAB and pitchB are always on."
+                },
+                "steps": {
+                  "type": "array",
+                  "maxItems": 32,
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 48
+                  },
+                  "description": "Up to 32 values; the rest take the lane's neutral value."
+                },
+                "locks": {
+                  "type": "array",
+                  "maxItems": 32,
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 31
+                  },
+                  "description": "Step numbers (0-31) of the cells the user locked: Randomize, Reset and Generate leave them alone. Optional."
+                },
+                "direction": {
+                  "enum": [
+                    "forward",
+                    "reverse",
+                    "pingpong",
+                    "random"
+                  ],
+                  "description": "How this lane walks its steps: forward (default), reverse, pingpong or random (repeatable). Optional."
+                },
+                "rotate": {
+                  "type": "integer",
+                  "minimum": -31,
+                  "maximum": 31,
+                  "description": "Rotation of the lane in steps: it starts reading from this many steps later (negative: earlier). Optional, default 0."
+                },
+                "rate": {
+                  "enum": [
+                    "/4",
+                    "/2",
+                    "x1",
+                    "x2",
+                    "x4"
+                  ],
+                  "description": "Speed of this lane against the steps: /4, /2, x1 (default), x2 or x4. Only the lanes that modulate (pitchA, probAB, pitchB, octave, transpose, velocity, offset, cc1-cc3) can have it. Optional."
+                }
+              }
+            },
+            "velocity": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "length": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 32
+                },
+                "on": {
+                  "type": "boolean",
+                  "description": "Optional lanes are hidden (off) until true. gate, pitchA, probAB and pitchB are always on."
+                },
+                "steps": {
+                  "type": "array",
+                  "maxItems": 32,
+                  "items": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 127
+                  },
+                  "description": "Up to 32 values; the rest take the lane's neutral value."
+                },
+                "locks": {
+                  "type": "array",
+                  "maxItems": 32,
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 31
+                  },
+                  "description": "Step numbers (0-31) of the cells the user locked: Randomize, Reset and Generate leave them alone. Optional."
+                },
+                "direction": {
+                  "enum": [
+                    "forward",
+                    "reverse",
+                    "pingpong",
+                    "random"
+                  ],
+                  "description": "How this lane walks its steps: forward (default), reverse, pingpong or random (repeatable). Optional."
+                },
+                "rotate": {
+                  "type": "integer",
+                  "minimum": -31,
+                  "maximum": 31,
+                  "description": "Rotation of the lane in steps: it starts reading from this many steps later (negative: earlier). Optional, default 0."
+                },
+                "rate": {
+                  "enum": [
+                    "/4",
+                    "/2",
+                    "x1",
+                    "x2",
+                    "x4"
+                  ],
+                  "description": "Speed of this lane against the steps: /4, /2, x1 (default), x2 or x4. Only the lanes that modulate (pitchA, probAB, pitchB, octave, transpose, velocity, offset, cc1-cc3) can have it. Optional."
+                }
+              }
+            },
+            "offset": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "length": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 32
+                },
+                "on": {
+                  "type": "boolean",
+                  "description": "Optional lanes are hidden (off) until true. gate, pitchA, probAB and pitchB are always on."
+                },
+                "steps": {
+                  "type": "array",
+                  "maxItems": 32,
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 126
+                  },
+                  "description": "Up to 32 values; the rest take the lane's neutral value."
+                },
+                "locks": {
+                  "type": "array",
+                  "maxItems": 32,
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 31
+                  },
+                  "description": "Step numbers (0-31) of the cells the user locked: Randomize, Reset and Generate leave them alone. Optional."
+                },
+                "direction": {
+                  "enum": [
+                    "forward",
+                    "reverse",
+                    "pingpong",
+                    "random"
+                  ],
+                  "description": "How this lane walks its steps: forward (default), reverse, pingpong or random (repeatable). Optional."
+                },
+                "rotate": {
+                  "type": "integer",
+                  "minimum": -31,
+                  "maximum": 31,
+                  "description": "Rotation of the lane in steps: it starts reading from this many steps later (negative: earlier). Optional, default 0."
+                },
+                "rate": {
+                  "enum": [
+                    "/4",
+                    "/2",
+                    "x1",
+                    "x2",
+                    "x4"
+                  ],
+                  "description": "Speed of this lane against the steps: /4, /2, x1 (default), x2 or x4. Only the lanes that modulate (pitchA, probAB, pitchB, octave, transpose, velocity, offset, cc1-cc3) can have it. Optional."
+                }
+              }
+            },
+            "bend": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "length": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 32
+                },
+                "on": {
+                  "type": "boolean",
+                  "description": "Optional lanes are hidden (off) until true. gate, pitchA, probAB and pitchB are always on."
+                },
+                "steps": {
+                  "type": "array",
+                  "maxItems": 32,
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 126
+                  },
+                  "description": "Up to 32 values; the rest take the lane's neutral value."
+                },
+                "locks": {
+                  "type": "array",
+                  "maxItems": 32,
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 31
+                  },
+                  "description": "Step numbers (0-31) of the cells the user locked: Randomize, Reset and Generate leave them alone. Optional."
+                },
+                "direction": {
+                  "enum": [
+                    "forward",
+                    "reverse",
+                    "pingpong",
+                    "random"
+                  ],
+                  "description": "How this lane walks its steps: forward (default), reverse, pingpong or random (repeatable). Optional."
+                },
+                "rotate": {
+                  "type": "integer",
+                  "minimum": -31,
+                  "maximum": 31,
+                  "description": "Rotation of the lane in steps: it starts reading from this many steps later (negative: earlier). Optional, default 0."
+                },
+                "rate": {
+                  "enum": [
+                    "/4",
+                    "/2",
+                    "x1",
+                    "x2",
+                    "x4"
+                  ],
+                  "description": "Speed of this lane against the steps: /4, /2, x1 (default), x2 or x4. Only the lanes that modulate (pitchA, probAB, pitchB, octave, transpose, velocity, offset, cc1-cc3) can have it. Optional."
+                }
+              }
+            },
+            "cc1": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "length": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 32
+                },
+                "on": {
+                  "type": "boolean",
+                  "description": "Optional lanes are hidden (off) until true. gate, pitchA, probAB and pitchB are always on."
+                },
+                "controller": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 127,
+                  "description": "The controller number this lane sends. Left out, the lane sends nothing."
+                },
+                "steps": {
+                  "type": "array",
+                  "maxItems": 32,
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 127
+                  },
+                  "description": "Up to 32 values; the rest take the lane's neutral value."
+                },
+                "locks": {
+                  "type": "array",
+                  "maxItems": 32,
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 31
+                  },
+                  "description": "Step numbers (0-31) of the cells the user locked: Randomize, Reset and Generate leave them alone. Optional."
+                },
+                "direction": {
+                  "enum": [
+                    "forward",
+                    "reverse",
+                    "pingpong",
+                    "random"
+                  ],
+                  "description": "How this lane walks its steps: forward (default), reverse, pingpong or random (repeatable). Optional."
+                },
+                "rotate": {
+                  "type": "integer",
+                  "minimum": -31,
+                  "maximum": 31,
+                  "description": "Rotation of the lane in steps: it starts reading from this many steps later (negative: earlier). Optional, default 0."
+                },
+                "rate": {
+                  "enum": [
+                    "/4",
+                    "/2",
+                    "x1",
+                    "x2",
+                    "x4"
+                  ],
+                  "description": "Speed of this lane against the steps: /4, /2, x1 (default), x2 or x4. Only the lanes that modulate (pitchA, probAB, pitchB, octave, transpose, velocity, offset, cc1-cc3) can have it. Optional."
+                }
+              }
+            },
+            "cc2": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "length": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 32
+                },
+                "on": {
+                  "type": "boolean",
+                  "description": "Optional lanes are hidden (off) until true. gate, pitchA, probAB and pitchB are always on."
+                },
+                "controller": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 127,
+                  "description": "The controller number this lane sends. Left out, the lane sends nothing."
+                },
+                "steps": {
+                  "type": "array",
+                  "maxItems": 32,
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 127
+                  },
+                  "description": "Up to 32 values; the rest take the lane's neutral value."
+                },
+                "locks": {
+                  "type": "array",
+                  "maxItems": 32,
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 31
+                  },
+                  "description": "Step numbers (0-31) of the cells the user locked: Randomize, Reset and Generate leave them alone. Optional."
+                },
+                "direction": {
+                  "enum": [
+                    "forward",
+                    "reverse",
+                    "pingpong",
+                    "random"
+                  ],
+                  "description": "How this lane walks its steps: forward (default), reverse, pingpong or random (repeatable). Optional."
+                },
+                "rotate": {
+                  "type": "integer",
+                  "minimum": -31,
+                  "maximum": 31,
+                  "description": "Rotation of the lane in steps: it starts reading from this many steps later (negative: earlier). Optional, default 0."
+                },
+                "rate": {
+                  "enum": [
+                    "/4",
+                    "/2",
+                    "x1",
+                    "x2",
+                    "x4"
+                  ],
+                  "description": "Speed of this lane against the steps: /4, /2, x1 (default), x2 or x4. Only the lanes that modulate (pitchA, probAB, pitchB, octave, transpose, velocity, offset, cc1-cc3) can have it. Optional."
+                }
+              }
+            },
+            "cc3": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "length": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 32
+                },
+                "on": {
+                  "type": "boolean",
+                  "description": "Optional lanes are hidden (off) until true. gate, pitchA, probAB and pitchB are always on."
+                },
+                "controller": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 127,
+                  "description": "The controller number this lane sends. Left out, the lane sends nothing."
+                },
+                "steps": {
+                  "type": "array",
+                  "maxItems": 32,
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 127
+                  },
+                  "description": "Up to 32 values; the rest take the lane's neutral value."
+                },
+                "locks": {
+                  "type": "array",
+                  "maxItems": 32,
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 31
+                  },
+                  "description": "Step numbers (0-31) of the cells the user locked: Randomize, Reset and Generate leave them alone. Optional."
+                },
+                "direction": {
+                  "enum": [
+                    "forward",
+                    "reverse",
+                    "pingpong",
+                    "random"
+                  ],
+                  "description": "How this lane walks its steps: forward (default), reverse, pingpong or random (repeatable). Optional."
+                },
+                "rotate": {
+                  "type": "integer",
+                  "minimum": -31,
+                  "maximum": 31,
+                  "description": "Rotation of the lane in steps: it starts reading from this many steps later (negative: earlier). Optional, default 0."
+                },
+                "rate": {
+                  "enum": [
+                    "/4",
+                    "/2",
+                    "x1",
+                    "x2",
+                    "x4"
+                  ],
+                  "description": "Speed of this lane against the steps: /4, /2, x1 (default), x2 or x4. Only the lanes that modulate (pitchA, probAB, pitchB, octave, transpose, velocity, offset, cc1-cc3) can have it. Optional."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "key": {
+      "type": "object",
+      "required": [
+        "root",
+        "scale"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "root": {
+          "enum": [
+            "C",
+            "C#",
+            "D",
+            "D#",
+            "E",
+            "F",
+            "F#",
+            "G",
+            "G#",
+            "A",
+            "A#",
+            "B"
+          ]
+        },
+        "scale": {
+          "enum": [
+            "Major",
+            "Natural minor",
+            "Harmonic minor",
+            "Melodic minor",
+            "Dorian",
+            "Phrygian",
+            "Lydian",
+            "Mixolydian",
+            "Locrian",
+            "Major pentatonic",
+            "Minor pentatonic",
+            "Blues",
+            "Whole tone",
+            "Chromatic"
+          ]
+        }
+      }
+    }
+  }
+}

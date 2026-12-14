@@ -1,0 +1,27 @@
+{
+ "id": "metal-i-bii-bvii-i",
+ "name": "i-bII-bVII-i",
+ "tags": [
+  "phrygian",
+  "power",
+  "dark",
+  "aggressive"
+ ],
+ "scale": "Phrygian",
+ "stepsPerChord": 16,
+ "chords": [
+  {
+   "degree": 0
+  },
+  {
+   "degree": 1
+  },
+  {
+   "degree": 6
+  },
+  {
+   "degree": 0
+  }
+ ],
+ "rank": 1
+}

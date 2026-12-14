@@ -1,0 +1,225 @@
+{
+ "id": "lofi-vinyl-pad",
+ "name": "Lo-fi pad",
+ "rate": "1/4",
+ "kind": "pad",
+ "energy": 1,
+ "tags": [
+  "lofi",
+  "pad",
+  "warm",
+  "soft",
+  "vinyl"
+ ],
+ "description": "A warm pad with the notes spread by the lazy strum: it lifts under the Rhodes without drawing attention.",
+ "variants": [
+  {
+   "name": "Bar chords",
+   "voice": "chord",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 4,
+     "steps": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "weights": [
+      100,
+      100,
+      100,
+      100
+     ]
+    },
+    "velocity": {
+     "length": 4,
+     "steps": [
+      64,
+      64,
+      64,
+      64
+     ]
+    },
+    "length": {
+     "length": 4,
+     "steps": [
+      100,
+      100,
+      100,
+      100
+     ]
+    },
+    "hold": {
+     "length": 4,
+     "steps": [
+      1,
+      1,
+      1,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "name": "Halves",
+   "voice": "chord",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 4,
+     "steps": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "weights": [
+      100,
+      100,
+      100,
+      100
+     ]
+    },
+    "velocity": {
+     "length": 4,
+     "steps": [
+      66,
+      52,
+      62,
+      52
+     ]
+    },
+    "length": {
+     "length": 4,
+     "steps": [
+      100,
+      100,
+      100,
+      100
+     ]
+    },
+    "hold": {
+     "length": 4,
+     "steps": [
+      1,
+      0,
+      1,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "name": "Two bars",
+   "voice": "chord",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 8,
+     "steps": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "weights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+     ]
+    },
+    "velocity": {
+     "length": 8,
+     "steps": [
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60
+     ]
+    },
+    "length": {
+     "length": 8,
+     "steps": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+     ]
+    },
+    "hold": {
+     "length": 8,
+     "steps": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0
+     ]
+    }
+   }
+  }
+ ],
+ "voicing": {
+  "name": "Open triad",
+  "indices": [
+   0,
+   2,
+   4
+  ]
+ },
+ "strum": {
+  "name": "Lo-fi lazy (random order)",
+  "order": "random",
+  "offsetsMs": [
+   0,
+   14,
+   30,
+   46,
+   64,
+   82,
+   100,
+   120
+  ],
+  "velocity": [
+   6,
+   0,
+   -4,
+   -6,
+   -4,
+   -2,
+   0,
+   2
+  ]
+ },
+ "voiceLeading": true,
+ "suggested": {
+  "swing": 58,
+  "humanize_velocity": 6,
+  "register": [
+   46,
+   74
+  ]
+ }
+}

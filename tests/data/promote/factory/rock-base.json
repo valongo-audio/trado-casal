@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "type": "style",
+  "id": "rock-base",
+  "name": "Rock · Fixture Factory (100)",
+  "description": "Factory style of the promote_legacy_styles test: the donor of feel, chance and snare repeat/flam, and the owner of two fills. X adds ghosts, Y adds crash.",
+  "tags": ["rock", "mid", "layers"],
+  "start": {"x": 0.4, "y": 0.5, "pieces": ["kick", "snare", "hihat"]},
+  "feel": {"default": {"ghost": 5}, "roles": {"kick": {"normal": -3}, "snare": {"normal": 8, "ghost": 10}, "hat": {"normal": 2}, "hat_open": {"normal": 9}}},
+  "chance": {"default": {"ghost": 75}},
+  "repeat": {"roles": {"snare": {"ghost": 2}}},
+  "anchor": [
+    {"id": "base", "x": [0, 1], "pattern": {"kick": "|O--- ---- O--- ----|", "snare": "|---- O--- ---- O---|"}}
+  ],
+  "roles": {
+    "hat": [{"x": [0, 1], "pattern": "|X-x- X-x- X-x- X-x-|"}]
+  },
+  "fills": {
+    "beat": [{"id": "fb1", "x": [0, 1], "pattern": {"snare": "|---O|"}}],
+    "half": [{"id": "fh1", "x": [0, 1], "pattern": {"snare": "|---- ggoO|", "tom3": "|---- --oo|"}}],
+    "bar": [{"id": "fbar1", "x": [0, 1], "pattern": {"snare": "|---- ---- gg-g ooOO|"}}]
+  }
+}

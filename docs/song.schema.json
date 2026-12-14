@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trado.local/song.schema.json",
+  "title": "Trado song (schema 1)",
+  "description": "Structure of a song file, .tradosong (see INSTRUCTIONS.md). It checks shape and ranges for editors and for language models writing songs; whether a style exists, whether its pieces have material and whether the cells of a manual row read are checked by trado_songcheck, which is the authority.",
+  "type": "object",
+  "required": ["schema", "type", "name", "parts"],
+  "properties": {
+    "schema": { "const": 1 },
+    "type": { "const": "song" },
+    "name": { "type": "string", "minLength": 1, "description": "At most 48 bytes (UTF-8), no control characters" },
+    "description": { "type": "string" },
+    "use": { "type": "string", "pattern": "^[a-z0-9-]{1,24}$", "description": "What the song is for, one tag (for example background, live, dance, rehearsal, video, game, workout, ceremony, party, study, commercial). The song list filters by it" },
+    "energy": { "type": "integer", "minimum": 1, "maximum": 5, "description": "How intense the song is overall: 1 calm, 2 easy, 3 medium, 4 driving, 5 intense. The song list shows and filters by it" },
+    "bpm": { "type": "integer", "minimum": 30, "maximum": 300, "description": "The tempo the song was made for. Only the song list shows and filters by it; loading the song does not change the host tempo" },
+    "tags": { "type": "array", "maxItems": 12, "uniqueItems": true, "items": { "type": "string", "pattern": "^[a-z0-9-]{1,24}$" }, "description": "Genre and other words for the filter, as in the styles; nothing written depends on them" },
+    "styles": { "type": "array", "items": { "$ref": "https://trado.local/style.schema.json" }, "description": "The song's own styles (see STYLE-AUTHORING.md), any number, each id once. A recipe's style names one of these" },
+    "instruments": { "type": "array", "items": { "$ref": "#/$defs/instrumentSettings" }, "description": "The track settings of the instruments that are not those of a new track (each instrument once). Trado writes them when it saves a song; leave them out when you write one" },
+    "parts": { "type": "array", "minItems": 1, "maxItems": 32, "items": { "$ref": "#/$defs/part" } }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "unit": { "type": "number", "minimum": 0, "maximum": 1 },
+    "way": { "type": "number", "minimum": -0.5, "maximum": 0.5 },
+    "piece": { "enum": ["kick", "snare", "clap", "rim", "hihat", "ride", "crash", "toms", "perc"] },
+    "instrument": { "type": "string", "pattern": "^(kick|snare|rim|clap|hat|hat_open|ride|crash|tom[1-6]|kick_sub|snare_alt|clap_room|clap_click|shaker|perc|cowbell|name:.{1,16})$", "description": "The role of a row of the kit (kick, snare, rim, clap, hat, hat_open, ride, crash, tom1 the highest to tom6 the lowest, and the layers kick_sub, snare_alt, clap_room, clap_click, shaker, perc, cowbell) or, for a row without a role, name: and its name (name:Cowbell). The song does not carry the kit: each instrument goes to the row that has that role or name, and one without a row is kept but does not sound" },
+    "instrumentSettings": {
+      "type": "object",
+      "required": ["instrument"],
+      "properties": {
+        "instrument": { "$ref": "#/$defs/instrument" },
+        "rate": { "enum": ["1/4", "1/8", "1/16", "1/32", "1/8T", "1/16T", "1/32T"], "description": "Own rate; absent = the part's" },
+        "dir": { "type": "integer", "minimum": 0, "maximum": 3, "description": "Direction: 0 forward, 1 backward, 2 ping-pong, 3 random" },
+        "rot": { "type": "integer", "minimum": 0, "maximum": 63, "description": "Rotation in steps" },
+        "choke": { "type": "integer", "minimum": 0, "maximum": 8, "description": "Choke group; absent = the one of the role" },
+        "len": { "anyOf": [ { "const": 0 }, { "type": "integer", "minimum": 10, "maximum": 100 } ], "description": "Own note length in %, 10-100; absent or 0 = the part's" },
+        "tracklen": { "type": "integer", "minimum": 0, "maximum": 64, "description": "Own length in steps; absent or 0 = the part's" },
+        "level": { "type": "integer", "minimum": 0, "maximum": 150, "description": "Level in %; absent = 100" },
+        "swing": { "anyOf": [ { "const": 0 }, { "type": "integer", "minimum": 50, "maximum": 75 } ], "description": "Own swing, 50-75; absent or 0 = the part's" },
+        "offset": { "type": "integer", "minimum": -63, "maximum": 63, "description": "Time offset of the track in ms" },
+        "lock": { "enum": [0, 1], "description": "1 = the track is locked; 0 or absent = it is not" }
+      },
+      "additionalProperties": false
+    },
+    "bits": { "type": "string", "pattern": "^[01]{0,64}$" },
+    "numbers": { "type": "string", "pattern": "^ *([0-9]{1,3} *){0,64}$" },
+    "part": {
+      "type": "object",
+      "required": ["length"],
+      "properties": {
+        "name": { "type": "string", "description": "At most 24 bytes (UTF-8), no control characters" },
+        "length": { "type": "integer", "minimum": 1, "maximum": 64, "description": "Steps: 16, 32 or 64 = 1, 2 or 4 bars of 4/4 at sixteenths (a recipe needs one of those); 12 = a bar of 3/4 or 6/8, 20 = 5/4, 14 = 7/8" },
+        "recipe": { "$ref": "#/$defs/recipe" },
+        "rows": { "type": "array", "maxItems": 32, "items": { "$ref": "#/$defs/row" }, "description": "The steps as they are. With a recipe too: the rows are loaded as they are and the recipe is kept" },
+        "locks": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/instrument" }, "description": "The instruments the Drummer does not write over" },
+        "fillsWheel": { "$ref": "#/$defs/unit", "description": "The exact Fills wheel; absent = the one recipe.fill stands for" },
+        "bars": { "type": "integer", "minimum": 1, "maximum": 64, "description": "How many bars the part lasts in Song mode; absent = its length at its rate in whole bars" },
+        "groove": { "$ref": "#/$defs/groove" }
+      },
+      "anyOf": [ { "required": ["recipe"] }, { "required": ["rows"] } ],
+      "if": { "required": ["recipe"] },
+      "then": { "properties": { "length": { "enum": [16, 32, 64] } } },
+      "additionalProperties": false
+    },
+    "recipe": {
+      "type": "object",
+      "required": ["style"],
+      "properties": {
+        "style": { "type": "string", "pattern": "^[a-z0-9_-]{1,64}$", "description": "Id of one of the song's styles (`styles`)" },
+        "x": { "$ref": "#/$defs/unit", "description": "Pad X (Simple to Complex); absent = the style's start" },
+        "y": { "$ref": "#/$defs/unit", "description": "Pad Y (Soft to Hard); absent = the style's start" },
+        "pieces": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/piece" }, "description": "Pieces that are on; absent = every piece the style has material for" },
+        "ways": { "type": "object", "propertyNames": { "$ref": "#/$defs/piece" }, "additionalProperties": { "$ref": "#/$defs/way" }, "description": "The way of each piece; absent = centred" },
+        "seed": {
+          "oneOf": [ { "type": "integer", "minimum": 0, "maximum": 9007199254740991 }, { "type": "string", "pattern": "^[0-9]{1,20}$" } ],
+          "description": "Default 1. A seed above 2^53-1 is written as a text (up to 18446744073709551615)"
+        },
+        "fill": { "enum": ["none", "beat", "half", "bar"], "description": "Default none; a 16-step part plays no fill" }
+      },
+      "additionalProperties": false
+    },
+    "row": {
+      "type": "object",
+      "required": ["instrument"],
+      "description": "The cells of one instrument, with the attributes and values of a <ROW> of the project state",
+      "properties": {
+        "instrument": { "$ref": "#/$defs/instrument" },
+        "steps": { "$ref": "#/$defs/bits" },
+        "vel": { "$ref": "#/$defs/numbers", "description": "1-127" },
+        "chance": { "$ref": "#/$defs/numbers", "description": "0-100" },
+        "rep": { "$ref": "#/$defs/numbers", "description": "1-4" },
+        "acc": { "$ref": "#/$defs/bits" },
+        "flam": { "$ref": "#/$defs/bits" },
+        "cond": { "$ref": "#/$defs/numbers", "description": "0-11" },
+        "ofs": { "type": "string", "pattern": "^ *(-?[0-9]{1,2} *){0,64}$", "description": "Time offset of each step in ms, -63 to 63" },
+        "clk": { "$ref": "#/$defs/bits", "description": "Cell lock (a hit made by hand)" }
+      },
+      "additionalProperties": false
+    },
+    "groove": {
+      "type": "object",
+      "properties": {
+        "swing": { "type": "integer", "minimum": 50, "maximum": 75 },
+        "humanize_velocity": { "type": "integer", "minimum": 0, "maximum": 30 },
+        "humanize_timing_ms": { "type": "integer", "minimum": 0, "maximum": 20 },
+        "accent_velocity": { "type": "integer", "minimum": 1, "maximum": 127 },
+        "beat_emphasis": { "type": "integer", "minimum": 0, "maximum": 20 },
+        "note_length": { "type": "integer", "minimum": 10, "maximum": 100 },
+        "flam_ms": { "type": "integer", "minimum": 5, "maximum": 50 },
+        "rate": { "enum": ["1/4", "1/8", "1/16", "1/32", "1/8T", "1/16T", "1/32T"] }
+      },
+      "additionalProperties": false
+    }
+  }
+}

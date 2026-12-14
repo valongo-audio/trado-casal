@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Apple Logic Pro Drum Kit Designer with Input Mapping set to GM.
+     Source: Logic Pro User Guide, Drum Kit Designer mappings (support.apple.com/guide/logicpro/lgsia2ae90f1).
+     The low, mid and high tom rows use center hits. Drum Machine Designer pads depend on the loaded kit. -->
+<TRADOKIT version="1" name="Logic Drum Kit Designer">
+  <ROW out="36" name="Kick" role="kick"/> <!-- Kick -->
+  <ROW out="38" name="Snare Center" role="snare"/> <!-- Snare Center -->
+  <ROW out="37" name="Snare Sidestick" role="rim snare_alt"/> <!-- Snare Sidestick -->
+  <ROW out="39" name="Hand Claps" role="clap clap_room clap_click"/> <!-- Hand Claps -->
+  <ROW out="42" name="Hi-Hat Closed" role="hat shaker"/> <!-- Hi-Hat Closed -->
+  <ROW out="46" name="Hi-Hat Open" role="hat_open"/> <!-- Hi-Hat Open -->
+  <ROW out="41" name="Low Tom" role="tom6 tom5"/> <!-- Low Tom -->
+  <ROW out="45" name="Mid Tom" role="tom4 tom3"/> <!-- Mid Tom (choice) -->
+  <ROW out="48" name="High Tom" role="tom2 tom1 perc"/> <!-- High Tom (choice) -->
+  <ROW out="49" name="Crash Left" role="crash"/> <!-- Crash Left -->
+  <ROW out="51" name="Ride Outer" role="ride"/> <!-- Ride Outer -->
+</TRADOKIT>

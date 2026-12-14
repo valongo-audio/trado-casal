@@ -1,0 +1,370 @@
+{
+ "id": "ambient-bell-melody",
+ "name": "Ambient bells",
+ "rate": "1/4",
+ "kind": "melody",
+ "energy": 1,
+ "tags": [
+  "ambient",
+  "bells",
+  "sparse",
+  "high",
+  "shimmer"
+ ],
+ "description": "A few high, soft bells with a lot of silence: each note rings out before the next. A melody that is more a light than a tune.",
+ "variants": [
+  {
+   "name": "Two bells",
+   "voice": "mono",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "weights": [
+      100,
+      0,
+      0,
+      0,
+      0,
+      0,
+      100,
+      0,
+      0,
+      0,
+      0,
+      60,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "pitchA": {
+     "length": 16,
+     "steps": [
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      4,
+      0,
+      0,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      70,
+      64,
+      64,
+      64,
+      64,
+      64,
+      62,
+      64,
+      64,
+      64,
+      64,
+      58,
+      64,
+      64,
+      64,
+      64
+     ]
+    },
+    "length": {
+     "length": 16,
+     "steps": [
+      100,
+      80,
+      80,
+      80,
+      80,
+      80,
+      100,
+      80,
+      80,
+      80,
+      80,
+      100,
+      80,
+      80,
+      80,
+      80
+     ]
+    },
+    "octave": {
+     "length": 1,
+     "steps": [
+      4
+     ]
+    }
+   }
+  },
+  {
+   "name": "Falling",
+   "voice": "mono",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0
+     ],
+     "weights": [
+      100,
+      0,
+      0,
+      0,
+      100,
+      0,
+      0,
+      0,
+      100,
+      0,
+      0,
+      0,
+      0,
+      60,
+      0,
+      0
+     ]
+    },
+    "pitchA": {
+     "length": 16,
+     "steps": [
+      4,
+      0,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      72,
+      64,
+      64,
+      64,
+      64,
+      64,
+      64,
+      64,
+      66,
+      64,
+      64,
+      64,
+      64,
+      56,
+      64,
+      64
+     ]
+    },
+    "length": {
+     "length": 16,
+     "steps": [
+      100,
+      80,
+      80,
+      80,
+      100,
+      80,
+      80,
+      80,
+      100,
+      80,
+      80,
+      80,
+      80,
+      100,
+      80,
+      80
+     ]
+    },
+    "octave": {
+     "length": 1,
+     "steps": [
+      4
+     ]
+    }
+   }
+  },
+  {
+   "name": "Wide",
+   "voice": "mono",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "weights": [
+      100,
+      0,
+      0,
+      0,
+      0,
+      100,
+      0,
+      0,
+      0,
+      70,
+      0,
+      0,
+      0,
+      0,
+      60,
+      0
+     ]
+    },
+    "pitchA": {
+     "length": 16,
+     "steps": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      4,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      5,
+      0
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      68,
+      64,
+      64,
+      64,
+      64,
+      66,
+      64,
+      64,
+      64,
+      60,
+      64,
+      64,
+      64,
+      64,
+      58,
+      64
+     ]
+    },
+    "length": {
+     "length": 16,
+     "steps": [
+      100,
+      80,
+      80,
+      80,
+      80,
+      100,
+      80,
+      80,
+      80,
+      100,
+      80,
+      80,
+      80,
+      80,
+      100,
+      80
+     ]
+    },
+    "octave": {
+     "length": 1,
+     "steps": [
+      4
+     ]
+    }
+   }
+  }
+ ],
+ "suggested": {
+  "register": [
+   72,
+   100
+  ],
+  "humanize_velocity": 10,
+  "humanize_timing_ms": 8
+ }
+}

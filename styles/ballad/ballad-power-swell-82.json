@@ -1,0 +1,137 @@
+{
+  "schema": 1,
+  "type": "style",
+  "id": "ballad-power-swell-82",
+  "name": "Ballad · Power Swell (82)",
+  "description": "Heavy arena ballad with a massive dragging backbeat: flammed snare and floor toms land well behind the pulse for weight. Starts in spacious half-time and opens into big double-beat rock choruses with sloshy hats, wide ride and stadium tom cascades. Around 76-88 BPM.",
+  "tags": ["ballad", "slow", "half-time", "laid-back", "layers"],
+
+  "start": {"x": 0.4, "y": 0.55, "pieces": ["kick", "snare", "hihat", "ride", "crash", "toms"]},
+  "suggested": {"swing": 50, "humanize_velocity": 8, "humanize_timing_ms": 4},
+
+  "feel": {
+    "default": {"ghost": 8},
+    "roles": {
+      "kick":      {"accent": 0,  "normal": 2},
+      "kick_sub":  {"accent": 0,  "normal": 2},
+      "snare":     {"accent": 11, "normal": 10, "ghost": 13},
+      "snare_alt": {"accent": 11, "normal": 10, "ghost": 13},
+      "hat":       {"accent": 0,  "normal": 1,  "ghost": 3},
+      "hat_open":  {"accent": 0,  "normal": 1,  "ghost": 3},
+      "ride":      {"accent": 3,  "normal": 4},
+      "crash":     {"accent": 6,  "normal": 6},
+      "tom1":      {"accent": 7,  "normal": 7},
+      "tom3":      {"accent": 8,  "normal": 8},
+      "tom5":      {"accent": 9,  "normal": 9},
+      "tom6":      {"accent": 10, "normal": 10}
+    }
+  },
+  "flam": {"roles": {"snare": {"accent": true}, "tom6": {"accent": true}}},
+  "chance": {"default": {"ghost": 80}},
+  "choke": [["hat", "hat_open"]],
+
+  "dynamics": {
+    "y_scale": [0.62, 1.0],
+    "default": {"accent": [104, 126], "normal": [78, 100], "ghost": [26, 46]},
+    "roles": {
+      "kick":      {"accent": [110, 127], "normal": [88, 108], "ghost": [60, 78]},
+      "kick_sub":  {"accent": [100, 120], "normal": [86, 104], "ghost": [60, 76]},
+      "snare":     {"accent": [112, 127], "normal": [88, 108], "ghost": [24, 42]},
+      "snare_alt": {"accent": [92, 110],  "normal": [62, 80],  "ghost": [30, 44]},
+      "hat":       {"accent": [82, 98],   "normal": [60, 78],  "ghost": [30, 46]},
+      "hat_open":  {"accent": [92, 110],  "normal": [74, 92]},
+      "ride":      {"accent": [92, 112],  "normal": [70, 90]},
+      "crash":     {"accent": [110, 127], "normal": [96, 112]},
+      "tom1":      {"accent": [96, 116],  "normal": [76, 94]},
+      "tom3":      {"accent": [100, 120], "normal": [80, 98]},
+      "tom5":      {"accent": [104, 124], "normal": [84, 102]},
+      "tom6":      {"accent": [108, 127], "normal": [86, 106]},
+      "shaker":    {"accent": [60, 76],   "normal": [46, 60],  "ghost": [28, 42]}
+    }
+  },
+
+  "anchor": [
+    { "id": "verse-half", "x": [0, 0.28],
+      "pattern": {
+        "kick":  "|O--- ---- ---- --o-|",
+        "snare": "|---- ---- O--- ----|"
+      } },
+    { "id": "verse-lift", "x": [0.28, 0.55],
+      "pattern": {
+        "kick":  "|O--- --o- ---- --o-|O--- --o- --o- ----|",
+        "snare": "|---- ---- O--- ---g|---- ---- O--g ---g|"
+      } },
+    { "id": "chorus-big", "x": [0.55, 0.82],
+      "pattern": {
+        "kick":  "|O--- --o- O-o- ----|O--o --o- O-o- --o-|",
+        "snare": "|---- O--- ---- O---|---- O--g ---- O---|"
+      } },
+    { "id": "finale", "x": [0.82, 1],
+      "pattern": {
+        "kick":  "|O-oo --o- O-oo --o-|O-oo --o- O-oo -oo-|",
+        "snare": "|---- O--g ---g O---|---- O--g ---g O-o-|"
+      } }
+  ],
+
+  "roles": {
+    "kick_sub": [
+      {"x": [0, 0.28],    "pattern": "|O--- ---- ---- ----|"},
+      {"x": [0.28, 0.55], "pattern": "|O--- ---- ---- ----|O--- ---- --o- ----|"},
+      {"x": [0.55, 1],    "pattern": "|O--- ---- O--- ----|O--- ---- O--- ----|"}
+    ],
+    "snare_alt": [
+      {"x": [0, 0.55], "y": [0.3, 1], "pattern": "|---- ---g ---- ----|"},
+      {"x": [0.55, 1], "y": [0.3, 1], "pattern": "|---g ---- ---g ----|---g ---- ---g ----|"}
+    ],
+    "shaker": [
+      {"x": [0.25, 1], "pattern": "|x-x- x-x- x-x- x-x-|"}
+    ],
+    "hat": [
+      {"x": [0, 0.28],    "y": [0, 0.42],    "pattern": "|X-x- x-x- X-x- x-x-|"},
+      {"x": [0.28, 0.55], "y": [0, 0.42],    "pattern": "|X-xg x-x- X-xg x-x-|"},
+      {"x": [0.55, 1],    "y": [0, 0.42],    "pattern": "|Xgxg xgxg Xgxg xgxg|"},
+      {"x": [0, 0.55],    "y": [0.42, 0.58], "pattern": "|X-x- x-x- X-x- x---|"},
+      {"x": [0.55, 1],    "y": [0.42, 0.58], "pattern": "|X-x- x--- X-x- x---|"}
+    ],
+    "hat_open": [
+      {"x": [0, 0.55], "y": [0.42, 0.58], "pattern": "|---- ---- ---- --X-|"},
+      {"x": [0.55, 1], "y": [0.42, 0.58], "pattern": "|---- --X- ---- --X-|"}
+    ],
+    "ride": [
+      {"x": [0, 0.5],  "y": [0.58, 1], "pattern": "|X--- X--- X--- X---|"},
+      {"x": [0.5, 1],  "y": [0.58, 1], "pattern": "|X-x- X-x- X-x- X-x-|"}
+    ],
+    "crash": [
+      {"x": [0, 0.55], "y": [0.62, 0.86], "pattern": "|X--- ---- ---- ----|---- ---- ---- ----|"},
+      {"x": [0.55, 1], "y": [0.62, 0.86], "pattern": "|X--- ---- ---- ----|X--- ---- ---- ----|"},
+      {"x": [0, 0.55], "y": [0.86, 1],    "pattern": "|X--- ---- ---- ----|X--- ---- ---- ----|"},
+      {"x": [0.55, 1], "y": [0.86, 1],    "pattern": "|X--- ---- X--- ----|X--- ---- X--- ----|"}
+    ],
+    "tom6": [
+      {"x": [0.55, 1], "y": [0.65, 1], "pattern": "|---- ---- ---- ----|---- ---- ---- --o-|"}
+    ]
+  },
+
+  "fills": {
+    "beat": [
+      { "id": "flam-hit-beat", "x": [0, 1], "weight": 2,
+        "pattern": {"kick": "|O---|", "snare": "|--oO|"} },
+      { "id": "heavy-floor-beat", "x": [0.35, 1],
+        "pattern": {"kick": "|O-O-|", "tom5": "|o---|", "tom6": "|--oO|"} }
+    ],
+    "half": [
+      { "id": "arena-cascade-half", "x": [0, 1], "weight": 2,
+        "pattern": {"kick": "|O--- ----|", "snare": "|O--- ----|", "tom1": "|-o-- ----|", "tom3": "|--oo ----|", "tom5": "|---- oo--|", "tom6": "|---- --oO|"} },
+      { "id": "snare-march-half", "x": [0.3, 1],
+        "pattern": {"kick": "|O--- O---|", "snare": "|o-o- oooO|"} }
+    ],
+    "bar": [
+      { "id": "stadium-toms-hat", "x": [0, 1], "y": [0, 0.58], "weight": 2,
+        "pattern": {"kick": "|O--- --o- O--- O---|", "snare": "|---- O--- ---- ----|", "hat": "|X-x- x-x- ---- ----|", "tom1": "|---- ---- oo-- ----|", "tom3": "|---- ---- --oo ----|", "tom5": "|---- ---- ---- oo--|", "tom6": "|---- ---- ---- --oO|"} },
+      { "id": "stadium-toms-ride", "x": [0, 1], "y": [0.58, 1], "weight": 2,
+        "pattern": {"kick": "|O--- --o- O--- O---|", "snare": "|---- O--- ---- ----|", "ride": "|X-x- X-x- ---- ----|", "tom1": "|---- ---- oo-- ----|", "tom3": "|---- ---- --oo ----|", "tom5": "|---- ---- ---- oo--|", "tom6": "|---- ---- ---- --oO|"} },
+      { "id": "power-unison-bar", "x": [0.55, 1],
+        "pattern": {"kick": "|O--O --O- O-O- OooO|", "snare": "|O--O --O- O-O- OooO|", "crash": "|X--X --X- ---- ----|"} }
+    ]
+  }
+}

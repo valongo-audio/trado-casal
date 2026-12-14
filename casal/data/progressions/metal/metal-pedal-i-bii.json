@@ -1,0 +1,23 @@
+{
+ "id": "metal-pedal-i-bii",
+ "name": "i pedal with bII",
+ "tags": [
+  "phrygian",
+  "power",
+  "pedal",
+  "chug"
+ ],
+ "scale": "Phrygian",
+ "stepsPerChord": 16,
+ "chords": [
+  {
+   "degree": 0,
+   "steps": 24
+  },
+  {
+   "degree": 1,
+   "steps": 8
+  }
+ ],
+ "rank": 8
+}

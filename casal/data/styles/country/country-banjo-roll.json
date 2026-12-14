@@ -1,0 +1,370 @@
+{
+ "id": "country-banjo-roll",
+ "name": "Banjo roll",
+ "rate": "1/16",
+ "kind": "arpeggio",
+ "energy": 4,
+ "tags": [
+  "country",
+  "bluegrass",
+  "banjo",
+  "roll",
+  "sixteenths"
+ ],
+ "description": "A bluegrass roll: eight sixteenths in a repeating three-three-two grouping over the chord notes. Bright and fast, it fills the bar without any space.",
+ "variants": [
+  {
+   "name": "Forward roll",
+   "voice": "mono",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "weights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+     ]
+    },
+    "pitchA": {
+     "length": 16,
+     "steps": [
+      2,
+      1,
+      0,
+      2,
+      1,
+      0,
+      2,
+      1,
+      2,
+      1,
+      0,
+      2,
+      1,
+      0,
+      2,
+      1
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      96,
+      80,
+      84,
+      90,
+      78,
+      82,
+      90,
+      76,
+      96,
+      80,
+      84,
+      90,
+      78,
+      82,
+      90,
+      76
+     ]
+    },
+    "length": {
+     "length": 16,
+     "steps": [
+      70,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      70,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60
+     ]
+    },
+    "octave": {
+     "length": 1,
+     "steps": [
+      3
+     ]
+    }
+   }
+  },
+  {
+   "name": "Backward roll",
+   "voice": "mono",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "weights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+     ]
+    },
+    "pitchA": {
+     "length": 16,
+     "steps": [
+      0,
+      1,
+      2,
+      0,
+      1,
+      2,
+      0,
+      1,
+      0,
+      1,
+      2,
+      0,
+      1,
+      2,
+      0,
+      1
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      96,
+      80,
+      84,
+      90,
+      78,
+      82,
+      90,
+      76,
+      96,
+      80,
+      84,
+      90,
+      78,
+      82,
+      90,
+      76
+     ]
+    },
+    "length": {
+     "length": 16,
+     "steps": [
+      70,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      70,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60
+     ]
+    },
+    "octave": {
+     "length": 1,
+     "steps": [
+      3
+     ]
+    }
+   }
+  },
+  {
+   "name": "Alternating thumb",
+   "voice": "mono",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 16,
+     "steps": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "weights": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+     ]
+    },
+    "pitchA": {
+     "length": 16,
+     "steps": [
+      0,
+      2,
+      1,
+      0,
+      2,
+      0,
+      1,
+      2,
+      0,
+      2,
+      1,
+      0,
+      2,
+      0,
+      1,
+      2
+     ]
+    },
+    "velocity": {
+     "length": 16,
+     "steps": [
+      96,
+      78,
+      84,
+      90,
+      96,
+      78,
+      84,
+      90,
+      96,
+      78,
+      84,
+      90,
+      96,
+      78,
+      84,
+      90
+     ]
+    },
+    "length": {
+     "length": 16,
+     "steps": [
+      70,
+      60,
+      60,
+      60,
+      70,
+      60,
+      60,
+      60,
+      70,
+      60,
+      60,
+      60,
+      70,
+      60,
+      60,
+      60
+     ]
+    },
+    "octave": {
+     "length": 1,
+     "steps": [
+      3
+     ]
+    }
+   }
+  }
+ ],
+ "suggested": {
+  "register": [
+   52,
+   80
+  ],
+  "humanize_velocity": 6,
+  "humanize_timing_ms": 4
+ }
+}

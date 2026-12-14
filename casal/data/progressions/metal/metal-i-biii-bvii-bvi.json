@@ -1,0 +1,27 @@
+{
+ "id": "metal-i-biii-bvii-bvi",
+ "name": "i-bIII-bVII-bVI",
+ "tags": [
+  "minor",
+  "power",
+  "anthem",
+  "heroic"
+ ],
+ "scale": "Natural minor",
+ "stepsPerChord": 16,
+ "chords": [
+  {
+   "degree": 0
+  },
+  {
+   "degree": 2
+  },
+  {
+   "degree": 6
+  },
+  {
+   "degree": 5
+  }
+ ],
+ "rank": 3
+}

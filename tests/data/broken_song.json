@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "type": "song",
+  "name": "Broken song",
+  "parts": [
+    { "name": "Intro", "length": 24, "recipe": { "style": "no-such-style", "x": 1.5, "fill": "huge" } },
+    { "name": "Neither", "length": 16 },
+    { "name": "Hand", "length": 16, "rows": [ { "instrument": "kick", "steps": "10x0", "vel": "200" }, { "instrument": "kick" } ], "groove": { "swing": 80, "rate": "1/5" } }
+  ]
+}

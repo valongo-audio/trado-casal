@@ -1,0 +1,33 @@
+{
+ "id": "latin-bolero",
+ "name": "ii7-V7-Imaj7-vi7 (bolero)",
+ "tags": [
+  "latin",
+  "bolero",
+  "sevenths",
+  "ballad",
+  "major",
+  "sweet"
+ ],
+ "scale": "Major",
+ "stepsPerChord": 16,
+ "chords": [
+  {
+   "degree": 1,
+   "quality": "m7"
+  },
+  {
+   "degree": 4,
+   "quality": "7"
+  },
+  {
+   "degree": 0,
+   "quality": "maj7"
+  },
+  {
+   "degree": 5,
+   "quality": "m7"
+  }
+ ],
+ "rank": 5
+}

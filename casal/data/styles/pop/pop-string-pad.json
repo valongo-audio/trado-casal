@@ -1,0 +1,192 @@
+{
+ "id": "pop-string-pad",
+ "name": "Pop string pad",
+ "rate": "1/4",
+ "kind": "pad",
+ "energy": 1,
+ "tags": [
+  "pad",
+  "strings",
+  "sustain",
+  "soft"
+ ],
+ "description": "Whole-note string chords that swell under a chorus: the harp-like strum spreads them over a few tenths of a second.",
+ "variants": [
+  {
+   "name": "Whole notes",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 4,
+     "steps": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "weights": [
+      100,
+      100,
+      100,
+      100
+     ]
+    },
+    "velocity": {
+     "length": 1,
+     "steps": [
+      78
+     ]
+    },
+    "length": {
+     "length": 1,
+     "steps": [
+      100
+     ]
+    },
+    "hold": {
+     "length": 4,
+     "steps": [
+      1,
+      1,
+      1,
+      0
+     ]
+    }
+   },
+   "voice": "chord"
+  },
+  {
+   "name": "Half notes",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 4,
+     "steps": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "weights": [
+      100,
+      100,
+      100,
+      100
+     ]
+    },
+    "velocity": {
+     "length": 4,
+     "steps": [
+      80,
+      60,
+      74,
+      60
+     ]
+    },
+    "length": {
+     "length": 1,
+     "steps": [
+      100
+     ]
+    },
+    "hold": {
+     "length": 4,
+     "steps": [
+      1,
+      0,
+      1,
+      0
+     ]
+    }
+   },
+   "voice": "chord"
+  },
+  {
+   "name": "Whole, soft swell",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 4,
+     "steps": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "weights": [
+      100,
+      100,
+      100,
+      100
+     ]
+    },
+    "velocity": {
+     "length": 4,
+     "steps": [
+      62,
+      70,
+      78,
+      84
+     ]
+    },
+    "length": {
+     "length": 1,
+     "steps": [
+      100
+     ]
+    },
+    "hold": {
+     "length": 4,
+     "steps": [
+      1,
+      1,
+      1,
+      0
+     ]
+    }
+   },
+   "voice": "chord"
+  }
+ ],
+ "voicing": {
+  "name": "Open",
+  "indices": [
+   0,
+   2,
+   4,
+   6
+  ]
+ },
+ "strum": {
+  "name": "Harp (bass first)",
+  "order": "up",
+  "offsetsMs": [
+   0,
+   55,
+   110,
+   165,
+   220,
+   250,
+   250,
+   250
+  ],
+  "velocity": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "voiceLeading": true,
+ "suggested": {
+  "humanize_velocity": 6,
+  "register": [
+   46,
+   76
+  ]
+ }
+}
