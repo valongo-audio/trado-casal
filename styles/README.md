@@ -1,6 +1,6 @@
 # Factory Drummer Styles
 
-Every `*.json` file in this directory **and its subdirectories** (`schema` 1; see [docs/style.schema.json](../docs/style.schema.json) and [docs/ai-context/STYLE-AUTHORING.md](../docs/ai-context/STYLE-AUTHORING.md)) is embedded into the binary at CMake configure time (`cmake/GenerateFactoryStyles.cmake` generates `FactoryStyles.h` in the build directory). File stems identify styles and must be unique across folders. Validate changes with `trado_stylecheck` (`make test`).
+Every `*.json` file in this directory **and its subdirectories** (`schema` 1; see [docs/style.schema.json](../docs/style.schema.json) and the authoring guide in Pazo's `skills/trado/references/STYLE-AUTHORING.md`) is embedded into the binary at CMake configure time (`cmake/GenerateFactoryStyles.cmake` generates `FactoryStyles.h` in the build directory). File stems identify styles and must be unique across folders. Validate changes with `trado_stylecheck` (`make test`).
 
 **80 original styles across 20 genres.** Every file is original musical material licensed under `CC-BY-4.0` ([NOTICE.md](../NOTICE.md)), carries a single genre tag, and lives in its genre folder:
 

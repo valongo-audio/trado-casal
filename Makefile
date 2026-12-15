@@ -42,7 +42,7 @@ build-universal:
 package-trado-beta: build-universal
 	bash tools/package-trado-macos.sh "$(UNI_DIR)" "$(BUILD_TYPE)" dist --require-universal
 
-# Package Universal Trado macOS installer (.pkg) into dist/ (set CODESIGN_IDENTITY, INSTALLER_SIGN_IDENTITY, and NOTARY_* to sign/notarize).
+# Package the Universal Trado & Casal macOS installer (.pkg) into dist/ (set CODESIGN_IDENTITY, INSTALLER_SIGN_IDENTITY, and NOTARY_* to sign/notarize).
 package-trado-pkg: build-universal
 	bash tools/package-trado-macos-pkg.sh "$(UNI_DIR)" "$(BUILD_TYPE)" dist --require-universal
 

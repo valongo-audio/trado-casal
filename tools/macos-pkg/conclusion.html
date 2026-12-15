@@ -42,27 +42,25 @@
 </style>
 </head>
 <body>
-  <h1>Trado __DISPLAY_VERSION__ is installed</h1>
+  <h1>Trado &amp; Casal __DISPLAY_VERSION__ are installed</h1>
   <p>Your plug-ins and helpers are ready to use.</p>
 
   <h2>Next steps</h2>
   <ol>
-    <li><strong>Restart your DAW</strong> so it scans the newly installed plug-ins. In Logic Pro, find <strong>Trado MIDI</strong> in the <strong>MIDI FX</strong> slot above your drum instrument (under <em>Audio Units &rarr; Valongo Audio</em>).</li>
-    <li><strong>Route MIDI to your drum kit</strong>: open Trado, turn on <strong>Sync</strong>, pick a style in <strong>Drummer</strong>, and match your drum kit's note map in <strong>Settings &rarr; MIDI OUT &rarr; Note map</strong>.</li>
-    <li><strong>Optional &mdash; Pair with Pazo</strong>: install Pazo and run <code>pazo setup --profile trado</code>, then enable <strong>Settings &rarr; SONG &rarr; Pazo Link</strong> in Trado for live DAW editing.</li>
+    <li><strong>Restart your DAW</strong> so it scans the newly installed plug-ins. In Logic Pro, find <strong>Trado MIDI</strong> and <strong>Casal MIDI</strong> in the <strong>MIDI FX</strong> slot above your instrument (under <em>Audio Units &rarr; Valongo Audio</em>).</li>
+    <li><strong>Trado</strong>: put it before your drum instrument, turn on <strong>Sync</strong>, pick a style in <strong>Drummer</strong>, and match your drum kit's note map in <strong>Settings &rarr; MIDI OUT &rarr; Note map</strong>.</li>
+    <li><strong>Casal</strong>: put it before your synth or piano, turn on <strong>Sync</strong>, open <strong>Presets</strong> and press <strong>Use</strong> on a song. Choose your synth in the gear menu under <strong>Settings &rarr; Synth profile</strong>.</li>
+    <li><strong>Optional &mdash; Pair with Pazo</strong>: install the Pazo release that matches this installer and run <code>pazo setup</code>. It also copies Casal's Vital presets into your Vital user folder. Then enable <strong>Pazo Link</strong> in Trado and Casal for live DAW editing.</li>
   </ol>
 
   <p>
-    Documentation &amp; DAW routing guides: <strong>https://valongoaudio.com/docs/trado/</strong>
+    Documentation &amp; DAW routing guides: <strong>https://valongoaudio.com/docs/</strong>
   </p>
 
   <div class="note">
-    <strong>Upgrading from an earlier ZIP beta?</strong>
-    If you previously installed Trado into your user Library via <code>install.sh</code>,
-    remove that older user-space copy (<code>bash install.sh --uninstall</code>) so your DAW loads this system-wide installation.<br><br>
     <strong>To uninstall later:</strong> run
-    <code>sudo bash "/Library/Application Support/Valongo Audio/Trado/uninstall-trado.sh"</code>.
-    Your saved songs, kits, and settings in <code>~/Library/Application Support/Valongo Audio/Trado/</code> are never deleted.
+    <code>sudo bash "/Library/Application Support/Valongo Audio/uninstall.sh"</code>.
+    Your saved songs, kits, presets and settings in <code>~/Library/Application Support/Valongo Audio/</code> are never deleted.
   </div>
 </body>
 </html>

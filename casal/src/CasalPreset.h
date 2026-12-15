@@ -136,7 +136,7 @@ inline juce::var patternToVar (const Snapshot& s, const QualityTable& table, con
 inline bool isJsonObject (const juce::var& v) { return v.getDynamicObject() != nullptr; }
 
 // The keys each object of a song file may have: the reader rejects any other with its path, and a test keeps this list equal to the
-// JSON Schemas of casal/docs/ai-context (the schema and the reader say the same).
+// JSON Schemas of casal/docs (the schema and the reader say the same).
 namespace keys
 {
 inline constexpr std::initializer_list<const char*> pattern { "name", "recipe", "root", "scale", "rate", "swing", "humanizeTime", "humanizeVelocity", "velocity",

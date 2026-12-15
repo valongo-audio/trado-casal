@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Build, optionally sign (Developer ID + Hardened Runtime), and optionally notarize/staple
-# the Universal macOS .pkg installer for Trado (VST3, AU MIDI FX, and Pazo local helpers).
+# the Universal macOS .pkg installer for Trado and Casal (VST3 + AU MIDI FX each), the Pazo local
+# helpers, and Casal's factory Vital presets.
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -14,7 +15,7 @@ POS_INDEX=0
 REQUIRE_UNIVERSAL=0
 REQUIRE_SIGNED=0
 DO_NOTARIZE=0
-PACKAGE_NAME="${TRADO_PKG_NAME:-Trado-macOS-beta2}"
+PACKAGE_NAME="${TRADO_PKG_NAME:-Trado-Casal-macOS-beta4}"
 PKG_VERSION="${TRADO_PKG_VERSION:-}"
 DISPLAY_VERSION="${TRADO_DISPLAY_VERSION:-}"
 CODESIGN_IDENTITY="${CODESIGN_IDENTITY:-}"
@@ -34,7 +35,7 @@ Usage:
   bash tools/package-trado-macos-pkg.sh [BUILD_DIR] [BUILD_TYPE] [OUT_DIR] [options]
 
 Options:
-  --name <name>                 Output package basename without .pkg (default: Trado-macOS-beta2)
+  --name <name>                 Output package basename without .pkg (default: Trado-Casal-macOS-beta4)
   --pkg-version <x.y.z>         Numeric pkgbuild version (default: CMake project VERSION)
   --display-version <label>     Display version shown in Installer UI (default: derived from --name / --pkg-version)
   --require-universal           Fail unless every binary includes both x86_64 and arm64
@@ -193,17 +194,23 @@ VST3_SRC="$BUILD_DIR/Trado_artefacts/$BUILD_TYPE/VST3/Trado.vst3"
 AU_SRC="$BUILD_DIR/TradoMIDI_artefacts/$BUILD_TYPE/AU/Trado MIDI.component"
 LINK_SRC="$BUILD_DIR/pazo-link"
 MIDI_SRC="$BUILD_DIR/pazo-midi"
+CASAL_VST3_SRC="$BUILD_DIR/casal/Casal_artefacts/$BUILD_TYPE/VST3/Casal.vst3"
+CASAL_AU_SRC="$BUILD_DIR/casal/CasalMIDI_artefacts/$BUILD_TYPE/AU/Casal MIDI.component"
+CASAL_VITAL_PRESETS_SRC="$REPO_ROOT/casal/presets/vital"
 
 for required in \
   "$VST3_SRC" \
   "$AU_SRC" \
   "$LINK_SRC" \
   "$MIDI_SRC" \
+  "$CASAL_VST3_SRC" \
+  "$CASAL_AU_SRC" \
+  "$CASAL_VITAL_PRESETS_SRC" \
   "$PKG_ASSETS/Distribution.xml.in" \
   "$PKG_ASSETS/welcome.html" \
   "$PKG_ASSETS/conclusion.html" \
   "$PKG_ASSETS/au-scripts/postinstall" \
-  "$PKG_ASSETS/uninstall-trado-macos.sh" \
+  "$PKG_ASSETS/uninstall-macos.sh" \
   "$REPO_ROOT/LICENSE" \
   "$REPO_ROOT/NOTICE.md" \
   "$REPO_ROOT/TRADEMARK.md" \
@@ -218,6 +225,8 @@ if [ "$REQUIRE_UNIVERSAL" -eq 1 ]; then
   for bin in \
     "$VST3_SRC/Contents/MacOS/Trado" \
     "$AU_SRC/Contents/MacOS/Trado MIDI" \
+    "$CASAL_VST3_SRC/Contents/MacOS/Casal" \
+    "$CASAL_AU_SRC/Contents/MacOS/Casal MIDI" \
     "$LINK_SRC" \
     "$MIDI_SRC"; do
     lipo "$bin" -verify_arch x86_64 arm64 || {
@@ -233,6 +242,8 @@ trap 'rm -rf "$WORK_DIR"' EXIT
 
 STAGE_VST3="$WORK_DIR/root-vst3"
 STAGE_AU="$WORK_DIR/root-au"
+STAGE_CASAL_VST3="$WORK_DIR/root-casal-vst3"
+STAGE_CASAL_AU="$WORK_DIR/root-casal-au"
 STAGE_HELPERS="$WORK_DIR/root-helpers"
 STAGE_AU_SCRIPTS="$WORK_DIR/au-scripts"
 STAGE_RES="$WORK_DIR/resources"
@@ -241,21 +252,34 @@ STAGE_PKGS="$WORK_DIR/pkgs"
 mkdir -p \
   "$STAGE_VST3/Library/Audio/Plug-Ins/VST3" \
   "$STAGE_AU/Library/Audio/Plug-Ins/Components" \
+  "$STAGE_CASAL_VST3/Library/Audio/Plug-Ins/VST3" \
+  "$STAGE_CASAL_AU/Library/Audio/Plug-Ins/Components" \
   "$STAGE_HELPERS/Library/Application Support/Valongo Audio/bin" \
-  "$STAGE_HELPERS/Library/Application Support/Valongo Audio/Trado" \
+  "$STAGE_HELPERS/Library/Application Support/Valongo Audio/Docs" \
+  "$STAGE_HELPERS/Library/Application Support/Valongo Audio/Casal/Presets" \
   "$STAGE_AU_SCRIPTS" \
   "$STAGE_RES" \
   "$STAGE_PKGS"
 
 VST3_STAGED="$STAGE_VST3/Library/Audio/Plug-Ins/VST3/Trado.vst3"
 AU_STAGED="$STAGE_AU/Library/Audio/Plug-Ins/Components/Trado MIDI.component"
+CASAL_VST3_STAGED="$STAGE_CASAL_VST3/Library/Audio/Plug-Ins/VST3/Casal.vst3"
+CASAL_AU_STAGED="$STAGE_CASAL_AU/Library/Audio/Plug-Ins/Components/Casal MIDI.component"
+CASAL_PRESETS_STAGED="$STAGE_HELPERS/Library/Application Support/Valongo Audio/Casal/Presets/Vital"
 LINK_STAGED="$STAGE_HELPERS/Library/Application Support/Valongo Audio/bin/pazo-link"
 MIDI_STAGED="$STAGE_HELPERS/Library/Application Support/Valongo Audio/bin/pazo-midi"
-DOCS_STAGED="$STAGE_HELPERS/Library/Application Support/Valongo Audio/Trado"
+DOCS_STAGED="$STAGE_HELPERS/Library/Application Support/Valongo Audio/Docs"
+UNINSTALL_STAGED="$STAGE_HELPERS/Library/Application Support/Valongo Audio/uninstall.sh"
 
 # Copy clean payloads without Finder metadata / resource forks.
 ditto --norsrc "$VST3_SRC" "$VST3_STAGED"
 ditto --norsrc "$AU_SRC" "$AU_STAGED"
+ditto --norsrc "$CASAL_VST3_SRC" "$CASAL_VST3_STAGED"
+ditto --norsrc "$CASAL_AU_SRC" "$CASAL_AU_STAGED"
+# Casal's factory Vital presets: Pazo's setup copies them into the user's Vital "Casal" bank.
+ditto --norsrc "$CASAL_VITAL_PRESETS_SRC" "$CASAL_PRESETS_STAGED"
+find "$CASAL_PRESETS_STAGED" -type d -exec chmod 0755 {} +
+find "$CASAL_PRESETS_STAGED" -type f -exec chmod 0644 {} +
 cp "$LINK_SRC" "$LINK_STAGED"
 cp "$MIDI_SRC" "$MIDI_STAGED"
 chmod 0755 "$LINK_STAGED" "$MIDI_STAGED"
@@ -264,15 +288,15 @@ cp "$REPO_ROOT/LICENSE" "$DOCS_STAGED/LICENSE"
 cp "$REPO_ROOT/NOTICE.md" "$DOCS_STAGED/NOTICE.md"
 cp "$REPO_ROOT/TRADEMARK.md" "$DOCS_STAGED/TRADEMARK.md"
 cp "$REPO_ROOT/docs/QUICKSTART-TRADO.md" "$DOCS_STAGED/QUICKSTART-TRADO.md"
-cp "$PKG_ASSETS/uninstall-trado-macos.sh" "$DOCS_STAGED/uninstall-trado.sh"
+cp "$PKG_ASSETS/uninstall-macos.sh" "$UNINSTALL_STAGED"
 chmod 0644 "$DOCS_STAGED/LICENSE" "$DOCS_STAGED/NOTICE.md" "$DOCS_STAGED/TRADEMARK.md" "$DOCS_STAGED/QUICKSTART-TRADO.md"
-chmod 0755 "$DOCS_STAGED/uninstall-trado.sh"
+chmod 0755 "$UNINSTALL_STAGED"
 
 cp "$PKG_ASSETS/au-scripts/postinstall" "$STAGE_AU_SCRIPTS/postinstall"
 chmod 0755 "$STAGE_AU_SCRIPTS/postinstall"
 
 # Strip any extended attributes that would break codesign or leave detritus.
-xattr -cr "$STAGE_VST3" "$STAGE_AU" "$STAGE_HELPERS" 2>/dev/null || true
+xattr -cr "$STAGE_VST3" "$STAGE_AU" "$STAGE_CASAL_VST3" "$STAGE_CASAL_AU" "$STAGE_HELPERS" 2>/dev/null || true
 
 sign_item() {
   local target="$1"
@@ -295,6 +319,8 @@ sign_item() {
 echo "Signing payloads (signed_mode=$SIGNED_MODE)..."
 sign_item "$VST3_STAGED"
 sign_item "$AU_STAGED"
+sign_item "$CASAL_VST3_STAGED"
+sign_item "$CASAL_AU_STAGED"
 sign_item "$LINK_STAGED"
 sign_item "$MIDI_STAGED"
 
@@ -324,6 +350,10 @@ PLIST_VST3="$WORK_DIR/vst3-components.plist"
 PLIST_AU="$WORK_DIR/au-components.plist"
 make_non_relocatable_plist "$STAGE_VST3" "$PLIST_VST3"
 make_non_relocatable_plist "$STAGE_AU" "$PLIST_AU"
+PLIST_CASAL_VST3="$WORK_DIR/casal-vst3-components.plist"
+PLIST_CASAL_AU="$WORK_DIR/casal-au-components.plist"
+make_non_relocatable_plist "$STAGE_CASAL_VST3" "$PLIST_CASAL_VST3"
+make_non_relocatable_plist "$STAGE_CASAL_AU" "$PLIST_CASAL_AU"
 
 echo "Building component packages (version=$PKG_VERSION)..."
 pkgbuild \
@@ -346,12 +376,31 @@ pkgbuild \
   "$STAGE_PKGS/trado-au.pkg"
 
 pkgbuild \
-  --root "$STAGE_HELPERS" \
-  --identifier com.valongoaudio.trado.pazo-helpers.pkg \
+  --root "$STAGE_CASAL_VST3" \
+  --component-plist "$PLIST_CASAL_VST3" \
+  --identifier com.valongoaudio.casal.vst3.pkg \
   --version "$PKG_VERSION" \
   --install-location / \
   --ownership recommended \
-  "$STAGE_PKGS/trado-pazo-helpers.pkg"
+  "$STAGE_PKGS/casal-vst3.pkg"
+
+pkgbuild \
+  --root "$STAGE_CASAL_AU" \
+  --component-plist "$PLIST_CASAL_AU" \
+  --scripts "$STAGE_AU_SCRIPTS" \
+  --identifier com.valongoaudio.casal.au.pkg \
+  --version "$PKG_VERSION" \
+  --install-location / \
+  --ownership recommended \
+  "$STAGE_PKGS/casal-au.pkg"
+
+pkgbuild \
+  --root "$STAGE_HELPERS" \
+  --identifier com.valongoaudio.pazo-helpers.pkg \
+  --version "$PKG_VERSION" \
+  --install-location / \
+  --ownership recommended \
+  "$STAGE_PKGS/pazo-helpers.pkg"
 
 # Render Installer UI resources.
 render_template() {
@@ -369,6 +418,8 @@ pathlib.Path(sys.argv[2]).write_text(text, encoding="utf-8")
 
 VST3_KBYTES="$(du -sk "$STAGE_VST3" | awk '{print $1}')"
 AU_KBYTES="$(du -sk "$STAGE_AU" | awk '{print $1}')"
+CASAL_VST3_KBYTES="$(du -sk "$STAGE_CASAL_VST3" | awk '{print $1}')"
+CASAL_AU_KBYTES="$(du -sk "$STAGE_CASAL_AU" | awk '{print $1}')"
 HELPERS_KBYTES="$(du -sk "$STAGE_HELPERS" | awk '{print $1}')"
 
 render_template "$PKG_ASSETS/welcome.html" "$STAGE_RES/welcome.html" \
@@ -378,14 +429,14 @@ render_template "$PKG_ASSETS/conclusion.html" "$STAGE_RES/conclusion.html" \
   "__DISPLAY_VERSION__=$DISPLAY_VERSION"
 
 {
-  printf 'Trado %s — Valongo Audio\n' "$DISPLAY_VERSION"
+  printf 'Trado & Casal %s — Valongo Audio\n' "$DISPLAY_VERSION"
   printf '========================================================================\n\n'
   printf 'Software License: GNU Affero General Public License v3.0 or later (AGPL-3.0-or-later)\n'
   printf 'Factory Catalog:  Creative Commons Attribution 4.0 (CC-BY-4.0)\n'
   printf 'Public Schemas:   MIT License\n'
-  printf 'Trademarks:       "Valongo Audio" and "Trado" are trademarks of Valongo Audio (see TRADEMARK.md).\n\n'
+  printf 'Trademarks:       "Valongo Audio", "Trado" and "Casal" are trademarks of Valongo Audio (see TRADEMARK.md).\n\n'
   printf 'Your Music & Presets:\n'
-  printf '  MIDI files, songs, styles, note maps, audio, and projects you create with Trado\n'
+  printf '  MIDI files, songs, styles, note maps, audio, and projects you create with Trado or Casal\n'
   printf '  are 100%% yours (personal or commercial, royalty-free, no copyleft obligation).\n\n'
   printf '========================================================================\n\n'
   cat "$REPO_ROOT/LICENSE"
@@ -397,6 +448,8 @@ render_template "$PKG_ASSETS/Distribution.xml.in" "$DIST_XML" \
   "__PKG_VERSION__=$PKG_VERSION" \
   "__VST3_KBYTES__=$VST3_KBYTES" \
   "__AU_KBYTES__=$AU_KBYTES" \
+  "__CASAL_VST3_KBYTES__=$CASAL_VST3_KBYTES" \
+  "__CASAL_AU_KBYTES__=$CASAL_AU_KBYTES" \
   "__HELPERS_KBYTES__=$HELPERS_KBYTES"
 
 PKG_PATH="$OUT_DIR/$PACKAGE_NAME.pkg"

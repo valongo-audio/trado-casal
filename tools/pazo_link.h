@@ -25,6 +25,8 @@
 
 namespace pazolink
 {
+// Helper contract spoken to Pazo (same number as pazo-midi's kContract; Pazo's HELPER_CONTRACT_VERSION).
+inline constexpr int kContract = 1;
 inline constexpr int kExitOk = 0;
 inline constexpr int kExitError = 1;
 inline constexpr int kExitNoBus = 2;

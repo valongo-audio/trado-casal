@@ -1,12 +1,16 @@
 # macOS `.pkg` Installer, Signing & Notarization
 
-`tools/package-trado-macos-pkg.sh` assembles a Universal (`x86_64` + `arm64`) multi-component macOS installer (`.pkg`) containing:
+`tools/package-trado-macos-pkg.sh` assembles a Universal (`x86_64` + `arm64`) multi-component macOS installer (`.pkg`) for Trado and Casal containing:
 
 1. **Trado VST3** (`com.valongoaudio.trado.vst3.pkg`) → `/Library/Audio/Plug-Ins/VST3/Trado.vst3`
-2. **Trado MIDI AU** (`com.valongoaudio.trado.au.pkg`) → `/Library/Audio/Plug-Ins/Components/Trado MIDI.component` (with `postinstall` refresh of `AudioComponentRegistrar`)
-3. **Pazo Local Bridge & Docs** (`com.valongoaudio.trado.pazo-helpers.pkg`) → `/Library/Application Support/Valongo Audio/bin/{pazo-link,pazo-midi}` + `/Library/Application Support/Valongo Audio/Trado/{LICENSE,NOTICE.md,TRADEMARK.md,QUICKSTART-TRADO.md,uninstall-trado.sh}`
+2. **Trado MIDI AU** (`com.valongoaudio.trado.au.pkg`) → `/Library/Audio/Plug-Ins/Components/Trado MIDI.component`
+3. **Casal VST3** (`com.valongoaudio.casal.vst3.pkg`) → `/Library/Audio/Plug-Ins/VST3/Casal.vst3`
+4. **Casal MIDI AU** (`com.valongoaudio.casal.au.pkg`) → `/Library/Audio/Plug-Ins/Components/Casal MIDI.component`
+5. **Pazo Local Bridge, Presets & Docs** (`com.valongoaudio.pazo-helpers.pkg`, required) → `/Library/Application Support/Valongo Audio/` with `bin/{pazo-link,pazo-midi}`, `Casal/Presets/Vital/` (Casal's factory Vital presets; `pazo setup` copies them into the user's Vital `Casal` bank), `Docs/{LICENSE,NOTICE.md,TRADEMARK.md,QUICKSTART-TRADO.md}` and `uninstall.sh`
 
-Both plug-in component packages disable macOS bundle relocation (`BundleIsRelocatable=false`) and declare `hostArchitectures="x86_64,arm64"` so Apple Silicon Macs never prompt for Rosetta 2.
+The two AU packages run a `postinstall` that refreshes `AudioComponentRegistrar`. The plug-in packages disable macOS bundle relocation (`BundleIsRelocatable=false`) and the product declares `hostArchitectures="x86_64,arm64"`, so Apple Silicon Macs never prompt for Rosetta 2. The helpers choice is `enabled="false"`: it always installs, so `pazo-link` and `pazo-midi` always come from the same build as the plug-ins.
+
+`tools/verify-macos-pkg.sh <pkg>` expands a built package and checks that layout (components, required helpers choice, Universal binaries, signatures, presets, docs, uninstaller). Both workflows run it.
 
 ## 1. Local unsigned build (testing)
 
@@ -14,12 +18,12 @@ Both plug-in component packages disable macOS bundle relocation (`BundleIsReloca
 make package-trado-pkg
 ```
 
-This builds `dist/Trado-macOS-beta2.pkg` and `dist/Trado-macOS-beta2.pkg.sha256` without Developer ID signatures.
+This builds `dist/Trado-Casal-macOS-beta4.pkg` and `dist/Trado-Casal-macOS-beta4.pkg.sha256` without Developer ID signatures.
 
 ## 2. One-time Apple Developer setup (for signed & notarized releases)
 
 1. In [Apple Developer Certificates](https://developer.apple.com/account/resources/certificates/list), create and install into your login keychain:
-   - **Developer ID Application** certificate (signs `Trado.vst3`, `Trado MIDI.component`, `pazo-link`, `pazo-midi` with Hardened Runtime)
+   - **Developer ID Application** certificate (signs `Trado.vst3`, `Trado MIDI.component`, `Casal.vst3`, `Casal MIDI.component`, `pazo-link`, `pazo-midi` with Hardened Runtime)
    - **Developer ID Installer** certificate (signs the final `.pkg`)
 2. Verify both identities are visible:
    ```bash
@@ -48,7 +52,7 @@ CODESIGN_IDENTITY="Developer ID Application: Your Name (YOURTEAMID)" \
 INSTALLER_SIGN_IDENTITY="Developer ID Installer: Your Name (YOURTEAMID)" \
 NOTARY_KEYCHAIN_PROFILE="valongo-notary" \
 bash tools/package-trado-macos-pkg.sh build-universal Release dist \
-  --name Trado-macOS-beta2 \
+  --name Trado-Casal-macOS-beta4 \
   --require-universal \
   --notarize
 ```
@@ -57,11 +61,11 @@ The script automatically:
 - Signs all bundles and helpers with `--options runtime --timestamp` and verifies with `codesign --verify --deep --strict`.
 - Signs the `.pkg` with `Developer ID Installer` and verifies with `pkgutil --check-signature`.
 - Submits to Apple Notary Service (`xcrun notarytool submit --wait`), prints the Apple log on failure, staples the ticket (`xcrun stapler staple`), validates (`xcrun stapler validate`), and checks Gatekeeper (`spctl -a -vv -t install`).
-- Writes `dist/Trado-macOS-beta2.pkg.sha256`.
+- Writes `dist/Trado-Casal-macOS-beta4.pkg.sha256`.
 
 ## 4. Automated GitHub Actions Release Workflow
 
-`.github/workflows/release-macos-pkg.yml` builds, tests (`ctest`, `pluginval`, `auval`), signs, notarizes, verifies, and attaches `Trado-macOS-<version>.pkg` + `.sha256` to a **Draft GitHub Release**.
+`.github/workflows/release-macos-pkg.yml` builds, tests (`ctest`, `pluginval`, `auval`), signs, notarizes, verifies, and attaches `Trado-Casal-macOS-<version>.pkg` + `.sha256` to a **Draft GitHub Release**.
 
 - **Triggers:** pushing a `v*` tag (e.g. `v1.0.0-beta.2`) or manual `workflow_dispatch`. It never runs on pull requests.
 - **Safety:** the job runs inside the `release` GitHub Environment (configure **Required reviewers** on that environment so secrets cannot be accessed without maintainer approval) and refuses to overwrite an already-published release.

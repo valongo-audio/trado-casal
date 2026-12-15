@@ -11,7 +11,7 @@ int main (int argc, char** argv)
     if (command == "--version")
     {
         const auto version = pazolink::quoted (PAZO_LINK_VERSION);
-        std::printf ("{\"name\":\"pazo-link\",\"version\":%s}\n", version.c_str());
+        std::printf ("{\"name\":\"pazo-link\",\"contract\":%d,\"version\":%s}\n", pazolink::kContract, version.c_str());
         return pazolink::kExitOk;
     }
 

@@ -41,7 +41,7 @@ Trado makes no sound of its own — it is the hands, and your drum instrument is
 
 ## macOS and DAW setup
 
-Run the signed and notarized macOS `.pkg` installer to install both plug-ins and the local Pazo helpers system-wide (Universal `arm64` + `x86_64`, macOS 10.15+), then restart and rescan plug-ins in your DAW. For a manual build from source, copy the bundles into the matching user plug-in folders.
+Run the signed and notarized macOS `.pkg` installer to install Trado and [Casal](https://valongoaudio.com/docs/casal/) (both in VST3 and AU MIDI FX formats) and the local Pazo helpers system-wide (Universal `arm64` + `x86_64`, macOS 10.15+), then restart and rescan plug-ins in your DAW. For a manual build from source, copy the bundles into the matching user plug-in folders.
 
 | Bundle | System installer (`.pkg`) | Manual / source install |
 | --- | --- | --- |
@@ -375,9 +375,11 @@ Open **File (≡) → New song** to build a multi-part arrangement with the wiza
 
 1. **Genre and tempo:** pick one of 20 genres and set the feel (**Straight**, **Swing**, or **Shuffle**). Tempo always follows your DAW host.
 2. **Structure:** choose **Verse / Chorus** (7 parts), **Loop A / B** (2 parts), or **Build and drop** (6 parts), tweak the **Intensity per part** bars if desired, and keep **Fill at the end of each part, a transition before each Chorus** checked for automatic turnarounds. (Click **Start from a factory song…** to browse the 30 factory songs instead, or **Start empty** for a single blank part.)
-3. **Kit:** confirm your note map and click **Create song**.
+3. **Kit:** confirm your note map and click **Create song**. Using Casal too? Tick **Also make the Casal song (same parts)** and pick a key: Trado writes a matching `.casalsong` with the same parts, order and bar counts, so chords and bass line up with your drums.
 
 Trado creates all parts in the Song bar ready to play. Open **Settings → SONG → Loop | Song → Song** to hear the arrangement play through automatically.
+
+> **Tip:** With Casal in the same session, **Settings → SONG → Send to Casal** (on by default) sends every part change — including the ones Song mode makes — to the Casal instances that follow Trado, so the band changes section with the drummer. Turn it off to silence them all at once while Trado keeps playing.
 
 ### Way 2: Build part by part in the Song bar and Expanded Song View
 
@@ -507,13 +509,16 @@ Trado exposes **37 automatable parameters** to your DAW:
 
 ## Pazo
 
-Connect your AI assistant to **Pazo**, the local MCP server and CLI, to turn a prompt into a multi-part `.tradosong`, author a custom Drummer style, map a drum kit, or edit Trado in an open DAW. Your assistant can use a cloud-hosted or local language model. Follow the [Pazo installation guide](https://valongoaudio.com/docs/pazo/#requirements-and-install) and [connect your MCP client](https://valongoaudio.com/docs/pazo/#connect-your-mcp-client).
+Trado is a complete instrument on its own — no AI required. When you want a copilot, connect your own AI app (Claude, Codex, LM Studio and others) to **Pazo**, the free local MCP server and CLI, and ask for music the way you would brief a drummer or a producer:
 
-1. Install Trado with the macOS `.pkg` installer (installs both plug-ins and the local Pazo bridge automatically).
-2. Run `pazo setup --profile trado` (or append `--profile trado` after `pazo-mcp` in your client config) and verify with `pazo --profile trado doctor`.
-3. Load generated songs via **File (≡) → Import song from file…** or **File (≡) → Import song from clipboard**.
+- **A full drum song.** *"Write a 118 BPM indie song in Song Mode: 4-bar intro on hat and rim, tight verses, a snare build into an open-hat chorus, a half-time bridge and a 1-bar tom fill."* Pazo writes a validated `.tradosong` you open with **File (≡) → Import song from file…**.
+- **A feel you can keep playing.** Describe an era or a drummer's pocket and get a custom Drummer `.style` that still moves on the XY pad and with Reroll.
+- **Your kit, mapped.** Share a screenshot of your Drum Rack or Battery pads and Pazo stages a verified note map under **Your note maps**.
+- **The rest of the band.** Chords, bass, arps and melodies in Casal that follow your drums part by part, original Vital and Surge XT presets to play them, and a project for Bitwig Studio, REAPER or MorningDAW — or your own template filled live in Logic Pro, Ableton Live and more.
+- **Changes while you listen.** With **Settings → SONG → Pazo Link** on, ask for ghost notes in part 2 or a fill before the chorus while your DAW keeps playing. Your hand edits are never overwritten, and **Cmd-Z** undoes.
+- **MIDI files.** The whole song, each track and each part as `.mid`, written by Trado's own engine.
 
-For live DAW editing, enable **Settings → SONG → Pazo Link** in Trado so Pazo can discover and edit your open session. Ask your AI client to read your live session, pick the right Trado instance if more than one is open, and apply the edit. If Pazo reports a conflict because you edited steps manually in Trado, let it read a fresh copy first so your manual tweaks are never overwritten. See [Pazo User Guide — Live DAW editing with Pazo Link](https://valongoaudio.com/docs/pazo/#live-daw-editing-with-pazo-link) for details.
+To get started, follow the [Pazo installation guide](https://valongoaudio.com/docs/pazo/#requirements-and-install) (`pazo setup --profile full`) and try the [example prompts](https://valongoaudio.com/docs/pazo/#example-prompts). Live editing in detail: [Pazo User Guide — Live DAW editing with Pazo Link](https://valongoaudio.com/docs/pazo/#live-daw-editing-with-pazo-link).
 
 ## Recipes
 
