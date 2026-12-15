@@ -20,7 +20,8 @@ enum Exit { exitOk = 0, exitInput = 1, exitUsage = 2, exitIo = 3, exitRender = 4
 struct Request
 {
     juce::String plugin;           // "trado" or "casal"
-    juce::File state, song, kit;   // `state` or `song`
+    juce::File state, song, kit;   // `state` or `song` (render, info); `style` is info's alone
+    juce::File style;              // a standalone style file: checked by the plugin's own parser, nothing is played
     juce::String track;            // Casal's --track (a name or a 1-based number); empty = the first
     double bpm = 120.0;
     int timeSigNum = 4, timeSigDen = 4;
@@ -66,6 +67,17 @@ struct Failure
 
 inline Failure rejected (const juce::String& message) { return { exitInput, "invalid_input", message }; }
 
+// What `info --style` says about a style the plugin accepts.
+struct StyleInfo
+{
+    juce::String id, name;
+    std::vector<juce::String> warnings;
+};
+
 Failure renderTrado (const Request&, Rendered&);
 Failure renderCasal (const Request&, Rendered&);
+
+// A standalone style file against the parser and validator the plugin itself uses; rejected() with the first error if the plugin would not take it.
+Failure checkStyleTrado (const juce::File&, StyleInfo&);
+Failure checkStyleCasal (const juce::File&, StyleInfo&);
 } // namespace pazomidi

@@ -2,6 +2,7 @@
 #include "check.h"
 
 #include "DrummerBatch.h"
+#include "Library.h"
 #include "OfflineRender.h"
 #include "PatternState.h"
 #include "SongFileImport.h"
@@ -230,4 +231,111 @@ TEST (pazo_midi_never_joins_the_link_bus)
     writeTwoPartState (state);
     CHECK (run ({ "render", "--state", state.getFullPathName(), "--out", tmp ("p.mid").getFullPathName() }).exit == 0);
     CHECK (pazolink::liveInstances (bus).size() <= before);
+}
+
+namespace
+{
+// The factory `house` style (it has the choke group hat / hat_open and two anchor levels) as JSON that a test can bend.
+juce::var houseStyle() { return juce::JSON::parse (juce::String (trado::style::factoryStyleText ("house"))); }
+
+juce::File writeStyle (const juce::File& file, const juce::var& style)
+{
+    file.replaceWithText (juce::JSON::toString (style, false));
+    return file;
+}
+
+juce::var* nth (juce::var& array, int i) { return array.getArray() != nullptr && i < array.size() ? &array.getArray()->getReference (i) : nullptr; }
+} // namespace
+
+TEST (pazo_midi_info_style_accepts_a_style_file_and_a_json_file_with_the_native_parser)
+{
+    TempDir tmp;
+    CHECK (houseStyle().isObject());
+
+    for (const char* name : { "house-copy.style", "house-copy.json" })
+    {
+        const auto file = writeStyle (tmp (name), houseStyle());
+        for (const auto& extra : { juce::StringArray {}, juce::StringArray { "--plugin", "trado" } })
+        {
+            juce::StringArray args { "info", "--style", file.getFullPathName() };
+            args.addArray (extra);
+            const auto r = run (args);
+            CHECK (r.exit == 0 && r.json["status"].toString() == "ok" && r.json["plugin"].toString() == "trado");
+            CHECK (r.json["id"].toString() == "house" && r.json["name"].toString() == "House" && r.json["warnings"].isArray());
+            CHECK (r.json["warnings"].size() == 0);
+        }
+    }
+
+    // What the parser only warns about stays a warning: the file is still taken.
+    auto odd = houseStyle();
+    odd.getDynamicObject()->setProperty ("not_a_field", 1);
+    const auto warned = run ({ "info", "--style", writeStyle (tmp ("odd.style"), odd).getFullPathName() });
+    CHECK (warned.exit == 0 && warned.json["status"].toString() == "ok" && warned.json["warnings"].size() >= 1);
+    CHECK (warned.json["warnings"][0].toString().contains ("not_a_field"));
+}
+
+TEST (pazo_midi_info_style_rejects_what_the_trado_validator_rejects)
+{
+    TempDir tmp;
+    const auto reject = [&] (const juce::File& file, const char* wording)
+    {
+        const auto r = run ({ "info", "--style", file.getFullPathName(), "--plugin", "trado" });
+        CHECK (r.exit == 1 && r.json["status"].toString() == "error" && r.json["code"].toString() == "invalid_input");
+        CHECK (r.json["message"].toString().containsIgnoreCase (wording));
+        if (r.exit != 1 || ! r.json["message"].toString().containsIgnoreCase (wording))
+            std::printf ("    %s -> %s\n", file.getFileName().toRawUTF8(), r.json["message"].toString().toRawUTF8());
+    };
+
+    // The two cases of the session of 2026-12-14: a hi-hat choke on one step, and a hole in the coverage of `anchor`.
+    auto clash = houseStyle();
+    {
+        auto* roles = clash.getProperty ("roles", {}).getDynamicObject();
+        auto hatOpen = roles->getProperty ("hat_open");
+        nth (hatOpen, 0)->getDynamicObject()->setProperty ("pattern", "|x--- ---- ---- ----|"); // on step 0, where the hat hits too
+        roles->setProperty ("hat_open", hatOpen);
+    }
+    reject (writeStyle (tmp ("clash.style"), clash), "choke");
+    reject (writeStyle (tmp ("clash.json"), clash), "choke");
+
+    auto gap = houseStyle();
+    {
+        auto anchor = gap.getProperty ("anchor", {});
+        juce::Array<juce::var> x;
+        x.add (0.1);
+        x.add (0.7);
+        nth (anchor, 0)->getDynamicObject()->setProperty ("x", x);
+        gap.getDynamicObject()->setProperty ("anchor", anchor);
+    }
+    reject (writeStyle (tmp ("gap.style"), gap), "x");
+
+    auto profile = houseStyle();
+    profile.getDynamicObject()->setProperty ("type", "profile");
+    reject (writeStyle (tmp ("profile.style"), profile), "profile");
+
+    tmp ("garbage.style").replaceWithText ("{ not json");
+    reject (tmp ("garbage.style"), "");
+
+    // The file limit of the Drummer folder: a style bigger than 256 KiB never loads.
+    auto big = houseStyle();
+    big.getDynamicObject()->setProperty ("description", juce::String::repeatedString ("x", (int) trado::style::kMaxStyleFileBytes));
+    reject (writeStyle (tmp ("big.style"), big), "larger");
+
+    // A file that is not there, a style with another plugin's contents and the usage errors.
+    const auto missing = run ({ "info", "--style", tmp ("missing.style").getFullPathName() });
+    CHECK (missing.exit == 1 && missing.json["code"].toString() == "invalid_input");
+    CHECK (run ({ "info", "--style", writeStyle (tmp ("ok.style"), houseStyle()).getFullPathName(), "--plugin", "casal" }).exit == 1);
+
+    const auto ok = tmp ("ok.style").getFullPathName();
+    const std::vector<juce::StringArray> usage {
+        { "render", "--style", ok, "--out", tmp ("x.mid").getFullPathName() },
+        { "info", "--style", ok, "--song", ok },
+        { "info", "--style", ok, "--time-sig", "4/4" },
+        { "info", "--style", ok, "--kit", ok },
+        { "info", "--style" },
+    };
+    for (const auto& args : usage)
+    {
+        const auto r = run (args);
+        CHECK (r.exit == 2 && r.json["code"].toString() == "usage");
+    }
 }

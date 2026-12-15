@@ -96,3 +96,29 @@ TEST (casal_data_files_the_factory_tables_come_from_individual_files_in_a_stable
     CHECK (lib.music.voicings.category[(size_t) lib.music.voicings.indexOf ("drop2")] == "drop");
 }
 #endif
+
+TEST (casal_userdata_styles_load_from_style_and_json_files_other_tables_stay_json_only)
+{
+    TempDir t;
+    t.write ("styles/mine/from-style.style", R"({"id":"from-style","name":"From style","lanes":{"gate":{"length":2,"steps":[1,0]}}})");
+    t.write ("styles/mine/from-json.json", R"({"id":"from-json","name":"From json","lanes":{"gate":{"length":2,"steps":[0,1]}}})");
+    t.write ("styles/mine/twin.json", R"({"id":"twin","name":"Twin","lanes":{"gate":{"length":2,"steps":[1,1]}}})");
+    t.write ("styles/mine/twin.style", R"({"id":"twin","name":"Twin again","lanes":{"gate":{"length":2,"steps":[1,1]}}})"); // same id: defined once
+    t.write ("styles/mine/bad.style", R"({"id":"bad","name":"X","figures":["no-such-figure"]})");                          // the same check as a .json
+    t.write ("styles/mine/notes.txt", R"({"id":"ignored","name":"Ignored"})");
+    t.write ("voicings/mine/wide.style", R"({"id":"wide","name":"Wide","indices":[-3,0,2,4]})"); // only styles take .style
+
+    const auto l = casal::userdata::load (t.dir);
+    CHECK (l.accepted == 3); // from-style, from-json, twin
+    CHECK (find (l, "styles/mine/twin.style") != nullptr && find (l, "styles/mine/twin.style")->reason.contains ("already defined"));
+    CHECK (find (l, "styles/mine/bad.style") != nullptr && find (l, "styles/mine/bad.style")->reason.contains ("figures"));
+    CHECK (find (l, "styles/mine/notes.txt") == nullptr && find (l, "voicings/mine/wide.style") == nullptr);
+
+    const auto lib = casal::buildLibrary (l.custom);
+    CHECK (lib != nullptr);
+    if (lib == nullptr)
+        return;
+    CHECK (lib->styles.names.indexOf ("from-style") >= 0 && lib->styles.names.indexOf ("from-json") >= 0 && lib->styles.names.indexOf ("twin") >= 0);
+    CHECK (lib->styles.names.indexOf ("ignored") < 0);
+    CHECK (lib->music.voicings.indexOf ("wide") == casal::factoryLibrary()->music.voicings.indexOf ("wide")); // the .style voicing never loaded
+}

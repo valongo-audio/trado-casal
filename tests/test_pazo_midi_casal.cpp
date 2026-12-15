@@ -194,3 +194,49 @@ TEST (pazo_midi_casal_never_joins_the_link_bus)
     CHECK (run ({ "render", "--plugin", "casal", "--song", casalSongs()[0].getFullPathName(), "--out", tmp ("p.mid").getFullPathName() }).exit == 0);
     CHECK (pazolink::liveInstances (bus).size() <= before);
 }
+
+TEST (pazo_midi_info_style_checks_a_casal_style_with_the_native_user_data_check)
+{
+    TempDir tmp;
+    const juce::String good = R"({"id":"pazo-pulse","name":"Pazo pulse","lanes":{"gate":{"length":2,"steps":[1,0]}}})";
+
+    // .style and .json alike, with --plugin or from the file (a Casal style has `lanes`).
+    for (const char* name : { "pazo-pulse.style", "pazo-pulse.json" })
+    {
+        const auto file = tmp (name);
+        file.replaceWithText (good);
+        for (const auto& extra : { juce::StringArray { "--plugin", "casal" }, juce::StringArray {} })
+        {
+            juce::StringArray args { "info", "--style", file.getFullPathName() };
+            args.addArray (extra);
+            const auto r = run (args);
+            CHECK (r.exit == 0 && r.json["status"].toString() == "ok" && r.json["plugin"].toString() == "casal");
+            CHECK (r.json["id"].toString() == "pazo-pulse" && r.json["name"].toString() == "Pazo pulse" && r.json["warnings"].isArray());
+        }
+    }
+
+    // The same refusals as Casal's user data folder gives: a figure that does not exist, an unknown quality of a lane, no id, no object, not JSON.
+    const std::vector<std::pair<const char*, juce::String>> rejected {
+        { "figures.style", R"({"id":"bad","name":"X","figures":["no-such-figure"]})" },
+        { "figures.json",  R"({"id":"bad","name":"X","figures":["no-such-figure"]})" },
+        { "noid.style",    R"({"name":"No id","lanes":{"gate":{"length":2,"steps":[1,0]}}})" },
+        { "array.style",   R"([{"id":"x"}])" },
+        { "garbage.style", "{ not json" },
+    };
+    for (const auto& [name, text] : rejected)
+    {
+        tmp (name).replaceWithText (text);
+        const auto r = run ({ "info", "--style", tmp (name).getFullPathName(), "--plugin", "casal" });
+        CHECK (r.exit == 1 && r.json["status"].toString() == "error" && r.json["code"].toString() == "invalid_input" && r.json["message"].toString().isNotEmpty());
+        if (r.exit != 1)
+            std::printf ("    %s\n", name);
+    }
+    const auto figures = run ({ "info", "--style", tmp ("figures.style").getFullPathName(), "--plugin", "casal" });
+    CHECK (figures.json["message"].toString().contains ("figures"));
+
+    // A file the plugin cannot even attribute needs --plugin; a Trado style is not a Casal one.
+    tmp ("plain.style").replaceWithText (R"({"id":"plain","name":"Plain"})");
+    CHECK (run ({ "info", "--style", tmp ("plain.style").getFullPathName() }).exit == 1);
+    const auto trado = run ({ "info", "--style", tmp ("pazo-pulse.style").getFullPathName(), "--plugin", "trado" });
+    CHECK (trado.exit == 1 && trado.json["code"].toString() == "invalid_input");
+}

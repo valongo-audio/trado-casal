@@ -25,6 +25,7 @@ const char* const kUsage =
     "usage: pazo-midi render (--state FILE | --song FILE [--kit FILE] [--track NAME|N]) --out FILE.mid\n"
     "                        [--bpm 120] [--time-sig 4/4] [--bars N] [--events-json FILE] [--plugin trado|casal]\n"
     "       pazo-midi info (--state FILE | --song FILE ...) [--time-sig 4/4]\n"
+    "       pazo-midi info --style FILE [--plugin trado|casal]   (the plugin's own check of a standalone style; plays nothing)\n"
     "       pazo-midi --version\n";
 
 juce::var object (std::initializer_list<std::pair<const char*, juce::var>> members)
@@ -73,10 +74,12 @@ Failure parse (const juce::StringArray& args, Command& command)
     {
         const auto& name = args[i];
         const bool renderOnly = name == "--out" || name == "--bpm" || name == "--bars" || name == "--events-json";
-        const bool known = renderOnly || name == "--state" || name == "--song" || name == "--kit" || name == "--track"
+        const bool known = renderOnly || name == "--state" || name == "--song" || name == "--style" || name == "--kit" || name == "--track"
                         || name == "--time-sig" || name == "--plugin";
 
-        if (! known || (renderOnly && ! command.render))
+        const bool infoOnly = name == "--style";
+
+        if (! known || (renderOnly && ! command.render) || (infoOnly && command.render))
             return usage ("unknown option " + name);
         if (i + 1 >= args.size())
             return usage (name + " needs a value");
@@ -87,6 +90,7 @@ Failure parse (const juce::StringArray& args, Command& command)
 
         if (name == "--state")            r.state = fileFor (value);
         else if (name == "--song")        r.song = fileFor (value);
+        else if (name == "--style")       r.style = fileFor (value);
         else if (name == "--kit")         r.kit = fileFor (value);
         else if (name == "--track")       r.track = value;
         else if (name == "--out")         command.out = fileFor (value);
@@ -120,9 +124,15 @@ Failure parse (const juce::StringArray& args, Command& command)
         }
     }
 
-    const bool state = r.state != juce::File(), song = r.song != juce::File();
+    const bool state = r.state != juce::File(), song = r.song != juce::File(), style = r.style != juce::File();
+    if (style)
+    {
+        if (state || song || r.kit != juce::File() || r.track.isNotEmpty() || seen.count ("--time-sig") > 0)
+            return usage ("--style stands alone: it takes only --plugin");
+        return {};
+    }
     if (state == song)
-        return usage ("give --state or --song");
+        return usage ("give --state, --song or (info) --style");
     if (state && (r.kit != juce::File() || r.track.isNotEmpty()))
         return usage ("--kit and --track go with --song");
     if (command.render && command.out == juce::File())
@@ -153,6 +163,42 @@ Failure resolvePlugin (Request& r)
     if (r.plugin == "casal" && r.kit != juce::File())
         return usage ("--kit is Trado's");
     return {};
+}
+
+// A standalone style: the plugin from --plugin, else from the file (a Trado style has `type`, `schema` or `anchor`; a Casal one has `lanes`).
+Failure resolveStylePlugin (Request& r)
+{
+    if (! r.style.existsAsFile())
+        return rejected ("no such file: " + r.style.getFullPathName());
+    if (r.plugin.isNotEmpty())
+        return {};
+
+    const auto parsed = juce::JSON::parse (r.style);
+    if (parsed.hasProperty ("type") || parsed.hasProperty ("schema") || parsed.hasProperty ("anchor"))
+        r.plugin = "trado";
+    else if (parsed.hasProperty ("lanes"))
+        r.plugin = "casal";
+    else
+        return rejected ("cannot tell the plugin of " + r.style.getFileName() + " (use --plugin)");
+    return {};
+}
+
+int runStyle (const Command& command)
+{
+    auto request = command.request;
+    if (auto failure = resolveStylePlugin (request))
+        return fail (failure);
+
+    StyleInfo info;
+    if (auto failure = request.plugin == "trado" ? checkStyleTrado (request.style, info) : checkStyleCasal (request.style, info))
+        return fail (failure);
+
+    juce::Array<juce::var> warnings;
+    for (const auto& w : info.warnings)
+        warnings.add (w);
+    print (object ({ { "status", "ok" }, { "plugin", request.plugin }, { "kind", "style" }, { "id", info.id }, { "name", info.name },
+                     { "warnings", warnings } }));
+    return exitOk;
 }
 
 Failure render (const Request& r, Rendered& out)
@@ -320,7 +366,7 @@ int main (int argc, char** argv)
     try
     {
         const juce::ScopedJuceInitialiser_GUI messageManager; // juce_events only: the processors have timers
-        return run (command);
+        return command.request.style != juce::File() ? runStyle (command) : run (command);
     }
     catch (const std::exception& e)
     {

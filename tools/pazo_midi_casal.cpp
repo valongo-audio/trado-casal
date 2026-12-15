@@ -4,6 +4,7 @@
 #define createPluginFilter createCasalPluginFilter
 #include "AudioProcessors.h"
 #include "CasalProcessor.cpp"
+#include "CasalUserData.h"
 
 #include "PazoMidiPlay.h"
 
@@ -86,4 +87,29 @@ struct CasalAdapter
 } // namespace
 
 Failure renderCasal (const Request& request, Rendered& out) { return play<CasalAdapter> (request, out); }
+
+// What the user-data loader does with a file of the `styles` table (CasalUserData.h load), against the factory tables: one entry per file.
+// A style that names a voicing, strum or passing chord by an id only the user's own folder has is rejected here; one written for sharing carries them inside.
+Failure checkStyleCasal (const juce::File& file, StyleInfo& out)
+{
+    if (file.getSize() > casal::userdata::kMaxFileBytes)
+        return rejected ("the style file is bigger than " + juce::String (casal::userdata::kMaxFileBytes / 1024) + " KB");
+
+    auto entry = juce::JSON::parse (file);
+    auto* object = entry.getDynamicObject();
+    if (object == nullptr)
+        return rejected ("not a JSON object (one style per file)");
+
+    const auto id = entry.getProperty ("id", {}).toString();
+    if (id.isEmpty())
+        return rejected ("the entry has no id");
+    object->setProperty ("category", "custom");
+
+    if (const auto why = casal::userdata::checkEntry (5, entry, *casal::factoryLibrary()); why.isNotEmpty())
+        return rejected (why);
+
+    out.id = id;
+    out.name = entry.getProperty ("name", {}).toString();
+    return {}; // Casal's parsers report errors only
+}
 } // namespace pazomidi

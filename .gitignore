@@ -22,4 +22,6 @@ casal/tests/local/
 *.key
 .env.*
 build-universal/
+build-local-universal/
 dist/
+dist-local/

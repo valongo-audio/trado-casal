@@ -1,6 +1,6 @@
 #pragma once
 
-// The user's own musical data: the same layout as casal/data, in ~/Library/Application Support/Valongo Audio/Casal/data/<table>/<category>/<id>.json.
+// The user's own musical data: the same layout as casal/data, in ~/Library/Application Support/Valongo Audio/Casal/data/<table>/<category>/<id>.json (styles also as <id>.style).
 // A file with the id of a factory entry replaces it; any other adds an entry. Every file is checked on its own, against the factory tables and
 // the files accepted before it: a file that does not pass is **discarded with its reason** and the rest load (a preset, in contrast, is rejected
 // whole). The accepted files become the `custom` text of the library (the same form as a preset's `data`, C26), so the instance's state keeps
@@ -33,6 +33,9 @@ inline juce::File defaultDirectory()
     return juce::File::getSpecialLocation (juce::File::userApplicationDataDirectory)
         .getChildFile ("Application Support").getChildFile ("Valongo Audio").getChildFile ("Casal").getChildFile ("data");
 }
+
+/** The file pattern of a table's folder: every table is `*.json`; styles, the files people and Pazo write to share, are also `*.style`. */
+inline juce::String filePattern (const juce::String& table) { return table == "styles" ? juce::String ("*.json;*.style") : juce::String ("*.json"); }
 
 namespace detail
 {
@@ -113,7 +116,7 @@ inline Loaded load (const juce::File& dir)
     {
         const juce::String key (library::kTables[t].key);
         const auto tableDir = dir.getChildFile (key);
-        auto files = tableDir.findChildFiles (juce::File::findFiles, true, "*.json");
+        auto files = tableDir.findChildFiles (juce::File::findFiles, true, filePattern (key));
         std::sort (files.begin(), files.end(), [] (const juce::File& a, const juce::File& b) { return a.getFullPathName() < b.getFullPathName(); });
 
         std::set<juce::String> factoryIds;

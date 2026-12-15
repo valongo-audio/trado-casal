@@ -336,3 +336,44 @@ TEST (casal_dropped_files_are_songs_by_extension)
     CHECK (! casal::isSongFile (dir.getChildFile ("a.mid")));
     CHECK (! casal::isSongFile (dir.getChildFile ("casalsong")));
 }
+
+TEST (casal_preset_link_contract_a_new_recipe_regenerates_only_a_pattern_that_comes_without_its_lanes)
+{
+    // What Pazo's live edit relies on: a Link push is read by this reader, and the snapshot of a Pull carries the recipe and the lanes it wrote.
+    const auto& styles = casal::factoryStyles();
+    const auto& trance = styles.items[(size_t) styles.names.indexOf ("epic-trance")];
+    const auto generated = [&] (int x) { return casal::generate (casal::Pattern::emptySnapshot(), trance, casal::factorySources(), 7, x, 100); };
+    CHECK (generated (100).steps != generated (10).steps);
+
+    const auto first = casal::readPreset (preset (R"("recipe":{"style":"epic-trance","seed":7,"x":100,"y":100})"), table(), &error);
+    CHECK (first.has_value());
+    if (! first)
+        return;
+
+    auto pulled = juce::JSON::parse (casal::writePreset (*first, table()));
+    auto* pattern = pulled["patterns"][0].getDynamicObject();
+    CHECK (pattern != nullptr && pattern->hasProperty ("recipe") && pattern->hasProperty ("lanes"));
+    if (pattern == nullptr)
+        return;
+    pattern->getProperty ("recipe").getDynamicObject()->setProperty ("x", 10);
+
+    // The recipe changes, the lanes of the pull win over it: the steps do not move (the silent no-op Pazo has to avoid).
+    const auto stale = casal::readPreset (juce::JSON::toString (pulled, false), table(), &error);
+    CHECK (stale.has_value());
+    if (! stale)
+        return;
+    CHECK (stale->recipes[0].x == 10 && stale->patterns[0].steps == first->patterns[0].steps && stale->patterns[0].steps == generated (100).steps);
+
+    // Without the `lanes` of that pattern the recipe runs again: the steps are what the generator gives for the new pad point.
+    pattern->removeProperty ("lanes");
+    const auto fresh = casal::readPreset (juce::JSON::toString (pulled, false), table(), &error);
+    CHECK (fresh.has_value());
+    if (fresh)
+        CHECK (fresh->recipes[0].x == 10 && fresh->patterns[0].steps == generated (10).steps && fresh->patterns[0].length == generated (10).length);
+
+    // Locked cells live in the lanes: a client that keeps them sends the lanes itself (they win), so it regenerates the lanes around its locks.
+    pattern->setProperty ("lanes", juce::JSON::parse (R"({"gate":{"length":4,"steps":[1,1,1,1],"locks":[0,2]}})"));
+    const auto locked = casal::readPreset (juce::JSON::toString (pulled, false), table(), &error);
+    CHECK (locked.has_value() && locked->patterns[0].length[casal::Gate] == 4 && locked->patterns[0].locks[casal::Gate] == 0b101u);
+    CHECK (locked.has_value() && locked->patterns[0].length[casal::PitchA] == generated (10).length[casal::PitchA]);
+}

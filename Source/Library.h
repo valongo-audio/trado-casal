@@ -56,7 +56,7 @@ juce::File defaultUserDirectory();
 /** The styles embedded from the styles folder (empty when that folder has none). */
 std::vector<SourceText> embeddedFactory();
 
-/** Builds the library: `factory` first, then every *.json file directly inside `userDir` (absent or empty folder = factory only; other
+/** Builds the library: `factory` first, then every *.style and *.json file directly inside `userDir` (absent or empty folder = factory only; other
     files, sub-folders and hidden files are ignored; files over kMaxStyleFileBytes are discarded). A valid user style with the id of an
     earlier one replaces it (notice); an invalid one is discarded and the earlier one stays. Never creates `userDir`. */
 Library loadLibrary (const std::vector<SourceText>& factory, const juce::File& userDir);

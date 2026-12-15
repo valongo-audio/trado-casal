@@ -167,7 +167,7 @@ public:
     /** Trado -> Casal Link publisher: enabled only in plugin instances (createPluginFilter), never in tools/snapshots. */
     void startLink (const juce::File& mailbox, const char* segment = nullptr); // segment: tests only (see LinkPublisher::start)
 
-    /** Zero-telemetry local diagnostic log (M1-33). The message thread performs all writes.
+    /** Zero-telemetry local diagnostic log. The message thread performs all writes.
         Enabled only in plugin instances (createPluginFilter) or explicitly in unit tests. */
     void enableDiagLog (const juce::File& logFile, bool lastNoteMapRestoreFailed = false);
     void logDiag (diaglog::Level level, const juce::String& category, const juce::String& message) const noexcept;

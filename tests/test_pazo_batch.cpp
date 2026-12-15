@@ -4,6 +4,8 @@
 #include "check.h"
 
 #include "CasalProcessor.h"
+#include "CasalUserData.h"
+#include "Library.h"
 #include "CasalSong.h"
 #include "PatternState.h"
 #include "PluginProcessor.h"
@@ -374,4 +376,102 @@ TEST (pazo_batch_both_processors_play_in_the_headless_host_simulator)
     auto bass = std::make_unique<hostsim::HostSimulator<CasalProcessor>>();
     bass->processor.getBank().slot (0).load (casal::Pattern::defaultSnapshot());
     CHECK (notesOfOneBar (*bass) > 0);
+}
+
+// Not a test: a live Trado and a live Casal on the user's real Link segment, for the end-to-end checks of
+// pazo/tests/test_link_e2e.py. It runs only when PAZO_E2E_SERVE_DIR is set, so a plain run of this
+// binary skips it; pazo-link and pazo-mcp from Python then talk to these two real processors, with nothing mocked.
+// Run it alone: `PAZO_E2E_SERVE_DIR=<dir> pazo_batch_tests pazo_e2e_serve`. It writes <dir>/ready.json once both answer,
+// and ends when <dir>/stop exists (or after PAZO_E2E_SERVE_SECONDS, 300 by default).
+TEST (pazo_e2e_serve)
+{
+    const char* serve = std::getenv ("PAZO_E2E_SERVE_DIR");
+    if (serve == nullptr || serve[0] == '\0')
+        return;
+
+    const juce::File dir (serve);
+    CHECK (dir.isDirectory());
+    char segment[linkbus::kMaxSegmentName + 1];
+    CHECK (linkbus::defaultSegmentName (segment));
+    const auto mailbox = dir.getChildFile ("link.json");
+
+    CasalProcessor bass;
+    TradoProcessor drums;
+    bass.setRateAndBufferSizeDetails (48000.0, 512);
+    bass.prepareToPlay (48000.0, 512);
+    bass.getBank().setSongLink ({ "", "Bass", false, "E2E song", "e2e-song" });
+    bass.startLinkForTests (mailbox, segment);
+
+    auto& p = drums.getPattern();
+    p.setNumParts (2);
+    for (int part = 0; part < 2; ++part)
+    {
+        p.clearPattern (part);
+        p.setNumStepsAt (part, 16);
+    }
+    p.setSelectedPattern (0);
+    drums.prepareToPlay (48000.0, 512);
+    drums.startLink (mailbox, segment);
+
+    const auto tick = [&] { bass.runLinkTimerStep(); drums.runLinkTimerStep(); };
+    for (int i = 0; i < 20; ++i)
+        tick();
+
+    auto* ready = new juce::DynamicObject();
+    ready->setProperty ("trado", juce::String (drums.getLinkId()));
+    ready->setProperty ("casal", juce::String (bass.getLiveId()));
+    CHECK (liveedit::writeAtomically (dir.getChildFile ("ready.json"), juce::JSON::toString (juce::var (ready))));
+
+    int seconds = 300;
+    if (const char* s = std::getenv ("PAZO_E2E_SERVE_SECONDS"))
+        seconds = std::max (1, std::atoi (s));
+    const auto end = std::chrono::steady_clock::now() + std::chrono::seconds (seconds);
+    while (! dir.getChildFile ("stop").exists() && std::chrono::steady_clock::now() < end)
+    {
+        tick();
+        std::this_thread::sleep_for (std::chrono::milliseconds (2));
+    }
+}
+
+// Not a test either: what Trado's Drummer browser and Casal's user data find in the folders Pazo wrote a `.style` into
+// (PAZO_E2E_LIBRARY_DIR holds `trado/` and `casal/`, laid out like the user's data folders). Writes <dir>/library.json.
+TEST (pazo_e2e_library)
+{
+    const char* given = std::getenv ("PAZO_E2E_LIBRARY_DIR");
+    if (given == nullptr || given[0] == '\0')
+        return;
+
+    const juce::File dir (given);
+    const auto library = trado::style::loadLibrary ({}, dir.getChildFile ("trado"));
+    juce::Array<juce::var> tradoStyles, tradoDiscarded;
+    for (const auto& entry : library.styles)
+    {
+        auto* o = new juce::DynamicObject();
+        o->setProperty ("id", juce::String (entry.style.id));
+        o->setProperty ("file", juce::String (entry.fileName));
+        o->setProperty ("from_user", entry.fromUser);
+        tradoStyles.add (juce::var (o));
+    }
+    for (const auto& d : library.discarded)
+        tradoDiscarded.add (juce::String (d.fileName));
+
+    const auto loaded = casal::userdata::load (dir.getChildFile ("casal"));
+    juce::Array<juce::var> casalNames, casalDiscarded;
+    if (const auto lib = casal::buildLibrary (loaded.custom))
+        for (const auto& id : lib->styles.names.id)
+            casalNames.add (juce::String (id));
+    for (const auto& d : loaded.discarded)
+        casalDiscarded.add (d.file + ": " + d.reason);
+
+    auto* out = new juce::DynamicObject();
+    auto* tradoObject = new juce::DynamicObject();
+    tradoObject->setProperty ("styles", tradoStyles);
+    tradoObject->setProperty ("discarded", tradoDiscarded);
+    auto* casalObject = new juce::DynamicObject();
+    casalObject->setProperty ("accepted", loaded.accepted);
+    casalObject->setProperty ("styles", casalNames);
+    casalObject->setProperty ("discarded", casalDiscarded);
+    out->setProperty ("trado", juce::var (tradoObject));
+    out->setProperty ("casal", juce::var (casalObject));
+    CHECK (liveedit::writeAtomically (dir.getChildFile ("library.json"), juce::JSON::toString (juce::var (out))));
 }

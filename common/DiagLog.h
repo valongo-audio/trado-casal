@@ -1,6 +1,6 @@
 #pragma once
 
-// Local-only, zero-telemetry diagnostic log for Valongo Audio plugins (M1-33).
+// Local-only, zero-telemetry diagnostic log for Valongo Audio plugins.
 //
 // Contract:
 //   - Writes only on the JUCE message thread. Never call from processBlock.

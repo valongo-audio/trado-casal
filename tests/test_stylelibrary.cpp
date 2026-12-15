@@ -161,3 +161,33 @@ TEST (stylelib_ignores_non_json_hidden_and_subfolders)
     CHECK (ids (lib) == (std::vector<std::string> { "u" }));
     CHECK (lib.discarded.empty());
 }
+
+TEST (stylelib_loads_style_and_json_files_hidden_and_oversized_still_skipped)
+{
+    TempDir t; t.make();
+    t.write ("from-pazo.style", styleJson ("from-pazo", "From Pazo"));
+    t.write ("from-user.json", styleJson ("from-user", "From User"));
+    t.write ("Upper.STYLE", styleJson ("upper", "Upper")); // the extension is not case sensitive
+    t.write (".hidden.style", styleJson ("h", "H"));
+    t.write ("big.style", styleJson ("big", "Big") + std::string ((size_t) kMaxStyleFileBytes + 1, ' '));
+    t.write ("bad.style", "{ not json");
+    t.write ("notes.style.txt", styleJson ("n", "N"));
+
+    const auto lib = loadLibrary ({}, t.dir);
+    CHECK (ids (lib) == (std::vector<std::string> { "from-pazo", "from-user", "upper" }));
+    CHECK (lib.find ("from-pazo")->fromUser && lib.find ("from-pazo")->fileName == "from-pazo.style"); // the whole name is kept
+    CHECK (lib.find ("from-user")->fileName == "from-user.json");
+    CHECK (lib.discarded.size() == 2);
+    CHECK (lib.discarded[0].fileName == "bad.style" && lib.discarded[1].fileName == "big.style");
+}
+
+TEST (stylelib_a_style_and_a_json_with_the_same_id_define_it_once_with_a_notice)
+{
+    TempDir t; t.make();
+    t.write ("twin.json", styleJson ("twin", "Twin"));
+    t.write ("twin.style", styleJson ("twin", "Twin"));
+    const auto lib = loadLibrary ({}, t.dir);
+    CHECK (lib.styles.size() == 1);
+    CHECK (lib.find ("twin")->fileName == "twin.style"); // the later name replaces the earlier
+    CHECK (lib.notices.size() == 1);
+}

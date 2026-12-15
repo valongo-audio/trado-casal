@@ -183,7 +183,7 @@ struct SaveResult
 /** The file of the user's folder that defines `id` in `table`, wherever it is under the table's folder; a missing file if none. */
 inline juce::File findUserFile (const juce::File& dir, const juce::String& table, const juce::String& id)
 {
-    auto files = dir.getChildFile (table).findChildFiles (juce::File::findFiles, true, "*.json");
+    auto files = dir.getChildFile (table).findChildFiles (juce::File::findFiles, true, userdata::filePattern (table));
     std::sort (files.begin(), files.end(), [] (const juce::File& a, const juce::File& b) { return a.getFullPathName() < b.getFullPathName(); });
     for (const auto& f : files)
         if (f.getSize() <= userdata::kMaxFileBytes && juce::JSON::parse (f).getProperty ("id", {}).toString() == id)

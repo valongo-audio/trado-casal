@@ -323,6 +323,28 @@ TEST (songstyles_a_user_style_the_recipes_use_is_embedded_once_and_the_song_need
     CHECK (idsOf (twice.value) == (std::vector<std::string> { "my-user", "rock" }) && twice.value.styles[0].style.name == "From the song"); // the song's own wins
 }
 
+TEST (songstyles_a_user_style_in_a_style_file_is_embedded_like_one_in_a_json_file)
+{
+    TempDir t;
+    const auto userDir = t.dir.getChildFile ("Drummer");
+    CHECK (userDir.createDirectory().wasOk());
+    CHECK (userDir.getChildFile ("mine.style").replaceWithText (juce::String (styleText ("my-user", "Mine"))));
+    const auto panelLibrary = style::loadLibrary (style::embeddedFactory(), userDir);
+    CHECK (panelLibrary.find ("my-user") != nullptr && panelLibrary.find ("my-user")->fileName == "mine.style");
+
+    Pattern p;
+    DrummerState d;
+    p.setNumParts (2);
+    makeUserSong (p, d, { "my-user", "rock" }, { styleText ("my-user", "Mine") });
+
+    // The entry keeps the whole file name, so the song finds mine.style (and not mine.json) and carries the style.
+    const auto dir = t.dir.getChildFile ("Songs");
+    CHECK (songfile::saveSong (p, d, dir, "With style file", nullptr, { &panelLibrary, userDir }));
+    const auto text = songfile::songFile (dir, "With style file").loadFileAsString().toStdString();
+    const auto saved = songfile::parseAndValidate (testsong::withFactoryStyles (text));
+    CHECK (saved.parsed && saved.report.numErrors() == 0 && idsOf (saved.value) == (std::vector<std::string> { "my-user", "rock" }));
+}
+
 TEST (songstyles_a_user_style_that_replaces_a_factory_id_travels_with_the_song)
 {
     TempDir t;

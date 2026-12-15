@@ -292,3 +292,37 @@ TEST (casal_usersave_the_library_of_the_instance_grows_without_moving_an_index)
     // nothing saved, nothing to add
     CHECK (casal::usersave::libraryAfterSave (*start, "progressions", SaveResult {}, &why) == nullptr);
 }
+
+TEST (casal_usersave_a_style_in_a_style_file_or_a_json_file_is_found_and_replaced_in_place)
+{
+    TempDir t;
+    const auto folder = t.dir.getChildFile ("styles").getChildFile ("yours");
+    folder.createDirectory();
+
+    // Pazo writes <id>.style; the user's other file is <id>.json: both are found, whichever the extension.
+    const auto styleFile = folder.getChildFile ("from-pazo.style");
+    const auto jsonFile = folder.getChildFile ("from-user.json");
+    styleFile.replaceWithText (juce::JSON::toString (casal::usersave::styleEntry (stylePart(), "user-pazo", "Pazo", 1), false));
+    jsonFile.replaceWithText (juce::JSON::toString (casal::usersave::styleEntry (stylePart(), "user-json", "Json", 2), false));
+    CHECK (casal::usersave::findUserFile (t.dir, "styles", "user-pazo") == styleFile);
+    CHECK (casal::usersave::findUserFile (t.dir, "styles", "user-json") == jsonFile);
+    CHECK (! casal::usersave::findUserFile (t.dir, "progressions", "user-pazo").existsAsFile()); // other tables are .json only
+    CHECK (casal::userdata::load (t.dir).accepted == 2);
+
+    // Replacing the .style rewrites that file: no <id>.json is created next to it, so the id stays defined once.
+    const auto again = casal::usersave::styleEntry (stylePart(), "user-pazo", "Pazo again", 3);
+    CHECK (casal::usersave::saveEntry (t.dir, "styles", again, false).status == Status::exists);
+    const auto saved = casal::usersave::saveEntry (t.dir, "styles", again, true);
+    CHECK (saved.status == Status::saved && saved.replaced && saved.file == styleFile);
+    CHECK (! t.dir.getChildFile ("styles").getChildFile ("user").getChildFile ("user-pazo.json").exists());
+    CHECK (! folder.getChildFile ("user-pazo.json").exists());
+    CHECK (juce::JSON::parse (styleFile).getProperty ("name", {}).toString() == "Pazo again");
+
+    const auto loaded = casal::userdata::load (t.dir);
+    CHECK (loaded.accepted == 2 && loaded.discarded.empty());
+
+    // A new style still goes to user/<id>.json and the folder then loads it with the others.
+    const auto fresh = casal::usersave::saveEntry (t.dir, "styles", casal::usersave::styleEntry (stylePart(), "user-fresh", "Fresh", 4), false);
+    CHECK (fresh.status == Status::saved && ! fresh.replaced && fresh.file.getFileName() == "user-fresh.json");
+    CHECK (casal::userdata::load (t.dir).accepted == 3);
+}

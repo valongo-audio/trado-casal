@@ -2,10 +2,12 @@
 
 #include "PluginProcessor.h"
 
+#include "Library.h"
 #include "PatternState.h"
 #include "SongFileImport.h"
 #include "SongLibrary.h"
 #include "SongMode.h"
+#include "StyleParse.h"
 
 #include "PazoMidiPlay.h"
 
@@ -90,4 +92,33 @@ struct TradoAdapter
 } // namespace
 
 Failure renderTrado (const Request& request, Rendered& out) { return play<TradoAdapter> (request, out); }
+
+// The check the Drummer's user folder gives a file (Library.cpp): the size limit, then the parser and validator of the plugin.
+Failure checkStyleTrado (const juce::File& file, StyleInfo& out)
+{
+    if (file.getSize() > trado::style::kMaxStyleFileBytes)
+        return rejected ("the style file is larger than " + juce::String (trado::style::kMaxStyleFileBytes / 1024) + " KiB");
+
+    juce::MemoryBlock bytes;
+    if (! file.loadFileAsData (bytes))
+        return rejected ("cannot read " + file.getFullPathName());
+
+    const auto parsed = trado::style::parseAndValidate (std::string (static_cast<const char*> (bytes.getData()), bytes.getSize()));
+    const auto describe = [] (const trado::style::Issue& i)
+    {
+        return juce::String::fromUTF8 ((i.path.empty() ? i.message : i.path + ": " + i.message).c_str());
+    };
+
+    for (const auto& issue : parsed.report.issues)
+        if (issue.severity == trado::style::Severity::error)
+            return rejected (describe (issue));
+    if (! parsed.parsed)
+        return rejected ("not a Trado style");
+
+    out.id = juce::String::fromUTF8 (parsed.style.id.c_str());
+    out.name = juce::String::fromUTF8 (parsed.style.name.c_str());
+    for (const auto& issue : parsed.report.issues)
+        out.warnings.push_back (describe (issue));
+    return {};
+}
 } // namespace pazomidi

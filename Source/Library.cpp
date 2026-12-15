@@ -100,7 +100,8 @@ Library withUserFolder (Library lib, const juce::File& userDir)
 
         for (const auto& f : files)
         {
-            if (! f.hasFileExtension ("json") || f.getFileName().startsWithChar ('.'))
+            // A user style is `<id>.style` (what Pazo and the AI context write) or `<id>.json` (the factory form and older user files).
+            if (! f.hasFileExtension ("json;style") || f.getFileName().startsWithChar ('.'))
                 continue;
 
             const std::string name = f.getFileName().toStdString();
