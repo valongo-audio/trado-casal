@@ -1,6 +1,6 @@
 # Casal User Guide
 
-Casal is a macOS polyrhythmic chord, arpeggio and bass sequencer. It sends MIDI notes and CC to your synth, piano or pad, which provides the sound. The VST3 passes incoming audio through unchanged, and the Audio Unit runs as a MIDI FX plug-in in Logic Pro and UA LUNA.
+Casal is a macOS polyrhythmic chord, arpeggio and bass sequencer. It sends MIDI notes and CC to the instrument plug-in you load after it (a synth, sampler, piano or pad: any VST3 or Audio Unit instrument), which provides the sound. The VST3 passes incoming audio through unchanged, and the Audio Unit runs as a MIDI FX plug-in in Logic Pro and UA LUNA.
 
 - [How Casal works](#how-casal-works)
 - [Set up Casal in your DAW](#macos-and-daw-setup)
@@ -14,16 +14,16 @@ Casal is a macOS polyrhythmic chord, arpeggio and bass sequencer. It sends MIDI 
 - [Parts, songs and tracks](#songs-and-parts)
 - [Files, MIDI export and your own data](#files-and-midi)
 - [MIDI input, sync and automation](#sync-midi-input-and-automation)
-- [Settings and synth profiles](#settings-and-synth-profiles)
+- [Settings and instrument profiles](#settings-and-instrument-profiles)
 - [Recipes](#recipes)
-- [Pair with Pazo: songs and Vital & Surge XT presets (optional)](#pazo)
+- [Pair with Pazo: songs and presets (optional)](#pazo)
 - [Troubleshooting](#troubleshooting) and [Keyboard shortcuts](#keyboard-shortcuts)
 
 ## How Casal works
 
 **One sentence:** a Casal instance holds up to 32 **parts**; each part is a stack of **lanes** (rows of steps) plus a **chord row**, and every sounding step fires **MIDI notes** to the instrument after it.
 
-Casal makes no sound of its own — it is the hands, and your synth is the voice. It plays **one line at a time**: a single note, or a whole chord per step. For chords, bass and melody together, load one Casal per line; a song file keeps them on the same chords (see [Parts, songs and tracks](#songs-and-parts)).
+Casal makes no sound of its own — it is the hands, and your instrument plug-in is the voice. It plays **one line at a time**: a single note, or a whole chord per step. For chords, bass and melody together, load one Casal per line; a song file keeps them on the same chords (see [Parts, songs and tracks](#songs-and-parts)).
 
 ### Core terms
 
@@ -51,53 +51,53 @@ Casal ships in the same signed and notarized macOS `.pkg` installer as Trado (Un
 | `Casal.vst3` | `/Library/Audio/Plug-Ins/VST3` | `~/Library/Audio/Plug-Ins/VST3` |
 | `Casal MIDI.component` | `/Library/Audio/Plug-Ins/Components` | `~/Library/Audio/Plug-Ins/Components` |
 
-Casal routes exactly like Trado: it must sit **before** your instrument so its MIDI reaches it. Where Trado drives a drum instrument, Casal drives a synth, piano or pad.
+Casal routes exactly like Trado: it must sit **before** your instrument so its MIDI reaches it. Where Trado drives a drum instrument, Casal drives any melodic instrument plug-in: a synth, sampler, piano or pad, yours to choose.
 
 ### Logic Pro
 
-1. Load a synth or piano on a **Software Instrument** track.
+1. Load an instrument plug-in on a **Software Instrument** track.
 2. On the same channel strip, open the **MIDI FX** slot above the instrument and choose **Audio Units → Valongo Audio → Casal MIDI**.
 3. If Logic misses the AU, open **Plug-in Manager → Reset & Rescan Selection** for **Casal MIDI**.
 
 ### UA LUNA
 
-1. Create an **Instrument** track and load your synth.
+1. Create an **Instrument** track and load your instrument.
 2. Open the **MIDI FX** slot above the instrument and choose **Casal MIDI**.
 
 ### Bitwig Studio
 
 1. Add **Casal** (VST3) as the first device on an instrument track.
-2. Load your synth (Vital, Surge XT, Bitwig's own instruments…) immediately after Casal on the same track.
+2. Load your instrument (Bitwig's own instruments, Vital, Surge XT, Kontakt, Omnisphere… whatever you play) immediately after Casal on the same track.
 
 ### REAPER
 
 1. Create a track and open its **FX** chain.
-2. Add **Casal** (VST3) first, then load your synth right below it in the same FX chain.
+2. Add **Casal** (VST3) first, then load your instrument right below it in the same FX chain.
 
 ### MorningDAW
 
-1. Create an instrument track and load your synth.
-2. Add **Casal** (VST3) right before the synth on the same track.
+1. Create an instrument track and load your instrument.
+2. Add **Casal** (VST3) right before the instrument on the same track.
 
 ### Cubase
 
-1. Create an **Instrument** track and load your synth.
+1. Create an **Instrument** track and load your instrument.
 2. Add **Casal** (VST3) to the track's **Inserts**.
 3. In the Inspector's **Input Routing**, select **Casal** and enable **Monitor**.
 
 ### Fender Studio Pro 8
 
 1. Add **Casal** (VST3) to the **Inserts** of an audio track.
-2. On a separate instrument track, load your synth, set its MIDI input to **Casal / MIDI out 1**, and enable input monitoring.
+2. On a separate instrument track, load your instrument, set its MIDI input to **Casal / MIDI out 1**, and enable input monitoring.
 3. Start the transport when checking MIDI routing — Studio Pro only processes FX inserts while the transport runs.
 
 ### Ableton Live 12
 
-1. Add **Casal** (VST3) to one MIDI track and load your synth on a second MIDI track.
-2. On the synth track, choose the Casal track in the upper **MIDI From** chooser and **Casal** in the lower chooser.
-3. Set **Monitor** to **In** on the synth track.
+1. Add **Casal** (VST3) to one MIDI track and load your instrument on a second MIDI track.
+2. On the instrument track, choose the Casal track in the upper **MIDI From** chooser and **Casal** in the lower chooser.
+3. Set **Monitor** to **In** on the instrument track.
 
-Once routed, turn **Sync** on in Casal, start your DAW transport and you should hear the demo part. If the notes sound wrong or the glide is off, open the gear icon and pick your synth under **Settings → Synth profile**.
+Once routed, turn **Sync** on in Casal, start your DAW transport and you should hear the demo part. If the notes sound wrong or the glide is off, open the gear icon: if you use Vital or Surge XT, pick it under **Settings → Synth profile**; with any other instrument, leave *Generic* and set **Slide mode** and **Pitch bend range** to what your instrument expects.
 
 > **Tip:** Want Casal to come in only for the chorus? Automate **Sync** in your DAW: off in the verse, on in the chorus. With Sync off, Casal stays silent and only lets the MIDI already on the track through.
 
@@ -107,7 +107,7 @@ Once routed, turn **Sync** on in Casal, start your DAW transport and you should 
 
 ![Casal with a four-chord part, the Voice strip, the four fixed lanes and the Clock and Generate footer](img/casal-screen.png)
 
-1. **Route Casal** in front of a synth or piano (see above) and press play.
+1. **Route Casal** in front of your instrument (see above) and press play.
 2. In the **Key** bar, pick a key, for example **C · Natural minor**.
 3. In the **Chords** bar, click the progression button and pick one with **Apply** (try *i–bVI–bIII–bVII*). The chord row fills with blocks: a Roman numeral on top, the real chord underneath.
 4. In **Voice**, choose **Play as → Chords**, **Spread → Open** and switch **Smooth** on. Each chord now plays whole and glides to the next.
@@ -172,7 +172,7 @@ Any control with a list of five or more choices is a **selector**: the current n
 
 ## Key and scale
 
-The **Key** selector holds tonic and scale in one place (`C · Natural minor`). ◀ ▶ walk through all 168 combinations. The 14 scales are major, natural minor, harmonic minor, melodic minor, Dorian, Phrygian, Lydian, Mixolydian, Locrian, major pentatonic, minor pentatonic, blues, whole tone and chromatic. The mini keyboard lights up the notes of the scale.
+The **Key** selector holds tonic and scale in one place (`C · Natural minor`). ◀ ▶ walk through all 408 combinations. The 34 scales are major, natural minor, harmonic minor, melodic minor, Dorian, Phrygian, Lydian, Mixolydian, Locrian, major pentatonic, minor pentatonic, blues, whole tone, chromatic, harmonic major, double harmonic major, Hungarian minor, Neapolitan minor, Neapolitan major, Phrygian dominant, Dorian ♭2, Dorian ♯4, Lydian augmented, Lydian dominant, Mixolydian ♭6, Locrian ♯2, altered, whole-half diminished, half-whole diminished, augmented, major blues, Hirajoshi, In-sen and Iwato. The mini keyboard lights up the notes of the scale.
 
 Because Casal stores degrees, **changing the key moves your melody and chords with it**. A line written as `0-2-4-7` plays C-E-G-C in C major, C-E♭-G-C in C minor and D-F♯-A-D in D major.
 
@@ -333,8 +333,8 @@ Switch on the lanes you need. A lane that is off plays its neutral value and kee
 | **Pitch bend** | A free bend per step | centre |
 | **CC 1–3** | A controller value 0–127 | Off |
 
-- **Slide** glides with a pitch-bend sweep over the second half of the step (mono voice, one note per step). Set your synth's bend range in **Settings → Pitch bend range** (`±12` for an octave), or switch **Slide mode** to **Portamento** so Casal turns on the synth's own portamento.
-- **CC lanes** start at **Off** and send nothing until you choose a controller number, so switching one on never silences your synth by accident. Draw the values first, pick the number after.
+- **Slide** glides with a pitch-bend sweep over the second half of the step (mono voice, one note per step). Set your instrument's bend range in **Settings → Pitch bend range** (`±12` for an octave), or switch **Slide mode** to **Portamento** so Casal turns on the instrument's own portamento.
+- **CC lanes** start at **Off** and send nothing until you choose a controller number, so switching one on never silences your instrument by accident. Draw the values first, pick the number after.
 - **Offset** nudges whole steps, including ratchets and strummed notes, and never lets two hits cross.
 
 ### Clock
@@ -391,7 +391,7 @@ By default (**Loop**) the chosen part repeats. Set **Settings → SONG → Song*
 
 When you switch part during playback, the new part enters on the next bar line: the block shows a dashed border and `next` until then.
 
-**Switching parts by notes:** 32 consecutive MIDI notes, by default C-2 to G0, choose parts 1–32 (see [Settings](#settings-and-synth-profiles)).
+**Switching parts by notes:** 32 consecutive MIDI notes, by default C-2 to G0, choose parts 1–32 (see [Settings](#settings-and-instrument-profiles)).
 
 > **Tip:** Build a song by parts: *Intro* (chords only), *Verse* (add the melody), *Chorus* (a higher-energy style). Switch with `Cmd+↑ ↓` or from a keyboard and Casal follows the structure.
 
@@ -458,7 +458,7 @@ The **.mid** handle exports the current part. Click for the export dialog or **d
 
 ### Your own data
 
-Progressions, styles, voicings, strums, passing chords and synth profiles are plain JSON files. Drop yours into **File → Open folder → User data**. If a file is rejected, **File → User data: N file(s) discarded…** tells you which one and why.
+Progressions, styles, voicings, strums, passing chords and instrument profiles are plain JSON files. Drop yours into **File → Open folder → User data**. If a file is rejected, **File → User data: N file(s) discarded…** tells you which one and why.
 
 ## Sync, MIDI input and automation
 
@@ -483,29 +483,29 @@ In **Settings → MIDI IN** choose what incoming notes do (range C1–C3 by defa
 | **Chord follow** | One held note transposes; two or more notes **are** the current chord while you hold them, replacing the chord row. |
 | **MIDI Bind** | White keys from C2 trigger the chord palette (see above). |
 
-Notes that Casal uses (part recall, transpose range) are consumed and don't reach the synth. Controllers and pitch bend pass through. `CC 123` and `CC 120` release all notes.
+Notes that Casal uses (part recall, transpose range) are consumed and don't reach the instrument. Controllers and pitch bend pass through. `CC 123` and `CC 120` release all notes.
 
 **Advance** changes what moves the steps: *Clock* (normal), *MIDI notes* (each note you play triggers the next step: you play the rhythm, the lanes provide everything else) or *Reset notes* (a note jumps the sequence back to step 0).
 
-## Settings and synth profiles
+## Settings and instrument profiles
 
-![The Settings window: channel, synth profile, advance, recall and MIDI input](img/casal-settings.png)
+![The Settings window: channel, instrument profile, advance, recall and MIDI input](img/casal-settings.png)
 
 Open **Settings** with the gear. Settings belong to the instance (saved with your DAW project), not to the song.
 
 | Setting | What it does |
 | --- | --- |
 | **Channel** | MIDI output channel 1–16 (a multitimbral instrument can receive one Casal per channel). |
-| **Synth profile** | *Generic* or a profile of your synth (**Vital** and **Surge XT** included). Choosing one sets *Slide mode* and *Pitch bend range* to what that synth expects and names the CC lanes after its controllers. It never sends or assigns anything by itself. |
-| **Slide mode** | *Pitch bend* (any synth) or *Portamento (CC 65 and CC 5)*. |
+| **Synth profile** | *Generic* (the default, right for any instrument) or a ready-made profile for a specific instrument; **Vital** and **Surge XT** come included, and you can add profiles for others as JSON files. Choosing one sets *Slide mode* and *Pitch bend range* to what that instrument expects and names the CC lanes after its controllers. It never sends or assigns anything by itself. |
+| **Slide mode** | *Pitch bend* (any instrument) or *Portamento (CC 65 and CC 5)*. |
 | **Portamento time** | Value sent with CC 5 in portamento mode. |
-| **Pitch bend range** | ±1 to ±24 semitones; must match your synth for Slide to reach the next note. |
+| **Pitch bend range** | ±1 to ±24 semitones; must match your instrument for Slide to reach the next note. |
 | **Track offset** | Shifts everything this instance plays, −63 to +63 ms, to line a bass up with the drums. |
 | **Recall** | When part changes by note take effect: off, now, next step or next bar (default). |
 | **Loop \| Song**, **Follow Trado** | See [Parts](#songs-and-parts). |
 
 > **Tips**
-> - Choose *Vital* or *Surge XT* once, and the glide and the CC names are ready.
+> - With Vital or Surge XT, choose its profile once and the glide and the CC names are ready. With any other instrument, stay on *Generic* and set the pitch bend range by hand.
 > - Track offset of +10 ms gives a relaxed bass behind the kick.
 > - Zoom the interface in Settings → DISPLAY on large or high-resolution screens.
 
@@ -513,7 +513,7 @@ Open **Settings** with the gear. Settings belong to the instance (saved with you
 
 ### 1. A dub-techno chord stab in two minutes
 
-Load a progression, choose **Same shape → Minor seventh**, **Play as → Chords**, **Spread → Open**, **Smooth** on and **Strum → Rake up**. Set the **Gate** to a short offbeat pattern, put **Length** at 30 % and add a touch of **Swing**. Send your synth through a delay.
+Load a progression, choose **Same shape → Minor seventh**, **Play as → Chords**, **Spread → Open**, **Smooth** on and **Strum → Rake up**. Set the **Gate** to a short offbeat pattern, put **Length** at 30 % and add a touch of **Swing**. Send your instrument through a delay.
 
 ### 2. A bass line that follows any progression
 
@@ -521,7 +521,7 @@ Play as **Arpeggio**, Pitch A on **Chord**, **Octave** −1, a short Gate rhythm
 
 ### 3. A 303-style glide
 
-Switch on **Hold** and **Slide**, set the **Pitch bend range** of your synth in Settings, and put slides on the steps that should glide into the next. For a synth with portamento, choose **Slide mode → Portamento** instead.
+Switch on **Hold** and **Slide**, set the **Pitch bend range** of your instrument in Settings, and put slides on the steps that should glide into the next. For an instrument with portamento, choose **Slide mode → Portamento** instead.
 
 ### 4. Acoustic-guitar strum
 
@@ -535,9 +535,9 @@ Give **Gate** 16 steps, **Pitch A** 7, **Pitch B** 11 with Prob A/B at 30 %. Ope
 
 Pitch A on **Chord**, Pitch B on **Scale**, Prob A/B at 25–40 %. Mostly chord notes, with the occasional passing note that resolves on the next step.
 
-### 7. Control a synth's filter from the sequence
+### 7. Control an instrument's filter from the sequence
 
-Choose your **Synth profile**, switch on **CC 1**, draw a slow rising line over 32 steps and choose the controller (Brightness for Vital). Give it a length different from the Gate for a filter movement that drifts against the rhythm.
+Switch on **CC 1**, draw a slow rising line over 32 steps and choose the controller your instrument listens to for its filter (with the Vital or Surge XT profile the menu names it for you; elsewhere, **CC 74** is the usual brightness). Give it a length different from the Gate for a filter movement that drifts against the rhythm.
 
 ### 8. One song, three instruments
 
@@ -545,14 +545,14 @@ Create a song with **File → New song** (chords, bass and lead), save it, and l
 
 ## Pazo
 
-Casal is a complete instrument on its own — no AI required. If you use an AI assistant (Claude, Codex, LM Studio…), connect it to **Pazo**, our free local MCP server, and ask in plain words. Pazo writes real, editable files; Casal plays the notes and your synth makes the sound.
+Casal is a complete instrument on its own — no AI required. If you use an AI assistant (Claude, Codex, LM Studio…), connect it to **Pazo**, our free local MCP server, and ask in plain words. Pazo writes real, editable files; Casal plays the notes and your instrument makes the sound.
 
-- **A whole track.** *"A 3-minute melodic techno track at 124 BPM for Bitwig: drums, rolling bass, stab chords, an arp and a wide pad."* Pazo plans the sections, writes the drums for Trado and every Casal track, designs a preset for each synth and builds a project you just open — or fills your own template live in Logic Pro, Ableton Live and more.
+- **A whole track.** *"A 3-minute melodic techno track at 124 BPM for Bitwig: drums, rolling bass, stab chords, an arp and a wide pad."* Pazo plans the sections, writes the drums for Trado and every Casal track, designs a preset for each Vital or Surge XT track and builds a project you just open — or fills your own template live in Logic Pro, Ableton Live and more.
 
 - **A Casal song from a brief.** *"A 4-part neo-soul song in D♭ major: open voicings, slow rake strums, passing chords into each turnaround, a counter-melody only in the last part."* Pazo writes the `.casalsong` with its progression, voicings, strums and styles, ready to open from **Presets**.
 - **A bass line for your drums.** With a Trado song in the same session, Pazo writes Casal parts with the same sections and bar counts, so the bass locks to the kick in the verse and walks in the chorus.
 - **Your own styles.** *"A 1990s trance arp style: 16th-note gates that get busier towards the top of the XY pad, octave jumps."* It appears in the style browser with its XY behaviour, and **Reroll** gives you new takes.
-- **Presets for Vital and Surge XT.** Pazo designs original presets from scratch: from a description (*"a round, rubbery deep-house bass, short decay"*), from a reference WAV (it measures how close it gets without copying), or one per track of your Casal song. Every preset is built for Casal: **CC 1** adds intensity and **CC 74** opens the character or the space, so Casal's CC lanes move the sound with no MIDI Learn, and velocity does what the part needs. On macOS Pazo renders each preset offline and checks its level before handing it to you.
+- **Presets for Vital and Surge XT.** Casal plays any instrument you own; Pazo's preset design covers these two free synths. It designs original presets from scratch: from a description (*"a round, rubbery deep-house bass, short decay"*), from a reference WAV (it measures how close it gets without copying), or one per track of your Casal song. Every preset is built for Casal: **CC 1** adds intensity and **CC 74** opens the character or the space, so Casal's CC lanes move the sound with no MIDI Learn, and velocity does what the part needs. On macOS Pazo renders each preset offline and checks its level before handing it to you.
 - **Changes while you listen.** With **Link** lit in Casal (the default), ask for *"push the bass up an octave in the drop"* or *"make the chorus arp busier"*. Pazo edits the open instance at the next part boundary, never overwrites your manual tweaks, and you undo with **Cmd-Z**.
 - **MIDI files.** The whole song, each track and each part as `.mid`, written by Casal's own engine, so the notes match what you hear.
 
@@ -562,7 +562,7 @@ Start with the [Pazo installation guide](https://valongoaudio.com/docs/pazo/#req
 
 ### No sound
 
-1. Your synth is **after** Casal in the chain, or its MIDI input is set to Casal's output (see [setup](#macos-and-daw-setup)).
+1. Your instrument is **after** Casal in the chain, or its MIDI input is set to Casal's output (see [setup](#macos-and-daw-setup)).
 2. **Sync** is lit and the host transport is playing (some hosts only process inserts while the transport runs).
 3. **Channel** in Settings is the one your instrument listens to.
 4. The **Gate** has active steps and **Chance** isn't at 0 %.
@@ -581,7 +581,7 @@ Start with the [Pazo installation guide](https://valongoaudio.com/docs/pazo/#req
 | Chords differ between instances | Check Link is lit on both, both have the same song, and no track uses **Own harmony**. Otherwise save in one and press **Reload** in the other. |
 | My file doesn't appear | **File → User data: N file(s) discarded…** says which one and why. |
 | A part-recall note makes no sound | Expected: notes Casal uses are consumed. |
-| Slide doesn't reach the next note | Match **Pitch bend range** to your synth, or use portamento mode. |
+| Slide doesn't reach the next note | Match **Pitch bend range** to your instrument, or use portamento mode. |
 | Hanging notes | Casal closes notes on stop, jumps and part changes. If you see one, report it with your host and track setup. |
 
 ### What gets saved

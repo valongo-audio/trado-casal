@@ -14,73 +14,130 @@ void writePng (const juce::Image& image, const juce::File& file)
         juce::PNGImageFormat().writeImageToStream (image, out);
 }
 
-// The cover of the user manual (`make casal-manual-epub`): the title, a strip of chord blocks and a large capture of the editor with
-// the chord voice on (`casal-harmony.png`, drawn by main() before).
+// The cover of the user guide (the EPUB that valongoaudio.com builds from docs/USER-GUIDE-CASAL.md), in the same layout as the Trado and
+// Pazo covers: brand line, title, "User Guide", one line of what it is, an illustration card and the site. The card draws Casal's idea:
+// a chord lane over three lanes of different length (16, 12 and 9 steps) that only realign every so often.
+// 1000 x 1500 at 2x. If CASAL_COVER_FONT_DIR names a folder with Inter-Regular.ttf and Inter-SemiBold.ttf (the font of the site and of the
+// other covers) it is used; otherwise the default sans-serif.
 void drawCover (const juce::File& file, const juce::File& editorShot)
 {
     using namespace casal::ui;
-    constexpr int w = 1600, h = 2400;
-    juce::Image image (juce::Image::ARGB, w, h, true);
+    juce::ignoreUnused (editorShot);
+    constexpr int w = 1000, h = 1500;
+    juce::Image image (juce::Image::ARGB, w * 2, h * 2, true);
     juce::Graphics g (image);
+    g.addTransform (juce::AffineTransform::scale (2.0f));
+
+    const juce::File fontDir (juce::SystemStats::getEnvironmentVariable ("CASAL_COVER_FONT_DIR", {}));
+    const auto loadFace = [&] (const char* name) -> juce::Typeface::Ptr
+    {
+        juce::MemoryBlock data;
+        return fontDir.getChildFile (name).loadFileAsData (data) ? juce::Typeface::createSystemTypefaceFor (data.getData(), data.getSize()) : nullptr;
+    };
+    const auto regular = loadFace ("Inter-Regular.ttf"), semibold = loadFace ("Inter-SemiBold.ttf");
+    const auto font = [&] (float size, bool bold)
+    {
+        const auto& face = bold ? semibold : regular;
+        return face != nullptr ? juce::FontOptions (face).withHeight (size) : juce::FontOptions (size, bold ? juce::Font::bold : juce::Font::plain);
+    };
+
     g.fillAll (bg);
 
-    g.setGradientFill (juce::ColourGradient (melodyA.withAlpha (0.16f), (float) w * 0.5f, 1500.0f, bg.withAlpha (0.0f), (float) w * 0.5f, 2250.0f, true));
-    g.fillRect (0, 900, w, h - 900);
-
-    g.setColour (accent);
-    g.fillRect (110.0f, 170.0f, 160.0f, 10.0f);
+    // Brand line: three rising bars, the name and a rule.
+    const float barW = 12.0f;
+    g.setColour (melodyA);
+    g.fillRoundedRectangle (89.0f, 100.0f, barW, 18.0f, 3.0f);
+    g.fillRoundedRectangle (105.0f, 88.0f, barW, 30.0f, 3.0f);
+    g.fillRoundedRectangle (121.0f, 76.0f, barW, 42.0f, 3.0f);
     g.setColour (ink);
-    g.setFont (juce::FontOptions (250.0f, juce::Font::bold));
-    g.drawText ("Casal", juce::Rectangle<int> (110, 200, w - 220, 300), juce::Justification::centredLeft);
-    g.setColour (accent);
-    g.setFont (juce::FontOptions (84.0f, juce::Font::bold));
-    g.drawText ("Manual de usuario", juce::Rectangle<int> (114, 520, w - 220, 120), juce::Justification::centredLeft);
-    g.setColour (dim);
-    g.setFont (juce::FontOptions (54.0f));
-    g.drawFittedText (juce::String::fromUTF8 ("Secuenciador mel\xc3\xb3""dico polir\xc3\xad""tmico\ncon la armon\xc3\xad""a dibujada, para macOS"),
-                      juce::Rectangle<int> (114, 655, w - 220, 170), juce::Justification::topLeft, 2);
+    g.setFont (font (28.0f, true));
+    g.drawText ("VALONGO AUDIO", juce::Rectangle<int> (154, 80, 600, 40), juce::Justification::centredLeft);
+    g.setColour (line);
+    g.fillRect (88.0f, 153.0f, 824.0f, 2.0f);
 
-    // Chord blocks, as the chord lane draws them.
-    const char* names[] = { "ii7", "V7", "Imaj7", "VI" };
-    const char* roots[] = { "Dm7", "G7", "Cmaj7", "G#" };
-    const float gap = 20.0f, cw = (1380.0f - gap * 3.0f) / 4.0f;
+    g.setColour (ink);
+    g.setFont (font (220.0f, true));
+    g.drawText ("Casal", juce::Rectangle<int> (80, 236, 840, 210), juce::Justification::centredLeft);
+    g.setFont (font (72.0f, true));
+    g.drawText ("User Guide", juce::Rectangle<int> (88, 455, 824, 90), juce::Justification::centredLeft);
+    g.setColour (dim);
+    g.setFont (font (34.0f, false));
+    g.drawText (juce::String::fromUTF8 ("Chord & bass sequencer  \xc2\xb7  AU MIDI FX  \xc2\xb7  VST3"), juce::Rectangle<int> (90, 548, 824, 50), juce::Justification::centredLeft);
+
+    // The illustration card.
+    const juce::Rectangle<float> card (88.0f, 706.0f, 824.0f, 549.0f);
+    g.setColour (panel);
+    g.fillRoundedRectangle (card, 28.0f);
+    g.setColour (line);
+    g.drawRoundedRectangle (card.reduced (1.0f), 28.0f, 2.0f);
+
+    const float x0 = 128.0f, cw = 744.0f;
+    g.setColour (melodyA);
+    g.fillRoundedRectangle (x0, 748.0f, 157.0f, 34.0f, 6.0f);
+    g.setColour (melodyB.withAlpha (0.5f));
+    g.fillRoundedRectangle (x0 + 173.0f, 748.0f, 121.0f, 34.0f, 6.0f);
+    g.setColour (rhythm.withAlpha (0.3f));
+    g.fillRoundedRectangle (x0 + 310.0f, 748.0f, 171.0f, 34.0f, 6.0f);
+    g.setColour (line);
+    g.fillRect (x0, 814.0f, cw, 2.0f);
+
+    // Chord lane: four chords of different length.
+    const char* chords[] = { "Dm7", "G7", "Cmaj7", "Am7" };
+    const float units[] = { 3.0f, 3.0f, 4.0f, 2.0f };
+    const float gap = 8.0f;
+    float x = x0;
 
     for (int i = 0; i < 4; ++i)
     {
-        const juce::Rectangle<float> blk (110.0f + (cw + gap) * (float) i, 850.0f, cw, 140.0f);
+        const float bw = (cw - gap * 3.0f) * units[i] / 12.0f;
+        const juce::Rectangle<float> blk (x, 842.0f, bw, 78.0f);
         g.setColour (cell);
-        g.fillRoundedRectangle (blk, 18.0f);
-        g.setColour (melodyA);
-        g.fillRect (blk.withWidth (8.0f));
-        g.setColour (ink);
-        g.setFont (juce::FontOptions (54.0f, juce::Font::bold));
-        g.drawText (names[i], blk.reduced (34.0f, 12.0f).removeFromTop (66.0f), juce::Justification::topLeft);
-        g.setColour (melodyA);
-        g.setFont (juce::FontOptions (40.0f));
-        g.drawText (roots[i], blk.reduced (34.0f, 12.0f).removeFromBottom (48.0f), juce::Justification::bottomLeft);
+        g.fillRoundedRectangle (blk, 10.0f);
+        g.setColour (i % 2 == 0 ? melodyA : melodyB);
+        g.fillRoundedRectangle (blk.withWidth (7.0f), 3.0f);
+        g.setFont (font (28.0f, true));
+        g.drawText (chords[i], blk.reduced (24.0f, 0.0f), juce::Justification::centredLeft);
+        x += bw + gap;
     }
 
-    const auto shot = juce::ImageFileFormat::loadFrom (editorShot);
+    // Three lanes with their own length: the step width follows it, so the cells never line up.
+    const unsigned gate = 0b1011010110110101u, pitch = 0b101101011011u, prob = 0b100100110u;
+    const float heights[] = { 0.45f, 0.8f, 0.55f, 1.0f, 0.35f, 0.7f, 0.9f, 0.5f, 0.75f, 0.4f, 0.95f, 0.6f };
 
-    if (shot.isValid())
+    const auto laneCells = [&] (int steps, float y, float hh, unsigned mask, juce::Colour on, bool bars)
     {
-        const float sw = 1380.0f, sh = sw * (float) shot.getHeight() / (float) shot.getWidth();
-        const juce::Rectangle<float> frame (110.0f, 1040.0f, sw, sh);
-        juce::Path path;
-        path.addRoundedRectangle (frame, 22.0f);
-        juce::DropShadow (juce::Colours::black.withAlpha (0.65f), 60, { 0, 28 }).drawForPath (g, path);
-        g.saveState();
-        g.reduceClipRegion (path);
-        g.drawImage (shot, frame, juce::RectanglePlacement::stretchToFit, false);
-        g.restoreState();
-        g.setColour (line);
-        g.strokePath (path, juce::PathStrokeType (3.0f));
-    }
+        const float sg = 6.0f, sw = (cw - sg * (float) (steps - 1)) / (float) steps;
 
+        for (int i = 0; i < steps; ++i)
+        {
+            const juce::Rectangle<float> r (x0 + (sw + sg) * (float) i, y, sw, hh);
+            const bool lit = ((mask >> i) & 1u) != 0;
+            g.setColour (cell);
+            g.fillRoundedRectangle (r, 5.0f);
+
+            if (lit && bars)
+            {
+                const float bh = hh * heights[i % 12];
+                g.setColour (on);
+                g.fillRoundedRectangle (r.withTop (r.getBottom() - bh), 5.0f);
+            }
+            else if (lit)
+            {
+                g.setColour (on);
+                g.fillRoundedRectangle (r, 5.0f);
+            }
+        }
+    };
+
+    laneCells (16, 948.0f, 56.0f, gate, rhythm, false);
+    laneCells (12, 1030.0f, 84.0f, pitch, melodyA, true);
+    laneCells (9, 1140.0f, 56.0f, prob, melodyB, false);
+
+    g.setColour (line);
+    g.fillRect (88.0f, 1342.0f, 824.0f, 2.0f);
     g.setColour (dim);
-    g.setFont (juce::FontOptions (46.0f));
-    g.drawText (juce::String::fromUTF8 ("VST3  \xc2\xb7  AU MIDI FX"), juce::Rectangle<int> (110, 2235, w - 220, 70), juce::Justification::centredLeft);
-    g.drawText ("Emite MIDI, no genera audio", juce::Rectangle<int> (110, 2305, w - 220, 60), juce::Justification::centredLeft);
+    g.setFont (font (26.0f, false));
+    g.drawText ("valongoaudio.com", juce::Rectangle<int> (90, 1375, 600, 40), juce::Justification::centredLeft);
     writePng (image, file);
 }
 

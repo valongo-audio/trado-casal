@@ -10,6 +10,8 @@ namespace casal
 inline bool prefersFlats (int root, int mode)
 {
     const auto& s = scaleDef (mode);
+    if (s.flatTonics >= 0)
+        return (s.flatTonics >> (((root % 12) + 12) % 12)) & 1;
     bool minorThird = false, majorThird = false;
     for (int i = 0; i < s.size; ++i)
     {

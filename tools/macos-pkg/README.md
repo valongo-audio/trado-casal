@@ -18,7 +18,7 @@ The two AU packages run a `postinstall` that refreshes `AudioComponentRegistrar`
 make package-trado-pkg
 ```
 
-This builds `dist/Trado-Casal-macOS-beta4.pkg` and `dist/Trado-Casal-macOS-beta4.pkg.sha256` without Developer ID signatures.
+This builds `dist/Trado-Casal-macOS-beta5.pkg` and `dist/Trado-Casal-macOS-beta5.pkg.sha256` without Developer ID signatures.
 
 ## 2. One-time Apple Developer setup (for signed & notarized releases)
 
@@ -52,7 +52,7 @@ CODESIGN_IDENTITY="Developer ID Application: Your Name (YOURTEAMID)" \
 INSTALLER_SIGN_IDENTITY="Developer ID Installer: Your Name (YOURTEAMID)" \
 NOTARY_KEYCHAIN_PROFILE="valongo-notary" \
 bash tools/package-trado-macos-pkg.sh build-universal Release dist \
-  --name Trado-Casal-macOS-beta4 \
+  --name Trado-Casal-macOS-beta5 \
   --require-universal \
   --notarize
 ```
@@ -61,7 +61,7 @@ The script automatically:
 - Signs all bundles and helpers with `--options runtime --timestamp` and verifies with `codesign --verify --deep --strict`.
 - Signs the `.pkg` with `Developer ID Installer` and verifies with `pkgutil --check-signature`.
 - Submits to Apple Notary Service (`xcrun notarytool submit --wait`), prints the Apple log on failure, staples the ticket (`xcrun stapler staple`), validates (`xcrun stapler validate`), and checks Gatekeeper (`spctl -a -vv -t install`).
-- Writes `dist/Trado-Casal-macOS-beta4.pkg.sha256`.
+- Writes `dist/Trado-Casal-macOS-beta5.pkg.sha256`.
 
 ## 4. Automated GitHub Actions Release Workflow
 

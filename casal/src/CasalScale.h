@@ -5,7 +5,7 @@
 
 namespace casal
 {
-inline constexpr int kNumModes = 14;
+inline constexpr int kNumModes = 34;
 inline constexpr int kBaseNote = 48; // C3 (Logic naming C2... the plugin names it by number only): degree 0 of root C
 
 struct ScaleDef
@@ -13,6 +13,7 @@ struct ScaleDef
     const char* name;
     int size;
     int semis[12];
+    int flatTonics = -1; // bit n: with tonic n the scale is written with flats; -1 = the key signature of the relative major decides
 };
 
 inline const ScaleDef& scaleDef (int mode)
@@ -32,6 +33,27 @@ inline const ScaleDef& scaleDef (int mode)
         { "Blues",            6,  { 0, 3, 5, 6, 7, 10 } },
         { "Whole tone",       6,  { 0, 2, 4, 6, 8, 10 } },
         { "Chromatic",        12, { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11 } },
+        // The index is saved in the plug-in state: new scales go at the end.
+        { "Harmonic major",        7,  { 0, 2, 4, 5, 7, 8, 11 }, 0x52b },
+        { "Double harmonic major", 7,  { 0, 1, 4, 5, 7, 8, 11 }, 0x5ad },
+        { "Hungarian minor",       7,  { 0, 2, 3, 6, 7, 8, 11 }, 0x52b },
+        { "Neapolitan minor",      7,  { 0, 1, 3, 5, 7, 8, 11 }, 0x6ad },
+        { "Neapolitan major",      7,  { 0, 1, 3, 5, 7, 9, 11 }, 0x5ad },
+        { "Phrygian dominant",     7,  { 0, 1, 4, 5, 7, 8, 10 }, 0x6ad },
+        { "Dorian b2",             7,  { 0, 1, 3, 5, 7, 9, 10 }, 0x6ad },
+        { "Dorian #4",             7,  { 0, 2, 3, 6, 7, 9, 10 }, 0x52b },
+        { "Lydian augmented",      7,  { 0, 2, 4, 6, 8, 9, 11 }, 0x54a },
+        { "Lydian dominant",       7,  { 0, 2, 4, 6, 7, 9, 10 }, 0x52a },
+        { "Mixolydian b6",         7,  { 0, 2, 4, 5, 7, 8, 10 }, 0x5a9 },
+        { "Locrian #2",            7,  { 0, 2, 3, 5, 6, 8, 10 }, 0x6a5 },
+        { "Altered",               7,  { 0, 1, 3, 4, 6, 8, 10 }, 0xab5 },
+        { "Whole-half diminished", 8,  { 0, 2, 3, 5, 6, 8, 9, 11 }, 0x52b },
+        { "Half-whole diminished", 8,  { 0, 1, 3, 4, 6, 7, 9, 10 }, 0x5a9 },
+        { "Augmented",             6,  { 0, 3, 4, 7, 8, 11 }, 0x5a9 },
+        { "Major blues",           6,  { 0, 2, 3, 4, 7, 9 }, 0x5ab },
+        { "Hirajoshi",             5,  { 0, 2, 3, 7, 8 }, 0x4ad },
+        { "In-sen",                5,  { 0, 1, 5, 7, 10 }, 0x6a5 },
+        { "Iwato",                 5,  { 0, 1, 5, 6, 10 }, 0x7ad },
     };
     return table[std::clamp (mode, 0, kNumModes - 1)];
 }

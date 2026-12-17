@@ -15,7 +15,7 @@ POS_INDEX=0
 REQUIRE_UNIVERSAL=0
 REQUIRE_SIGNED=0
 DO_NOTARIZE=0
-PACKAGE_NAME="${TRADO_PKG_NAME:-Trado-Casal-macOS-beta4}"
+PACKAGE_NAME="${TRADO_PKG_NAME:-Trado-Casal-macOS-beta5}"
 PKG_VERSION="${TRADO_PKG_VERSION:-}"
 DISPLAY_VERSION="${TRADO_DISPLAY_VERSION:-}"
 CODESIGN_IDENTITY="${CODESIGN_IDENTITY:-}"
@@ -35,7 +35,7 @@ Usage:
   bash tools/package-trado-macos-pkg.sh [BUILD_DIR] [BUILD_TYPE] [OUT_DIR] [options]
 
 Options:
-  --name <name>                 Output package basename without .pkg (default: Trado-Casal-macOS-beta4)
+  --name <name>                 Output package basename without .pkg (default: Trado-Casal-macOS-beta5)
   --pkg-version <x.y.z>         Numeric pkgbuild version (default: CMake project VERSION)
   --display-version <label>     Display version shown in Installer UI (default: derived from --name / --pkg-version)
   --require-universal           Fail unless every binary includes both x86_64 and arm64

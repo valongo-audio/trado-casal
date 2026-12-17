@@ -37,7 +37,7 @@ inline std::string tonicTag (int t)
     return sharp == flat ? sharp : sharp + "/" + flat;
 }
 
-/** 12 tonics x 14 scales, index = tonic * kNumModes + scale. A tonic is spelled as its scale spells it ("Bb Major", "A# Locrian" as the key does). */
+/** 12 tonics x 34 scales, index = tonic * kNumModes + scale. A tonic is spelled as its scale spells it ("Bb Major", "A# Locrian" as the key does). */
 inline std::vector<browser::Entry> keyEntries()
 {
     std::vector<browser::Entry> out;

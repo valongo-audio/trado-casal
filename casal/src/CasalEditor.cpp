@@ -390,10 +390,10 @@ CasalEditor::CasalEditor (CasalProcessor& p)
         chip.onClick = [this, i] { casalProcessor.setRateFromEditor (i); };
         addAndMakeVisible (chip);
     }
-    // Tonic and scale are one selector, "C · Natural minor" (12 x 14): root and mode stay as its hidden models.
+    // Tonic and scale are one selector, "C · Natural minor" (12 x 34): root and mode stay as its hidden models.
     root.onChange = [this] { pattern().setRoot (root.getSelectedId() - 1); repaint (keysArea()); updateSelectors(); };
     mode.onChange = [this] { pattern().setMode (mode.getSelectedId() - 1); repaint (keysArea()); updateSelectors(); };
-    keySel.setHelp ("The key of this part: the tonic and the scale in one. Click to choose one of the 12 tonics with any of the 14 scales. Every chord and note follows it.",
+    keySel.setHelp ("The key of this part: the tonic and the scale in one. Click to choose one of the 12 tonics with any of the 34 scales. Every chord and note follows it.",
                     "The previous key of the list: the scales of a tonic, then the scales of the tonic below",
                     "The next key of the list: the scales of a tonic, then the scales of the tonic above");
     keySel.onStep = [this] (int d)

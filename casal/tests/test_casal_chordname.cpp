@@ -1,3 +1,4 @@
+#include <set>
 #include "check.h"
 
 #include "CasalChordName.h"
@@ -56,4 +57,32 @@ TEST (casal_notes_are_spelled_by_the_key)
     CHECK (casal::chordLabel (table(), casal::kBaseNote, 1, 5, 0, casal::Diatonic, 0, casal::prefersFlats (0, 1)).name == "Ab");
     CHECK (casal::chordLabel (table(), casal::kBaseNote, 1, 6, 0, casal::Diatonic, 0, casal::prefersFlats (0, 1)).name == "Bb");
     CHECK (casal::chordLabel (table(), casal::kBaseNote, 1, 5, 0, casal::Diatonic, 0).name == "G#");   // the default is unchanged
+}
+
+TEST (casal_scale_table_keeps_the_saved_indices_and_spells_the_added_scales)
+{
+    CHECK (std::string (casal::scaleDef (13).name) == "Chromatic"); // the plug-in state saves the index
+    std::set<std::string> names;
+    for (int m = 0; m < casal::kNumModes; ++m)
+    {
+        const auto& s = casal::scaleDef (m);
+        names.insert (s.name);
+        CHECK (s.size >= 5 && s.size <= 12 && s.semis[0] == 0 && s.semis[s.size - 1] < 12);
+        for (int i = 1; i < s.size; ++i)
+            CHECK (s.semis[i] > s.semis[i - 1]);
+    }
+    CHECK ((int) names.size() == casal::kNumModes);
+
+    const auto mode = [] (const char* name)
+    {
+        for (int m = 0; m < casal::kNumModes; ++m)
+            if (std::string (casal::scaleDef (m).name) == name)
+                return m;
+        return -1;
+    };
+    CHECK (casal::prefersFlats (0, mode ("Double harmonic major"))); // C Db E F G Ab B
+    CHECK (casal::prefersFlats (2, mode ("Phrygian dominant")));     // D Eb F# G A Bb C
+    CHECK (! casal::prefersFlats (4, mode ("Phrygian dominant")));   // E F G# A B C D
+    CHECK (casal::prefersFlats (0, mode ("Harmonic major")));        // Ab
+    CHECK (! casal::prefersFlats (9, mode ("Harmonic major")));      // C#, G#
 }

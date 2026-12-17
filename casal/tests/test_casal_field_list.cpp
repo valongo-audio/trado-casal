@@ -10,7 +10,7 @@ TEST (casal_field_list_keys_are_twelve_tonics_times_fourteen_scales_in_model_ord
 {
     const auto keys = fieldlist::keyEntries();
     CHECK ((int) keys.size() == 12 * kNumModes);
-    CHECK (keys[(size_t) (1 * kNumModes + 1)].name == std::string (tonicName (1, 1)) + " \xc2\xb7 Natural minor"); // index = tonic * 14 + scale
+    CHECK (keys[(size_t) (1 * kNumModes + 1)].name == std::string (tonicName (1, 1)) + " \xc2\xb7 Natural minor"); // index = tonic * kNumModes + scale
     CHECK (keys[0].group == "Major" && keys[1].group == "Natural minor");
     std::set<std::string> ids;
     for (const auto& k : keys)

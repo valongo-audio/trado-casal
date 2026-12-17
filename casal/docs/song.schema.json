@@ -359,7 +359,27 @@
             "Minor pentatonic",
             "Blues",
             "Whole tone",
-            "Chromatic"
+            "Chromatic",
+            "Harmonic major",
+            "Double harmonic major",
+            "Hungarian minor",
+            "Neapolitan minor",
+            "Neapolitan major",
+            "Phrygian dominant",
+            "Dorian b2",
+            "Dorian #4",
+            "Lydian augmented",
+            "Lydian dominant",
+            "Mixolydian b6",
+            "Locrian #2",
+            "Altered",
+            "Whole-half diminished",
+            "Half-whole diminished",
+            "Augmented",
+            "Major blues",
+            "Hirajoshi",
+            "In-sen",
+            "Iwato"
           ]
         },
         "rate": {
@@ -1550,7 +1570,27 @@
             "Minor pentatonic",
             "Blues",
             "Whole tone",
-            "Chromatic"
+            "Chromatic",
+            "Harmonic major",
+            "Double harmonic major",
+            "Hungarian minor",
+            "Neapolitan minor",
+            "Neapolitan major",
+            "Phrygian dominant",
+            "Dorian b2",
+            "Dorian #4",
+            "Lydian augmented",
+            "Lydian dominant",
+            "Mixolydian b6",
+            "Locrian #2",
+            "Altered",
+            "Whole-half diminished",
+            "Half-whole diminished",
+            "Augmented",
+            "Major blues",
+            "Hirajoshi",
+            "In-sen",
+            "Iwato"
           ]
         }
       }
