@@ -1,0 +1,96 @@
+#!/usr/bin/env bash
+# Post-install hook for the optional Pazo AI Orchestrator component in the macOS .pkg.
+# Runs install-pazo.sh as the active desktop user (never as root) and never fails the
+# overall installer if the machine is offline, so Trado & Casal plug-ins still install.
+set -euo pipefail
+
+TARGET_VOLUME="${3:-/}"
+INSTALL_SCRIPT="/Library/Application Support/Valongo Audio/pazo/install-pazo.sh"
+LOG_TAG="com.valongoaudio.pazo"
+
+if [ "$TARGET_VOLUME" != "/" ]; then
+  logger -t "$LOG_TAG" "Skipping Pazo user setup on non-root target volume: $TARGET_VOLUME" || true
+  exit 0
+fi
+
+if [ ! -x "$INSTALL_SCRIPT" ]; then
+  logger -t "$LOG_TAG" "WARNING: $INSTALL_SCRIPT not found; skipping Pazo user setup." || true
+  exit 0
+fi
+
+resolve_target_user() {
+  local user=""
+  user="$(stat -f %Su /dev/console 2>/dev/null || true)"
+  case "$user" in
+    ""|root|loginwindow|_mbsetupuser)
+      user="${SUDO_USER:-}"
+      ;;
+  esac
+  case "$user" in
+    ""|root|loginwindow|_mbsetupuser)
+      return 1
+      ;;
+  esac
+  if ! id -u "$user" >/dev/null 2>&1; then
+    return 1
+  fi
+  printf '%s\n' "$user"
+}
+
+resolve_user_home() {
+  local user="$1"
+  local home_dir=""
+  home_dir="$(dscl . -read "/Users/$user" NFSHomeDirectory 2>/dev/null | sed -n 's/^NFSHomeDirectory:[[:space:]]*//p' | head -n 1 || true)"
+  if [ -z "$home_dir" ] || [ ! -d "$home_dir" ]; then
+    home_dir="$(python3 -c 'import pwd, sys; print(pwd.getpwnam(sys.argv[1]).pw_dir)' "$user" 2>/dev/null || true)"
+  fi
+  if [ -z "$home_dir" ] || [ ! -d "$home_dir" ]; then
+    return 1
+  fi
+  printf '%s\n' "$home_dir"
+}
+
+TARGET_USER="$(resolve_target_user || true)"
+if [ -z "$TARGET_USER" ]; then
+  logger -t "$LOG_TAG" "No desktop user logged in (headless/MDM install). Run '$INSTALL_SCRIPT' as your user to finish Pazo setup." || true
+  exit 0
+fi
+
+USER_HOME="$(resolve_user_home "$TARGET_USER" || true)"
+if [ -z "$USER_HOME" ]; then
+  logger -t "$LOG_TAG" "Could not resolve home directory for user '$TARGET_USER'. Run '$INSTALL_SCRIPT' manually." || true
+  exit 0
+fi
+
+LOG_FILE="$USER_HOME/Library/Logs/Valongo Audio/pazo-install.log"
+logger -t "$LOG_TAG" "Running Pazo setup for user '$TARGET_USER' (log: $LOG_FILE)..." || true
+
+NOTE_FILE="$USER_HOME/Library/Logs/Valongo Audio/Pazo setup did not finish.txt"
+
+if sudo -u "$TARGET_USER" -H env \
+    HOME="$USER_HOME" \
+    USER="$TARGET_USER" \
+    LOGNAME="$TARGET_USER" \
+    PAZO_INSTALL_LOG="$LOG_FILE" \
+    bash "$INSTALL_SCRIPT" --from-pkg; then
+  logger -t "$LOG_TAG" "Pazo installed and configured for user '$TARGET_USER' (log: $LOG_FILE)." || true
+  sudo -u "$TARGET_USER" rm -f "$NOTE_FILE" || true
+else
+  logger -t "$LOG_TAG" "WARNING: Pazo setup did not complete (for example, offline). Trado & Casal plug-ins were installed. See '$LOG_FILE' or run: bash \"$INSTALL_SCRIPT\"" || true
+  # The installer's last page is static, so tell the user on screen. Written as the user, never as root.
+  sudo -u "$TARGET_USER" mkdir -p "$(dirname "$NOTE_FILE")" || true
+  printf '%s\n' \
+    "Pazo setup did not finish." \
+    "" \
+    "Trado and Casal are installed and work without it." \
+    "To set up Pazo, connect to the internet, open Terminal, paste this line and press Return:" \
+    "" \
+    "bash \"$INSTALL_SCRIPT\"" \
+    "" \
+    "Details: $LOG_FILE" |
+    sudo -u "$TARGET_USER" tee "$NOTE_FILE" >/dev/null || true
+  sudo -u "$TARGET_USER" open -e "$NOTE_FILE" || true
+fi
+
+# Never fail the macOS installer if Pazo's online setup could not run (e.g. offline install).
+exit 0

@@ -1,52 +1,61 @@
 <?xml version="1.0" encoding="utf-8"?>
 <installer-gui-script minSpecVersion="2">
-    <title>Trado &amp; Casal __DISPLAY_VERSION__</title>
+    <title>Trado, Casal &amp; Pazo __DISPLAY_VERSION__</title>
     <organization>com.valongoaudio</organization>
     <domains enable_anywhere="false" enable_currentUserHome="false" enable_localSystem="true"/>
-    <options customize="allow" require-scripts="false" rootVolumeOnly="true" hostArchitectures="x86_64,arm64"/>
+    <options customize="always" require-scripts="false" rootVolumeOnly="true" hostArchitectures="x86_64,arm64"/>
     <volume-check>
         <allowed-os-versions>
             <os-version min="10.15"/>
         </allowed-os-versions>
     </volume-check>
-    <welcome file="welcome.html" mime-type="text/html"/>
+    <background file="background.png" mime-type="image/png" alignment="bottomleft" scaling="none"/>
+    <background-darkAqua file="background-dark.png" mime-type="image/png" alignment="bottomleft" scaling="none"/>
+    <welcome file="welcome.rtfd"/>
     <license file="LICENSE.txt" mime-type="text/plain"/>
-    <conclusion file="conclusion.html" mime-type="text/html"/>
+    <conclusion file="conclusion.rtfd"/>
     <choices-outline>
         <line choice="choice_vst3"/>
         <line choice="choice_au"/>
         <line choice="choice_casal_vst3"/>
         <line choice="choice_casal_au"/>
+        <line choice="choice_pazo"/>
         <line choice="choice_helpers"/>
     </choices-outline>
     <choice id="choice_vst3"
-            title="Trado VST3 Plug-in"
-            description="Installs Trado.vst3 into /Library/Audio/Plug-Ins/VST3 for Bitwig Studio, REAPER, Cubase, Fender Studio Pro, Ableton Live, and MorningDAW."
+            title="Trado — VST3"
+            description="Drum sequencer for Bitwig Studio, REAPER, Cubase, Fender Studio Pro, Ableton Live and MorningDAW."
             selected="true">
         <pkg-ref id="com.valongoaudio.trado.vst3.pkg"/>
     </choice>
     <choice id="choice_au"
-            title="Trado MIDI Audio Unit (AU)"
-            description="Installs Trado MIDI.component into /Library/Audio/Plug-Ins/Components for Logic Pro and UA LUNA (MIDI FX slot)."
+            title="Trado — Audio Unit MIDI FX"
+            description="Drum sequencer for Logic Pro and UA LUNA (MIDI FX slot)."
             selected="true">
         <pkg-ref id="com.valongoaudio.trado.au.pkg"/>
     </choice>
     <choice id="choice_casal_vst3"
-            title="Casal VST3 Plug-in"
-            description="Installs Casal.vst3 into /Library/Audio/Plug-Ins/VST3 for Bitwig Studio, REAPER, Cubase, Fender Studio Pro, Ableton Live, and MorningDAW."
+            title="Casal — VST3"
+            description="Chord, arpeggio and bass sequencer for Bitwig Studio, REAPER, Cubase, Fender Studio Pro, Ableton Live and MorningDAW."
             selected="true">
         <pkg-ref id="com.valongoaudio.casal.vst3.pkg"/>
     </choice>
     <choice id="choice_casal_au"
-            title="Casal MIDI Audio Unit (AU)"
-            description="Installs Casal MIDI.component into /Library/Audio/Plug-Ins/Components for Logic Pro and UA LUNA (MIDI FX slot)."
+            title="Casal — Audio Unit MIDI FX"
+            description="Chord, arpeggio and bass sequencer for Logic Pro and UA LUNA (MIDI FX slot)."
             selected="true">
         <pkg-ref id="com.valongoaudio.casal.au.pkg"/>
     </choice>
+    <choice id="choice_pazo"
+            title="Pazo — AI assistant (optional)"
+            description="Needs internet. Downloads uv and Python 3.12, installs Pazo and adds it to the AI apps it finds (Claude, Codex, Cursor, VS Code, Antigravity, OpenCode, LM Studio), with Vital presets and a Surge XT skin. Offline, the plug-ins still install."
+            selected="true">
+        <pkg-ref id="com.valongoaudio.pazo.pkg"/>
+    </choice>
     <!-- Required: pazo-link and pazo-midi must always come from the same build as the plug-ins. -->
     <choice id="choice_helpers"
-            title="Pazo Local Bridge, Presets &amp; Docs"
-            description="Required. Installs pazo-link and pazo-midi into /Library/Application Support/Valongo Audio/bin, Casal's factory Vital presets, plus license, quick start, and uninstaller."
+            title="Shared files (required)"
+            description="The local bridge between Pazo and the plug-ins, Casal factory Vital presets, license, quick start and uninstaller."
             selected="true"
             enabled="false">
         <pkg-ref id="com.valongoaudio.pazo-helpers.pkg"/>
@@ -56,4 +65,5 @@
     <pkg-ref id="com.valongoaudio.casal.vst3.pkg" version="__PKG_VERSION__" installKBytes="__CASAL_VST3_KBYTES__" onConclusion="none">casal-vst3.pkg</pkg-ref>
     <pkg-ref id="com.valongoaudio.casal.au.pkg" version="__PKG_VERSION__" installKBytes="__CASAL_AU_KBYTES__" onConclusion="none">casal-au.pkg</pkg-ref>
     <pkg-ref id="com.valongoaudio.pazo-helpers.pkg" version="__PKG_VERSION__" installKBytes="__HELPERS_KBYTES__" onConclusion="none">pazo-helpers.pkg</pkg-ref>
+    <pkg-ref id="com.valongoaudio.pazo.pkg" version="__PKG_VERSION__" installKBytes="__PAZO_KBYTES__" onConclusion="none">pazo.pkg</pkg-ref>
 </installer-gui-script>

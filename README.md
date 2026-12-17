@@ -9,7 +9,7 @@ Trado and Casal are MIDI-only composition and performance plug-ins: neither incl
 | **Trado** | Drum step sequencer with style-driven Drummer and 32-part Song Mode | macOS Universal (`arm64` + `x86_64`) · `VST3` / `AU MIDI FX` | Wave 1 Beta |
 | **Casal** | Polyrhythmic chord, arpeggio, and bass sequencer (`casal/`) | macOS Universal (`arm64` + `x86_64`) · `VST3` / `AU MIDI FX` | Wave 1 Beta |
 
-Both plug-ins ship in one Apple Developer ID signed and notarized macOS installer, together with the Pazo helpers and Casal's factory Vital presets.
+Both plug-ins ship in one Apple Developer ID signed and notarized macOS installer, together with the Pazo helpers, Casal's factory Vital presets and, optionally, the Pazo AI assistant.
 
 - **Websites:** [valongoaudio.com/trado](https://valongoaudio.com/trado/) · [valongoaudio.com/casal](https://valongoaudio.com/casal/)
 - **Trado docs:** [Trado User Guide](https://valongoaudio.com/docs/trado/) · [User Guide (repo)](docs/USER-GUIDE-TRADO.md) · [Quick Start (repo)](docs/QUICKSTART-TRADO.md)
@@ -43,20 +43,21 @@ Casal is a polyrhythmic harmonic and melodic MIDI sequencer built to drive any s
 
 ---
 
-## How to get started (macOS Beta 5)
+## How to get started (macOS Beta 6)
 
 ### 1. Download & install
 
-1. Download **`Trado-Casal-macOS-beta5.pkg`** from the [v1.0.0-beta.5 release](https://github.com/valongo-audio/trado-casal/releases/tag/v1.0.0-beta.5).
-2. Double-click **`Trado-Casal-macOS-beta5.pkg`** and follow the macOS Installer. It is **signed with an Apple Developer ID and notarized by Apple** (Universal `arm64` + `x86_64`, macOS 10.15+) and installs:
+1. Download **`Trado-Casal-macOS-beta6.pkg`** from the [v1.0.0-beta.6 release](https://github.com/valongo-audio/trado-casal/releases/tag/v1.0.0-beta.6).
+2. Double-click **`Trado-Casal-macOS-beta6.pkg`** and follow the macOS Installer. It is **signed with an Apple Developer ID and notarized by Apple** (Universal `arm64` + `x86_64`, macOS 10.15+) and installs:
    - **Trado** (`VST3`) → `/Library/Audio/Plug-Ins/VST3/Trado.vst3`
    - **Trado MIDI** (`AU MIDI FX`) → `/Library/Audio/Plug-Ins/Components/Trado MIDI.component`
    - **Casal** (`VST3`) → `/Library/Audio/Plug-Ins/VST3/Casal.vst3`
    - **Casal MIDI** (`AU MIDI FX`) → `/Library/Audio/Plug-Ins/Components/Casal MIDI.component`
    - **Pazo local bridge, Casal's Vital presets & docs** (always installed) → `/Library/Application Support/Valongo Audio/`
+   - **Pazo — AI assistant** (optional, selected by default, needs internet) → installs [Pazo](https://github.com/valongo-audio/pazo) for your user and adds it to the AI apps it finds
 3. Restart your DAW (rescan plug-ins if needed).
 
-Use **Customize** in the Installer to skip a plug-in or format. The Pazo helpers always install so they stay matched to the plug-in binaries. To uninstall later, run `sudo bash "/Library/Application Support/Valongo Audio/uninstall.sh"` (your presets, styles, and songs in `~/Library/Application Support/Valongo Audio` are never touched).
+The Installer lists every component: untick the plug-ins, formats or Pazo you do not want. The Pazo helpers always install so they stay matched to the plug-in binaries. To uninstall later, run `sudo bash "/Library/Application Support/Valongo Audio/uninstall.sh"` (your presets, styles, and songs in `~/Library/Application Support/Valongo Audio` are never touched).
 
 ### 2. Route Trado and Casal to your instruments
 

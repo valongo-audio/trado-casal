@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Build, optionally sign (Developer ID + Hardened Runtime), and optionally notarize/staple
 # the Universal macOS .pkg installer for Trado and Casal (VST3 + AU MIDI FX each), the Pazo local
-# helpers, and Casal's factory Vital presets.
+# helpers, Casal's factory Vital presets, and the optional Pazo AI Orchestrator component.
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -15,9 +15,12 @@ POS_INDEX=0
 REQUIRE_UNIVERSAL=0
 REQUIRE_SIGNED=0
 DO_NOTARIZE=0
-PACKAGE_NAME="${TRADO_PKG_NAME:-Trado-Casal-macOS-beta5}"
+PACKAGE_NAME="${TRADO_PKG_NAME:-Trado-Casal-macOS-beta6}"
 PKG_VERSION="${TRADO_PKG_VERSION:-}"
 DISPLAY_VERSION="${TRADO_DISPLAY_VERSION:-}"
+DEFAULT_PAZO_WHEEL_URL="https://github.com/valongo-audio/pazo/releases/download/v1.0.0-beta.7/pazo-1.0.0b7-py3-none-any.whl"
+PAZO_WHEEL="${PAZO_WHEEL:-}"
+PAZO_WHEEL_URL="${PAZO_WHEEL_URL:-}"
 CODESIGN_IDENTITY="${CODESIGN_IDENTITY:-}"
 INSTALLER_SIGN_IDENTITY="${INSTALLER_SIGN_IDENTITY:-}"
 SIGN_KEYCHAIN="${SIGN_KEYCHAIN:-}"
@@ -35,9 +38,11 @@ Usage:
   bash tools/package-trado-macos-pkg.sh [BUILD_DIR] [BUILD_TYPE] [OUT_DIR] [options]
 
 Options:
-  --name <name>                 Output package basename without .pkg (default: Trado-Casal-macOS-beta5)
+  --name <name>                 Output package basename without .pkg (default: Trado-Casal-macOS-beta6)
   --pkg-version <x.y.z>         Numeric pkgbuild version (default: CMake project VERSION)
   --display-version <label>     Display version shown in Installer UI (default: derived from --name / --pkg-version)
+  --pazo-wheel <path.whl>       Bundle a local Pazo .whl inside the optional Pazo component (or set PAZO_WHEEL)
+  --pazo-wheel-url <url>        Configure the optional Pazo component to install from this wheel URL (or set PAZO_WHEEL_URL)
   --require-universal           Fail unless every binary includes both x86_64 and arm64
   --sign-app <identity>         Developer ID Application signing identity (or set CODESIGN_IDENTITY)
   --sign-installer <identity>   Developer ID Installer signing identity (or set INSTALLER_SIGN_IDENTITY)
@@ -67,6 +72,16 @@ while [ "$#" -gt 0 ]; do
     --display-version)
       [ "$#" -ge 2 ] || { echo "Error: --display-version requires an argument" >&2; exit 1; }
       DISPLAY_VERSION="$2"
+      shift 2
+      ;;
+    --pazo-wheel)
+      [ "$#" -ge 2 ] || { echo "Error: --pazo-wheel requires an argument" >&2; exit 1; }
+      PAZO_WHEEL="$2"
+      shift 2
+      ;;
+    --pazo-wheel-url)
+      [ "$#" -ge 2 ] || { echo "Error: --pazo-wheel-url requires an argument" >&2; exit 1; }
+      PAZO_WHEEL_URL="$2"
       shift 2
       ;;
     --require-universal)
@@ -127,6 +142,31 @@ case "$OUT_DIR" in
   /*) ;;
   *) OUT_DIR="$REPO_ROOT/$OUT_DIR" ;;
 esac
+
+if [ -n "$PAZO_WHEEL" ] && [ -n "$PAZO_WHEEL_URL" ]; then
+  echo "Error: pass either --pazo-wheel or --pazo-wheel-url, not both." >&2
+  exit 1
+fi
+
+if [ -n "$PAZO_WHEEL" ]; then
+  case "$PAZO_WHEEL" in
+    /*) ;;
+    *) PAZO_WHEEL="$(pwd)/$PAZO_WHEEL" ;;
+  esac
+  if [ ! -f "$PAZO_WHEEL" ]; then
+    echo "Error: --pazo-wheel file does not exist: $PAZO_WHEEL" >&2
+    exit 1
+  fi
+  case "$(basename "$PAZO_WHEEL")" in
+    pazo-*.whl) ;;
+    *)
+      echo "Error: --pazo-wheel filename must match pazo-*.whl (got: $(basename "$PAZO_WHEEL"))" >&2
+      exit 1
+      ;;
+  esac
+elif [ -z "$PAZO_WHEEL_URL" ]; then
+  PAZO_WHEEL_URL="$DEFAULT_PAZO_WHEEL_URL"
+fi
 
 if [ -z "$PKG_VERSION" ]; then
   PKG_VERSION="$(python3 -c '
@@ -207,9 +247,13 @@ for required in \
   "$CASAL_AU_SRC" \
   "$CASAL_VITAL_PRESETS_SRC" \
   "$PKG_ASSETS/Distribution.xml.in" \
-  "$PKG_ASSETS/welcome.html" \
-  "$PKG_ASSETS/conclusion.html" \
+  "$PKG_ASSETS/art/welcome.rtfd" \
+  "$PKG_ASSETS/art/conclusion.rtfd" \
+  "$PKG_ASSETS/art/background.png" \
+  "$PKG_ASSETS/art/background-dark.png" \
   "$PKG_ASSETS/au-scripts/postinstall" \
+  "$PKG_ASSETS/pazo-scripts/postinstall" \
+  "$PKG_ASSETS/install-pazo.sh" \
   "$PKG_ASSETS/uninstall-macos.sh" \
   "$REPO_ROOT/LICENSE" \
   "$REPO_ROOT/NOTICE.md" \
@@ -245,7 +289,9 @@ STAGE_AU="$WORK_DIR/root-au"
 STAGE_CASAL_VST3="$WORK_DIR/root-casal-vst3"
 STAGE_CASAL_AU="$WORK_DIR/root-casal-au"
 STAGE_HELPERS="$WORK_DIR/root-helpers"
+STAGE_PAZO="$WORK_DIR/root-pazo"
 STAGE_AU_SCRIPTS="$WORK_DIR/au-scripts"
+STAGE_PAZO_SCRIPTS="$WORK_DIR/pazo-scripts"
 STAGE_RES="$WORK_DIR/resources"
 STAGE_PKGS="$WORK_DIR/pkgs"
 
@@ -257,7 +303,9 @@ mkdir -p \
   "$STAGE_HELPERS/Library/Application Support/Valongo Audio/bin" \
   "$STAGE_HELPERS/Library/Application Support/Valongo Audio/Docs" \
   "$STAGE_HELPERS/Library/Application Support/Valongo Audio/Casal/Presets" \
+  "$STAGE_PAZO/Library/Application Support/Valongo Audio/pazo" \
   "$STAGE_AU_SCRIPTS" \
+  "$STAGE_PAZO_SCRIPTS" \
   "$STAGE_RES" \
   "$STAGE_PKGS"
 
@@ -270,6 +318,7 @@ LINK_STAGED="$STAGE_HELPERS/Library/Application Support/Valongo Audio/bin/pazo-l
 MIDI_STAGED="$STAGE_HELPERS/Library/Application Support/Valongo Audio/bin/pazo-midi"
 DOCS_STAGED="$STAGE_HELPERS/Library/Application Support/Valongo Audio/Docs"
 UNINSTALL_STAGED="$STAGE_HELPERS/Library/Application Support/Valongo Audio/uninstall.sh"
+PAZO_DIR_STAGED="$STAGE_PAZO/Library/Application Support/Valongo Audio/pazo"
 
 # Copy clean payloads without Finder metadata / resource forks.
 ditto --norsrc "$VST3_SRC" "$VST3_STAGED"
@@ -295,8 +344,22 @@ chmod 0755 "$UNINSTALL_STAGED"
 cp "$PKG_ASSETS/au-scripts/postinstall" "$STAGE_AU_SCRIPTS/postinstall"
 chmod 0755 "$STAGE_AU_SCRIPTS/postinstall"
 
+cp "$PKG_ASSETS/install-pazo.sh" "$PAZO_DIR_STAGED/install-pazo.sh"
+chmod 0755 "$PAZO_DIR_STAGED/install-pazo.sh"
+if [ -n "$PAZO_WHEEL" ]; then
+  cp "$PAZO_WHEEL" "$PAZO_DIR_STAGED/$(basename "$PAZO_WHEEL")"
+  chmod 0644 "$PAZO_DIR_STAGED/$(basename "$PAZO_WHEEL")"
+  echo "Bundling Pazo wheel: $(basename "$PAZO_WHEEL")"
+else
+  printf '%s\n' "$PAZO_WHEEL_URL" > "$PAZO_DIR_STAGED/pazo-wheel-url.txt"
+  chmod 0644 "$PAZO_DIR_STAGED/pazo-wheel-url.txt"
+  echo "Configuring Pazo wheel URL: $PAZO_WHEEL_URL"
+fi
+cp "$PKG_ASSETS/pazo-scripts/postinstall" "$STAGE_PAZO_SCRIPTS/postinstall"
+chmod 0755 "$STAGE_PAZO_SCRIPTS/postinstall"
+
 # Strip any extended attributes that would break codesign or leave detritus.
-xattr -cr "$STAGE_VST3" "$STAGE_AU" "$STAGE_CASAL_VST3" "$STAGE_CASAL_AU" "$STAGE_HELPERS" 2>/dev/null || true
+xattr -cr "$STAGE_VST3" "$STAGE_AU" "$STAGE_CASAL_VST3" "$STAGE_CASAL_AU" "$STAGE_HELPERS" "$STAGE_PAZO" 2>/dev/null || true
 
 sign_item() {
   local target="$1"
@@ -402,6 +465,15 @@ pkgbuild \
   --ownership recommended \
   "$STAGE_PKGS/pazo-helpers.pkg"
 
+pkgbuild \
+  --root "$STAGE_PAZO" \
+  --scripts "$STAGE_PAZO_SCRIPTS" \
+  --identifier com.valongoaudio.pazo.pkg \
+  --version "$PKG_VERSION" \
+  --install-location / \
+  --ownership recommended \
+  "$STAGE_PKGS/pazo.pkg"
+
 # Render Installer UI resources.
 render_template() {
   local src="$1"
@@ -421,22 +493,21 @@ AU_KBYTES="$(du -sk "$STAGE_AU" | awk '{print $1}')"
 CASAL_VST3_KBYTES="$(du -sk "$STAGE_CASAL_VST3" | awk '{print $1}')"
 CASAL_AU_KBYTES="$(du -sk "$STAGE_CASAL_AU" | awk '{print $1}')"
 HELPERS_KBYTES="$(du -sk "$STAGE_HELPERS" | awk '{print $1}')"
+PAZO_KBYTES="$(du -sk "$STAGE_PAZO" | awk '{print $1}')"
 
-render_template "$PKG_ASSETS/welcome.html" "$STAGE_RES/welcome.html" \
-  "__DISPLAY_VERSION__=$DISPLAY_VERSION"
-
-render_template "$PKG_ASSETS/conclusion.html" "$STAGE_RES/conclusion.html" \
-  "__DISPLAY_VERSION__=$DISPLAY_VERSION"
+# Welcome and conclusion pages and window backgrounds (see tools/macos-pkg/make-art.swift).
+cp "$PKG_ASSETS/art/welcome.rtfd" "$PKG_ASSETS/art/conclusion.rtfd" \
+  "$PKG_ASSETS/art/background.png" "$PKG_ASSETS/art/background-dark.png" "$STAGE_RES/"
 
 {
-  printf 'Trado & Casal %s — Valongo Audio\n' "$DISPLAY_VERSION"
+  printf 'Trado, Casal & Pazo %s — Valongo Audio\n' "$DISPLAY_VERSION"
   printf '========================================================================\n\n'
   printf 'Software License: GNU Affero General Public License v3.0 or later (AGPL-3.0-or-later)\n'
   printf 'Factory Catalog:  Creative Commons Attribution 4.0 (CC-BY-4.0)\n'
   printf 'Public Schemas:   MIT License\n'
-  printf 'Trademarks:       "Valongo Audio", "Trado" and "Casal" are trademarks of Valongo Audio (see TRADEMARK.md).\n\n'
+  printf 'Trademarks:       "Valongo Audio", "Trado", "Casal" and "Pazo" are trademarks of Valongo Audio (see TRADEMARK.md).\n\n'
   printf 'Your Music & Presets:\n'
-  printf '  MIDI files, songs, styles, note maps, audio, and projects you create with Trado or Casal\n'
+  printf '  MIDI files, songs, styles, note maps, audio, and projects you create with Trado, Casal or Pazo\n'
   printf '  are 100%% yours (personal or commercial, royalty-free, no copyleft obligation).\n\n'
   printf '========================================================================\n\n'
   cat "$REPO_ROOT/LICENSE"
@@ -450,7 +521,8 @@ render_template "$PKG_ASSETS/Distribution.xml.in" "$DIST_XML" \
   "__AU_KBYTES__=$AU_KBYTES" \
   "__CASAL_VST3_KBYTES__=$CASAL_VST3_KBYTES" \
   "__CASAL_AU_KBYTES__=$CASAL_AU_KBYTES" \
-  "__HELPERS_KBYTES__=$HELPERS_KBYTES"
+  "__HELPERS_KBYTES__=$HELPERS_KBYTES" \
+  "__PAZO_KBYTES__=$PAZO_KBYTES"
 
 PKG_PATH="$OUT_DIR/$PACKAGE_NAME.pkg"
 SHA_PATH="$PKG_PATH.sha256"
