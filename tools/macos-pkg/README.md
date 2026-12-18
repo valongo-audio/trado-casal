@@ -22,14 +22,14 @@ The installer art and pages live in `tools/macos-pkg/art/`: a light and a dark w
 make package-trado-pkg
 ```
 
-This builds `dist/Trado-Casal-macOS-beta8.pkg` and `dist/Trado-Casal-macOS-beta8.pkg.sha256` without Developer ID signatures.
+This builds `dist/Trado-Casal-macOS-beta9.pkg` and `dist/Trado-Casal-macOS-beta9.pkg.sha256` without Developer ID signatures.
 
 ### Adding Reza (Experimental)
 
 ```bash
 bash tools/package-trado-macos-pkg.sh build-universal Release dist \
   --reza-build ../drum-synth/build-universal \
-  --name Trado-Casal-macOS-beta8 --require-universal
+  --name Trado-Casal-macOS-beta9 --require-universal
 ```
 
 - `--reza-build <dir>` is Reza's build directory, the one that holds `Reza_artefacts/<BUILD_TYPE>/{VST3,AU}` (`make build-universal` in the Reza checkout; use that one for a release so `--require-universal` also checks Reza). Also `REZA_BUILD`.
@@ -70,7 +70,7 @@ CODESIGN_IDENTITY="Developer ID Application: Your Name (YOURTEAMID)" \
 INSTALLER_SIGN_IDENTITY="Developer ID Installer: Your Name (YOURTEAMID)" \
 NOTARY_KEYCHAIN_PROFILE="valongo-notary" \
 bash tools/package-trado-macos-pkg.sh build-universal Release dist \
-  --name Trado-Casal-macOS-beta8 \
+  --name Trado-Casal-macOS-beta9 \
   --require-universal \
   --notarize
 ```
@@ -79,7 +79,7 @@ The script automatically:
 - Signs all bundles and helpers with `--options runtime --timestamp` and verifies with `codesign --verify --deep --strict`.
 - Signs the `.pkg` with `Developer ID Installer` and verifies with `pkgutil --check-signature`.
 - Submits to Apple Notary Service (`xcrun notarytool submit --wait`), prints the Apple log on failure, staples the ticket (`xcrun stapler staple`), validates (`xcrun stapler validate`), and checks Gatekeeper (`spctl -a -vv -t install`).
-- Writes `dist/Trado-Casal-macOS-beta8.pkg.sha256`.
+- Writes `dist/Trado-Casal-macOS-beta9.pkg.sha256`.
 
 ## 4. Automated GitHub Actions Release Workflow
 
