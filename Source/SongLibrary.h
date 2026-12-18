@@ -76,7 +76,7 @@ bool writeSongFile (const SongFile& t, const juce::File& file);
 struct SavedCount;
 
 /** The styles of the user a saved song may embed: the Drummer panel's library and the folder its user files live in. A recipe that
-    uses one of them (a style of `Drummer/`, one that replaces a factory id included) carries it in `styles`, so the song needs nothing installed. Without a
+    uses one of them (a style of `Styles/`, one that replaces a factory id included) carries it in `styles`, so the song needs nothing installed. Without a
     library nothing is embedded. */
 struct UserStyles
 {

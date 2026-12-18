@@ -60,6 +60,7 @@ public:
     juce::PopupMenu buildLaneContextMenu (int lane) const;
     void applyLaneContextChoice (int lane, int id);
 
+#if TRADO_UI_SNAPSHOT
     // --- Geometry helpers for ui_snapshot synthetic gestures -----------------
     juce::Rectangle<int> stepRectForSnapshot (int lane, int column) const;
     juce::Rectangle<int> enableRectForSnapshot (int lane) const;
@@ -67,6 +68,7 @@ public:
     juce::Rectangle<int> modeSegmentRectForSnapshot (int lane, bool slideHalf) const;
     juce::Rectangle<int> channelRectForSnapshot (int lane) const;
     juce::Rectangle<int> lengthRectForSnapshot (int lane) const;
+#endif
 
     /** Short display label for a CC number (e.g. "Mod" for 1, "Cutoff" for 74, empty if unnamed). */
     static const char* shortCcName (int ccNumber) noexcept;

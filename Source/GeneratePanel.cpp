@@ -161,8 +161,10 @@ GeneratePanel::GeneratePanel (TradoProcessor& p, trado::icons::Cache& c) : proce
 
 std::uint32_t GeneratePanel::newSeed()
 {
+#if TRADO_UI_SNAPSHOT
     if (snapshotSeed != 0)
         return snapshotSeed++;
+#endif
 
     return static_cast<std::uint32_t> (juce::Random::getSystemRandom().nextInt());
 }

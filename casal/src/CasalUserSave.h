@@ -1,7 +1,7 @@
 #pragma once
 
 // Saving from the UI what only a JSON file could give before: the Chord lane of the active part as a progression and the part as a style.
-// One file per entry in <user data folder>/<table>/user/<id>.json, in the schema of casal/data/progressions and casal/data/styles. The file passes the same
+// One file per entry in <user data folder>/<Table>/user/<id>.json, in the schema of casal/data/progressions and casal/data/styles. The file passes the same
 // check as a file read by `userdata::load` (`userdata::checkEntry`) BEFORE it is written; a factory id is never overwritten and an id of the user's own
 // asks first. Everything here runs on the message thread (I/O, allocation); the audio thread never sees a file, a name or a library being built.
 #include "CasalNames.h"
@@ -183,7 +183,7 @@ struct SaveResult
 /** The file of the user's folder that defines `id` in `table`, wherever it is under the table's folder; a missing file if none. */
 inline juce::File findUserFile (const juce::File& dir, const juce::String& table, const juce::String& id)
 {
-    auto files = dir.getChildFile (table).findChildFiles (juce::File::findFiles, true, userdata::filePattern (table));
+    auto files = dir.getChildFile (userdata::folderOf (table)).findChildFiles (juce::File::findFiles, true, userdata::filePattern (table));
     std::sort (files.begin(), files.end(), [] (const juce::File& a, const juce::File& b) { return a.getFullPathName() < b.getFullPathName(); });
     for (const auto& f : files)
         if (f.getSize() <= userdata::kMaxFileBytes && juce::JSON::parse (f).getProperty ("id", {}).toString() == id)
@@ -199,7 +199,7 @@ inline std::shared_ptr<const Library> libraryOf (const juce::File& dir)
     return lib != nullptr ? lib : factoryLibrary();
 }
 
-/** Writes `entry` to <dir>/<table>/user/<id>.json after the check of the user data. Never overwrites a factory id; an id that is already in the folder is only
+/** Writes `entry` to <dir>/<Table>/user/<id>.json after the check of the user data. Never overwrites a factory id; an id that is already in the folder is only
     replaced with `replace` (then the file that has it is the one rewritten, wherever it is). Nothing is written unless the entry passes. */
 inline SaveResult saveEntry (const juce::File& dir, const juce::String& table, juce::var entry, bool replace)
 {
@@ -230,14 +230,17 @@ inline SaveResult saveEntry (const juce::File& dir, const juce::String& table, j
         }
     }
     r.replaced = existing.existsAsFile();
-    r.file = r.replaced ? existing : dir.getChildFile (table).getChildFile ("user").getChildFile (id + ".json");
+    r.file = r.replaced ? existing : dir.getChildFile (userdata::folderOf (table)).getChildFile ("user").getChildFile (id + ".json");
 
     // The check of `load`: the entry as the file will have it (with the folder as its category), against the factory tables and the user's accepted files.
     entry = entry.clone();
     entry.getDynamicObject()->setProperty ("category", r.file.getParentDirectory().getFileName());
     juce::var checked = entry.clone();
     const auto lib = libraryOf (dir);
-    if (const auto why = userdata::checkEntry (t, checked, *lib); why.isNotEmpty())
+    std::shared_ptr<const Library> grown;
+    if (juce::String why; table == "styles" && ! userdata::withBlocksOf (checked, *lib, grown, why))
+        return r.status = SaveResult::Status::invalid, r.reason = why, r;
+    if (const auto why = userdata::checkEntry (t, checked, grown != nullptr ? *grown : *lib); why.isNotEmpty())
         return r.status = SaveResult::Status::invalid, r.reason = why, r;
 
     auto written = entry.clone();
@@ -263,10 +266,23 @@ inline std::shared_ptr<const Library> libraryAfterSave (const Library& current, 
     if (saved.status != SaveResult::Status::saved || saved.entry.getDynamicObject() == nullptr)
         return fail ("nothing was saved");
 
-    juce::var data (new juce::DynamicObject());
-    if (current.custom.isNotEmpty())
+    // A style brings the blocks no table of the instance has, and names them all by id from here on.
+    auto entry = saved.entry.clone();
+    std::shared_ptr<const Library> grown;
+    if (table == "styles")
     {
-        data = juce::JSON::parse (current.custom);
+        juce::String reason;
+        if (! userdata::withBlocksOf (entry, current, grown, reason))
+            return fail (reason);
+        if (const auto bad = userdata::checkEntry (5, entry, grown != nullptr ? *grown : current); bad.isNotEmpty())
+            return fail (bad);
+    }
+    const Library& base = grown != nullptr ? *grown : current;
+
+    juce::var data (new juce::DynamicObject());
+    if (base.custom.isNotEmpty())
+    {
+        data = juce::JSON::parse (base.custom);
         if (data.getDynamicObject() == nullptr)
             return fail ("the library of this instance cannot be read");
     }
@@ -282,9 +298,9 @@ inline std::shared_ptr<const Library> libraryAfterSave (const Library& current, 
     if (at >= 0 && ! saved.replaced)
         return fail ("this instance already carries another '" + id + "' (it came with a song)");
     if (at >= 0)
-        list.set (at, saved.entry);
+        list.set (at, entry);
     else
-        list.add (saved.entry);
+        list.add (entry);
     data.getDynamicObject()->setProperty (juce::Identifier (table), list);
 
     juce::String error;

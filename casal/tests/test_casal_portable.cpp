@@ -96,7 +96,7 @@ TEST (casal_portable_no_factory_style_cites_a_voicing_a_strum_or_a_passing_chord
             blocks += casal::music::isObj (entry[juce::Identifier (key)]) ? 1 : 0;
         }
     }
-    CHECK (styles == 95 && blocks > 0);
+    CHECK (styles == casal::factoryStyles().size() && styles > 0 && blocks > 0);
 
     // The factory data files of the songs carry no `data` and no id either.
     for (const auto& t : casal::factorySongTemplates())

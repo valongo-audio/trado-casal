@@ -644,7 +644,7 @@ int main (int argc, char** argv)
         panel.sync();
         writePng (editor->createComponentSnapshot (editor->getLocalBounds(), true, 1.0f), dir.getChildFile ("editor_drummer_min.png"));
         editor->setSize (TradoEditor::kDefaultWidth, TradoEditor::kDefaultHeight);
-        panel.setAdvancedForSnapshot (true);
+        panel.setAdvanced (true);
         writePng (editor->createComponentSnapshot (editor->getLocalBounds(), true, 1.0f), dir.getChildFile ("editor_drummer_adv.png"));
         editor->setSize (TradoEditor::kMinWidth, TradoEditor::kMinOpenHeight);
         writePng (editor->createComponentSnapshot (editor->getLocalBounds(), true, 1.0f), dir.getChildFile ("editor_drummer_adv_min.png"));
@@ -679,7 +679,7 @@ int main (int argc, char** argv)
 
         // Clap switched on in rock, which has no clap of its own: it stays silent and the panel says so.
         editor->setSize (TradoEditor::kDefaultWidth, TradoEditor::kDefaultHeight);
-        panel.setAdvancedForSnapshot (false);
+        panel.setAdvanced (false);
         drummerProcessor.getDrummerState().setLocked (0, 1, false);
         panel.togglePieceForSnapshot (static_cast<int> (trado::style::Piece::clap), true);
         panel.togglePieceForSnapshot (static_cast<int> (trado::style::Piece::rim), true);

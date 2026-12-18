@@ -119,15 +119,28 @@ bannerFile.preferredFilename = "banner.png"
 let banner = NSTextAttachment(fileWrapper: bannerFile)
 banner.bounds = NSRect(x: 0, y: 0, width: 384, height: 384 * 168 / 400)
 
-save("welcome.rtfd", [
+// The text agreed for every place that shows Reza: README, manual, web, installer.
+let experimental = "Experimental: the sound, parameters and kit format may change between versions, without migration. "
+    + "Keep the version you used for projects you care about."
+
+// The installer built with Reza (--reza-build) shows welcome-reza.rtfd and conclusion-reza.rtfd; without Reza, the originals.
+let welcomeHead = [
     paragraph([NSAttributedString(attachment: banner)], after: 12),
     paragraph([run("Two free, open-source MIDI plug-ins for your DAW. "), run("Trado", bold),
                run(" plays your drum instrument and "), run("Casal", bold),
                run(" plays your synth or piano, as VST3 and Audio Unit MIDI FX.")]),
+]
+let welcomeTail = [
     paragraph([run("Pazo", bold), run(" is optional: it connects your AI assistant to both. It needs internet "
                + "and may make the progress bar pause for a few minutes while it downloads.")]),
     paragraph([run("Apple Silicon and Intel · macOS 10.15 or later", small, [.foregroundColor: muted])]),
-])
+]
+save("welcome.rtfd", welcomeHead + welcomeTail)
+save("welcome-reza.rtfd", welcomeHead + [
+    paragraph([run("Reza (Experimental)", bold), run(" is a drum synthesizer with five engines, installed with Trado and Casal "
+               + "(untick it on the Customize screen if you do not want it). "), run(experimental), run(" Guide: "),
+               run("valongoaudio.com/docs/reza", body, [.link: URL(string: "https://valongoaudio.com/docs/reza/")!])]),
+] + welcomeTail)
 
 func step(_ n: Int, _ runs: [NSAttributedString]) -> NSAttributedString {
     paragraph([run("\(n)", bold, [.foregroundColor: accent]), run("\t")] + runs, indent: 18)
@@ -137,17 +150,23 @@ func command(_ label: String, _ line: String) -> [NSAttributedString] {
      paragraph([run(line, mono)], after: 7)]
 }
 
-save("conclusion.rtfd", [
-    paragraph([run("The plug-ins are installed", NSFont.systemFont(ofSize: 17, weight: .semibold))], after: 12),
-    step(1, [run("Restart your DAW", bold), run(" so it finds them. In Logic Pro they are in the MIDI FX slot, "
-             + "under Audio Units → Valongo Audio.")]),
-    step(2, [run("Put "), run("Trado", bold), run(" before your drum instrument or "), run("Casal", bold),
-             run(" before your synth, turn on Sync and press play.")]),
-    step(3, [run("If you kept Pazo selected", bold), run(", restart your AI app and ask it to run "),
-             run("doctor", mono), run(". If its setup could not finish, a note opens on screen.")]),
-    paragraph([run("Guides: "), run("valongoaudio.com/docs", body, [.link: URL(string: "https://valongoaudio.com/docs/")!])],
-              after: 12),
-] + command("To run Pazo setup again, in Terminal:",
-            "bash \"/Library/Application Support/Valongo Audio/pazo/install-pazo.sh\"")
-  + command("To uninstall (your songs, kits, presets and settings are kept):",
-            "sudo bash \"/Library/Application Support/Valongo Audio/uninstall.sh\""))
+func conclusionPages(reza: Bool) -> [NSAttributedString] {
+    [paragraph([run("The plug-ins are installed", NSFont.systemFont(ofSize: 17, weight: .semibold))], after: 12),
+     step(1, [run("Restart your DAW", bold), run(" so it finds them. In Logic Pro they are in the MIDI FX slot, "
+              + "under Audio Units → Valongo Audio.")]),
+     step(2, [run("Put "), run("Trado", bold), run(" before your drum instrument or "), run("Casal", bold),
+              run(" before your synth, turn on Sync and press play.")])]
+    + (reza ? [step(3, [run("If you kept Reza (Experimental) selected", bold), run(", load it as an instrument on a MIDI track. Its factory kits "
+                 + "and voices are also copied to Valongo Audio/Reza in your Application Support folder. "), run(experimental)])] : [])
+    + [step(reza ? 4 : 3, [run("If you kept Pazo selected", bold), run(", restart your AI app and ask it to run "),
+              run("doctor", mono), run(". If its setup could not finish, a note opens on screen.")]),
+       paragraph([run("Guides: "), run("valongoaudio.com/docs", body, [.link: URL(string: "https://valongoaudio.com/docs/")!])]
+                 + (reza ? [run(" · Reza: "), run("valongoaudio.com/docs/reza", body, [.link: URL(string: "https://valongoaudio.com/docs/reza/")!])] : []),
+                 after: 12)]
+    + command("To run Pazo setup again, in Terminal:",
+              "bash \"/Library/Application Support/Valongo Audio/pazo/install-pazo.sh\"")
+    + command("To uninstall (your songs, kits, " + (reza ? "voices, " : "") + "presets and settings are kept):",
+              "sudo bash \"/Library/Application Support/Valongo Audio/uninstall.sh\"")
+}
+save("conclusion.rtfd", conclusionPages(reza: false))
+save("conclusion-reza.rtfd", conclusionPages(reza: true))

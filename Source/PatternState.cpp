@@ -980,25 +980,6 @@ void writeState (const Pattern& pattern, const DrummerState* drummerState, juce:
     dest.replaceAll (text.toRawUTF8(), text.getNumBytesAsUTF8());
 }
 
-bool applyBuiltInMigrationStep (juce::XmlElement& xml, int fromVersion)
-{
-    switch (fromVersion)
-    {
-        case 1: // v1 -> v2: Song mode off (Loop, as before); no `bars` = every part at its natural length.
-            if (! xml.hasAttribute ("songMode"))
-                xml.setAttribute ("songMode", 0);
-            return true;
-
-        case 2: // v2 -> v3: Send to Casal on, as every instance did before the switch existed.
-            if (! xml.hasAttribute ("linkSend"))
-                xml.setAttribute ("linkSend", 1);
-            return true;
-
-        default:
-            return false;
-    }
-}
-
 bool readState (Pattern& pattern, DrummerState* drummerState, const void* data, int sizeInBytes, juce::String* errorOut = nullptr)
 {
     const auto fail = [errorOut] (const juce::String& reason)
@@ -1022,12 +1003,10 @@ bool readState (Pattern& pattern, DrummerState* drummerState, const void* data, 
     if (! xml->hasAttribute ("version"))
         return fail ("missing state version");
 
+    // Only the current version is read; there is no migration (D156).
     int rawVersion = 0;
-    if (! parseOptionalInt (*xml, "version", 0, kMinVersion, kVersion, rawVersion))
+    if (! parseOptionalInt (*xml, "version", 0, kVersion, kVersion, rawVersion))
         return fail ("unsupported state version " + xml->getStringAttribute ("version").substring (0, 16));
-
-    if (! migrateStateXml (*xml))
-        return fail ("state migration failed from version " + juce::String (rawVersion));
 
     const int numSteps = xml->getIntAttribute ("numSteps", kDefaultSteps);
 
@@ -1299,30 +1278,6 @@ bool readState (Pattern& pattern, DrummerState* drummerState, const void* data, 
     return true;
 }
 } // namespace
-
-bool migrateStateXml (juce::XmlElement& xml, int targetVersion, MigrationStep step)
-{
-    if (! xml.hasTagName (kRootTag) || targetVersion < kMinVersion || ! xml.hasAttribute ("version"))
-        return false;
-
-    int version = 0;
-
-    if (! parseOptionalInt (xml, "version", 0, kMinVersion, targetVersion, version))
-        return false;
-
-    const auto fn = step != nullptr ? step : &applyBuiltInMigrationStep;
-
-    while (version < targetVersion)
-    {
-        if (! fn (xml, version))
-            return false;
-
-        ++version;
-        xml.setAttribute ("version", version);
-    }
-
-    return true;
-}
 
 void write (const Pattern& pattern, const DrummerState& drummerState, juce::MemoryBlock& dest) { writeState (pattern, &drummerState, dest); }
 

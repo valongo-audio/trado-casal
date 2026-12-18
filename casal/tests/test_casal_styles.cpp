@@ -25,15 +25,9 @@ TEST (casal_styles_factory_table_parses_and_resolves_every_id)
     CHECK (t.has_value() && error.isEmpty());
     if (! t)
         return;
-    CHECK (t->size() >= 6);
-
-    const auto& trance = t->items[(size_t) t->names.indexOf ("epic-trance")];
-    CHECK (trance.rate == casal::Rate16 && trance.numFigures() == 4);
-    CHECK (trance.passing == sources.music.passing.indexOf ("dominant-pickup") && trance.passingFrom == 60);
-    CHECK (trance.variants[3].length[casal::Gate] == 7 && trance.variants[3].length[casal::PitchA] == 8); // seven against eight, written inside the style
-
-    const auto& dub = t->items[(size_t) t->names.indexOf ("dub-chords")];
-    CHECK (dub.voicing == sources.music.voicings.indexOf ("drop2") && dub.strum == sources.music.strums.indexOf ("slow-down") && dub.voiceLeading == 1);
+    CHECK (t->size() >= 55);
+    for (const auto& st : t->items)
+        CHECK (st.numFigures() >= 1 && st.rate >= -1 && st.rate < casal::kNumRates);
 
     CHECK (casal::factoryStyles().size() == t->size());
 }

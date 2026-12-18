@@ -458,7 +458,7 @@ The **.mid** handle exports the current part. Click for the export dialog or **d
 
 ### Your own data
 
-Progressions, styles, voicings, strums, passing chords and instrument profiles are plain JSON files. Drop yours into **File → Open folder → User data**. If a file is rejected, **File → User data: N file(s) discarded…** tells you which one and why.
+Progressions, styles, voicings, strums, passing chords and instrument profiles are plain JSON files. **File → Open folder → User data** opens `~/Library/Application Support/Valongo Audio/Casal/`; drop yours into `Styles/`, `Progressions/`, `Voicings/`, `Strums/`, `Passing/`, `Qualities/` or `Synths/`. Sub-folders become categories (`Styles/techno/`), except in `Synths/`. The factory styles are built into Casal; the installer also leaves a read-only copy in `/Library/Application Support/Valongo Audio/Casal/Styles/` to look at or copy from. If a file is rejected, **File → User data: N file(s) discarded…** tells you which one and why.
 
 ## Sync, MIDI input and automation
 

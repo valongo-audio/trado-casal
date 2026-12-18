@@ -8,17 +8,19 @@ Copyright (C) 2026 Valongo Audio.
 
 The source code and documentation are free software under the **GNU Affero General Public License, version 3 or (at your option) any later version** (`AGPL-3.0-or-later`). The full text is in [LICENSE](LICENSE). It covers:
 
-- `Source/` (Trado), `casal/` (Casal, including `casal/data/`), `common/` (code shared by both), `tests/` (including the synthetic test fixtures in `tests/data/kits/`), `tools/`, `cmake/` and the build files.
+- `Source/` (Trado), `casal/` (Casal, except the factory catalog below), `common/` (code shared by both), `tests/` (including the synthetic test fixtures in `tests/data/kits/`), `tools/`, `cmake/` and the build files.
 - The documentation (`docs/` excluding `docs/*.schema.json`, `casal/docs/` excluding `*.schema.json`, `README.md`).
 
-### Original factory catalog — `CC-BY-4.0`
+### Original factory catalogs — `CC-BY-4.0`
 
-The original Trado factory musical data is licensed under the **Creative Commons Attribution 4.0 International** license ([CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/)):
+The original Trado and Casal factory musical data and presets are licensed under the **Creative Commons Attribution 4.0 International** license ([CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/)):
 
 - `styles/`: the 80 original factory styles of the Trado Drummer (JSON, `schema` 1).
 - `songs/factory/`: the 30 original factory songs (`.tradosong` JSON, `schema` 1).
+- `casal/data/`: the factory styles, progressions, voicings, strums, passing patterns, qualities, synth profiles and songs of Casal (JSON).
+- `casal/presets/`: the original factory synth presets of Casal.
 
-Music and MIDI output you create with Trado and its factory catalog are 100% royalty-free from Valongo Audio, including for commercial use.
+Music and MIDI output you create with Trado, Casal and their factory catalogs are 100% royalty-free from Valongo Audio, including for commercial use.
 
 ### Public schemas — `MIT`
 

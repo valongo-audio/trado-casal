@@ -947,6 +947,7 @@ void TradoEditor::createGuidedSong()
     alert->enterModalState (true, juce::ModalCallbackFunction::create ([apply] (int result) { if (result == 1) apply(); }), true);
 }
 
+#if TRADO_UI_SNAPSHOT
 void TradoEditor::createGuidedSongForSnapshot()
 {
     const auto choice = newSongSheet->choice (1);
@@ -957,6 +958,7 @@ void TradoEditor::createGuidedSongForSnapshot()
     if (built)
         loadGuidedSong (*built, kit.get(), false, 0, true);
 }
+#endif
 
 void TradoEditor::loadGuidedSong (const trado::newsong::Built& built, const trado::ui::KitChoice* kit, bool alsoCasal, int casalRoot, bool casalMinor)
 {
@@ -1000,7 +1002,7 @@ void TradoEditor::loadGuidedSong (const trado::newsong::Built& built, const trad
         info.genre = result.value.tags.empty() ? std::string() : result.value.tags.front();
         info.bpm = result.value.bpm;
         info.energy = built.energy;
-        const auto dir = trado::presets::baseDirectory().getParentDirectory().getChildFile ("Casal").getChildFile ("songs");
+        const auto dir = trado::presets::baseDirectory().getParentDirectory().getChildFile ("Casal").getChildFile ("Songs");
         dir.createDirectory();
         const auto file = songcompanion::freeFile (dir, songcompanion::fileNameOf (built.name), ".casalsong");
         file.replaceWithText (songcompanion::casalSongText (info, built.partNames, roots[std::clamp (casalRoot, 0, 11)], casalMinor ? "Natural minor" : "Major"));

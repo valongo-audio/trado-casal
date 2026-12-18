@@ -93,8 +93,13 @@ void TradoEditor::updateSongBarStatus()
 {
     const auto& pattern = processorRef.getPattern();
     const int selected = pattern.getSelectedPattern();
+#if TRADO_UI_SNAPSHOT
     const int playing = playingOverride != -2 ? playingOverride : processorRef.getPlayingPattern();
     const bool running = playing >= 0 && (playingOverride != -2 || ticksSinceBlock < 10); // the audio thread stops reporting when the host stops calling it
+#else
+    const int playing = processorRef.getPlayingPattern();
+    const bool running = playing >= 0 && ticksSinceBlock < 10; // the audio thread stops reporting when the host stops calling it
+#endif
 
     songbar::Status status;
     status.selected = selected;

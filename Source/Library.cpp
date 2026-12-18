@@ -67,7 +67,7 @@ const LibraryEntry* Library::find (const std::string& id) const
 juce::File defaultUserDirectory()
 {
     return juce::File::getSpecialLocation (juce::File::userApplicationDataDirectory) // ~/Library on macOS
-        .getChildFile ("Application Support").getChildFile ("Valongo Audio").getChildFile ("Trado").getChildFile ("Drummer");
+        .getChildFile ("Application Support").getChildFile ("Valongo Audio").getChildFile ("Trado").getChildFile ("Styles");
 }
 
 std::vector<SourceText> embeddedFactory()
@@ -94,17 +94,21 @@ Library withUserFolder (Library lib, const juce::File& userDir)
 {
     if (userDir.isDirectory())
     {
-        auto files = userDir.findChildFiles (juce::File::findFiles, false, "*");
-        std::sort (files.begin(), files.end(), [] (const juce::File& a, const juce::File& b)
-                   { return a.getFileName().compareIgnoreCase (b.getFileName()) < 0; });
+        // Sub-folders only organise the files (one per genre, as in the factory styles): a style is named by its path inside the folder.
+        const auto relative = [&userDir] (const juce::File& f) { return f.getRelativePathFrom (userDir).replaceCharacter ('\\', '/'); };
+        auto files = userDir.findChildFiles (juce::File::findFiles, true, "*");
+        std::sort (files.begin(), files.end(), [&relative] (const juce::File& a, const juce::File& b)
+                   { return relative (a).compareIgnoreCase (relative (b)) < 0; });
 
         for (const auto& f : files)
         {
             // A user style is `<id>.style` (what Pazo and the AI context write) or `<id>.json` (the factory form and older user files).
-            if (! f.hasFileExtension ("json;style") || f.getFileName().startsWithChar ('.'))
+            const auto path = relative (f);
+
+            if (! f.hasFileExtension ("json;style") || path.startsWithChar ('.') || path.contains ("/."))
                 continue;
 
-            const std::string name = f.getFileName().toStdString();
+            const std::string name = path.toStdString();
             if (f.getSize() > kMaxStyleFileBytes)
             {
                 lib.discarded.push_back ({ name, true, "file is larger than " + std::to_string (kMaxStyleFileBytes / 1024) + " KiB", {} });

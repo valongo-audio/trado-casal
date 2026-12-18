@@ -479,7 +479,7 @@ TEST (partgroove_the_state_round_trips_a_groove_per_part)
     juce::MemoryBlock block;
     state::write (a, block);
     const auto text = block.toString();
-    CHECK (text.startsWith ("<TRADO version=\"3\"") && ! text.contains ("<GROOVE slot=\"0\"") && text.contains ("<GROOVE slot=\"31\""));
+    CHECK (text.startsWith ("<TRADO version=\"1\"") && ! text.contains ("<GROOVE slot=\"0\"") && text.contains ("<GROOVE slot=\"31\""));
     CHECK (! text.upToFirstOccurrenceOf (">", false, false).contains ("swing=")); // no groove on the root any more
 
     Pattern b;

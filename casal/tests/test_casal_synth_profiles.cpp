@@ -5,7 +5,7 @@
 #include "CasalSynthProfiles.h"
 #include "CasalUndo.h"
 
-// Synth profiles as data: the factory file, the reader and validator, the user folder, what choosing one does and the state v5.
+// Synth profiles as data: the factory file, the reader and validator, the user folder, what choosing one does and the saved state.
 namespace
 {
 struct TempDir
@@ -187,15 +187,15 @@ TEST (casal_synth_profiles_choosing_sets_bend_and_slide_only_and_assigns_no_lane
     CHECK (casal::synth::active (bank, table) == nullptr);
 }
 
-TEST (casal_state_v5_synth_profile_round_trips_rejects_invalid_and_migrates_from_v4)
+TEST (casal_state_v1_synth_profile_round_trips_rejects_invalid_and_older_versions)
 {
-    CHECK (casal::kStateVersion == 5);
+    CHECK (casal::kStateVersion == 1);
 
     casal::PatternBank bank;
     bank.setBendRange (2);
     bank.setSynthProfile ("vital");
     const auto xml = casal::writeState (bank.snapshot());
-    CHECK (xml != nullptr && xml->getIntAttribute ("version") == 5 && xml->getStringAttribute ("synthProfile") == "vital");
+    CHECK (xml != nullptr && xml->getIntAttribute ("version") == 1 && xml->getStringAttribute ("synthProfile") == "vital");
 
     // Round trip, and the default (Generic) is "" in the file.
     const auto loaded = casal::readState (xml.get());
@@ -229,28 +229,16 @@ TEST (casal_state_v5_synth_profile_round_trips_rejects_invalid_and_migrates_from
     }
     {
         juce::XmlElement copy (*xml);
-        copy.setAttribute ("version", 6);
-        CHECK (! casal::readState (&copy).has_value()); // a future version
+        copy.setAttribute ("version", 2);
+        CHECK (! casal::readState (&copy).has_value()); // any other version
     }
 
-    // A genuine v4 session (no synthProfile) loads as v5 with no profile, and its other settings stay.
+    // A v4 or v5 session is refused whole, with no migration (D156), even when its fields are valid.
+    for (const int old : { 4, 5 })
     {
-        casal::PatternBank old;
-        old.setSongMode (true);
-        old.setFollowTrado (false);
-        old.setBendRange (12);
-        old.setSlideMode (1);
-        auto v4 = casal::writeState (old.snapshot());
-        v4->setAttribute ("version", 4);
-        v4->removeAttribute ("synthProfile");
-        const auto migrated = casal::readState (v4.get());
-        CHECK (migrated.has_value());
-        if (migrated)
-        {
-            CHECK (migrated->synthProfile.empty() && migrated->songMode && ! migrated->followTrado && migrated->bendRange == 12 && migrated->slideMode == 1);
-        }
-        CHECK (casal::migrateStateXml (*v4));
-        CHECK (v4->getIntAttribute ("version") == 5 && v4->hasAttribute ("synthProfile") && v4->getStringAttribute ("synthProfile").isEmpty());
+        juce::XmlElement copy (*xml);
+        copy.setAttribute ("version", old);
+        CHECK (! casal::readState (&copy).has_value());
     }
 }
 

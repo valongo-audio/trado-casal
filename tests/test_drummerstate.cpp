@@ -284,7 +284,7 @@ TEST (drummer_state_round_trips_a_recipe_in_every_part_and_writes_none_for_a_man
     juce::MemoryBlock block;
     state::write (a, saved, block);
     const auto text = asText (block);
-    CHECK (text.startsWith ("<TRADO version=\"3\""));
+    CHECK (text.startsWith ("<TRADO version=\"1\""));
 
     int recipes = 0;
 

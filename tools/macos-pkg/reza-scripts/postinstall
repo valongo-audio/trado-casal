@@ -1,0 +1,78 @@
+#!/usr/bin/env bash
+# Post-install hook for the Reza (Experimental) components: puts the factory kits and voices where Reza and Pazo look for them,
+# in the desktop user's folder (~/Library/Application Support/Valongo Audio/Reza/{Kits,Voices}/Factory). The master copy is
+# /Library/Application Support/Valongo Audio/Reza/Factory (this package's payload; the uninstaller reads it).
+# Runs the copy as that user, never as root. Only the two Factory folders are replaced: the user's own kits and voices are never touched.
+# Never fails the installer: with no desktop user (headless/MDM) it logs the one command to finish by hand.
+set -euo pipefail
+
+TARGET_VOLUME="${3:-/}"
+SUPPORT="/Library/Application Support/Valongo Audio/Reza/Factory"
+LOG_TAG="com.valongoaudio.reza"
+
+if [ "$TARGET_VOLUME" != "/" ]; then
+  logger -t "$LOG_TAG" "Skipping Reza factory kits and voices on non-root target volume: $TARGET_VOLUME" || true
+  exit 0
+fi
+
+if [ ! -d "$SUPPORT/Kits" ] || [ ! -d "$SUPPORT/Voices" ]; then
+  logger -t "$LOG_TAG" "WARNING: $SUPPORT is incomplete; skipping Reza factory kits and voices." || true
+  exit 0
+fi
+
+resolve_target_user() {
+  local user=""
+  user="$(stat -f %Su /dev/console 2>/dev/null || true)"
+  case "$user" in
+    ""|root|loginwindow|_mbsetupuser)
+      user="${SUDO_USER:-}"
+      ;;
+  esac
+  case "$user" in
+    ""|root|loginwindow|_mbsetupuser)
+      return 1
+      ;;
+  esac
+  if ! id -u "$user" >/dev/null 2>&1; then
+    return 1
+  fi
+  printf '%s\n' "$user"
+}
+
+resolve_user_home() {
+  local user="$1"
+  local home_dir=""
+  home_dir="$(dscl . -read "/Users/$user" NFSHomeDirectory 2>/dev/null | sed -n 's/^NFSHomeDirectory:[[:space:]]*//p' | head -n 1 || true)"
+  if [ -z "$home_dir" ] || [ ! -d "$home_dir" ]; then
+    home_dir="$(python3 -c 'import pwd, sys; print(pwd.getpwnam(sys.argv[1]).pw_dir)' "$user" 2>/dev/null || true)"
+  fi
+  if [ -z "$home_dir" ] || [ ! -d "$home_dir" ]; then
+    return 1
+  fi
+  printf '%s\n' "$home_dir"
+}
+
+TARGET_USER="$(resolve_target_user || true)"
+if [ -z "$TARGET_USER" ]; then
+  logger -t "$LOG_TAG" "No desktop user logged in (headless/MDM install). Reza still has its factory kits built in; to copy them as files for Pazo, open Reza's Kits and Voices folders once." || true
+  exit 0
+fi
+
+USER_HOME="$(resolve_user_home "$TARGET_USER" || true)"
+if [ -z "$USER_HOME" ]; then
+  logger -t "$LOG_TAG" "Could not resolve the home directory of '$TARGET_USER'; skipping Reza factory kits and voices." || true
+  exit 0
+fi
+
+DEST="$USER_HOME/Library/Application Support/Valongo Audio/Reza"
+for kind in Kits Voices; do
+  if sudo -u "$TARGET_USER" -H mkdir -p "$DEST/$kind/Factory" \
+     && sudo -u "$TARGET_USER" -H rsync -a --delete "$SUPPORT/$kind/" "$DEST/$kind/Factory/"; then
+    logger -t "$LOG_TAG" "Reza factory $kind copied to '$DEST/$kind/Factory' for user '$TARGET_USER'." || true
+  else
+    logger -t "$LOG_TAG" "WARNING: could not copy the Reza factory $kind to '$DEST/$kind/Factory'." || true
+  fi
+done
+
+# Never fail the macOS installer because of a user-folder copy.
+exit 0

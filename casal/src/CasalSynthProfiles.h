@@ -1,7 +1,7 @@
 #pragma once
 
 // Synth profiles as data (E76.1, C134, docs/CASAL.md §7 bis): casal/data/synths/<id>.json, one flat file per synth, embedded by the build
-// (casal_data.h, path "synths/<id>.json") plus the user's own in ~/Library/Application Support/Valongo Audio/Casal/data/synths/ (a user file with
+// (casal_data.h, path "synths/<id>.json") plus the user's own in ~/Library/Application Support/Valongo Audio/Casal/Synths/ (a user file with
 // the id of a factory one replaces it). There is no code for any particular synth: a profile says which pitch bend range the synth expects, how Slide
 // glides and what up to three CC numbers mean in it. Every file is checked on its own; one that fails is discarded with its reason.
 // Message thread only (allocates, I/O). The audio never sees a profile: `apply` just sets the atomics the engine already reads (`bendRange`, `slideMode`).
@@ -199,7 +199,7 @@ inline Table factoryTable()
 inline juce::File defaultDirectory()
 {
     return juce::File::getSpecialLocation (juce::File::userApplicationDataDirectory)
-        .getChildFile ("Application Support").getChildFile ("Valongo Audio").getChildFile ("Casal").getChildFile ("data").getChildFile ("synths");
+        .getChildFile ("Application Support").getChildFile ("Valongo Audio").getChildFile ("Casal").getChildFile ("Synths");
 }
 
 /** The factory profiles plus the `*.json` files of `userDir` (it may not exist: then only the factory ones). A user profile with the id of a factory one

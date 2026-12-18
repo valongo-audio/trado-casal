@@ -20,29 +20,20 @@ TEST (casal_progressions_factory_table_parses)
         return;
     CHECK (t->size() >= 10);
 
-    // Pop: I V vi IV, all Auto, one chord per 16-step bar.
-    const auto& pop = t->items[(size_t) t->names.indexOf ("pop")];
-    CHECK (pop.length == 4 && pop.stepsPerChord == 16 && pop.scale == 0);
-    CHECK (pop.degree[0] == 0 && pop.degree[1] == 4 && pop.degree[2] == 5 && pop.degree[3] == 3 && pop.quality[1] == 0);
-
-    // Andalusian: the V is forced major in a minor scale (the one non-diatonic chord).
-    const auto& andalusian = t->items[(size_t) t->names.indexOf ("andalusian")];
-    CHECK (andalusian.degree[3] == 4 && andalusian.quality[3] == 1 + casal::factoryQualities().indexOf ("maj"));
-    CHECK (andalusian.scale == 1);
-
-    // Twelve-bar blues: 12 dominant sevenths.
-    const auto& blues = t->items[(size_t) t->names.indexOf ("blues12")];
-    CHECK (blues.length == 12 && blues.quality[0] == 1 + casal::factoryQualities().indexOf ("7") && blues.degree[8] == 4);
-
     // Every cell is inside the lane's ranges, so a progression always fits a Snapshot.
     for (int i = 0; i < t->size(); ++i)
     {
         const auto& p = t->items[(size_t) i];
         CHECK (p.length >= 1 && p.length <= casal::kMaxChords && p.stepsPerChord >= 1 && p.stepsPerChord <= casal::kMaxStepsPerChord);
+        CHECK (! p.tags.empty());
         for (int c = 0; c < p.length; ++c)
-            CHECK (p.degree[(size_t) c] <= casal::kMaxChordDegree && p.quality[(size_t) c] <= casal::factoryQualities().size);
+            CHECK (p.degree[(size_t) c] <= casal::kMaxChordDegree && p.quality[(size_t) c] <= casal::factoryQualities().size && p.steps[(size_t) c] <= casal::kMaxStepsPerChord);
     }
     CHECK (casal::factoryProgressions().size() == t->size());
+
+    // Dominant seventh on tonic fits Mixolydian (mode 7) but not Major (mode 0).
+    const auto dominant = casal::parseProgressions (R"({"schema":1,"progressions":[{"id":"d","chords":[{"degree":0,"quality":"7"}]}]})", casal::factoryQualities());
+    CHECK (dominant && casal::progressionFitsKey (dominant->items[0], casal::factoryQualities(), 7) && ! casal::progressionFitsKey (dominant->items[0], casal::factoryQualities(), 0));
 }
 
 TEST (casal_progression_parser_rejects_bad_tables)

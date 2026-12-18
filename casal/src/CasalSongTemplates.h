@@ -62,10 +62,10 @@ inline const std::vector<SongTemplate>& factorySongTemplates()
     return all;
 }
 
-// The songs the user keeps: the `.casalsong` files of `~/Library/Application Support/Valongo Audio/Casal/songs`, next to the data folder. The Presets
+// The songs the user keeps: the `.casalsong` files of `~/Library/Application Support/Valongo Audio/Casal/Songs`, inside the data folder. The Presets
 // window lists them after the factory ones as "Yours". A file that cannot be read is left out (Load file... says why). The genre is the first tag,
 // as in Trado. Read each time the window opens, so a song saved a moment ago is there.
-inline juce::File userSongsDirectory() { return userdata::defaultDirectory().getParentDirectory().getChildFile ("songs"); }
+inline juce::File userSongsDirectory() { return userdata::defaultDirectory().getChildFile ("Songs"); }
 
 inline std::vector<SongTemplate> userSongTemplates (const juce::File& dir = userSongsDirectory())
 {

@@ -100,8 +100,10 @@ public:
     /** Moves the controls to the pattern's current values without writing anything back. */
     void sync();
 
+#if TRADO_UI_SNAPSHOT
     /** Shows the help of a song switch in the detail column, as the pointer over it does (1 Loop | Song, 2 Send to Casal; 0 MIDI in): snapshots. */
     void showHelpForSnapshot (int what) { pointAt (what); }
+#endif
 
     /** The zoom the user chose (100, 125 or 150): the editor applies it. */
     std::function<void (int percent)> onZoom;
@@ -166,9 +168,11 @@ public:
     /** The tag a row used to carry: "N parts", "factory · N", or "not loadable". */
     static juce::String tagOf (const Entry& e) { return trado::presetlist::tagOf (e); }
 
+#if TRADO_UI_SNAPSHOT
     /** Points the table at a shown row as a click would (the snapshot tool). */
     void selectRowForSnapshot (int row) { table.selectRow (row); }
     int getNumShownForSnapshot() const noexcept { return static_cast<int> (rows.size()); }
+#endif
 
 protected:
     void layoutBody() override;

@@ -1,7 +1,7 @@
 #pragma once
 
-// Casal saved state (version 1, C115 clean v1 baseline: includes the 32 patterns, host sync/mute/transpose, chromatic chords, Voice lock/pin, Link, clockMode, wantedTrack, and custom library): XML with a version number; the root holds the 32 patterns (PATTERN elements) and instance settings.
-// States from `kMinStateVersion`..`kStateVersion` migrate forward step-by-step; versions below `kMinStateVersion`, above `kStateVersion`, or with any invalid value are rejected whole and leave the live bank untouched. Message thread only (allocates).
+// Casal saved state (version 1, D156: every own contract starts at v1; includes the 32 patterns, host sync/mute/transpose, chromatic chords, Voice lock/pin, Link, clockMode, wantedTrack, bindOn, songMode and bars, followTrado, synthProfile, and custom library): XML with a version number; the root holds the 32 patterns (PATTERN elements) and instance settings.
+// Only `kStateVersion` is read: any other version, or any invalid value, is rejected whole and leaves the live bank untouched. There are no migrations. Message thread only (allocates).
 #include "CasalMusicData.h"
 #include "CasalPattern.h"
 
@@ -10,77 +10,12 @@
 
 namespace casal
 {
-inline constexpr int kMinStateVersion = 1; // clean v1 baseline; future schema bumps migrate forward from v1 -> v2 ->...
-inline constexpr int kStateVersion = 5;    // v2 adds `bindOn` (MIDI Bind 1-finger mode); v3 adds `songMode` and `bars` per part; v4 adds `followTrado`; v5 adds `synthProfile`
+inline constexpr int kStateVersion = 1; // a format change bumps it
 inline constexpr const char* kStateTag = "CASAL";
 inline constexpr const char* kPatternTag = "PATTERN";
 inline constexpr const char* kVoiceLockTag = "VOICELOCK"; // the closed Voice lock; absent = open
 inline constexpr const char* kVoicePinTag = "VOICEPIN";   // the pinned voice of the instance; absent = not pinned
 inline constexpr const char* kLibraryTag = "LIBRARY"; // the custom data of the library as JSON text; absent = the factory tables
-
-// One forward-migration step that transforms a valid <CASAL> XML element from `fromVersion` to `fromVersion + 1`.
-// Returning false aborts migration and rejects the state.
-using StateMigrationStep = bool (*) (juce::XmlElement& xml, int fromVersion);
-
-// Built-in forward-migration table.
-inline bool applyStateMigrationStep (juce::XmlElement& xml, int fromVersion)
-{
-    if (fromVersion == 1)
-    {
-        // v1 -> v2: add `bindOn` defaulting to 0 (off) so all v1 DAW sessions open intact.
-        if (! xml.hasAttribute ("bindOn"))
-            xml.setAttribute ("bindOn", 0);
-        return true;
-    }
-    if (fromVersion == 2)
-    {
-        // v2 -> v3: Song mode off (Loop, as before) and every part at its natural length (`bars` 0).
-        if (! xml.hasAttribute ("songMode"))
-            xml.setAttribute ("songMode", 0);
-        for (auto* child : xml.getChildWithTagNameIterator (kPatternTag))
-            if (! child->hasAttribute ("bars"))
-                child->setAttribute ("bars", 0);
-        return true;
-    }
-    if (fromVersion == 3)
-    {
-        // v3 -> v4: follow Trado on, as every instance did before the switch existed.
-        if (! xml.hasAttribute ("followTrado"))
-            xml.setAttribute ("followTrado", 1);
-        return true;
-    }
-    if (fromVersion == 4)
-    {
-        // v4 -> v5: no synth profile (Generic), as every instance behaved before.
-        if (! xml.hasAttribute ("synthProfile"))
-            xml.setAttribute ("synthProfile", "");
-        return true;
-    }
-    return false;
-}
-
-// Migrates a <CASAL> XML document forward step-by-step from its current `version` up to `targetVersion`.
-// Rejects documents with a wrong root tag, missing/non-numeric version, or version outside [kMinStateVersion, targetVersion].
-inline bool migrateStateXml (juce::XmlElement& xml, int targetVersion = kStateVersion, StateMigrationStep step = nullptr)
-{
-    if (! xml.hasTagName (kStateTag) || targetVersion < kMinStateVersion || ! xml.hasAttribute ("version"))
-        return false;
-    const auto verText = xml.getStringAttribute ("version");
-    if (verText.isEmpty() || verText.length() > 4 || ! verText.containsOnly ("0123456789"))
-        return false;
-    int version = verText.getIntValue();
-    if (version < kMinStateVersion || version > targetVersion)
-        return false;
-    const auto fn = step != nullptr ? step : &applyStateMigrationStep;
-    while (version < targetVersion)
-    {
-        if (! fn (xml, version))
-            return false;
-        ++version;
-        xml.setAttribute ("version", version);
-    }
-    return true;
-}
 
 inline std::unique_ptr<juce::XmlElement> writePattern (const Snapshot& s)
 {
@@ -337,22 +272,9 @@ inline std::optional<BankSnapshot> readState (const juce::XmlElement* xml, juce:
     const auto& tables = music != nullptr ? *music : factoryMusic();
     if (xml == nullptr || ! xml->hasTagName (kStateTag))
         return std::nullopt;
-    std::unique_ptr<juce::XmlElement> migrated;
-    const juce::XmlElement* src = xml;
-    if (xml->getIntAttribute ("version", -1) != kStateVersion)
-    {
-        migrated = std::make_unique<juce::XmlElement> (*xml);
-        if (! migrateStateXml (*migrated))
-            return std::nullopt;
-        src = migrated.get();
-    }
-    else
-    {
-        const auto verText = xml->getStringAttribute ("version");
-        if (verText.isEmpty() || verText.length() > 4 || ! verText.containsOnly ("0123456789"))
-            return std::nullopt;
-    }
-    xml = src;
+    const auto verText = xml->getStringAttribute ("version");
+    if (verText.isEmpty() || verText.length() > 4 || ! verText.containsOnly ("0123456789") || verText.getIntValue() != kStateVersion)
+        return std::nullopt;
     int libraries = 0;
     for (auto* child : xml->getChildWithTagNameIterator (kLibraryTag))
     {

@@ -2,7 +2,7 @@
 
 // Drummer: the musical generator. No JUCE.
 //
-// Pure function of its input: a validated style (Style.h, schema 2), the controls of the panel (pad X/Y, the eight kit pieces, the
+// Pure function of its input: a validated style (Style.h, schema 1), the controls of the panel (pad X/Y, the eight kit pieces, the
 // Fills wheel), a seed, the guides (the protected rows of the section) and the phrase length -> a DrumPlan (14 rows x 64 steps: on,
 // velocity, origin) plus notices. Same input => same plan, bit for bit. It never touches Pattern: DrummerWrite.h writes the plan
 // into the selected section. Message thread only (it allocates). Never called from processBlock.

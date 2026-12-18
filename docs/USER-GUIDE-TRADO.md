@@ -336,6 +336,7 @@ Switch the top bar to **Drummer** and choose a style. Drummer writes ordinary, f
 
 *Drummer Advanced view: dial in a repeatable Seed, tune each piece's complexity independently with Way sliders and per-piece dice, or apply the style's suggested groove.*
 
+- **Your own styles** are `.style` or `.json` files in `~/Library/Application Support/Valongo Audio/Trado/Styles/` (**File (≡) → Open folder → Styles**), in sub-folders if you like. Press **Reload** in the style browser after adding one. The factory styles are built into Trado; the installer also leaves a read-only copy in `/Library/Application Support/Valongo Audio/Trado/Styles/` to look at or copy from.
 - **Seed** fixes the exact variation — the same style, settings, and seed always reproduce the same pattern.
 - **Way** nudges each piece simpler or richer independently, and its individual **dice** button rerolls just that piece while keeping the rest of the kit locked in place.
 - **Swing** adjusts the part's Groove swing directly. **Apply style groove** copies the style's recommended swing and timing/velocity humanization into the part.

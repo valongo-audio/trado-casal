@@ -459,7 +459,7 @@ TEST (style_reading_problems_and_unknown_fields)
     auto r = parseStyle (replaced ("\"description\":", "\"extra\": 1, \"description\":"));
     CHECK (r.report.ok() && r.report.has (Code::unknownField) && r.report.numWarnings() == 1);
 
-    // The attributes schema 2 no longer has are unknown fields, not behaviour.
+    // The attributes the old schema had are unknown fields, not behaviour.
     r = parseStyle (replaced ("\"description\":", "\"kit\": \"acoustic\", \"rules\": {}, \"description\":"));
     CHECK (r.report.numWarnings() == 2);
 

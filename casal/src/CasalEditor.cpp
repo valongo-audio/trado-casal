@@ -757,9 +757,13 @@ void CasalEditor::applyLaneVisibility()
     {
         const int remembered = casalProcessor.editorHeight.load();
         lastAutoHeight = fit;
-        const int override = casal::windowsize::screenWidthOverride.load();
         const auto* display = juce::Desktop::getInstance().getDisplays().getPrimaryDisplay();
+#if CASAL_UI_SNAPSHOT
+        const int override = casal::windowsize::screenWidthOverride.load();
         const int screen = override > 0 ? override : display != nullptr ? display->userArea.getWidth() : 0;
+#else
+        const int screen = display != nullptr ? display->userArea.getWidth() : 0;
+#endif
         lastAutoWidth = casal::windowsize::startWidth (0, screen);
         setSize (casal::windowsize::startWidth (casalProcessor.editorWidth.load(), screen), remembered >= kMinHeight ? remembered : fit);
     }
@@ -2880,8 +2884,8 @@ void CasalEditor::openUserDataFolder()
 {
     const auto dir = userdata::defaultDirectory();
     for (const auto* table : datafiles::kTables)
-        dir.getChildFile (table).createDirectory();
-    dir.getChildFile ("synths").createDirectory(); // the synth profiles
+        dir.getChildFile (userdata::folderOf (table)).createDirectory();
+    dir.getChildFile ("Synths").createDirectory(); // the synth profiles
     if (! dir.startAsProcess())
         dir.revealToUser();
 }

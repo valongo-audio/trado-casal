@@ -19,4 +19,4 @@ Every `*.json` file in this directory **and its subdirectories** (`schema` 1; se
 
 78 of the 80 styles include layer roles (`kick_sub`, `snare_alt`, `clap_room`, `clap_click`, `shaker`, `perc`) and carry the `layers` tag; `rock` and `house` remain layer-free baseline fixtures for tests.
 
-User styles go in `~/Library/Application Support/Valongo Audio/Trado/Drummer/` (flat, no subdirectories), not here.
+User styles go in `~/Library/Application Support/Valongo Audio/Trado/Styles/` (sub-folders allowed), not here. The installer copies this folder's JSON files to `/Library/Application Support/Valongo Audio/Trado/Styles/`.

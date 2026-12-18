@@ -57,6 +57,7 @@ public:
     /** Replaces the sub-rows of `voice` (at most kMaxSubRows, no repeated parameter) and folds / unfolds the track. */
     void setSubRows (int voice, const std::vector<SubRowSpec>& specs, bool expanded);
 
+#if TRADO_UI_SNAPSHOT
     /** Bounds of a main-row cell in the grid's coordinates (used by the snapshot tool). */
     int getScrollYForSnapshot() const { return scrollY; }
     void setScrollYForSnapshot (int y) { scrollY = y; clampScroll(); layoutRows(); }
@@ -65,6 +66,7 @@ public:
 
     /** Bounds of a sub-row cell in the grid's coordinates (used by the snapshot tool to synthesise mouse gestures). */
     juce::Rectangle<int> subCellRectForSnapshot (int voice, int sub, int column) const { return subCellBounds (voice, sub, column).toNearestInt(); }
+#endif
 
     /** Called once when a gesture that edits the pattern begins and once when it ends (also for a ramp, a paste or a range operation,
         in a pair). The editor groups what happens in between into a single undo step (F7). */
@@ -142,8 +144,10 @@ public:
     /** A short message for the status line, for a gesture that did nothing (hiding the last visible track). */
     std::function<void (const juce::String&)> onTransient;
 
+#if TRADO_UI_SNAPSHOT
     /** Bounds of a value of the Tracks page in the grid's coordinates (used by the snapshot tool to synthesise mouse gestures). */
     juce::Rectangle<int> trackValueRectForSnapshot (int voice, TrackColumn c) const { return trackValueBounds (voice, c).toNearestInt(); }
+#endif
 
     /** Moves the playhead frame of every row (or of one); repaints only when it changed. `step` is the absolute step (0..numSteps-1). */
     void setPlayingStep (int step);
@@ -152,8 +156,10 @@ public:
     /** one timer tick of the per-track activity dots (reads the processor's counters, fades the dots); repaints only the strips that changed. */
     void tickActivity();
 
+#if TRADO_UI_SNAPSHOT
     /** Lights a track's dot without a running processor (used by the snapshot tool). */
     void setActivityForSnapshot (int voice, float level);
+#endif
 
     /** The selected track gets a highlighted strip. `onVoiceSelected` fires when the user clicks a strip. */
     void setSelectedVoice (int voice);

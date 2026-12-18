@@ -2,6 +2,7 @@
 # Build, optionally sign (Developer ID + Hardened Runtime), and optionally notarize/staple
 # the Universal macOS .pkg installer for Trado and Casal (VST3 + AU MIDI FX each), the Pazo local
 # helpers, Casal's factory Vital presets, and the optional Pazo AI Orchestrator component.
+# With --reza-build it also adds Reza (Experimental), VST3 and AU, as two ticked choices (like Trado and Casal) plus a hidden content choice that follows them.
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -15,10 +16,10 @@ POS_INDEX=0
 REQUIRE_UNIVERSAL=0
 REQUIRE_SIGNED=0
 DO_NOTARIZE=0
-PACKAGE_NAME="${TRADO_PKG_NAME:-Trado-Casal-macOS-beta6}"
+PACKAGE_NAME="${TRADO_PKG_NAME:-Trado-Casal-macOS-beta7}"
 PKG_VERSION="${TRADO_PKG_VERSION:-}"
 DISPLAY_VERSION="${TRADO_DISPLAY_VERSION:-}"
-DEFAULT_PAZO_WHEEL_URL="https://github.com/valongo-audio/pazo/releases/download/v1.0.0-beta.7/pazo-1.0.0b7-py3-none-any.whl"
+DEFAULT_PAZO_WHEEL_URL="https://github.com/valongo-audio/pazo/releases/download/v1.0.0-beta.8/pazo-1.0.0b8-py3-none-any.whl"
 PAZO_WHEEL="${PAZO_WHEEL:-}"
 PAZO_WHEEL_URL="${PAZO_WHEEL_URL:-}"
 CODESIGN_IDENTITY="${CODESIGN_IDENTITY:-}"
@@ -31,6 +32,9 @@ NOTARY_ISSUER_ID="${NOTARY_ISSUER_ID:-}"
 NOTARY_APPLE_ID="${NOTARY_APPLE_ID:-}"
 NOTARY_TEAM_ID="${NOTARY_TEAM_ID:-}"
 NOTARY_PASSWORD="${NOTARY_PASSWORD:-}"
+REZA_BUILD="${REZA_BUILD:-}"
+REZA_ROOT="${REZA_ROOT:-}"
+REZA_KITS_TOOL="${REZA_KITS_TOOL:-}"
 
 usage() {
   cat <<'EOF'
@@ -38,11 +42,17 @@ Usage:
   bash tools/package-trado-macos-pkg.sh [BUILD_DIR] [BUILD_TYPE] [OUT_DIR] [options]
 
 Options:
-  --name <name>                 Output package basename without .pkg (default: Trado-Casal-macOS-beta6)
+  --name <name>                 Output package basename without .pkg (default: Trado-Casal-macOS-beta7)
   --pkg-version <x.y.z>         Numeric pkgbuild version (default: CMake project VERSION)
   --display-version <label>     Display version shown in Installer UI (default: derived from --name / --pkg-version)
   --pazo-wheel <path.whl>       Bundle a local Pazo .whl inside the optional Pazo component (or set PAZO_WHEEL)
   --pazo-wheel-url <url>        Configure the optional Pazo component to install from this wheel URL (or set PAZO_WHEEL_URL)
+  --reza-build <dir>            Add Reza (Experimental) from this Reza build directory (the one that holds
+                                Reza_artefacts/<BUILD_TYPE>/{VST3,AU}; use the Universal one for a release), or set REZA_BUILD.
+                                Without it the package is the one without Reza.
+  --reza-root <dir>             Reza checkout that supplies LICENSE, NOTICE.md and library/ (default: the parent of --reza-build)
+  --reza-kits-tool <file>       reza_factory_kits_install, which writes Reza's embedded factory kits as files
+                                (default: <reza-root>/build/reza_factory_kits_install)
   --require-universal           Fail unless every binary includes both x86_64 and arm64
   --sign-app <identity>         Developer ID Application signing identity (or set CODESIGN_IDENTITY)
   --sign-installer <identity>   Developer ID Installer signing identity (or set INSTALLER_SIGN_IDENTITY)
@@ -82,6 +92,21 @@ while [ "$#" -gt 0 ]; do
     --pazo-wheel-url)
       [ "$#" -ge 2 ] || { echo "Error: --pazo-wheel-url requires an argument" >&2; exit 1; }
       PAZO_WHEEL_URL="$2"
+      shift 2
+      ;;
+    --reza-build)
+      [ "$#" -ge 2 ] || { echo "Error: --reza-build requires an argument" >&2; exit 1; }
+      REZA_BUILD="$2"
+      shift 2
+      ;;
+    --reza-root)
+      [ "$#" -ge 2 ] || { echo "Error: --reza-root requires an argument" >&2; exit 1; }
+      REZA_ROOT="$2"
+      shift 2
+      ;;
+    --reza-kits-tool)
+      [ "$#" -ge 2 ] || { echo "Error: --reza-kits-tool requires an argument" >&2; exit 1; }
+      REZA_KITS_TOOL="$2"
       shift 2
       ;;
     --require-universal)
@@ -142,6 +167,41 @@ case "$OUT_DIR" in
   /*) ;;
   *) OUT_DIR="$REPO_ROOT/$OUT_DIR" ;;
 esac
+
+# Reza (Experimental) is optional: with no --reza-build the package is exactly the one without it.
+WITH_REZA=0
+REZA_VST3_SRC=""
+REZA_AU_SRC=""
+if [ -n "$REZA_BUILD" ]; then
+  WITH_REZA=1
+  case "$REZA_BUILD" in
+    /*) ;;
+    *) REZA_BUILD="$(pwd)/$REZA_BUILD" ;;
+  esac
+  [ -d "$REZA_BUILD" ] || { echo "Error: --reza-build is not a directory: $REZA_BUILD" >&2; exit 1; }
+  REZA_BUILD="$(cd "$REZA_BUILD" && pwd)"
+  if [ -z "$REZA_ROOT" ]; then
+    REZA_ROOT="$(dirname "$REZA_BUILD")"
+  fi
+  case "$REZA_ROOT" in
+    /*) ;;
+    *) REZA_ROOT="$(pwd)/$REZA_ROOT" ;;
+  esac
+  [ -d "$REZA_ROOT" ] || { echo "Error: --reza-root is not a directory: $REZA_ROOT" >&2; exit 1; }
+  REZA_ROOT="$(cd "$REZA_ROOT" && pwd)"
+  if [ -z "$REZA_KITS_TOOL" ]; then
+    REZA_KITS_TOOL="$REZA_ROOT/build/reza_factory_kits_install"
+  fi
+  case "$REZA_KITS_TOOL" in
+    /*) ;;
+    *) REZA_KITS_TOOL="$(pwd)/$REZA_KITS_TOOL" ;;
+  esac
+  REZA_VST3_SRC="$REZA_BUILD/Reza_artefacts/$BUILD_TYPE/VST3/Reza.vst3"
+  REZA_AU_SRC="$REZA_BUILD/Reza_artefacts/$BUILD_TYPE/AU/Reza.component"
+elif [ -n "$REZA_ROOT" ] || [ -n "$REZA_KITS_TOOL" ]; then
+  echo "Error: --reza-root and --reza-kits-tool need --reza-build." >&2
+  exit 1
+fi
 
 if [ -n "$PAZO_WHEEL" ] && [ -n "$PAZO_WHEEL_URL" ]; then
   echo "Error: pass either --pazo-wheel or --pazo-wheel-url, not both." >&2
@@ -265,6 +325,29 @@ for required in \
   fi
 done
 
+if [ "$WITH_REZA" -eq 1 ]; then
+  for required in \
+    "$REZA_VST3_SRC" \
+    "$REZA_AU_SRC" \
+    "$REZA_KITS_TOOL" \
+    "$REZA_ROOT/LICENSE" \
+    "$REZA_ROOT/NOTICE.md" \
+    "$REZA_ROOT/library/roms/LICENSE-CC0" \
+    "$REZA_ROOT/library/voices" \
+    "$PKG_ASSETS/reza-scripts/postinstall" \
+    "$PKG_ASSETS/art/welcome-reza.rtfd" \
+    "$PKG_ASSETS/art/conclusion-reza.rtfd"; do
+    if [ ! -e "$required" ]; then
+      echo "Error: missing required Reza file or build artefact: $required" >&2
+      exit 1
+    fi
+  done
+  if [ ! -x "$REZA_KITS_TOOL" ]; then
+    echo "Error: --reza-kits-tool is not executable: $REZA_KITS_TOOL" >&2
+    exit 1
+  fi
+fi
+
 if [ "$REQUIRE_UNIVERSAL" -eq 1 ]; then
   for bin in \
     "$VST3_SRC/Contents/MacOS/Trado" \
@@ -278,6 +361,14 @@ if [ "$REQUIRE_UNIVERSAL" -eq 1 ]; then
       exit 1
     }
   done
+  if [ "$WITH_REZA" -eq 1 ]; then
+    for bin in "$REZA_VST3_SRC/Contents/MacOS/Reza" "$REZA_AU_SRC/Contents/MacOS/Reza"; do
+      lipo "$bin" -verify_arch x86_64 arm64 || {
+        echo "Error: binary is not universal (x86_64 + arm64): $bin" >&2
+        exit 1
+      }
+    done
+  fi
 fi
 
 mkdir -p "$OUT_DIR"
@@ -290,7 +381,12 @@ STAGE_CASAL_VST3="$WORK_DIR/root-casal-vst3"
 STAGE_CASAL_AU="$WORK_DIR/root-casal-au"
 STAGE_HELPERS="$WORK_DIR/root-helpers"
 STAGE_PAZO="$WORK_DIR/root-pazo"
+STAGE_REZA_VST3="$WORK_DIR/root-reza-vst3"
+STAGE_REZA_AU="$WORK_DIR/root-reza-au"
+STAGE_REZA_CONTENT="$WORK_DIR/root-reza-content"
+STAGE_REZA_SCRIPTS="$WORK_DIR/reza-scripts"
 STAGE_AU_SCRIPTS="$WORK_DIR/au-scripts"
+STAGE_HELPERS_SCRIPTS="$WORK_DIR/helpers-scripts"
 STAGE_PAZO_SCRIPTS="$WORK_DIR/pazo-scripts"
 STAGE_RES="$WORK_DIR/resources"
 STAGE_PKGS="$WORK_DIR/pkgs"
@@ -305,6 +401,7 @@ mkdir -p \
   "$STAGE_HELPERS/Library/Application Support/Valongo Audio/Casal/Presets" \
   "$STAGE_PAZO/Library/Application Support/Valongo Audio/pazo" \
   "$STAGE_AU_SCRIPTS" \
+  "$STAGE_HELPERS_SCRIPTS" \
   "$STAGE_PAZO_SCRIPTS" \
   "$STAGE_RES" \
   "$STAGE_PKGS"
@@ -313,6 +410,9 @@ VST3_STAGED="$STAGE_VST3/Library/Audio/Plug-Ins/VST3/Trado.vst3"
 AU_STAGED="$STAGE_AU/Library/Audio/Plug-Ins/Components/Trado MIDI.component"
 CASAL_VST3_STAGED="$STAGE_CASAL_VST3/Library/Audio/Plug-Ins/VST3/Casal.vst3"
 CASAL_AU_STAGED="$STAGE_CASAL_AU/Library/Audio/Plug-Ins/Components/Casal MIDI.component"
+REZA_VST3_STAGED="$STAGE_REZA_VST3/Library/Audio/Plug-Ins/VST3/Reza.vst3"
+REZA_AU_STAGED="$STAGE_REZA_AU/Library/Audio/Plug-Ins/Components/Reza.component"
+REZA_SUPPORT_STAGED="$STAGE_REZA_CONTENT/Library/Application Support/Valongo Audio"
 CASAL_PRESETS_STAGED="$STAGE_HELPERS/Library/Application Support/Valongo Audio/Casal/Presets/Vital"
 LINK_STAGED="$STAGE_HELPERS/Library/Application Support/Valongo Audio/bin/pazo-link"
 MIDI_STAGED="$STAGE_HELPERS/Library/Application Support/Valongo Audio/bin/pazo-midi"
@@ -329,6 +429,20 @@ ditto --norsrc "$CASAL_AU_SRC" "$CASAL_AU_STAGED"
 ditto --norsrc "$CASAL_VITAL_PRESETS_SRC" "$CASAL_PRESETS_STAGED"
 find "$CASAL_PRESETS_STAGED" -type d -exec chmod 0755 {} +
 find "$CASAL_PRESETS_STAGED" -type f -exec chmod 0644 {} +
+# The factory styles the plug-ins embed, as files for Pazo and the user to read (the plug-ins never read them). Same genre folders as the sources.
+stage_styles() {
+  local src="$1" dst="$2" rel
+  (cd "$src" && find . -type f -name '*.json') | while IFS= read -r rel; do
+    mkdir -p "$dst/$(dirname "$rel")"
+    cp "$src/$rel" "$dst/$rel"
+  done
+  find "$dst" -type d -exec chmod 0755 {} +
+  find "$dst" -type f -exec chmod 0644 {} +
+}
+stage_styles "$REPO_ROOT/styles" "$STAGE_HELPERS/Library/Application Support/Valongo Audio/Trado/Styles"
+stage_styles "$REPO_ROOT/casal/data/styles" "$STAGE_HELPERS/Library/Application Support/Valongo Audio/Casal/Styles"
+cp "$PKG_ASSETS/helpers-scripts/preinstall" "$STAGE_HELPERS_SCRIPTS/preinstall"
+chmod 0755 "$STAGE_HELPERS_SCRIPTS/preinstall"
 cp "$LINK_SRC" "$LINK_STAGED"
 cp "$MIDI_SRC" "$MIDI_STAGED"
 chmod 0755 "$LINK_STAGED" "$MIDI_STAGED"
@@ -358,8 +472,56 @@ fi
 cp "$PKG_ASSETS/pazo-scripts/postinstall" "$STAGE_PAZO_SCRIPTS/postinstall"
 chmod 0755 "$STAGE_PAZO_SCRIPTS/postinstall"
 
+# Reza (Experimental): the plug-ins, and one content package that a hidden choice installs when either plug-in is ticked. The content package holds the factory kits and
+# voices (a master copy under /Library; its postinstall copies them to the desktop user's Reza/{Kits,Voices}/Factory, where
+# Reza and Pazo look for them) and Reza's licenses under Docs/Reza.
+if [ "$WITH_REZA" -eq 1 ]; then
+  mkdir -p \
+    "$STAGE_REZA_VST3/Library/Audio/Plug-Ins/VST3" \
+    "$STAGE_REZA_AU/Library/Audio/Plug-Ins/Components" \
+    "$REZA_SUPPORT_STAGED/Reza/Factory/Kits" \
+    "$REZA_SUPPORT_STAGED/Reza/Factory/Voices" \
+    "$REZA_SUPPORT_STAGED/Docs/Reza" \
+    "$STAGE_REZA_SCRIPTS"
+  ditto --norsrc "$REZA_VST3_SRC" "$REZA_VST3_STAGED"
+  ditto --norsrc "$REZA_AU_SRC" "$REZA_AU_STAGED"
+
+  # Kits: the plug-in's own writer, so the files are byte for byte what Reza would write itself.
+  "$REZA_KITS_TOOL" "$REZA_SUPPORT_STAGED/Reza/Factory/Kits" > /dev/null
+  expected_kits="$(find "$REZA_ROOT/library/kits" -name '*.rezakit' -type f | wc -l | tr -d ' ')"
+  staged_kits="$(find "$REZA_SUPPORT_STAGED/Reza/Factory/Kits" -name '*.rezakit' -type f | wc -l | tr -d ' ')"
+  if [ "$staged_kits" -lt 1 ] || [ "$staged_kits" -ne "$expected_kits" ]; then
+    echo "Error: $REZA_KITS_TOOL wrote $staged_kits kits but $REZA_ROOT/library/kits has $expected_kits (build the tool from the same Reza commit)." >&2
+    exit 1
+  fi
+  # Voices: Reza's library files, in the <type>/<id>.rezavoice layout the plug-in uses for Voices/Factory.
+  (cd "$REZA_ROOT/library/voices" && find . -type f -name '*.rezavoice') | while IFS= read -r rel; do
+    mkdir -p "$REZA_SUPPORT_STAGED/Reza/Factory/Voices/$(dirname "$rel")"
+    cp "$REZA_ROOT/library/voices/$rel" "$REZA_SUPPORT_STAGED/Reza/Factory/Voices/$rel"
+  done
+  staged_voices="$(find "$REZA_SUPPORT_STAGED/Reza/Factory/Voices" -name '*.rezavoice' -type f | wc -l | tr -d ' ')"
+  if [ "$staged_voices" -lt 1 ]; then
+    echo "Error: no factory voices found in $REZA_ROOT/library/voices" >&2
+    exit 1
+  fi
+  find "$REZA_SUPPORT_STAGED/Reza" -type d -exec chmod 0755 {} +
+  find "$REZA_SUPPORT_STAGED/Reza" -type f -exec chmod 0644 {} +
+
+  cp "$REZA_ROOT/LICENSE" "$REZA_SUPPORT_STAGED/Docs/Reza/LICENSE"
+  cp "$REZA_ROOT/NOTICE.md" "$REZA_SUPPORT_STAGED/Docs/Reza/NOTICE.md"
+  cp "$REZA_ROOT/library/roms/LICENSE-CC0" "$REZA_SUPPORT_STAGED/Docs/Reza/LICENSE-CC0"
+  chmod 0755 "$REZA_SUPPORT_STAGED/Docs/Reza"
+  chmod 0644 "$REZA_SUPPORT_STAGED/Docs/Reza/LICENSE" "$REZA_SUPPORT_STAGED/Docs/Reza/NOTICE.md" "$REZA_SUPPORT_STAGED/Docs/Reza/LICENSE-CC0"
+  cp "$PKG_ASSETS/reza-scripts/postinstall" "$STAGE_REZA_SCRIPTS/postinstall"
+  chmod 0755 "$STAGE_REZA_SCRIPTS/postinstall"
+  echo "Reza (Experimental): $staged_kits factory kits, $staged_voices factory voices."
+fi
+
 # Strip any extended attributes that would break codesign or leave detritus.
 xattr -cr "$STAGE_VST3" "$STAGE_AU" "$STAGE_CASAL_VST3" "$STAGE_CASAL_AU" "$STAGE_HELPERS" "$STAGE_PAZO" 2>/dev/null || true
+if [ "$WITH_REZA" -eq 1 ]; then
+  xattr -cr "$STAGE_REZA_VST3" "$STAGE_REZA_AU" "$STAGE_REZA_CONTENT" 2>/dev/null || true
+fi
 
 sign_item() {
   local target="$1"
@@ -386,6 +548,10 @@ sign_item "$CASAL_VST3_STAGED"
 sign_item "$CASAL_AU_STAGED"
 sign_item "$LINK_STAGED"
 sign_item "$MIDI_STAGED"
+if [ "$WITH_REZA" -eq 1 ]; then
+  sign_item "$REZA_VST3_STAGED"
+  sign_item "$REZA_AU_STAGED"
+fi
 
 # Prevent macOS Installer from relocating plug-in bundles to existing dev/user copies.
 make_non_relocatable_plist() {
@@ -417,6 +583,12 @@ PLIST_CASAL_VST3="$WORK_DIR/casal-vst3-components.plist"
 PLIST_CASAL_AU="$WORK_DIR/casal-au-components.plist"
 make_non_relocatable_plist "$STAGE_CASAL_VST3" "$PLIST_CASAL_VST3"
 make_non_relocatable_plist "$STAGE_CASAL_AU" "$PLIST_CASAL_AU"
+if [ "$WITH_REZA" -eq 1 ]; then
+  PLIST_REZA_VST3="$WORK_DIR/reza-vst3-components.plist"
+  PLIST_REZA_AU="$WORK_DIR/reza-au-components.plist"
+  make_non_relocatable_plist "$STAGE_REZA_VST3" "$PLIST_REZA_VST3"
+  make_non_relocatable_plist "$STAGE_REZA_AU" "$PLIST_REZA_AU"
+fi
 
 echo "Building component packages (version=$PKG_VERSION)..."
 pkgbuild \
@@ -457,8 +629,39 @@ pkgbuild \
   --ownership recommended \
   "$STAGE_PKGS/casal-au.pkg"
 
+if [ "$WITH_REZA" -eq 1 ]; then
+  pkgbuild \
+    --root "$STAGE_REZA_VST3" \
+    --component-plist "$PLIST_REZA_VST3" \
+    --identifier com.valongoaudio.reza.vst3.pkg \
+    --version "$PKG_VERSION" \
+    --install-location / \
+    --ownership recommended \
+    "$STAGE_PKGS/reza-vst3.pkg"
+
+  pkgbuild \
+    --root "$STAGE_REZA_AU" \
+    --component-plist "$PLIST_REZA_AU" \
+    --scripts "$STAGE_AU_SCRIPTS" \
+    --identifier com.valongoaudio.reza.au.pkg \
+    --version "$PKG_VERSION" \
+    --install-location / \
+    --ownership recommended \
+    "$STAGE_PKGS/reza-au.pkg"
+
+  pkgbuild \
+    --root "$STAGE_REZA_CONTENT" \
+    --scripts "$STAGE_REZA_SCRIPTS" \
+    --identifier com.valongoaudio.reza.content.pkg \
+    --version "$PKG_VERSION" \
+    --install-location / \
+    --ownership recommended \
+    "$STAGE_PKGS/reza-content.pkg"
+fi
+
 pkgbuild \
   --root "$STAGE_HELPERS" \
+  --scripts "$STAGE_HELPERS_SCRIPTS" \
   --identifier com.valongoaudio.pazo-helpers.pkg \
   --version "$PKG_VERSION" \
   --install-location / \
@@ -480,8 +683,12 @@ render_template() {
   local dst="$2"
   python3 -c '
 import pathlib, sys
+import re
 text = pathlib.Path(sys.argv[1]).read_text(encoding="utf-8")
 repls = dict(arg.split("=", 1) for arg in sys.argv[3:])
+# Blocks between "reza:begin" and "reza:end" comments stay only when the package has Reza; the markers themselves never do.
+with_reza = repls.pop("__WITH_REZA__") == "1"
+text = re.sub(r"[ \t]*<!-- reza:begin -->\n(.*?)[ \t]*<!-- reza:end -->\n", lambda m: m.group(1) if with_reza else "", text, flags=re.S)
 for k, v in repls.items():
     text = text.replace(k, v)
 pathlib.Path(sys.argv[2]).write_text(text, encoding="utf-8")
@@ -494,20 +701,45 @@ CASAL_VST3_KBYTES="$(du -sk "$STAGE_CASAL_VST3" | awk '{print $1}')"
 CASAL_AU_KBYTES="$(du -sk "$STAGE_CASAL_AU" | awk '{print $1}')"
 HELPERS_KBYTES="$(du -sk "$STAGE_HELPERS" | awk '{print $1}')"
 PAZO_KBYTES="$(du -sk "$STAGE_PAZO" | awk '{print $1}')"
+REZA_VST3_KBYTES=0
+REZA_AU_KBYTES=0
+REZA_CONTENT_KBYTES=0
+if [ "$WITH_REZA" -eq 1 ]; then
+  REZA_VST3_KBYTES="$(du -sk "$STAGE_REZA_VST3" | awk '{print $1}')"
+  REZA_AU_KBYTES="$(du -sk "$STAGE_REZA_AU" | awk '{print $1}')"
+  REZA_CONTENT_KBYTES="$(du -sk "$STAGE_REZA_CONTENT" | awk '{print $1}')"
+fi
 
 # Welcome and conclusion pages and window backgrounds (see tools/macos-pkg/make-art.swift).
-cp "$PKG_ASSETS/art/welcome.rtfd" "$PKG_ASSETS/art/conclusion.rtfd" \
-  "$PKG_ASSETS/art/background.png" "$PKG_ASSETS/art/background-dark.png" "$STAGE_RES/"
+cp "$PKG_ASSETS/art/background.png" "$PKG_ASSETS/art/background-dark.png" "$STAGE_RES/"
+if [ "$WITH_REZA" -eq 1 ]; then
+  # The pages that mention Reza (Experimental), shipped under the names Installer expects.
+  cp "$PKG_ASSETS/art/welcome-reza.rtfd" "$STAGE_RES/welcome.rtfd"
+  cp "$PKG_ASSETS/art/conclusion-reza.rtfd" "$STAGE_RES/conclusion.rtfd"
+else
+  cp "$PKG_ASSETS/art/welcome.rtfd" "$PKG_ASSETS/art/conclusion.rtfd" "$STAGE_RES/"
+fi
+
+PRODUCTS="Trado, Casal & Pazo"
+if [ "$WITH_REZA" -eq 1 ]; then
+  PRODUCTS="Trado, Casal, Reza & Pazo"
+fi
 
 {
-  printf 'Trado, Casal & Pazo %s — Valongo Audio\n' "$DISPLAY_VERSION"
+  printf '%s %s — Valongo Audio\n' "$PRODUCTS" "$DISPLAY_VERSION"
   printf '========================================================================\n\n'
   printf 'Software License: GNU Affero General Public License v3.0 or later (AGPL-3.0-or-later)\n'
   printf 'Factory Catalog:  Creative Commons Attribution 4.0 (CC-BY-4.0)\n'
   printf 'Public Schemas:   MIT License\n'
-  printf 'Trademarks:       "Valongo Audio", "Trado", "Casal" and "Pazo" are trademarks of Valongo Audio (see TRADEMARK.md).\n\n'
+  if [ "$WITH_REZA" -eq 1 ]; then
+    printf 'Reza Samples:     The sample tables inside Reza are CC0 1.0 (see Docs/Reza/NOTICE.md and Docs/Reza/LICENSE-CC0).\n'
+    printf 'Reza Kits:        The factory kits and voices of Reza are part of Reza (AGPL-3.0-or-later).\n'
+    printf 'Reza (Experimental): the sound, parameters and kit format may change between versions, without migration.\n'
+    printf '                  Keep the version you used for projects you care about.\n'
+  fi
+  printf 'Trademarks:       "Valongo Audio", "Trado", "Casal"%s and "Pazo" are trademarks of Valongo Audio (see TRADEMARK.md).\n\n' "$( [ "$WITH_REZA" -eq 1 ] && printf ', "Reza"' )"
   printf 'Your Music & Presets:\n'
-  printf '  MIDI files, songs, styles, note maps, audio, and projects you create with Trado, Casal or Pazo\n'
+  printf '  MIDI files, songs, styles, note maps, audio, and projects you create with %s\n' "$( [ "$WITH_REZA" -eq 1 ] && printf 'Trado, Casal, Reza or Pazo' || printf 'Trado, Casal or Pazo' )"
   printf '  are 100%% yours (personal or commercial, royalty-free, no copyleft obligation).\n\n'
   printf '========================================================================\n\n'
   cat "$REPO_ROOT/LICENSE"
@@ -515,6 +747,8 @@ cp "$PKG_ASSETS/art/welcome.rtfd" "$PKG_ASSETS/art/conclusion.rtfd" \
 
 DIST_XML="$WORK_DIR/Distribution.xml"
 render_template "$PKG_ASSETS/Distribution.xml.in" "$DIST_XML" \
+  "__WITH_REZA__=$WITH_REZA" \
+  "__PRODUCTS__=$(printf '%s' "$PRODUCTS" | sed 's/&/\&amp;/g')" \
   "__DISPLAY_VERSION__=$DISPLAY_VERSION" \
   "__PKG_VERSION__=$PKG_VERSION" \
   "__VST3_KBYTES__=$VST3_KBYTES" \
@@ -522,7 +756,10 @@ render_template "$PKG_ASSETS/Distribution.xml.in" "$DIST_XML" \
   "__CASAL_VST3_KBYTES__=$CASAL_VST3_KBYTES" \
   "__CASAL_AU_KBYTES__=$CASAL_AU_KBYTES" \
   "__HELPERS_KBYTES__=$HELPERS_KBYTES" \
-  "__PAZO_KBYTES__=$PAZO_KBYTES"
+  "__PAZO_KBYTES__=$PAZO_KBYTES" \
+  "__REZA_VST3_KBYTES__=$REZA_VST3_KBYTES" \
+  "__REZA_AU_KBYTES__=$REZA_AU_KBYTES" \
+  "__REZA_CONTENT_KBYTES__=$REZA_CONTENT_KBYTES"
 
 PKG_PATH="$OUT_DIR/$PACKAGE_NAME.pkg"
 SHA_PATH="$PKG_PATH.sha256"

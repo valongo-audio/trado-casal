@@ -201,7 +201,7 @@ TEST (rowroles_a_project_keeps_the_lists_and_rejects_a_bad_one_whole)
     drummer::DrummerState ds;
     juce::MemoryBlock block;
     state::write (*p, ds, block);
-    CHECK (block.toString().startsWith ("<TRADO version=\"3\"") && block.toString().contains ("role=\"tom3 tom4\""));
+    CHECK (block.toString().startsWith ("<TRADO version=\"1\"") && block.toString().contains ("role=\"tom3 tom4\""));
 
     Pattern q;
     drummer::DrummerState qs;

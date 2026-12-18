@@ -47,6 +47,7 @@ public:
         button or a menu item. */
     bool keyPressed (const juce::KeyPress&) override;
 
+#if TRADO_UI_SNAPSHOT
     /** Highlights a step without waiting for the timer (used by the UI snapshot tool). */
     void setPlayingStepForSnapshot (int step)
     {
@@ -73,6 +74,7 @@ public:
 
     /** Sets the pattern length (16, 32 or 64) and the visible page, as if chosen in the UI (used by the snapshot tool). */
     void setLengthAndPageForSnapshot (int numSteps, int page);
+#endif
 
     /** Undo / redo of the last pattern edit; the same as the buttons and Cmd+Z / Shift+Cmd+Z. */
     void undo();
@@ -101,6 +103,7 @@ public:
     /** Switches off every step of the selected pattern (one undo step); the lengths and track settings stay. */
     void clearPattern();
 
+#if TRADO_UI_SNAPSHOT
     /** Pretends the audio thread is playing pattern `slot` (-1 = stopped), so the snapshot shows a pending change; -2 goes back to the processor. */
     void setPlayingPatternForSnapshot (int slot) { playingOverride = slot; updateSongBar(); }
 
@@ -173,10 +176,12 @@ public:
         return false;
     }
     juce::AlertWindow* createSongConfirmWindowForSnapshot (const juce::String& name, int parts) { return createSongConfirmWindow (name, parts).release(); }
+#endif
 
     /** Selects an edit mode by button index (0..4), as if it had been clicked (it leaves the Tracks page). */
     void setEditMode (int index);
 
+#if TRADO_UI_SNAPSHOT
     /** Row 2 as laid out: the five modes, Tracks, CC, the tabs of a 64-step part (four pages) and Follow, left to right (snapshot tool). */
     std::vector<juce::Rectangle<int>> rowTwoForSnapshot() const
     {
@@ -211,10 +216,12 @@ public:
     /** Shows the Basic or the Advanced face of the Sequencer panel, Generate (used by the snapshot tool). */
     void setSequencerFaceForSnapshot (bool advanced) { generatePanel.setAdvanced (advanced); bottomPanel.setAdvanced (advanced); }
     GeneratePanel& getGeneratePanelForSnapshot() noexcept { return generatePanel; }
+#endif
 
     /** What "+ Part" of the song bar can add after the selected part. `addPart` does what its menu item does; the snapshot tool uses it without a mouse. */
     enum class AddPart { empty, variation, fill, breakStop, clapRoll, tomBreak, build, rimRoll };
     bool addPart (AddPart what);
+#if TRADO_UI_SNAPSHOT
     void closeLayerForSnapshot() { closeLayer(); }
     bool isLayerOpenForSnapshot() const noexcept { return layer != nullptr; }
 
@@ -223,14 +230,17 @@ public:
 
     /** Opens the settings panel as the gear button does (used by the snapshot tool). */
     void openGearPanelForSnapshot() { openGearPanel(); }
+#endif
 
     /** MIDI export: renders `bars` bars (0 = the active part's Song Mode bars) of the selected pattern with the real
         scheduler and writes a .mid file. Message thread only. Returns false if the file could not be written. */
     bool exportMidi (const juce::File& file, int bars = 0, double bpm = 0.0);
+#if TRADO_UI_SNAPSHOT
     juce::PopupMenu buildExportMenuForSnapshot() { return buildExportMenu(); }
 
     /** Lights the diagnostic LEDs without a running processor (used by the snapshot tool). */
     void setActivityForSnapshot (bool midi, bool blocks, bool trackDots = true);
+#endif
 
     // Sizes: 1180 x 847 with the bottom panel open (124 px plus a 6 px gap), 1180 x 751 folded (its 28 px header stays), so the
     // grid keeps its 14 rows of 34 px either way; the song bar (kSongBarBlock) is between row 1 and the modes. Folding or unfolding changes the window's
@@ -418,7 +428,10 @@ private:
     juce::File lastNoteMapFile;                       // the last map chosen, for new instances
     trado::presets::LastNoteMap lastNoteMap;          // ... and to name the current one when two maps share the notes
     std::vector<trado::notemap::Factory> userNoteMaps; // the kits in kitDirectory, read when the menu or the gear panel opens
-    int ticksSinceBlock = 0, playingOverride = -2;
+    int ticksSinceBlock = 0;
+#if TRADO_UI_SNAPSHOT
+    int playingOverride = -2;
+#endif
     ActivityLed midiLed { "MIDI" };
     ActivityLed blockLed { "blocks" };
     unsigned lastMidiCount = 0, lastBlockCount = 0, lastDrummerWriteCount = 0;

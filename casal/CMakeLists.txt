@@ -138,22 +138,29 @@ if(TRADO_BUILD_TESTS)
         tests/test_casal_chords.cpp
         tests/test_casal_follow.cpp
         tests/test_casal_music_data.cpp
+        tests/test_casal_progressions.cpp
+        tests/test_casal_figures.cpp
         tests/test_casal_chordname.cpp
         tests/test_casal_chordanalysis.cpp
+        tests/test_casal_styles.cpp
         tests/test_casal_import_midi.cpp
         tests/test_casal_song.cpp
         tests/test_casal_song_mode.cpp
         tests/test_casal_browser.cpp
         tests/test_casal_undo.cpp
         tests/test_casal_song_templates.cpp
+        tests/test_casal_library.cpp
         tests/test_casal_userdata.cpp
         tests/test_casal_synth_profiles.cpp
         tests/test_casal_user_save.cpp
         tests/test_casal_chord_steps.cpp
         tests/test_casal_advance.cpp
+        tests/test_casal_generator.cpp
         tests/test_casal_capture.cpp
         tests/test_casal_export.cpp
         tests/test_casal_cycle.cpp
+        tests/test_casal_preset.cpp
+        tests/test_casal_portable.cpp
         tests/test_casal_factory_content.cpp
         tests/test_casal_voice_lock.cpp
         tests/test_casal_host_params.cpp
@@ -230,24 +237,13 @@ endif()
 # UI snapshot tool (development only, never part of a plugin): draws Casal's editor to PNG, like Trado's trado_ui_snapshot.
 #   cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DTRADO_BUILD_UI_SNAPSHOT=ON
 #   cmake --build build --target casal_ui_snapshot && build/casal/casal_ui_snapshot build/snapshots
-if(TRADO_BUILD_UI_SNAPSHOT)
+if(TRADO_BUILD_UI_SNAPSHOT AND EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/tools/ui_snapshot.cpp")
     add_executable(casal_ui_snapshot tools/ui_snapshot.cpp src/CasalProcessor.cpp src/CasalEditor.cpp src/CasalBrowser.cpp ${CMAKE_SOURCE_DIR}/common/WindowLayer.cpp)
     target_include_directories(casal_ui_snapshot PRIVATE src ${CMAKE_SOURCE_DIR}/common ${CASAL_GENERATED_DIR})
     target_compile_definitions(casal_ui_snapshot PRIVATE
         JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0
+        CASAL_UI_SNAPSHOT=1
         JucePlugin_Name="Casal" JucePlugin_IsMidiEffect=0 JucePlugin_WantsMidiInput=1 JucePlugin_ProducesMidiOutput=1 JucePlugin_IsSynth=0)
     target_link_libraries(casal_ui_snapshot PRIVATE juce::juce_audio_processors juce::juce_gui_basics
-                          juce::juce_recommended_config_flags juce::juce_recommended_warning_flags)
-
-    # How much of the editor repaints per second, stopped and playing (Trado's tools/repaint_probe.cpp over Casal's editor).
-    #   cmake --build build --target casal_repaint_probe && build/casal/casal_repaint_probe
-    add_executable(casal_repaint_probe ${CMAKE_SOURCE_DIR}/tools/repaint_probe.cpp src/CasalProcessor.cpp src/CasalEditor.cpp src/CasalBrowser.cpp
-                   ${CMAKE_SOURCE_DIR}/common/WindowLayer.cpp)
-    target_include_directories(casal_repaint_probe PRIVATE src ${CMAKE_SOURCE_DIR}/common ${CMAKE_SOURCE_DIR}/tools ${CASAL_GENERATED_DIR})
-    target_compile_definitions(casal_repaint_probe PRIVATE
-        JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_MODAL_LOOPS_PERMITTED=1
-        JucePlugin_Name="Casal" JucePlugin_IsMidiEffect=0 JucePlugin_WantsMidiInput=1 JucePlugin_ProducesMidiOutput=1 JucePlugin_IsSynth=0
-        PROBE_PROCESSOR_HEADER="CasalProcessor.h" PROBE_PROCESSOR=CasalProcessor)
-    target_link_libraries(casal_repaint_probe PRIVATE juce::juce_audio_processors juce::juce_gui_basics
                           juce::juce_recommended_config_flags juce::juce_recommended_warning_flags)
 endif()

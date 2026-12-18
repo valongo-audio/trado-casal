@@ -220,12 +220,12 @@ TEST (songmode_bars_travel_with_the_parts_in_the_state_and_in_the_song)
     CHECK (q->getSongMode() && q->getPartBarsAt (0) == 4 && q->getPartBarsAt (1) == 0 && q->getPartBarsAt (2) == 8 && q->getPartBarsAt (3) == 0);
     for (const char* bad : { "bars=\"65\"", "bars=\"x\"", "bars=\"\"", "bars=\"4,-1\"", "songMode=\"2\"" })
     {
-        const juce::String text = juce::String ("<TRADO version=\"2\" ") + bad + "><ROW id=\"36\" note=\"36\" steps=\"1\"/></TRADO>";
+        const juce::String text = juce::String ("<TRADO version=\"1\" ") + bad + "><ROW id=\"36\" note=\"36\" steps=\"1\"/></TRADO>";
         CHECK (! state::read (*q, qd, text.toRawUTF8(), static_cast<int> (text.getNumBytesAsUTF8())));
         CHECK (q->getSongMode() && q->getPartBarsAt (2) == 8);
     }
 
-    // A v1 project migrates to Loop with every part at its natural length.
+    // A state without `songMode` and `bars` loads as Loop with every part at its natural length.
     const juce::String v1 ("<TRADO version=\"1\"><ROW id=\"36\" note=\"36\" steps=\"1\"/></TRADO>");
     CHECK (state::read (*q, qd, v1.toRawUTF8(), static_cast<int> (v1.getNumBytesAsUTF8())));
     CHECK (! q->getSongMode() && q->getPartBarsAt (0) == 0 && q->getPartBarsAt (2) == 0);
@@ -247,7 +247,7 @@ TEST (songmode_bars_travel_with_the_parts_in_the_state_and_in_the_song)
     }
 }
 
-TEST (songmode_send_to_casal_is_saved_on_by_default_and_a_v2_project_migrates_to_on)
+TEST (songmode_send_to_casal_is_saved_and_a_state_without_it_opens_with_it_on)
 {
     auto p = std::make_unique<Pattern>();
     drummer::DrummerState d;
@@ -256,7 +256,7 @@ TEST (songmode_send_to_casal_is_saved_on_by_default_and_a_v2_project_migrates_to
     p->setSendToCasal (false);
     juce::MemoryBlock block;
     state::write (*p, d, block);
-    CHECK (block.toString().contains ("linkSend=\"0\"") && block.toString().startsWith ("<TRADO version=\"3\""));
+    CHECK (block.toString().contains ("linkSend=\"0\"") && block.toString().startsWith ("<TRADO version=\"1\""));
     auto q = std::make_unique<Pattern>();
     drummer::DrummerState qd;
     CHECK (state::read (*q, qd, block.getData(), static_cast<int> (block.getSize())) && ! q->getSendToCasal());
@@ -264,15 +264,17 @@ TEST (songmode_send_to_casal_is_saved_on_by_default_and_a_v2_project_migrates_to
     state::write (*p, d, block);
     CHECK (state::read (*q, qd, block.getData(), static_cast<int> (block.getSize())) && q->getSendToCasal());
 
-    // A v2 project (no `linkSend`) opens with Send to Casal on, even over an instance that had it off.
+    // A state without `linkSend` opens with Send to Casal on, even over an instance that had it off; a version other than 1 is refused.
     q->setSendToCasal (false);
-    const juce::String v2 ("<TRADO version=\"2\" songMode=\"1\"><ROW id=\"36\" note=\"36\" steps=\"1\"/></TRADO>");
-    CHECK (state::read (*q, qd, v2.toRawUTF8(), static_cast<int> (v2.getNumBytesAsUTF8())));
+    const juce::String v1 ("<TRADO version=\"1\" songMode=\"1\"><ROW id=\"36\" note=\"36\" steps=\"1\"/></TRADO>");
+    CHECK (state::read (*q, qd, v1.toRawUTF8(), static_cast<int> (v1.getNumBytesAsUTF8())));
     CHECK (q->getSendToCasal() && q->getSongMode());
+    const juce::String v2 ("<TRADO version=\"2\" songMode=\"0\"><ROW id=\"36\" note=\"36\" steps=\"1\"/></TRADO>");
+    CHECK (! state::read (*q, qd, v2.toRawUTF8(), static_cast<int> (v2.getNumBytesAsUTF8())) && q->getSongMode());
 
     // A value that is not 0 or 1 rejects the whole state and leaves the instance as it was.
     q->setSendToCasal (false);
-    const juce::String bad ("<TRADO version=\"3\" linkSend=\"2\"><ROW id=\"36\" note=\"36\" steps=\"1\"/></TRADO>");
+    const juce::String bad ("<TRADO version=\"1\" linkSend=\"2\"><ROW id=\"36\" note=\"36\" steps=\"1\"/></TRADO>");
     CHECK (! state::read (*q, qd, bad.toRawUTF8(), static_cast<int> (bad.getNumBytesAsUTF8())));
     CHECK (! q->getSendToCasal());
 

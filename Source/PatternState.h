@@ -13,27 +13,17 @@
     `<TRADO version="1">`. Every attribute, its range and what it defaults to when absent: docs/SPEC.md §6. The rows (1 to kMaxRows, in grid order)
     are `<ROW>` elements with their own id, name, icon, role and settings (D70), and every part with a groove of its own (pattern rate included, D85) has a `<GROOVE slot>` (D84); the cells of the other parts and every preset name a row by its id,
     not by its place. Loading publishes the cells in one pass and never regenerates them or touches the undo history. An invalid value anywhere, a repeated or out-of-range
-    PATTERN slot, or two DRUMMER elements rejects the WHOLE state and leaves the current one untouched. States from version `kMinVersion`..`kVersion` migrate forward step-by-step (D132);
-    versions below `kMinVersion` or above `kVersion` are rejected.
+    PATTERN slot, or two DRUMMER elements rejects the WHOLE state and leaves the current one untouched. Only version `kVersion` is read: any other version is rejected with a clear error, never read halfway,
+    and there are no migrations (D156).
 
     Both functions allocate: call them from the message thread only (which is what hosts do). */
 namespace trado::state
 {
 
-inline constexpr int kMinVersion = 1; // clean v1 baseline; future schema bumps migrate forward from v1 -> v2 ->...
-inline constexpr int kVersion = 3;    // clean v1 baseline (includes rows, per-part groove/rate/recipe, step/track offsets, embedded song styles, multi-role rows, current song, gendensity, and CC lanes); v2 adds `songMode` and the parts' `bars`; v3 adds `linkSend` (Send to Casal)
+inline constexpr int kVersion = 1; // the contract starts at v1 (D156); a format change bumps it. Includes rows, per-part groove/rate/recipe, step/track offsets, embedded song styles, multi-role rows, current song, gendensity, CC lanes, `songMode`, the parts' `bars` and `linkSend` (Send to Casal)
 
 /** The version of the kits (reset to v1 baseline with rows, roles, icons, and optional per-row channels). */
 inline constexpr int kKitVersion = 1;
-
-/** One forward-migration step that transforms a valid `<TRADO>` state XML from `fromVersion` to `fromVersion + 1`.
-    Returning false aborts migration and rejects the state. */
-using MigrationStep = bool (*) (juce::XmlElement& xml, int fromVersion);
-
-/** Migrates a `<TRADO>` XML document forward step-by-step from its current `version` up to `targetVersion`.
-    Rejects documents with a wrong root tag or a version outside `[kMinVersion, targetVersion]`.
-    When `step` is nullptr, uses the built-in migration table (v1 -> v2: `songMode` 0, E61.7; v2 -> v3: `linkSend` 1, E61.11). */
-bool migrateStateXml (juce::XmlElement& xml, int targetVersion = kVersion, MigrationStep step = nullptr);
 
 /** The longest name a kit may carry (the same as a preset's name, presets::kMaxNameLength). */
 inline constexpr int kMaxKitNameLength = 48;

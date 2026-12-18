@@ -67,14 +67,14 @@ TEST (link_bus_segment_name_fits_and_layout_is_fixed)
 {
     char name[kMaxSegmentName + 1];
     CHECK (defaultSegmentName (name));
-    CHECK (std::strncmp (name, "/valink2.", 9) == 0);
+    CHECK (std::strncmp (name, "/valink1.", 9) == 0);
     CHECK (std::strlen (name) <= kMaxSegmentName);
 
     CHECK (segmentName (name, kSegmentPrefix, 0xffffffffu));
-    CHECK (std::strcmp (name, "/valink2.4294967295") == 0);
+    CHECK (std::strcmp (name, "/valink1.4294967295") == 0);
     CHECK (std::strlen (name) == 19);
     CHECK (segmentName (name, kSegmentPrefix, 0));
-    CHECK (std::strcmp (name, "/valink2.0") == 0);
+    CHECK (std::strcmp (name, "/valink1.0") == 0);
     CHECK (! segmentName (name, "/a-prefix-far-too-long-for-shm-", 12345));
 
     CHECK (kSegmentBytes == 69632);

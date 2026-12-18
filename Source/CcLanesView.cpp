@@ -1103,6 +1103,7 @@ juce::String CcLanesView::getHelp (juce::Point<int> pos, bool dragging)
     return {};
 }
 
+#if TRADO_UI_SNAPSHOT
 juce::Rectangle<int> CcLanesView::stepRectForSnapshot (int lane, int column) const
 {
     const auto l = layoutForLane (lane);
@@ -1139,3 +1140,4 @@ juce::Rectangle<int> CcLanesView::lengthRectForSnapshot (int lane) const
 {
     return layoutForLane (lane).lengthPill.toNearestInt();
 }
+#endif

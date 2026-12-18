@@ -35,9 +35,11 @@ public:
     /** Refreshes every control from the Pattern and the settings (a host may have loaded a state). Cheap: called from the editor's timer. */
     void sync();
 
+#if TRADO_UI_SNAPSHOT
     /** Makes the seeds of the following gestures a fixed sequence (first, first + 1, ...) instead of random ones, so the snapshot tool's
         results repeat from run to run. 0 = random again. */
     void setSeedsForSnapshot (std::uint32_t first) noexcept { snapshotSeed = first; }
+#endif
 
     void paint (juce::Graphics&) override;
     void resized() override;
@@ -79,7 +81,9 @@ private:
     trado::gen::LiveSession liveSession;
     trado::gen::Mode liveMode = trado::gen::Mode::randomise; // what the last moved slider generates; the dice repeats it
     std::uint32_t liveSeed = 0;
+#if TRADO_UI_SNAPSHOT
     std::uint32_t snapshotSeed = 0; // setSeedsForSnapshot: the next seed, counting up; 0 = random
+#endif
     bool updatingGenerate = false; // the controls are being refreshed from the settings: do not write back
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (GeneratePanel)

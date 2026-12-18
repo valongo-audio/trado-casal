@@ -9,8 +9,10 @@ namespace casal::windowsize
 {
 constexpr int kMinWidth = 1260, kDefaultWidth = 1640, kMaxWidth = 2000;
 
+#if CASAL_UI_SNAPSHOT
 // A screen width the tools can force (the snapshot tool draws the same size on any Mac); 0 = ask the desktop.
 inline std::atomic<int> screenWidthOverride { 0 };
+#endif
 
 // The width the editor opens with. `remembered` is the width the user chose last time (0 = none); `screenWidth` is the usable width of the
 // screen (0 = not known: assume it is wide enough).

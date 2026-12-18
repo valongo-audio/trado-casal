@@ -9,7 +9,7 @@
 #include <vector>
 
 /** The Drummer style library: factory styles embedded in the binary plus the user folder
-    ~/Library/Application Support/Valongo Audio/Trado/Drummer/(any .json file). Message thread only (file I/O, allocation); never called from processBlock.
+    ~/Library/Application Support/Valongo Audio/Trado/Styles/ (*.style and *.json, sub-folders included). Message thread only (file I/O, allocation); never called from processBlock.
     The folder is never created by the plugin. */
 namespace trado::style
 {
@@ -19,7 +19,7 @@ inline constexpr juce::int64 kMaxStyleFileBytes = 256 * 1024;
 /** One style text as the loader receives it (a factory entry, or what the loader read from a user file). */
 struct SourceText
 {
-    std::string fileName;
+    std::string fileName;         // a user file: its path inside the styles folder, with `/`
     std::string text;
 };
 
@@ -50,14 +50,14 @@ struct Library
     const LibraryEntry* find (const std::string& id) const;
 };
 
-/** ~/Library/Application Support/Valongo Audio/Trado/Drummer on macOS. */
+/** ~/Library/Application Support/Valongo Audio/Trado/Styles on macOS. */
 juce::File defaultUserDirectory();
 
 /** The styles embedded from the styles folder (empty when that folder has none). */
 std::vector<SourceText> embeddedFactory();
 
-/** Builds the library: `factory` first, then every *.style and *.json file directly inside `userDir` (absent or empty folder = factory only; other
-    files, sub-folders and hidden files are ignored; files over kMaxStyleFileBytes are discarded). A valid user style with the id of an
+/** Builds the library: `factory` first, then every *.style and *.json file inside `userDir` and its sub-folders, in the order of their relative paths, which
+    name them (absent or empty folder = factory only; other files and hidden files and folders are ignored; files over kMaxStyleFileBytes are discarded). A valid user style with the id of an
     earlier one replaces it (notice); an invalid one is discarded and the earlier one stays. Never creates `userDir`. */
 Library loadLibrary (const std::vector<SourceText>& factory, const juce::File& userDir);
 

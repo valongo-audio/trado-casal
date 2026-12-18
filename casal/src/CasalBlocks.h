@@ -36,6 +36,7 @@ struct Importer
     juce::var dataVar;
     std::shared_ptr<const Library> current = factoryLibrary();
     juce::String error;
+    juce::String category = "song";        // of the blocks added (the menus group by it)
     std::map<juce::String, juce::String> addedContent[3]; // per kind: content of the blocks added -> their id
     std::set<juce::String> takenIds[3];
     bool dirty = false;
@@ -86,7 +87,7 @@ struct Importer
         const auto id = freshId (block["name"].toString(), taken);
         auto entry = juce::JSON::parse (juce::JSON::toString (block, true));
         entry.getDynamicObject()->setProperty ("id", id);
-        entry.getDynamicObject()->setProperty ("category", "song");
+        entry.getDynamicObject()->setProperty ("category", category);
         if (names.size + 1 > (kind == VoicingKind ? kMaxVoicings : kind == StrumKind ? kMaxStrums : kMaxPassing))
             return error = where + ": the song brings more different " + juce::String (kKindKeys[kind]) + " than a library can hold", juce::String();
         add (kKindKeys[kind], entry);

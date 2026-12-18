@@ -363,6 +363,7 @@ bool DrummerPanel::stepStyle (int step)
     return true;
 }
 
+#if TRADO_UI_SNAPSHOT
 void DrummerPanel::setPadForSnapshot (double x, double y)
 {
     beginPadGesture();
@@ -389,6 +390,7 @@ void DrummerPanel::rerollPieceForSnapshot (int piece)
 {
     rerollPiece (piece);
 }
+#endif
 
 void DrummerPanel::rerollPiece (int piece)
 {
@@ -407,7 +409,11 @@ drummer::DrumPlan DrummerPanel::currentPlan() const
 void DrummerPanel::reroll (std::uint32_t rows)
 {
     const auto before = currentPlan();
+#if TRADO_UI_SNAPSHOT
     const auto entropy = snapshotEntropy != 0 ? snapshotEntropy++ : static_cast<std::uint64_t> (juce::Time::getHighResolutionTicks());
+#else
+    const auto entropy = static_cast<std::uint64_t> (juce::Time::getHighResolutionTicks());
+#endif
     beginGesture(); // before the seed changes: Cmd+Z gives the old seed back with the cells
     recipe().seed = live::nextSeed (recipe().seed, entropy);
     endGesture (~rows);
@@ -511,11 +517,13 @@ void DrummerPanel::updateManners()
     manners.setColumns (columns, st != nullptr);
 }
 
+#if TRADO_UI_SNAPSHOT
 void DrummerPanel::chooseFillsForSnapshot (int button)
 {
     if (fills.onChoose)
         fills.onChoose (FillsButtons::valueOf (button));
 }
+#endif
 
 void DrummerPanel::pieceHovered (int piece)
 {
@@ -569,7 +577,7 @@ void DrummerPanel::updatePreview()
     fills.setPart (slot + 1, pattern.getNumStepsAt (slot));
 }
 
-void DrummerPanel::setAdvancedForSnapshot (bool open)
+void DrummerPanel::setAdvanced (bool open)
 {
     // Not undoable and not a gesture: the fold is a saved setting of the panel (DrummerState::advanced).
     state().advanced = open;

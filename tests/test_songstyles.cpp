@@ -69,7 +69,7 @@ TEST (songstyles_travel_in_the_project_state_and_come_back_the_same)
 
     juce::MemoryBlock block;
     state::write (p, d, block);
-    CHECK (asText (block).startsWith ("<TRADO version=\"3\"") && asText (block).contains ("<STYLE>"));
+    CHECK (asText (block).startsWith ("<TRADO version=\"1\"") && asText (block).contains ("<STYLE>"));
 
     Pattern q;
     DrummerState back;
@@ -232,7 +232,7 @@ TEST (songstyles_a_song_saved_as_a_song_embeds_the_styles_its_recipes_use)
     CHECK (songfile::saveSong (p, bare, t.dir, "Bare", &manual) && manual.editedParts == 1 && manual.recipeParts == 0 && manual.manualParts == 1);
 }
 
-// --- A song embeds the styles of the user's Drummer/ folder its recipes use  ----------------------------------------------
+// --- A song embeds the styles of the user's Styles/ folder its recipes use  ----------------------------------------------
 
 namespace
 {
@@ -272,9 +272,10 @@ std::vector<std::string> idsOf (const songfile::SongFile& t)
 TEST (songstyles_a_user_style_the_recipes_use_is_embedded_once_and_the_song_needs_nothing_installed)
 {
     TempDir t;
-    const auto userDir = t.dir.getChildFile ("Drummer");
+    const auto userDir = t.dir.getChildFile ("Styles");
     CHECK (userDir.createDirectory().wasOk());
-    CHECK (userDir.getChildFile ("mine.json").replaceWithText (juce::String (styleText ("my-user", "Mine"))));
+    CHECK (userDir.getChildFile ("techno").createDirectory().wasOk());
+    CHECK (userDir.getChildFile ("techno").getChildFile ("mine.json").replaceWithText (juce::String (styleText ("my-user", "Mine"))));
     CHECK (userDir.getChildFile ("idle.json").replaceWithText (juce::String (styleText ("idle-user", "Idle"))));
     const auto panelLibrary = style::loadLibrary (style::embeddedFactory(), userDir);
     CHECK (panelLibrary.find ("my-user") != nullptr && panelLibrary.find ("my-user")->fromUser);
@@ -326,7 +327,7 @@ TEST (songstyles_a_user_style_the_recipes_use_is_embedded_once_and_the_song_need
 TEST (songstyles_a_user_style_in_a_style_file_is_embedded_like_one_in_a_json_file)
 {
     TempDir t;
-    const auto userDir = t.dir.getChildFile ("Drummer");
+    const auto userDir = t.dir.getChildFile ("Styles");
     CHECK (userDir.createDirectory().wasOk());
     CHECK (userDir.getChildFile ("mine.style").replaceWithText (juce::String (styleText ("my-user", "Mine"))));
     const auto panelLibrary = style::loadLibrary (style::embeddedFactory(), userDir);
@@ -348,7 +349,7 @@ TEST (songstyles_a_user_style_in_a_style_file_is_embedded_like_one_in_a_json_fil
 TEST (songstyles_a_user_style_that_replaces_a_factory_id_travels_with_the_song)
 {
     TempDir t;
-    const auto userDir = t.dir.getChildFile ("Drummer");
+    const auto userDir = t.dir.getChildFile ("Styles");
     CHECK (userDir.createDirectory().wasOk());
     CHECK (userDir.getChildFile ("rock.json").replaceWithText (juce::String (styleText ("rock", "My rock"))));
     const auto panelLibrary = style::loadLibrary (style::embeddedFactory(), userDir);
@@ -362,4 +363,44 @@ TEST (songstyles_a_user_style_that_replaces_a_factory_id_travels_with_the_song)
     const auto saved = songfile::parseAndValidate (testsong::withFactoryStyles (songfile::songFile (t.dir.getChildFile ("Songs"), "Mine").loadFileAsString().toStdString()));
     CHECK (saved.report.numErrors() == 0 && idsOf (saved.value) == std::vector<std::string> { "rock" } && saved.value.styles[0].style.name == "My rock");
     CHECK (saved.value.parts[0].rows && saved.value.parts[0].recipe); // the recipe and the result: the song's rock is the one that writes it
+}
+
+TEST (state_v1_full_project_survives_a_round_trip_with_every_field)
+{
+    // A project that uses every kind of field the v1 state carries: cells, per-part groove and rate, step and track offsets, Song mode and bars,
+    // Send to Casal off, CC lanes, generate density and the song's own styles. Writing, reading and writing again must give the same text.
+    Pattern p;
+    p.set (0, 0, true);
+    p.set (1, 4, true);
+    p.setGenerateDensity (61);
+    p.setSwingAt (2, 58);
+    p.setPatternRateAt (2, rate::kDefault);
+    p.setStepOffset (0, 0, 7);
+    p.setTrackOffset (1, -9);
+    p.setPartBarsAt (0, 4);
+    p.setPartBarsAt (2, 8);
+    p.setSongMode (true);
+    p.setSendToCasal (false);
+    p.setCcLaneConfig (1, { true, 74, 0, cc::Mode::latch, 16 });
+    p.setCcValueAt (1, 0, 3, 99);
+    DrummerState d;
+    d.song.name = "Full";
+    d.songStyles = { styleText ("own-a", "Own A") };
+    d.recipe (0).style = "own-a";
+
+    juce::MemoryBlock first;
+    state::write (p, d, first);
+    CHECK (asText (first).startsWith ("<TRADO version=\"1\""));
+
+    Pattern q;
+    DrummerState back;
+    CHECK (readText (q, back, asText (first)));
+    CHECK (q.get (0, 0) && q.get (1, 4) && q.getGenerateDensity() == 61 && q.getSwingAt (2) == 58 && q.getStepOffset (0, 0) == 7 && q.getTrackOffset (1) == -9);
+    CHECK (q.getPartBarsAt (0) == 4 && q.getPartBarsAt (2) == 8 && q.getSongMode() && ! q.getSendToCasal());
+    CHECK (q.getCcLaneConfig (1).enabled && q.getCcLaneConfig (1).ccNumber == 74 && q.getCcValueAt (1, 0, 3) == 99);
+    CHECK (back.song.name == "Full" && back.songStyles == d.songStyles && back.recipe (0).style == "own-a");
+
+    juce::MemoryBlock second;
+    state::write (q, back, second);
+    CHECK (asText (first) == asText (second));
 }

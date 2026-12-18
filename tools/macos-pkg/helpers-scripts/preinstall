@@ -1,0 +1,6 @@
+#!/bin/sh
+# The factory styles are replaced whole, so none that a version dropped or renamed stays behind. $3 is the target volume.
+set -e
+support="${3%/}/Library/Application Support/Valongo Audio"
+rm -rf "$support/Trado/Styles" "$support/Casal/Styles"
+exit 0

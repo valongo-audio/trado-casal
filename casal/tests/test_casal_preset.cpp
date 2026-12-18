@@ -176,46 +176,46 @@ TEST (casal_preset_recipe_runs_the_generator_and_explicit_keys_override_it)
 {
     const auto read = [&] (const juce::String& body) { return casal::readPreset (preset (body), table(), &error); };
     const auto& styles = casal::factoryStyles();
-    const auto& trance = styles.items[(size_t) styles.names.indexOf ("epic-trance")];
+    const auto& trance = styles.items[(size_t) styles.names.indexOf ("trance-gate")];
 
     // A recipe alone: the same pattern as calling the generator directly (the file stores the result, not the recipe).
-    const auto a = read (R"("recipe":{"style":"epic-trance","seed":7,"x":100,"y":100})");
+    const auto a = read (R"("recipe":{"style":"trance-gate","seed":7,"x":100,"y":100})");
     CHECK (a.has_value());
     if (! a)
         return;
     const auto expected = casal::generate (casal::Pattern::emptySnapshot(), trance, casal::factorySources(), 7, 100, 100);
     CHECK (a->patterns[0].steps == expected.steps && a->patterns[0].length == expected.length && a->patterns[0].chordDegree == expected.chordDegree);
     // A recipe writes figure and voice only: the key and the chord lane are those of an empty pattern.
-    CHECK (a->patterns[0].seed == 7 && a->patterns[0].mode == casal::Pattern::emptySnapshot().mode && a->patterns[0].length[casal::Gate] == 7);
+    CHECK (a->patterns[0].seed == 7 && a->patterns[0].mode == casal::Pattern::emptySnapshot().mode && a->patterns[0].length[casal::Gate] == expected.length[casal::Gate]);
     CHECK (a->patterns[0].chordLength == casal::Pattern::emptySnapshot().chordLength && a->patterns[0].chordDegree == casal::Pattern::emptySnapshot().chordDegree);
     CHECK (a->patterns[1].steps == casal::Pattern::emptySnapshot().steps); // the patterns that are not in the file stay empty
 
     // Defaults: seed 1, the middle of the pad.
-    const auto d = read (R"("recipe":{"style":"epic-trance"})");
+    const auto d = read (R"("recipe":{"style":"trance-gate"})");
     CHECK (d.has_value() && d->patterns[0].steps == casal::generate (casal::Pattern::emptySnapshot(), trance, casal::factorySources(), 1, 50, 50).steps);
 
     // Recipe and explicit keys together: the keys win (a chord lane, a scale and a seed of the pattern's own).
-    const auto both = read (R"("recipe":{"style":"epic-trance","seed":7,"x":100,"y":100},"scale":"Dorian","seed":99,"chord":{"cells":[{"degree":3,"quality":"m7"}]})");
+    const auto both = read (R"("recipe":{"style":"trance-gate","seed":7,"x":100,"y":100},"scale":"Dorian","seed":99,"chord":{"cells":[{"degree":3,"quality":"m7"}]})");
     CHECK (both.has_value());
     if (both)
     {
         const auto& p = both->patterns[0];
         CHECK (p.mode == 4 && p.seed == 99 && p.chordLength == 1 && p.chordDegree[0] == 3 && p.chordQuality[0] == 1 + table().indexOf ("m7"));
-        CHECK (p.steps == expected.steps && p.length[casal::Gate] == 7); // lanes still come from the recipe
+        CHECK (p.steps == expected.steps && p.length[casal::Gate] == expected.length[casal::Gate]); // lanes still come from the recipe
     }
 
     // A recipe followed by a lane: that lane is replaced, the rest stays.
-    const auto lane = read (R"("recipe":{"style":"epic-trance","seed":7,"x":100,"y":100},"lanes":{"gate":{"length":4,"steps":[1,1,1,1]}})");
-    CHECK (lane.has_value() && lane->patterns[0].length[casal::Gate] == 4 && lane->patterns[0].length[casal::PitchA] == 8);
+    const auto lane = read (R"("recipe":{"style":"trance-gate","seed":7,"x":100,"y":100},"lanes":{"gate":{"length":4,"steps":[1,1,1,1]}})");
+    CHECK (lane.has_value() && lane->patterns[0].length[casal::Gate] == 4 && lane->patterns[0].length[casal::PitchA] == expected.length[casal::PitchA]);
 }
 
 TEST (casal_preset_recipe_rejects_bad_values)
 {
     CHECK (rejects (preset (R"("recipe":{"style":"nope"})")) && error.contains ("nope"));
-    CHECK (rejects (preset (R"("recipe":{})")) && rejects (preset (R"("recipe":[])")) && rejects (preset (R"("recipe":"epic-trance")"))) ;
-    CHECK (rejects (preset (R"("recipe":{"style":"epic-trance","x":101})")) && rejects (preset (R"("recipe":{"style":"epic-trance","y":-1})")));
-    CHECK (rejects (preset (R"("recipe":{"style":"epic-trance","seed":1.5})")));
-    CHECK (rejects (preset (R"("recipe":{"style":"epic-trance"},"swing":99)")) && error.contains ("swing")); // a bad key still rejects it all
+    CHECK (rejects (preset (R"("recipe":{})")) && rejects (preset (R"("recipe":[])")) && rejects (preset (R"("recipe":"trance-gate")"))) ;
+    CHECK (rejects (preset (R"("recipe":{"style":"trance-gate","x":101})")) && rejects (preset (R"("recipe":{"style":"trance-gate","y":-1})")));
+    CHECK (rejects (preset (R"("recipe":{"style":"trance-gate","seed":1.5})")));
+    CHECK (rejects (preset (R"("recipe":{"style":"trance-gate"},"swing":99)")) && error.contains ("swing")); // a bad key still rejects it all
 }
 
 namespace
@@ -292,19 +292,19 @@ TEST (casal_preset_names_and_locks_are_validated)
 TEST (casal_preset_the_recipe_is_kept_with_the_lanes_and_checked)
 {
     const auto read = [&] (const juce::String& body) { return casal::readPreset (preset (body), table(), &error); };
-    const auto a = read (R"("recipe":{"style":"epic-trance","seed":7,"x":80,"y":20},"lanes":{"gate":{"length":4,"steps":[1,1,1,1]}})");
-    CHECK (a.has_value() && a->recipes[0] == casal::makeRecipe ("epic-trance", 7, 80, 20) && a->patterns[0].length[casal::Gate] == 4); // the lanes win
-    const auto d = read (R"("recipe":{"style":"epic-trance"})");
+    const auto a = read (R"("recipe":{"style":"trance-gate","seed":7,"x":80,"y":20},"lanes":{"gate":{"length":4,"steps":[1,1,1,1]}})");
+    CHECK (a.has_value() && a->recipes[0] == casal::makeRecipe ("trance-gate", 7, 80, 20) && a->patterns[0].length[casal::Gate] == 4); // the lanes win
+    const auto d = read (R"("recipe":{"style":"trance-gate"})");
     CHECK (d.has_value() && d->recipes[0].seed == 1 && d->recipes[0].x == 50 && d->recipes[0].y == 50);
-    CHECK (! read (R"("recipe":{"style":"epic-trance","seed":-1})").has_value());
+    CHECK (! read (R"("recipe":{"style":"trance-gate","seed":-1})").has_value());
     CHECK (read ("").has_value() && ! read ("").value().recipes[0].has());
 
     // Written and read again, the recipe and the lanes are the same.
     casal::PatternBank bank;
-    bank.setRecipe (3, { "dub-chords", 99, 10, 90 });
+    bank.setRecipe (3, { "trance-gate", 99, 10, 90 });
     const auto text = casal::writePreset (bank.snapshot(), table());
     const auto back = casal::readPreset (text, table(), &error);
-    CHECK (back.has_value() && back->recipes[3] == casal::makeRecipe ("dub-chords", 99, 10, 90) && ! back->recipes[2].has());
+    CHECK (back.has_value() && back->recipes[3] == casal::makeRecipe ("trance-gate", 99, 10, 90) && ! back->recipes[2].has());
 }
 
 TEST (casal_recipe_validity)
@@ -341,11 +341,11 @@ TEST (casal_preset_link_contract_a_new_recipe_regenerates_only_a_pattern_that_co
 {
     // What Pazo's live edit relies on: a Link push is read by this reader, and the snapshot of a Pull carries the recipe and the lanes it wrote.
     const auto& styles = casal::factoryStyles();
-    const auto& trance = styles.items[(size_t) styles.names.indexOf ("epic-trance")];
+    const auto& trance = styles.items[(size_t) styles.names.indexOf ("trance-gate")];
     const auto generated = [&] (int x) { return casal::generate (casal::Pattern::emptySnapshot(), trance, casal::factorySources(), 7, x, 100); };
     CHECK (generated (100).steps != generated (10).steps);
 
-    const auto first = casal::readPreset (preset (R"("recipe":{"style":"epic-trance","seed":7,"x":100,"y":100})"), table(), &error);
+    const auto first = casal::readPreset (preset (R"("recipe":{"style":"trance-gate","seed":7,"x":100,"y":100})"), table(), &error);
     CHECK (first.has_value());
     if (! first)
         return;

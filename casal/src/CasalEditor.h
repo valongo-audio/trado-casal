@@ -48,6 +48,7 @@ class CasalEditor : public juce::AudioProcessorEditor,
 {
 public:
     explicit CasalEditor (CasalProcessor&);
+#if CASAL_UI_SNAPSHOT
     void openNewSongSheetForSnapshot() { openNewSongSheet(); }   // the snapshot tool draws the sheet and the song it makes
     void createGuidedSongForSnapshot() // as Create song, without the question a fresh instance would ask
     {
@@ -57,6 +58,7 @@ public:
         if (built)
             loadGuidedSong (*built, choice, false);
     }
+#endif
     ~CasalEditor() override;
 
     void paint (juce::Graphics&) override;

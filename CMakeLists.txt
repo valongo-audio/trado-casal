@@ -258,8 +258,6 @@ target_compile_definitions(pazo_midi PRIVATE
 target_link_libraries(pazo_midi PRIVATE juce::juce_audio_processors_headless)
 
 if(TRADO_BUILD_TESTS)
-    enable_testing()
-
     add_executable(trado_tests
         common/test_main.cpp
         tests/test_pattern.cpp
@@ -328,7 +326,6 @@ if(TRADO_BUILD_TESTS)
         tests/test_stylefilter.cpp
         tests/test_drummerstate.cpp
         tests/test_drummerwrite.cpp
-        tests/test_drummeraudit.cpp
         tests/test_drummer_invariance.cpp
         tests/test_layers.cpp
         tests/test_drummerlive.cpp
@@ -356,7 +353,6 @@ if(TRADO_BUILD_TESTS)
         Source/StyleValidate.cpp
         Source/Library.cpp
         Source/Drummer.cpp
-        Source/DrummerAudit.cpp
         Source/SongFileParse.cpp
         Source/SongFileValidate.cpp
         Source/SongLibrary.cpp
@@ -525,20 +521,6 @@ if(TRADO_BUILD_SONGCHECK)
         if(factory_templates)
             add_test(NAME songcheck_factory COMMAND trado_songcheck ${factory_templates})
         endif()
-
-        # Personal song/style/kit v1 migration script contract test.
-        find_package(Python3 COMPONENTS Interpreter QUIET)
-        if(Python3_FOUND AND TRADO_BUILD_STYLECHECK)
-            add_test(NAME migrate_songs_v1
-                     COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_migrate_songs_v1.py
-                             --songcheck $<TARGET_FILE:trado_songcheck>
-                             --stylecheck $<TARGET_FILE:trado_stylecheck>
-                             --casal-check-song $<TARGET_FILE:casal_check_song>)
-            # Legacy-style screening tool for the E68 promotion batches.
-            add_test(NAME promote_legacy_styles
-                     COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_promote_legacy_styles.py
-                             --stylecheck $<TARGET_FILE:trado_stylecheck>)
-        endif()
     endif()
 endif()
 
@@ -568,53 +550,6 @@ if(TRADO_BUILD_TESTS)
     add_test(NAME song_reference COMMAND trado_song_reference ${CMAKE_CURRENT_SOURCE_DIR}/songs/factory ${CMAKE_CURRENT_SOURCE_DIR}/tests/reference)
 endif()
 
-# One-off rewrite of the factory songs so they carry the result of every part. Development only.
-#   build/trado_song_bake songs/factory
-if(TRADO_BUILD_TESTS)
-    add_executable(trado_song_bake EXCLUDE_FROM_ALL
-        tools/trado_song_bake.cpp
-        Source/SongFileParse.cpp
-        Source/SongFileWrite.cpp
-        Source/SongFileValidate.cpp
-        Source/PatternState.cpp
-        Source/Drummer.cpp
-        Source/Library.cpp
-        Source/Style.cpp
-        Source/StyleParse.cpp
-        Source/StyleValidate.cpp
-        Source/NoteMaps.cpp
-    )
-    target_include_directories(trado_song_bake PRIVATE Source common ${TRADO_GENERATED_DIR})
-    target_compile_definitions(trado_song_bake PRIVATE JUCE_USE_CURL=0)
-    target_link_libraries(trado_song_bake PRIVATE juce::juce_core
-                          juce::juce_recommended_config_flags juce::juce_recommended_warning_flags)
-endif()
-
-# --- Drummer ear-audit tool (optional, development only) ---------------------------
-# Writes.mid files and audit.csv to judge a style by ear. Never part of the.vst3.
-#   cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DTRADO_BUILD_DRUMMER_AUDIT=ON
-#   cmake --build build --target trado_drummer_audit && build/trado_drummer_audit --out build/audit
-option(TRADO_BUILD_DRUMMER_AUDIT "Build the Drummer ear-audit tool" OFF)
-
-if(TRADO_BUILD_DRUMMER_AUDIT)
-    add_executable(trado_drummer_audit
-        tools/drummer_audit.cpp
-        Source/DrummerAudit.cpp
-        Source/MidiExport.cpp
-        Source/MidiImport.cpp
-        Source/PatternState.cpp
-        Source/Style.cpp
-        Source/StyleParse.cpp
-        Source/StyleValidate.cpp
-        Source/Library.cpp
-        Source/Drummer.cpp
-    )
-    target_include_directories(trado_drummer_audit PRIVATE Source ${TRADO_GENERATED_DIR})
-    target_compile_definitions(trado_drummer_audit PRIVATE JUCE_USE_CURL=0)
-    target_link_libraries(trado_drummer_audit PRIVATE juce::juce_core juce::juce_audio_basics
-                          juce::juce_recommended_config_flags juce::juce_recommended_warning_flags)
-endif()
-
 # --- UI snapshot tool (optional, development only) -------------------------------
 # Draws the editor to PNG (Component::createComponentSnapshot) so the design can be reviewed without a host.
 # Not built by default and never part of the .vst3.
@@ -622,7 +557,7 @@ endif()
 #   cmake --build build --target trado_ui_snapshot && build/trado_ui_snapshot build/snapshots
 option(TRADO_BUILD_UI_SNAPSHOT "Build the editor-to-PNG development tool" OFF)
 
-if(TRADO_BUILD_UI_SNAPSHOT)
+if(TRADO_BUILD_UI_SNAPSHOT AND EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/tools/ui_snapshot.cpp")
     add_executable(trado_ui_snapshot
         tools/ui_snapshot.cpp
         Source/PluginProcessor.cpp
@@ -670,20 +605,9 @@ if(TRADO_BUILD_UI_SNAPSHOT)
     target_include_directories(trado_ui_snapshot PRIVATE Source common ${TRADO_GENERATED_DIR})
     target_compile_definitions(trado_ui_snapshot PRIVATE
         JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0
+        TRADO_UI_SNAPSHOT=1
         JucePlugin_WantsMidiInput=1  # keep equal to NEEDS_MIDI_INPUT above (TRUE = 1): the snapshot target is not a juce_add_plugin target
     )
     target_link_libraries(trado_ui_snapshot PRIVATE juce::juce_audio_processors juce::juce_gui_basics
-                          juce::juce_recommended_config_flags juce::juce_recommended_warning_flags)
-
-    # How much of the editor repaints per second, stopped and playing (the real editor in a window over a simulated host).
-    #   cmake --build build --target trado_repaint_probe && build/trado_repaint_probe
-    get_target_property(_trado_editor_sources trado_ui_snapshot SOURCES)
-    list(REMOVE_ITEM _trado_editor_sources tools/ui_snapshot.cpp)
-    add_executable(trado_repaint_probe tools/repaint_probe.cpp ${_trado_editor_sources})
-    target_include_directories(trado_repaint_probe PRIVATE Source common tools ${TRADO_GENERATED_DIR})
-    target_compile_definitions(trado_repaint_probe PRIVATE
-        JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_MODAL_LOOPS_PERMITTED=1 JucePlugin_WantsMidiInput=1
-        PROBE_PROCESSOR_HEADER="PluginProcessor.h" PROBE_PROCESSOR=TradoProcessor)
-    target_link_libraries(trado_repaint_probe PRIVATE juce::juce_audio_processors juce::juce_gui_basics
                           juce::juce_recommended_config_flags juce::juce_recommended_warning_flags)
 endif()

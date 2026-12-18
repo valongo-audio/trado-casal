@@ -73,31 +73,6 @@ jobs:
           auval -v aumi Trdm Vlng
           auval -v aumi Csam Vlng
 
-      - name: Package Trado macOS beta ZIP and smoke-test install.sh
-        run: |
-          bash tools/package-trado-macos.sh build-universal Release dist --require-universal
-          smoke_unpack="$RUNNER_TEMP/trado-beta-unpack"
-          smoke_home="$RUNNER_TEMP/trado-beta-home"
-          rm -rf "$smoke_unpack" "$smoke_home"
-          mkdir -p "$smoke_unpack" "$smoke_home"
-          ditto -x -k dist/Trado-macOS-beta1.zip "$smoke_unpack"
-          bash "$smoke_unpack/Trado-macOS-beta1/install.sh" --prefix-home "$smoke_home"
-          codesign --verify --strict "$smoke_home/Library/Audio/Plug-Ins/VST3/Trado.vst3"
-          codesign --verify --strict "$smoke_home/Library/Audio/Plug-Ins/Components/Trado MIDI.component"
-          lipo "$smoke_home/Library/Audio/Plug-Ins/VST3/Trado.vst3/Contents/MacOS/Trado" -verify_arch x86_64 arm64
-          lipo "$smoke_home/Library/Audio/Plug-Ins/Components/Trado MIDI.component/Contents/MacOS/Trado MIDI" -verify_arch x86_64 arm64
-          lipo "$smoke_home/Library/Application Support/Valongo Audio/bin/pazo-link" -verify_arch x86_64 arm64
-          lipo "$smoke_home/Library/Application Support/Valongo Audio/bin/pazo-midi" -verify_arch x86_64 arm64
-
-      - name: Upload Trado macOS beta package
-        uses: actions/upload-artifact@v4
-        with:
-          name: Trado-macOS-beta1
-          path: |
-            dist/Trado-macOS-beta1.zip
-            dist/Trado-macOS-beta1.zip.sha256
-          if-no-files-found: error
-
       - name: Build and verify Trado & Casal macOS .pkg installer (unsigned CI check)
         run: |
           bash tools/package-trado-macos-pkg.sh build-universal Release dist --require-universal --name Trado-Casal-macOS-ci

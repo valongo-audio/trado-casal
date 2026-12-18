@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <installer-gui-script minSpecVersion="2">
-    <title>Trado, Casal &amp; Pazo __DISPLAY_VERSION__</title>
+    <title>__PRODUCTS__ __DISPLAY_VERSION__</title>
     <organization>com.valongoaudio</organization>
     <domains enable_anywhere="false" enable_currentUserHome="false" enable_localSystem="true"/>
     <options customize="always" require-scripts="false" rootVolumeOnly="true" hostArchitectures="x86_64,arm64"/>
@@ -19,6 +19,11 @@
         <line choice="choice_au"/>
         <line choice="choice_casal_vst3"/>
         <line choice="choice_casal_au"/>
+        <!-- reza:begin -->
+        <line choice="choice_reza_vst3"/>
+        <line choice="choice_reza_au"/>
+        <line choice="choice_reza_content"/>
+        <!-- reza:end -->
         <line choice="choice_pazo"/>
         <line choice="choice_helpers"/>
     </choices-outline>
@@ -46,6 +51,28 @@
             selected="true">
         <pkg-ref id="com.valongoaudio.casal.au.pkg"/>
     </choice>
+    <!-- reza:begin -->
+    <!-- Reza is ticked like Trado and Casal. Its factory kits and voices (reza.content.pkg) live in a hidden choice that follows the
+         two visible ones: installed once when either is ticked, skipped when neither is. No package is shared between visible choices. -->
+    <choice id="choice_reza_vst3"
+            title="Reza (Experimental) — VST3"
+            description="Drum synthesizer with five engines for Bitwig Studio, REAPER, Cubase, Fender Studio Pro, Ableton Live and MorningDAW. Experimental: the sound, parameters and kit format may change between versions, without migration. Keep the version you used for projects you care about."
+            selected="true">
+        <pkg-ref id="com.valongoaudio.reza.vst3.pkg"/>
+    </choice>
+    <choice id="choice_reza_au"
+            title="Reza (Experimental) — Audio Unit"
+            description="Drum synthesizer for Logic Pro and UA LUNA. Experimental: the sound, parameters and kit format may change between versions, without migration. Keep the version you used for projects you care about."
+            selected="true">
+        <pkg-ref id="com.valongoaudio.reza.au.pkg"/>
+    </choice>
+    <choice id="choice_reza_content"
+            visible="false"
+            start_selected="true"
+            selected="choices['choice_reza_vst3'].selected || choices['choice_reza_au'].selected">
+        <pkg-ref id="com.valongoaudio.reza.content.pkg"/>
+    </choice>
+    <!-- reza:end -->
     <choice id="choice_pazo"
             title="Pazo — AI assistant (optional)"
             description="Needs internet. Downloads uv and Python 3.12, installs Pazo and adds it to the AI apps it finds (Claude, Codex, Cursor, VS Code, Antigravity, OpenCode, LM Studio), with Vital presets and a Surge XT skin. Offline, the plug-ins still install."
@@ -55,7 +82,7 @@
     <!-- Required: pazo-link and pazo-midi must always come from the same build as the plug-ins. -->
     <choice id="choice_helpers"
             title="Shared files (required)"
-            description="The local bridge between Pazo and the plug-ins, Casal factory Vital presets, license, quick start and uninstaller."
+            description="The local bridge between Pazo and the plug-ins, the factory styles, Casal factory Vital presets, license, quick start and uninstaller."
             selected="true"
             enabled="false">
         <pkg-ref id="com.valongoaudio.pazo-helpers.pkg"/>
@@ -64,6 +91,11 @@
     <pkg-ref id="com.valongoaudio.trado.au.pkg" version="__PKG_VERSION__" installKBytes="__AU_KBYTES__" onConclusion="none">trado-au.pkg</pkg-ref>
     <pkg-ref id="com.valongoaudio.casal.vst3.pkg" version="__PKG_VERSION__" installKBytes="__CASAL_VST3_KBYTES__" onConclusion="none">casal-vst3.pkg</pkg-ref>
     <pkg-ref id="com.valongoaudio.casal.au.pkg" version="__PKG_VERSION__" installKBytes="__CASAL_AU_KBYTES__" onConclusion="none">casal-au.pkg</pkg-ref>
+    <!-- reza:begin -->
+    <pkg-ref id="com.valongoaudio.reza.vst3.pkg" version="__PKG_VERSION__" installKBytes="__REZA_VST3_KBYTES__" onConclusion="none">reza-vst3.pkg</pkg-ref>
+    <pkg-ref id="com.valongoaudio.reza.au.pkg" version="__PKG_VERSION__" installKBytes="__REZA_AU_KBYTES__" onConclusion="none">reza-au.pkg</pkg-ref>
+    <pkg-ref id="com.valongoaudio.reza.content.pkg" version="__PKG_VERSION__" installKBytes="__REZA_CONTENT_KBYTES__" onConclusion="none">reza-content.pkg</pkg-ref>
+    <!-- reza:end -->
     <pkg-ref id="com.valongoaudio.pazo-helpers.pkg" version="__PKG_VERSION__" installKBytes="__HELPERS_KBYTES__" onConclusion="none">pazo-helpers.pkg</pkg-ref>
     <pkg-ref id="com.valongoaudio.pazo.pkg" version="__PKG_VERSION__" installKBytes="__PAZO_KBYTES__" onConclusion="none">pazo.pkg</pkg-ref>
 </installer-gui-script>

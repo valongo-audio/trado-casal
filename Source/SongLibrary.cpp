@@ -25,7 +25,7 @@ std::string firstError (const style::Report& r)
 }
 
 /** The styles a song saved from parts `first`.. `last` - 1 has to carry: the song's own (DrummerState::songStyles) that some saved recipe uses, then
-    the user's styles (`Drummer/`) that a saved recipe uses and the song does not already have. A user style is read from its file, so the song carries exactly
+    the user's styles (`Styles/`) that a saved recipe uses and the song does not already have. A user style is read from its file, so the song carries exactly
     what the panel loaded; one that cannot be read or parsed is not embedded (the recipe then keeps its id and loads with a warning). */
 std::vector<EmbeddedStyle> ownStylesUsed (const Pattern& pattern, const drummer::DrummerState& state, int first, int last, const UserStyles& user, bool wholeSong)
 {

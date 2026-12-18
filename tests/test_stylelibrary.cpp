@@ -148,18 +148,34 @@ TEST (stylelib_sorted_by_name_case_insensitive)
     CHECK (ids (lib) == (std::vector<std::string> { "b", "c", "a" }));
 }
 
-TEST (stylelib_ignores_non_json_hidden_and_subfolders)
+TEST (stylelib_ignores_non_json_and_hidden_files_and_folders)
 {
     TempDir t; t.make();
     t.write ("notes.txt", styleJson ("n", "N"));
     t.write (".hidden.json", styleJson ("h", "H"));
     t.dir.getChildFile ("sub.json").createDirectory();
-    t.dir.getChildFile ("sub").createDirectory();
-    t.dir.getChildFile ("sub").getChildFile ("in.json").replaceWithText (juce::String (styleJson ("i", "I")));
+    t.dir.getChildFile (".trash").createDirectory();
+    t.dir.getChildFile (".trash").getChildFile ("old.json").replaceWithText (juce::String (styleJson ("old", "Old")));
     t.write ("UPPER.JSON", styleJson ("u", "U"));
     const auto lib = loadLibrary ({}, t.dir);
     CHECK (ids (lib) == (std::vector<std::string> { "u" }));
     CHECK (lib.discarded.empty());
+}
+
+TEST (stylelib_reads_sub_folders_and_names_a_file_by_its_path)
+{
+    TempDir t; t.make();
+    t.dir.getChildFile ("techno").createDirectory();
+    t.dir.getChildFile ("house").createDirectory();
+    t.write ("techno/in.style", styleJson ("twin", "Later"));
+    t.write ("house/in.style", styleJson ("twin", "Earlier"));
+    t.write ("techno/bad.style", "{ not json");
+    const auto lib = loadLibrary ({}, t.dir);
+    CHECK (lib.styles.size() == 1);
+    CHECK (lib.find ("twin")->fileName == "techno/in.style"); // the later path replaces the earlier
+    CHECK (lib.find ("twin")->style.name == "Later");
+    CHECK (lib.notices.size() == 1);
+    CHECK (lib.discarded.size() == 1 && lib.discarded[0].fileName == "techno/bad.style");
 }
 
 TEST (stylelib_loads_style_and_json_files_hidden_and_oversized_still_skipped)

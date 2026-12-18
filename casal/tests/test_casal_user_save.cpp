@@ -88,7 +88,7 @@ TEST (casal_usersave_the_chord_lane_comes_back_as_the_same_progression)
     const auto entry = casal::usersave::progressionEntry (part, q, "user-my-loop", "My loop");
     const auto saved = casal::usersave::saveEntry (t.dir, "progressions", entry, false);
     CHECK (saved.status == Status::saved && ! saved.replaced);
-    CHECK (saved.file == t.dir.getChildFile ("progressions").getChildFile ("user").getChildFile ("user-my-loop.json") && saved.file.existsAsFile());
+    CHECK (saved.file == t.dir.getChildFile ("Progressions").getChildFile ("user").getChildFile ("user-my-loop.json") && saved.file.existsAsFile());
 
     const auto loaded = casal::userdata::load (t.dir);
     CHECK (loaded.accepted == 1 && loaded.discarded.empty());
@@ -124,7 +124,7 @@ TEST (casal_usersave_the_part_comes_back_as_the_same_style_with_its_gate_weights
     const auto entry = casal::usersave::styleEntry (part, "user-my-groove", "My groove", 3);
     const auto saved = casal::usersave::saveEntry (t.dir, "styles", entry, false);
     CHECK (saved.status == Status::saved);
-    CHECK (saved.file == t.dir.getChildFile ("styles").getChildFile ("user").getChildFile ("user-my-groove.json"));
+    CHECK (saved.file == t.dir.getChildFile ("Styles").getChildFile ("user").getChildFile ("user-my-groove.json"));
 
     const auto loaded = casal::userdata::load (t.dir);
     CHECK (loaded.accepted == 1 && loaded.discarded.empty());
@@ -231,7 +231,7 @@ TEST (casal_usersave_an_id_of_the_users_own_asks_before_it_is_replaced)
     CHECK (casal::userdata::load (t.dir).accepted == 1);
 
     // an id that an older file of the folder has elsewhere (the old Yours folder) is replaced in its own file, so the id is not defined twice
-    const auto old = t.dir.getChildFile ("styles").getChildFile ("yours").getChildFile ("old.json");
+    const auto old = t.dir.getChildFile ("Styles").getChildFile ("yours").getChildFile ("old.json");
     old.getParentDirectory().createDirectory();
     old.replaceWithText (juce::JSON::toString (casal::usersave::styleEntry (stylePart(), "user-old", "Old", 1), false));
     const auto styleAgain = casal::usersave::styleEntry (stylePart(), "user-old", "Old again", 2);
@@ -296,7 +296,7 @@ TEST (casal_usersave_the_library_of_the_instance_grows_without_moving_an_index)
 TEST (casal_usersave_a_style_in_a_style_file_or_a_json_file_is_found_and_replaced_in_place)
 {
     TempDir t;
-    const auto folder = t.dir.getChildFile ("styles").getChildFile ("yours");
+    const auto folder = t.dir.getChildFile ("Styles").getChildFile ("yours");
     folder.createDirectory();
 
     // Pazo writes <id>.style; the user's other file is <id>.json: both are found, whichever the extension.
@@ -314,7 +314,7 @@ TEST (casal_usersave_a_style_in_a_style_file_or_a_json_file_is_found_and_replace
     CHECK (casal::usersave::saveEntry (t.dir, "styles", again, false).status == Status::exists);
     const auto saved = casal::usersave::saveEntry (t.dir, "styles", again, true);
     CHECK (saved.status == Status::saved && saved.replaced && saved.file == styleFile);
-    CHECK (! t.dir.getChildFile ("styles").getChildFile ("user").getChildFile ("user-pazo.json").exists());
+    CHECK (! t.dir.getChildFile ("Styles").getChildFile ("user").getChildFile ("user-pazo.json").exists());
     CHECK (! folder.getChildFile ("user-pazo.json").exists());
     CHECK (juce::JSON::parse (styleFile).getProperty ("name", {}).toString() == "Pazo again");
 

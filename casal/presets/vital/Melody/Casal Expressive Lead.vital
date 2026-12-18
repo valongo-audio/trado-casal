@@ -1,6 +1,6 @@
 {
   "author": "Casal",
-  "comments": "Original AGPL singing monophonic analog lead for Casal (C3-C7). Legato glide triggers only on overlapped Hold/Slide steps. Velocity opens filter warmth; CC 1 opens brightness and adds 5.5 Hz vibrato; CC 74 opens ping-pong delay and high-passed reverb space. Macros: Brightness, Movement, Space, Grit.",
+  "comments": "Original CC-BY-4.0 singing monophonic analog lead for Casal (C3-C7). Legato glide triggers only on overlapped Hold/Slide steps. Velocity opens filter warmth; CC 1 opens brightness and adds 5.5 Hz vibrato; CC 74 opens ping-pong delay and high-passed reverb space. Macros: Brightness, Movement, Space, Grit.",
   "macro1": "Brightness",
   "macro2": "Movement",
   "macro3": "Space",

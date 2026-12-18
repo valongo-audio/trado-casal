@@ -164,7 +164,7 @@ TEST (patterns_switch_mode_is_stored)
     CHECK (p.setSwitchMode (patswitch::kImmediate) && p.getSwitchMode() == patswitch::kImmediate);
 }
 
-// --- State (format version 2, optional PATTERN elements) -------------------------------------------------------
+// --- State (optional PATTERN elements) -----------------------------------------------------------------------
 
 namespace
 {

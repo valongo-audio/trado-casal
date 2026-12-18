@@ -127,6 +127,7 @@ int TradoEditor::shownCcStep (int lane) const
     return playing >= 0 && playing != processorRef.getPattern().getSelectedPattern() ? -1 : processorRef.getCcStep (lane);
 }
 
+#if TRADO_UI_SNAPSHOT
 void TradoEditor::setActivityForSnapshot (bool midi, bool blocks, bool trackDots)
 {
     if (trackDots)
@@ -142,3 +143,4 @@ void TradoEditor::setActivityForSnapshot (bool midi, bool blocks, bool trackDots
     midiLed.tick();
     blockLed.tick();
 }
+#endif

@@ -891,11 +891,13 @@ void StepGrid::tickActivity()
             repaint (iconBounds (v).expanded (2));
 }
 
+#if TRADO_UI_SNAPSHOT
 void StepGrid::setActivityForSnapshot (int voice, float level)
 {
     activity.setLevel (voice, level);
     repaint();
 }
+#endif
 
 void StepGrid::setSelectedVoice (int voice)
 {

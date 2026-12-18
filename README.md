@@ -9,7 +9,7 @@ Trado and Casal are MIDI-only composition and performance plug-ins: neither incl
 | **Trado** | Drum step sequencer with style-driven Drummer and 32-part Song Mode | macOS Universal (`arm64` + `x86_64`) · `VST3` / `AU MIDI FX` | Wave 1 Beta |
 | **Casal** | Polyrhythmic chord, arpeggio, and bass sequencer (`casal/`) | macOS Universal (`arm64` + `x86_64`) · `VST3` / `AU MIDI FX` | Wave 1 Beta |
 
-Both plug-ins ship in one Apple Developer ID signed and notarized macOS installer, together with the Pazo helpers, Casal's factory Vital presets and, optionally, the Pazo AI assistant.
+Both plug-ins ship in one Apple Developer ID signed and notarized macOS installer, together with the Pazo helpers, Casal's factory Vital presets and, optionally, the Pazo AI assistant and the experimental [Reza](https://github.com/valongo-audio/reza) drum synthesizer.
 
 - **Websites:** [valongoaudio.com/trado](https://valongoaudio.com/trado/) · [valongoaudio.com/casal](https://valongoaudio.com/casal/)
 - **Trado docs:** [Trado User Guide](https://valongoaudio.com/docs/trado/) · [User Guide (repo)](docs/USER-GUIDE-TRADO.md) · [Quick Start (repo)](docs/QUICKSTART-TRADO.md)
@@ -43,19 +43,22 @@ Casal is a polyrhythmic harmonic and melodic MIDI sequencer built to drive any s
 
 ---
 
-## How to get started (macOS Beta 6)
+## How to get started (macOS Beta 7)
 
 ### 1. Download & install
 
-1. Download **`Trado-Casal-macOS-beta6.pkg`** from the [v1.0.0-beta.6 release](https://github.com/valongo-audio/trado-casal/releases/tag/v1.0.0-beta.6).
-2. Double-click **`Trado-Casal-macOS-beta6.pkg`** and follow the macOS Installer. It is **signed with an Apple Developer ID and notarized by Apple** (Universal `arm64` + `x86_64`, macOS 10.15+) and installs:
+1. Download **`Trado-Casal-macOS-beta7.pkg`** from the [v1.0.0-beta.7 release](https://github.com/valongo-audio/trado-casal/releases/tag/v1.0.0-beta.7).
+2. Double-click **`Trado-Casal-macOS-beta7.pkg`** and follow the macOS Installer. It is **signed with an Apple Developer ID and notarized by Apple** (Universal `arm64` + `x86_64`, macOS 10.15+) and installs:
    - **Trado** (`VST3`) → `/Library/Audio/Plug-Ins/VST3/Trado.vst3`
    - **Trado MIDI** (`AU MIDI FX`) → `/Library/Audio/Plug-Ins/Components/Trado MIDI.component`
    - **Casal** (`VST3`) → `/Library/Audio/Plug-Ins/VST3/Casal.vst3`
    - **Casal MIDI** (`AU MIDI FX`) → `/Library/Audio/Plug-Ins/Components/Casal MIDI.component`
-   - **Pazo local bridge, Casal's Vital presets & docs** (always installed) → `/Library/Application Support/Valongo Audio/`
+   - **Pazo local bridge, factory styles, Casal's Vital presets & docs** (always installed) → `/Library/Application Support/Valongo Audio/`
    - **Pazo — AI assistant** (optional, selected by default, needs internet) → installs [Pazo](https://github.com/valongo-audio/pazo) for your user and adds it to the AI apps it finds
+   - **Reza (Experimental)** (`VST3` and `AU`, optional, selected by default) → a drum synthesizer, with its factory kits and voices ([source code](https://github.com/valongo-audio/reza))
 3. Restart your DAW (rescan plug-ins if needed).
+
+> **Upgrading from Beta 6 or earlier?** Projects saved with those versions do not keep the state of Trado and Casal; start new projects with this installer.
 
 The Installer lists every component: untick the plug-ins, formats or Pazo you do not want. The Pazo helpers always install so they stay matched to the plug-in binaries. To uninstall later, run `sudo bash "/Library/Application Support/Valongo Audio/uninstall.sh"` (your presets, styles, and songs in `~/Library/Application Support/Valongo Audio` are never touched).
 
@@ -88,8 +91,8 @@ Or use the Makefile shortcuts: `make build` (host architecture), `make build-uni
 
 ## License, trademarks & contributions
 
-- **Source code, Casal factory data/presets, and documentation:** [GNU AGPL-3.0-or-later](LICENSE) (`AGPL-3.0-or-later`).
-- **Original Trado factory catalog** (`styles/` and `songs/factory/`): [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (`CC-BY-4.0`).
+- **Source code and documentation:** [GNU AGPL-3.0-or-later](LICENSE) (`AGPL-3.0-or-later`).
+- **Original Trado and Casal factory catalogs** (`styles/`, `songs/factory/`, `casal/data/` and `casal/presets/`): [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (`CC-BY-4.0`).
 - **Public schemas** (`docs/*.schema.json` and `casal/docs/*.schema.json`): [MIT](https://opensource.org/licenses/MIT).
 - **Third-party kit note maps** (`kits/`): excluded from the grants above; see [NOTICE.md](NOTICE.md) and [kits/NOTICE.md](kits/NOTICE.md).
 - **Your music:** 100% yours and royalty-free from Valongo Audio, including for commercial use.

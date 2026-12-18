@@ -710,7 +710,7 @@ struct LiveRig
                   .getChildFile ("casal-live-" + juce::String ((int) getpid()) + "-" + juce::String (count));
         dir.deleteRecursively();
         dir.createDirectory();
-        segment = "/valink2t" + std::to_string (getpid() % 100000) + "n" + std::to_string (count);
+        segment = "/valink1t" + std::to_string (getpid() % 100000) + "n" + std::to_string (count);
         linkbus::unlinkSegment (segment.c_str());
         sim.processor.startLinkForTests (dir.getChildFile ("link.json"), segment.c_str());
         tick(); // opens the bus and claims a slot

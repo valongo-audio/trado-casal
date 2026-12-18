@@ -2,13 +2,25 @@
 # Expand a Trado, Casal & Pazo macOS .pkg and check its layout: the six component packages,
 # Universal binaries, valid code signatures, non-relocatable plug-in bundles, the required helpers
 # choice, the optional Pazo choice (with no bundled Mach-O binaries), Casal's Vital presets, docs
-# and uninstaller.
+# and uninstaller. If the package has Reza (Experimental), it also checks its two ticked choices and the hidden content choice, the
+# shared content package (factory kits and voices, licenses) and its postinstall; if it has not, that
+# nothing of Reza is in it.
 #
 # Usage: bash tools/verify-macos-pkg.sh <path/to/package.pkg> [scratch-dir]
+#        VERIFY_THIN=1 bash tools/verify-macos-pkg.sh ...   (local test package without arm64: skips only the Universal check)
 set -euo pipefail
 
 PKG_PATH="${1:?usage: verify-macos-pkg.sh <package.pkg> [scratch-dir]}"
 CHECK_DIR="${2:-$(mktemp -d "${TMPDIR:-/tmp}/valongo-pkg-check.XXXXXX")/expanded}"
+
+# Every binary must be Universal. VERIFY_THIN=1 (local test packages built on one architecture only) accepts either slice; never use it for a release.
+universal() {
+  if [ "${VERIFY_THIN:-0}" = "1" ]; then
+    lipo "$1" -verify_arch x86_64 || lipo "$1" -verify_arch arm64
+  else
+    lipo "$1" -verify_arch x86_64 arm64
+  fi
+}
 
 rm -rf "$CHECK_DIR"
 pkgutil --expand-full "$PKG_PATH" "$CHECK_DIR"
@@ -26,9 +38,39 @@ import xml.etree.ElementTree as ET
 root = ET.parse(sys.argv[1]).getroot()
 choices = {c.get("id"): c for c in root.iter("choice")}
 expected = {"choice_vst3", "choice_au", "choice_casal_vst3", "choice_casal_au", "choice_helpers", "choice_pazo"}
+reza = {"choice_reza_vst3", "choice_reza_au"}
 missing = expected - choices.keys()
 if missing:
     raise SystemExit(f"Distribution is missing choices: {sorted(missing)}")
+present = reza & choices.keys()
+if present and present != reza:
+    raise SystemExit(f"Distribution has only one of the two Reza choices: {sorted(present)}")
+for cid in present:
+    c = choices[cid]
+    if c.get("selected") != "true" or c.get("enabled") == "false":
+        raise SystemExit(f"{cid} must be selected=\"true\" and optional (not disabled), like Trado and Casal")
+    refs = [r.get("id") for r in c.iter("pkg-ref")]
+    if len(refs) != 1:
+        raise SystemExit(f"{cid} must hold only its own plug-in package (no package shared between visible choices): {refs}")
+if present:
+    own = {cid: choices[cid].find("pkg-ref").get("id") for cid in present}
+    if own != {"choice_reza_vst3": "com.valongoaudio.reza.vst3.pkg", "choice_reza_au": "com.valongoaudio.reza.au.pkg"}:
+        raise SystemExit(f"Reza plug-in choices point at the wrong packages: {own}")
+    content = choices.get("choice_reza_content")
+    if content is None:
+        raise SystemExit("Distribution has Reza but no choice_reza_content")
+    if content.get("visible") != "false":
+        raise SystemExit("choice_reza_content must be visible=\"false\"")
+    expr = content.get("selected") or ""
+    if "choice_reza_vst3" not in expr or "choice_reza_au" not in expr or "||" not in expr:
+        raise SystemExit("choice_reza_content must follow the two Reza choices (selected if either is)")
+    if [r.get("id") for r in content.iter("pkg-ref")] != ["com.valongoaudio.reza.content.pkg"]:
+        raise SystemExit("choice_reza_content must install only com.valongoaudio.reza.content.pkg")
+elif "choice_reza_content" in choices:
+    raise SystemExit("choice_reza_content is in a Distribution without the Reza plug-ins")
+extra = set(choices) - expected - reza - {"choice_reza_content"}
+if extra:
+    raise SystemExit(f"Distribution has unexpected choices: {sorted(extra)}")
 helpers = choices["choice_helpers"]
 if helpers.get("enabled") != "false" or helpers.get("selected") != "true":
     raise SystemExit("choice_helpers must be selected=\"true\" enabled=\"false\" (required)")
@@ -55,12 +97,12 @@ for helper in "$support/bin/pazo-link" "$support/bin/pazo-midi"; do
   codesign --verify --strict "$helper"
 done
 
-lipo "$trado_vst3/Contents/MacOS/Trado" -verify_arch x86_64 arm64
-lipo "$trado_au/Contents/MacOS/Trado MIDI" -verify_arch x86_64 arm64
-lipo "$casal_vst3/Contents/MacOS/Casal" -verify_arch x86_64 arm64
-lipo "$casal_au/Contents/MacOS/Casal MIDI" -verify_arch x86_64 arm64
-lipo "$support/bin/pazo-link" -verify_arch x86_64 arm64
-lipo "$support/bin/pazo-midi" -verify_arch x86_64 arm64
+universal "$trado_vst3/Contents/MacOS/Trado"
+universal "$trado_au/Contents/MacOS/Trado MIDI"
+universal "$casal_vst3/Contents/MacOS/Casal"
+universal "$casal_au/Contents/MacOS/Casal MIDI"
+universal "$support/bin/pazo-link"
+universal "$support/bin/pazo-midi"
 
 test -x "$support/uninstall.sh"
 test -f "$support/Docs/LICENSE"
@@ -71,6 +113,61 @@ if [ "$preset_count" -lt 1 ]; then
   echo "Error: no Casal Vital presets in the helpers package" >&2
   exit 1
 fi
+# The factory styles on disk are the ones the plug-ins embed: every JSON of the source folders, no more.
+repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+for pair in "Trado:styles" "Casal:casal/data/styles"; do
+  product="${pair%%:*}"
+  source_dir="$repo_root/${pair#*:}"
+  if ! diff -r -x README.md "$source_dir" "$support/$product/Styles" >/dev/null; then
+    echo "Error: the $product factory styles in the helpers package differ from $source_dir" >&2
+    exit 1
+  fi
+done
+test -x "$CHECK_DIR/pazo-helpers.pkg/Scripts/preinstall"
+
+# Reza (Experimental): present in full or not at all.
+if [ -d "$CHECK_DIR/reza-vst3.pkg" ]; then
+  reza_vst3="$CHECK_DIR/reza-vst3.pkg/Payload/Library/Audio/Plug-Ins/VST3/Reza.vst3"
+  reza_au="$CHECK_DIR/reza-au.pkg/Payload/Library/Audio/Plug-Ins/Components/Reza.component"
+  reza_support="$CHECK_DIR/reza-content.pkg/Payload/Library/Application Support/Valongo Audio"
+  for component in reza-vst3 reza-au; do
+    ! grep -q '<relocate>' "$CHECK_DIR/$component.pkg/PackageInfo"
+  done
+  codesign --verify --strict "$reza_vst3"
+  codesign --verify --strict "$reza_au"
+  universal "$reza_vst3/Contents/MacOS/Reza"
+  universal "$reza_au/Contents/MacOS/Reza"
+  test -x "$CHECK_DIR/reza-au.pkg/Scripts/postinstall"
+  test -x "$CHECK_DIR/reza-content.pkg/Scripts/postinstall"
+  for doc in LICENSE NOTICE.md LICENSE-CC0; do
+    test -s "$reza_support/Docs/Reza/$doc"
+  done
+  reza_kits="$(find "$reza_support/Reza/Factory/Kits" -name '*.rezakit' -type f | wc -l | tr -d ' ')"
+  reza_voices="$(find "$reza_support/Reza/Factory/Voices" -name '*.rezavoice' -type f | wc -l | tr -d ' ')"
+  if [ "$reza_kits" -lt 1 ] || [ "$reza_voices" -lt 1 ]; then
+    echo "Error: the Reza content package has $reza_kits kits and $reza_voices voices" >&2
+    exit 1
+  fi
+  # Every contract of Reza starts at v1: no kit or voice of another version may ship.
+  if find "$reza_support/Reza/Factory/Kits" -name '*.rezakit' -type f -exec grep -L '<REZA version="1"' {} + | grep -q .; then
+    echo "Error: a Reza factory kit is not <REZA version=\"1\">" >&2
+    exit 1
+  fi
+  if find "$reza_support/Reza/Factory/Voices" -name '*.rezavoice' -type f -exec grep -L '<REZA_VOICE version="1"' {} + | grep -q .; then
+    echo "Error: a Reza factory voice is not <REZA_VOICE version=\"1\">" >&2
+    exit 1
+  fi
+  reza_note="Reza (Experimental): $reza_kits kits, $reza_voices voices"
+else
+  for gone in reza-vst3 reza-au reza-content; do
+    if [ -e "$CHECK_DIR/$gone.pkg" ]; then
+      echo "Error: $gone.pkg is in a package whose Distribution has no Reza choices" >&2
+      exit 1
+    fi
+  done
+  reza_note="no Reza"
+fi
+
 test -x "$CHECK_DIR/trado-au.pkg/Scripts/postinstall"
 test -x "$CHECK_DIR/casal-au.pkg/Scripts/postinstall"
 
@@ -88,10 +185,21 @@ else
   echo "Error: pazo.pkg must include either a pazo-*.whl or pazo-wheel-url.txt" >&2
   exit 1
 fi
+# No shipped text may send people to another beta of this installer: its contracts may not match (the docs, and the README in the wheel).
+beta="$(sed -n 's/.*<title>.* Beta \([0-9][0-9]*\)<\/title>.*/\1/p' "$dist")"
+if [ -n "$beta" ]; then
+  stale="$( { cat "$support/Docs/"*.md
+      if [ "${#pazo_whls[@]}" -gt 0 ]; then unzip -p "${pazo_whls[0]}" '*.dist-info/METADATA'; fi
+    } | grep -oE 'Trado-Casal-macOS-beta[0-9]+' | sort -u | grep -vx "Trado-Casal-macOS-beta$beta" || true)"
+  if [ -n "$stale" ]; then
+    echo "Error: the package is Beta $beta but its docs or the Pazo wheel name $stale" >&2
+    exit 1
+  fi
+fi
 # pazo.pkg must never bundle Mach-O binaries (uv is downloaded on demand by install-pazo.sh).
 if find "$pazo_dir" -type f -exec file {} + | grep -q 'Mach-O'; then
   echo "Error: unexpected Mach-O binary found inside pazo.pkg payload" >&2
   exit 1
 fi
 
-echo "Package layout OK: $PKG_PATH ($preset_count Casal Vital presets; Pazo: $pazo_source)"
+echo "Package layout OK: $PKG_PATH ($preset_count Casal Vital presets; Pazo: $pazo_source; $reza_note)"

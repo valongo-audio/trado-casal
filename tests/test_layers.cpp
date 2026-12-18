@@ -212,7 +212,7 @@ TEST (layers_a_project_of_the_previous_version_or_with_a_role_past_the_last_is_r
 
     CHECK (! attempt ("<TRADO version=\"12\" numSteps=\"16\"><ROW id=\"36\" note=\"36\" steps=\"1\"/></TRADO>"));
     CHECK (! attempt ("<TRADO version=\"1\" numSteps=\"16\"><ROW id=\"36\" note=\"36\" steps=\"1\" role=\"maracas\"/></TRADO>"));
-    CHECK (state::kVersion == 3 && state::kKitVersion == 1);
+    CHECK (state::kVersion == 1 && state::kKitVersion == 1);
 }
 
 TEST (layers_a_song_part_can_ask_for_the_perc_piece_of_a_style_that_draws_it)

@@ -99,10 +99,10 @@ TEST (casal_state_rejects_invalid_harmony_values)
     CHECK (! casal::readPattern (bad.get()).has_value() && live.chordLength() == 5);
 }
 
-TEST (casal_state_v4_round_trips_the_phase5_lanes_and_rejects_bad_ones)
+TEST (casal_state_round_trips_the_phase5_lanes_and_rejects_bad_ones)
 {
     casal::Pattern p;
-    CHECK (casal::kStateVersion == 5);
+    CHECK (casal::kStateVersion == 1);
     for (int l = casal::Hold; l < casal::kLanes; ++l)
         CHECK (! p.laneOn (l) && p.step (l, 3) == casal::laneNeutral (l)); // new lanes start hidden and neutral
     CHECK (p.laneOn (casal::Gate) && p.laneOn (casal::PitchB));
@@ -259,7 +259,7 @@ TEST (casal_state_v6_rejects_a_bad_bank_whole)
         reject ([] (juce::XmlElement& x) { x.removeAttribute ("trackOffset"); });
     }
 
-    // Clock mode (C106, state v32) round-trips, defaults to Host, and rejects missing/invalid values or v31.
+    // Clock mode (C106) round-trips, defaults to Host, and rejects missing or invalid values.
     {
         casal::PatternBank clockBank;
         CHECK (clockBank.getClockMode() == casal::ClockHost);
@@ -520,11 +520,11 @@ TEST (casal_new_song_snapshot_defaults_to_chords_and_minor_progression)
     CHECK (s.registerLow == casal::kDefaultRegisterLow && s.registerHigh == casal::kDefaultRegisterHigh);
 }
 
-TEST (casal_state_v1_clean_baseline_and_forward_migration_contract)
+TEST (casal_state_v1_contract_round_trip_and_other_versions_rejected)
 {
-    CHECK (casal::kMinStateVersion == 1 && casal::kStateVersion == 5);
+    CHECK (casal::kStateVersion == 1);
 
-    // 1. Clean v5 round-trip preserves host mute/transpose, chromatic chords, MIDI Bind mode, Song mode and the bars of the parts, Follow Trado.
+    // 1. Clean v1 round-trip preserves host mute/transpose, chromatic chords, MIDI Bind mode, Song mode and the bars of the parts, Follow Trado.
     casal::PatternBank bank;
     bank.setMuted (true);
     bank.setHostTranspose (-5);
@@ -535,7 +535,7 @@ TEST (casal_state_v1_clean_baseline_and_forward_migration_contract)
     bank.setPartBars (2, 64);
     bank.slot (0).setChord (0, casal::chromaticDegree (10), 1); // bVII
     const auto xml = casal::writeState (bank.snapshot());
-    CHECK (xml != nullptr && xml->getIntAttribute ("version") == 5 && xml->getIntAttribute ("followTrado", -1) == 0);
+    CHECK (xml != nullptr && xml->getIntAttribute ("version") == 1 && xml->getIntAttribute ("followTrado", -1) == 0);
 
     const auto loaded = casal::readState (xml.get());
     CHECK (loaded.has_value());
@@ -546,57 +546,15 @@ TEST (casal_state_v1_clean_baseline_and_forward_migration_contract)
         CHECK (loaded->songMode && ! loaded->followTrado && loaded->bars[0] == 8 && loaded->bars[1] == 0 && loaded->bars[2] == 64);
     }
 
-    const auto stripSongMode = [] (juce::XmlElement& doc)
+    // 2. The versions before (2 to 5, D156) are refused whole, with no migration, even when the document has every field.
+    for (const int old : { 2, 3, 4, 5 })
     {
-        doc.removeAttribute ("songMode");
-        doc.removeAttribute ("followTrado");
-        for (auto* child : doc.getChildWithTagNameIterator (casal::kPatternTag))
-            child->removeAttribute ("bars");
-    };
-
-    // 2. Genuine v1 session XML (without `bindOn`, `songMode` or `bars`) migrates forward cleanly to v4 with bindOn = false, Loop and Follow Trado on.
-    {
-        juce::XmlElement v1Doc (*xml);
-        v1Doc.setAttribute ("version", 1);
-        v1Doc.removeAttribute ("bindOn");
-        stripSongMode (v1Doc);
-        const auto migrated = casal::readState (&v1Doc);
-        CHECK (migrated.has_value());
-        if (migrated)
-        {
-            CHECK (! migrated->bindOn && ! migrated->songMode && migrated->followTrado && migrated->bars[0] == 0);
-            CHECK (migrated->muted && migrated->hostTranspose == -5);
-            CHECK (migrated->patterns[0].chordDegree[0] == casal::chromaticDegree (10));
-        }
+        juce::XmlElement copy (*xml);
+        copy.setAttribute ("version", old);
+        CHECK (! casal::readState (&copy).has_value());
     }
 
-    // 2b. A v2 session (E61.7 step v2 -> v3): Song mode off and every part at its natural length; the rest stays.
-    {
-        juce::XmlElement v2Doc (*xml);
-        v2Doc.setAttribute ("version", 2);
-        stripSongMode (v2Doc);
-        const auto migrated = casal::readState (&v2Doc);
-        CHECK (migrated.has_value());
-        if (migrated)
-        {
-            CHECK (migrated->bindOn && ! migrated->songMode);
-            for (const int n : migrated->bars)
-                CHECK (n == 0);
-        }
-    }
-
-    // 2b'. A v3 session (E61.11 step v3 -> v4): Follow Trado on, as every instance did; Song mode and the bars stay.
-    {
-        juce::XmlElement v3Doc (*xml);
-        v3Doc.setAttribute ("version", 3);
-        v3Doc.removeAttribute ("followTrado");
-        const auto migrated = casal::readState (&v3Doc);
-        CHECK (migrated.has_value());
-        if (migrated)
-            CHECK (migrated->followTrado && migrated->songMode && migrated->bars[0] == 8 && migrated->bars[2] == 64);
-    }
-
-    // 2c. In v4, `followTrado`, `songMode` and `bars` must be there and valid.
+    // 2c. In v1, `followTrado`, `songMode` and `bars` must be there and valid.
     for (const char* bad : { "2", "-1", "" })
     {
         juce::XmlElement copy (*xml);
@@ -626,8 +584,8 @@ TEST (casal_state_v1_clean_baseline_and_forward_migration_contract)
         CHECK (! casal::readState (&copy).has_value());
     }
 
-    // 3. Rejects v0, negative, missing, future v6, retired v32, and invalid bindOn values cleanly.
-    for (int badVer : { 0, -1, 6, 32 })
+    // 3. Rejects v0, negative, missing, future v6, v2, retired v32, and invalid bindOn values cleanly.
+    for (int badVer : { 0, -1, 2, 6, 32 })
     {
         juce::XmlElement copy (*xml);
         copy.setAttribute ("version", badVer);
@@ -642,27 +600,5 @@ TEST (casal_state_v1_clean_baseline_and_forward_migration_contract)
         juce::XmlElement copy (*xml);
         copy.setAttribute ("bindOn", 2);
         CHECK (! casal::readState (&copy).has_value());
-    }
-
-    // 4. Forward-migration pipeline contract: v1 -> v2 -> v3 ascending, aborts on failure, rejects future.
-    auto stepFn = [] (juce::XmlElement& doc, int fromVersion) -> bool
-    {
-        if (fromVersion == 1) { doc.setAttribute ("migrated1to2", 1); return true; }
-        if (fromVersion == 2) { doc.setAttribute ("migrated2to3", 1); return true; }
-        return false;
-    };
-    {
-        juce::XmlElement copy (*xml);
-        copy.setAttribute ("version", 1);
-        CHECK (casal::migrateStateXml (copy, 3, stepFn));
-        CHECK (copy.getIntAttribute ("version") == 3);
-        CHECK (copy.getIntAttribute ("migrated1to2") == 1 && copy.getIntAttribute ("migrated2to3") == 1);
-        CHECK (! casal::migrateStateXml (copy, 2, stepFn)); // newer than target rejected
-    }
-    auto failAt2 = [] (juce::XmlElement&, int fromVersion) -> bool { return fromVersion == 1; };
-    {
-        juce::XmlElement copy (*xml);
-        copy.setAttribute ("version", 1);
-        CHECK (! casal::migrateStateXml (copy, 3, failAt2));
     }
 }

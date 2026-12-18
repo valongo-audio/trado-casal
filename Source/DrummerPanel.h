@@ -81,6 +81,9 @@ public:
     /** The expanded song bar's Style cell: the style window of the selected part, and a new seed for all its rows. */
     void chooseStyleFromBar() { openStylePicker(); }
     void rerollFromBar() { reroll (kEveryRow); }
+    /** Chooses the Advanced or the Basic face as the header's switch does. */
+    void setAdvanced (bool open);
+#if TRADO_UI_SNAPSHOT
     /** Shades the pad as the mouse over `piece` does (-1 clears it). */
     void hoverPieceForSnapshot (int piece) { pieceHovered (piece); }
     /** Opens the style browser as the style button does; returns it (it lives over the whole editor). */
@@ -105,8 +108,7 @@ public:
     void setEntropyForSnapshot (std::uint64_t first) noexcept { snapshotEntropy = first; }
     /** Drags the way of `piece` to `manner` and releases, as the mouse does (one gesture). */
     void moveMannerForSnapshot (int piece, double manner);
-    /** Chooses the Advanced or the Basic face as the header's switch does. */
-    void setAdvancedForSnapshot (bool open);
+#endif
     const style::Library& getLibrary() const noexcept { return library; }
 
     void paint (juce::Graphics&) override;
@@ -188,7 +190,9 @@ private:
     std::uint32_t silentHintsValid = 0; // bit = piece: its hint is up to date
     drummer::DrumPlan previewPlan;      // the plan and state updatePreview last saw (to know when the hints go stale)
     drummer::DrummerState previewState;
+#if TRADO_UI_SNAPSHOT
     std::uint64_t snapshotEntropy = 0;  // setEntropyForSnapshot: the dice's next entropy, counting up; 0 = the clock
+#endif
 
     // Advanced face.
     MannerStrip manners;

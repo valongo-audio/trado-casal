@@ -275,6 +275,7 @@ void TradoEditor::syncLengthBox()
     lengthBox.setSelectedId (current, juce::dontSendNotification);
 }
 
+#if TRADO_UI_SNAPSHOT
 void TradoEditor::setLengthAndPageForSnapshot (int numSteps, int page)
 {
     processorRef.getPattern().setNumSteps (numSteps);
@@ -284,6 +285,7 @@ void TradoEditor::setLengthAndPageForSnapshot (int numSteps, int page)
     ruler.repaint();
     syncPages();
 }
+#endif
 
 void TradoEditor::syncPages()
 {

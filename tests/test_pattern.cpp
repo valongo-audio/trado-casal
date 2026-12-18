@@ -1438,11 +1438,11 @@ TEST (state_with_an_invalid_midi_input_setting_is_rejected_and_leaves_the_patter
     }
 }
 
-TEST (state_v1_clean_baseline_and_forward_migration_contract)
+TEST (state_v1_contract_round_trip_and_other_versions_rejected)
 {
-    CHECK (state::kMinVersion == 1 && state::kVersion == 3 && state::kKitVersion == 1);
+    CHECK (state::kVersion == 1 && state::kKitVersion == 1);
 
-    // 1. Clean v2 round-trip preserves pattern, groove, gendensity, CC lanes, and Drummer state (and E61.7's Song mode and bars, below).
+    // 1. Clean v1 round-trip preserves pattern, groove, gendensity, CC lanes, and Drummer state.
     Pattern a;
     a.set (0, 0, true);
     a.setGenerateDensity (72);
@@ -1453,73 +1453,23 @@ TEST (state_v1_clean_baseline_and_forward_migration_contract)
     juce::MemoryBlock block;
     state::write (a, da, block);
     const auto text = block.toString();
-    CHECK (text.startsWith ("<TRADO version=\"3\""));
+    CHECK (text.startsWith ("<TRADO version=\"1\""));
 
     Pattern b;
     drummer::DrummerState db;
     CHECK (state::read (b, db, block.getData(), static_cast<int> (block.getSize())));
     CHECK (b.get (0, 0) && b.getGenerateDensity() == 72 && b.getCcLaneConfig (0).enabled && b.getCcValueAt (0, 0, 3) == 99 && db.song.name == "V1 Song");
 
-    // 2. Rejects v0, negative, missing, and future versions without touching live state.
+    // 2. Only v1 is read (D156, no migration): v0, negative, missing, the old v2/v3, and future versions are rejected without touching live state.
     for (const char* badVer : { "<TRADO version=\"0\"><ROW id=\"36\" note=\"36\"/></TRADO>",
                                 "<TRADO version=\"-1\"><ROW id=\"36\" note=\"36\"/></TRADO>",
                                 "<TRADO><ROW id=\"36\" note=\"36\"/></TRADO>",
+                                "<TRADO version=\"2\"><ROW id=\"36\" note=\"36\"/></TRADO>",
+                                "<TRADO version=\"3\"><ROW id=\"36\" note=\"36\"/></TRADO>",
                                 "<TRADO version=\"4\"><ROW id=\"36\" note=\"36\"/></TRADO>",
                                 "<TRADO version=\"15\"><ROW id=\"36\" note=\"36\"/></TRADO>" })
     {
         CHECK (! readText (b, badVer));
         CHECK (b.get (0, 0) && b.getGenerateDensity() == 72);
     }
-
-    // 3. Forward-migration pipeline contract: runs step-by-step (v1 -> v2 -> v3), rejects future or failing steps.
-    auto xml = juce::parseXML (text);
-    CHECK (xml != nullptr);
-    if (xml == nullptr)
-        return;
-
-    // The built-in steps run forward from v1: v1 -> v2  writes `songMode` 0, v2 -> v3  writes `linkSend` 1; at the target it is a no-op.
-    xml->setAttribute ("version", 1);
-    xml->removeAttribute ("songMode");
-    xml->removeAttribute ("linkSend");
-    CHECK (state::migrateStateXml (*xml));
-    CHECK (xml->getIntAttribute ("version") == 3 && xml->getStringAttribute ("songMode") == "0" && xml->getStringAttribute ("linkSend") == "1");
-    CHECK (state::migrateStateXml (*xml, 3));
-    xml->setAttribute ("version", 1);
-
-    // Simulated future migration v1 -> v2 -> v3 runs each step in strict ascending order.
-    auto stepFn = [] (juce::XmlElement& doc, int fromVersion) -> bool
-    {
-        if (fromVersion == 1)
-        {
-            doc.setAttribute ("migrated1to2", 1);
-            return true;
-        }
-        if (fromVersion == 2)
-        {
-            doc.setAttribute ("migrated2to3", 1);
-            return true;
-        }
-        return false;
-    };
-    CHECK (state::migrateStateXml (*xml, 3, stepFn));
-    CHECK (xml->getIntAttribute ("version") == 3);
-    CHECK (xml->getIntAttribute ("migrated1to2") == 1 && xml->getIntAttribute ("migrated2to3") == 1);
-
-    // A document newer than targetVersion is always rejected.
-    CHECK (! state::migrateStateXml (*xml, 2, stepFn));
-
-    // A failing step aborts migration cleanly.
-    auto failAt2 = [] (juce::XmlElement& doc, int fromVersion) -> bool
-    {
-        if (fromVersion == 1)
-        {
-            doc.setAttribute ("step1", 1);
-            return true;
-        }
-        return false;
-    };
-    auto xml2 = juce::parseXML (text);
-    if (xml2 != nullptr)
-        xml2->setAttribute ("version", 1);
-    CHECK (xml2 != nullptr && ! state::migrateStateXml (*xml2, 3, failAt2));
 }

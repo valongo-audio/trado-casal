@@ -264,7 +264,7 @@ TradoEditor::TradoEditor (TradoProcessor& p)
     bottomPanel.onFaceChanged = [this] (bool advanced)
     {
         if (drummerView)
-            drummerPanel.setAdvancedForSnapshot (advanced); // DrummerState::advanced: the Drummer's face, saved with the project
+            drummerPanel.setAdvanced (advanced); // DrummerState::advanced: the Drummer's face, saved with the project
         else
             generatePanel.setAdvanced (advanced);
     };

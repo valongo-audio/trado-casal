@@ -72,7 +72,7 @@ TEST (partrate_the_state_round_trips_a_rate_per_part)
     juce::MemoryBlock block;
     state::write (a, block);
     const auto text = block.toString();
-    CHECK (text.startsWith ("<TRADO version=\"3\"") && ! text.contains ("<GROOVE slot=\"0\""));
+    CHECK (text.startsWith ("<TRADO version=\"1\"") && ! text.contains ("<GROOVE slot=\"0\""));
     CHECK (text.contains ("<GROOVE slot=\"5\"") && text.contains ("rate=\"1/16T\"") && text.contains ("rate=\"1/32T\""));
     CHECK (! text.upToFirstOccurrenceOf (">", false, false).contains ("rate=")); // no pattern rate on the root any more
 

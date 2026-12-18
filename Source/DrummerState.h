@@ -149,7 +149,7 @@ struct DrummerState : DrummerLimits
     /** Drummer lock of each part, a mask of grid rows. Not part of undo (§3.5). */
     std::array<std::uint32_t, static_cast<std::size_t> (kNumPatterns)> locks {};
 
-    /** The song's own styles: the text of each (compact JSON, a valid schema 2 style, each id once), as a song carried them or as
+    /** The song's own styles: the text of each (compact JSON, a valid schema 1 style, each id once), as a song carried them or as
         the saved state keeps them. They belong to this song, not to the library: the panel adds them on top of it, and inside the song one wins over
         a factory or user style with the same id. Saved in the DRUMMER element (<STYLE>), so a project and a song carry them; no undo step. */
     std::vector<std::string> songStyles;

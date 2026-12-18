@@ -1,8 +1,8 @@
 #pragma once
 
-// Shared-memory Link bus for the suite (Casal C121 and C136, Trado D134 and D144; E62.1, layout 2 of E78.1). No JUCE.
+// Shared-memory Link bus for the suite (Casal and Trado publish and read it). No JUCE.
 //
-// One fixed-size POSIX shared-memory segment, "/valink2.<uid>" (the "2" is the layout version; the uid separates the Mac's users,
+// One fixed-size POSIX shared-memory segment, "/valink1.<uid>" (the "1" is the layout version; the uid separates the Mac's users,
 // because shm_open names are system-wide). It carries:
 //   - per-instance presence slots (owner token, heartbeat and, under a seqlock, id / kind / playAs / active part / song mode /
 //     playing / edit revision / track / song), and
@@ -43,7 +43,7 @@
 namespace linkbus
 {
 inline constexpr uint32_t kMagic = 0x42574c50u;   // "PLWB" read as little-endian bytes
-inline constexpr uint32_t kLayoutVersion = 2;     // also the digit in the segment name
+inline constexpr uint32_t kLayoutVersion = 1;     // also the digit in the segment name
 inline constexpr int kSlots = 64;
 inline constexpr size_t kHeaderBytes = 4096;
 inline constexpr size_t kSlotBytes = 1024;
@@ -62,9 +62,9 @@ inline constexpr size_t kSongPathBytes = 512;     // = linkbox::kMaxSongPath
 inline constexpr size_t kSongFactoryBytes = 128;
 inline constexpr size_t kSongNameBytes = 128;
 
-// macOS PSHMNAMLEN: a shm_open name has at most 31 characters. "/valink2." plus 10 decimal digits of a uint32 uid is 19.
+// macOS PSHMNAMLEN: a shm_open name has at most 31 characters. "/valink1." plus 10 decimal digits of a uint32 uid is 19.
 inline constexpr size_t kMaxSegmentName = 31;
-inline constexpr char kSegmentPrefix[] = "/valink2.";
+inline constexpr char kSegmentPrefix[] = "/valink1.";
 static_assert (sizeof (kSegmentPrefix) - 1 + 10 <= kMaxSegmentName, "segment name must fit PSHMNAMLEN");
 
 // Lock-free atomics are address-free on x86_64: the condition for sharing them between processes.
@@ -136,7 +136,7 @@ inline std::string_view utf8Prefix (std::string_view s, size_t capacity) noexcep
 }
 } // namespace detail
 
-// Builds a slot's content with C121's rules: an empty or too-long id is not published (returns false); a track that does not fit
+// Builds a slot's content with the bus rules: an empty or too-long id is not published (returns false); a track that does not fit
 // is published empty; a song path or factory id that does not fit leaves the instance without a song (path, factory and name
 // all empty); the name, only shown, is cut at a UTF-8 boundary. The live state is left at zero (setLiveState). No allocation.
 inline bool makePresence (Presence& out, std::string_view id, Kind kind, int playAs, std::string_view track,
@@ -279,7 +279,7 @@ inline bool segmentName (char (&out)[kMaxSegmentName + 1], const char* prefix, u
     return true;
 }
 
-// The production segment of this user: "/valink2.<uid>".
+// The production segment of this user: "/valink1.<uid>".
 inline bool defaultSegmentName (char (&out)[kMaxSegmentName + 1]) noexcept
 {
     return segmentName (out, kSegmentPrefix, static_cast<uint32_t> (getuid()));
@@ -438,7 +438,7 @@ public:
     }
 
     // For a writer: lets a bus that is still `waiting` finish opening (a cheap load, no spinning) and then bumps. Call it after the
-    // file's rename. Returns false when there is no bus (the readers then rely on their fallback, C121).
+    // file's rename. Returns false when there is no bus (the readers then rely on their fallback).
     bool announce (Generation g, int64_t now) noexcept
     {
         poll (now);

@@ -200,7 +200,7 @@ TEST (offset_project_state_round_trips_and_zero_is_not_written)
     a.setTrackOffset (6, 63);
     a.setTrackOffset (13, -63);
     const auto text = stateText (a);
-    CHECK (text.startsWith ("<TRADO version=\"3\""));
+    CHECK (text.startsWith ("<TRADO version=\"1\""));
 
     Pattern b;
     b.setStepOffset (9, 9, 20); // must be cleared by the load
@@ -272,7 +272,7 @@ TEST (offset_previous_versions_are_rejected_without_migration)
     Pattern p;
     p.setTrackOffset (0, 5);
     CHECK (! readText (p, "<TRADO version=\"9\"><ROW id=\"36\" note=\"36\" steps=\"1\"/></TRADO>") && p.getTrackOffset (0) == 5);
-    CHECK (state::kVersion == 3 && state::kKitVersion == 1);
+    CHECK (state::kVersion == 1 && state::kKitVersion == 1);
 }
 
 TEST (offset_song_round_trips_whole_and_by_part)

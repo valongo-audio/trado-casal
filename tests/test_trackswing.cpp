@@ -304,7 +304,7 @@ TEST (trackswing_state_round_trips_and_auto_is_not_written)
     a.setTrackSwing (kCH, 62);
     a.setTrackSwing (kDefaultRows - 1, 75);
     const auto text = stateText (a);
-    CHECK (text.startsWith ("<TRADO version=\"3\""));
+    CHECK (text.startsWith ("<TRADO version=\"1\""));
 
     Pattern b;
     b.setTrackSwing (kSD, 70); // Auto in the state: must be cleared by the load
