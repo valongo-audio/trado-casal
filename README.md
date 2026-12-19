@@ -1,15 +1,15 @@
 # Trado & Casal by Valongo Audio
 
-**Open-source MIDI sequencer plug-ins for macOS (`VST3` and `AU MIDI FX`), built with JUCE from a single repository.**
+**Music tools for your DAW, with AI as an optional copilot**
 
-Trado and Casal are MIDI-only composition and performance plug-ins: neither includes a built-in sound engine, and both pass audio through unchanged in VST3 hosts (or run in the MIDI FX slot as Audio Units). They drive the drum instruments, synthesizers, samplers, and pianos already in your DAW, and share the local Pazo helpers (`pazo-link`, `pazo-midi`) for optional AI-assisted editing and offline MIDI rendering.
+Free, open-source music plug-ins for your DAW: Casal for chords and bass, Trado for MIDI drums. They emit MIDI only: your own instruments make the sound.
 
-| Plug-in | Role | Formats & Platform | Status |
+| Plug-in | What it does | Formats & platform | Status |
 | --- | --- | --- | --- |
-| **Trado** | Drum step sequencer with style-driven Drummer and 32-part Song Mode | macOS Universal (`arm64` + `x86_64`) · `VST3` / `AU MIDI FX` | Wave 1 Beta |
-| **Casal** | Polyrhythmic chord, arpeggio, and bass sequencer (`casal/`) | macOS Universal (`arm64` + `x86_64`) · `VST3` / `AU MIDI FX` | Wave 1 Beta |
+| **[Trado](https://valongoaudio.com/trado/)** | Free MIDI drum sequencer that plays your drum plug-ins. | VST3 & AU MIDI FX · macOS Universal | Open Public Beta |
+| **[Casal](https://valongoaudio.com/casal/)** | Chords, arpeggios and bass that play any instrument. | VST3 & AU MIDI FX · macOS Universal | Open Public Beta |
 
-Both plug-ins ship in one Apple Developer ID signed and notarized macOS installer, together with the Pazo helpers, Casal's factory Vital presets and, optionally, the Pazo AI assistant and the experimental [Reza](https://github.com/valongo-audio/reza) drum synthesizer.
+Both plug-ins ship in one Apple Developer ID signed and notarized macOS installer, together with the Pazo helpers, Casal's factory Vital presets and, optionally, the Pazo AI assistant and the [Reza](https://github.com/valongo-audio/reza) drum synthesizer.
 
 - **Websites:** [valongoaudio.com/trado](https://valongoaudio.com/trado/) · [valongoaudio.com/casal](https://valongoaudio.com/casal/)
 - **Trado docs:** [Trado User Guide](https://valongoaudio.com/docs/trado/) · [User Guide (repo)](docs/USER-GUIDE-TRADO.md) · [Quick Start (repo)](docs/QUICKSTART-TRADO.md)
@@ -18,32 +18,41 @@ Both plug-ins ship in one Apple Developer ID signed and notarized macOS installe
 
 ---
 
-## Trado — MIDI Drum Sequencer & Drummer
+## Trado
 
-Trado is a TR-style drum step sequencer and algorithmic Drummer designed to drive any drum plug-in or hardware kit (Logic Drum Kit Designer, Superior Drummer, Addictive Drums, Groove Agent, BFD, MODO DRUM, Drum Rack, Kontakt, or synth drums) via standard MIDI.
+**Free MIDI drum sequencer that plays your drum plug-ins.**
 
-- **TR-style grid with per-step nuance:** up to 32 tracks and 64 steps per part, polymetric track lengths, per-step velocity, probability, note repeats, accents, flams, conditions, cell locks, `−63` to `+63 ms` micro-timing offsets, and CC lanes.
-- **Style-driven Drummer & XY pad:** includes **80 original factory styles** (across 20 genres) and **30 factory songs**. Steer complexity and intensity in real time on the XY pad, lock individual hits, or reroll variations — every change writes editable steps straight onto the grid.
-- **Song Mode & MIDI export:** arrange up to 32 parts per `.tradosong` with independent bar counts, repeat counts, rate, and groove; drag any part or the entire song directly onto your DAW timeline as `.mid`.
-- **Role-based kit mapping:** tracks map by musical role (*kick, snare, hat, tom, ride, crash…*), translating cleanly across General MIDI, **9 factory XML note maps**, and custom `<TRADOKIT>` maps.
+Program 32-part drum arrangements by hand, or start from 80 Drummer styles and move a pattern musically from a sparse, soft verse to a busy, hard-hitting chorus with one simple XY gesture. Trado sends real MIDI to Logic Drum Kit Designer, BFD, Groove Agent, or any drum instrument in your DAW.
 
-## Casal — Polyrhythmic Chord, Arpeggio & Bass Sequencer
+Trado emits MIDI only; it has no built-in sound engine. Your drum plug-in makes the sound.
 
-Casal is a polyrhythmic harmonic and melodic MIDI sequencer built to drive any synthesizer, piano, or sampler plug-in (such as Vital, Surge XT, or native DAW instruments). It combines a chord progression track, voicing and strum engines, and independent-length step lanes in a single plug-in.
+- **32 parts & Song Mode:** Arrange song blocks with per-part repeat counts, groove settings, and pattern rate.
+- **Per-step editing:** Set velocity, chance, note repeat, accent, flam, conditions, cell locks, and −63 to +63 ms offsets.
+- **80 styles & musical dynamics:** Pick a Drummer style or factory song, then pull the groove softer, harder, simpler, or busier in real time on the XY pad — keeping every velocity and kit shift musical. Drag any part or song into your DAW as `.mid`.
+- **Built-in & custom note maps:** Ready-to-play maps for Logic Drum Kit Designer, BFD, Groove Agent, MODO DRUM, MY DRUM CORE, Tekno, TR-808/909, and custom kits.
 
-- **Chord row & harmony:** up to 64 chords per part; choose from **105 built-in progressions**, edit chord blocks directly, or capture voicings live from a MIDI keyboard.
-- **Three Voice modes (`Play as`):** play the same progression as **Chords** (with **17 voicings**, smooth voice leading, and **34 strum patterns**), **Arpeggio** (chord-following single-note figures), or **Notes** (scale-degree melodies and ostinatos).
-- **Polyrhythmic step lanes:** independent lane lengths (1–32 steps) for Gate, dual melodies (Pitch A / Pitch B and Prob A/B), chance, ratchets, slides, ties, velocity, timing offsets, and CC lanes with synth profiles for Vital and Surge XT.
-- **Styles, XY pad & multi-track songs:** includes **141 factory styles** (across 17 genres), **42 starter `.casalsong` arrangements**, and **7 factory Vital presets**. Shape density and dynamics live on the XY pad, drag parts out as `.mid`, or share one progression and up to 32 parts across up to 16 linked tracks in a `.casalsong`.
+## Casal
 
-## Shared Architecture & Optional AI Copilot
+**Chords, arpeggios and bass that play any instrument.**
 
-- **Optional local AI integration ([Pazo](https://github.com/valongo-audio/pazo)):** connect your own MCP-compatible AI assistant locally to author validated `.tradosong` and `.casalsong` arrangements, custom styles, drum note maps, synth presets, and live DAW edits via **Pazo Link**.
-- **Offline & self-contained:** runs 100% locally with no account, activation, DRM, or telemetry.
+Chords and bass for the instruments you already own. Pick one of 105 progressions or play your own, choose a voicing and a strum, and let polyrhythmic lanes turn it into a living chord part, arpeggio or bass line. Casal sends real MIDI to any instrument plug-in in your DAW — a synth, sampler, piano or pad. Vital and Surge XT have ready-made profiles; nothing is limited to them. Your instrument makes the sound.
+
+Casal emits MIDI only; it has no built-in sound engine. Your instrument makes the sound.
+
+- **A chord row you can draw or play:** Pick from 105 progressions or click blocks to write your own. Capture chords from a MIDI keyboard, and Casal names whatever you hold.
+- **Polyrhythmic lanes:** Gate, two melodies, chance, ratchets, slides, tie, velocity, offsets and CC — each lane with its own length, so a short loop takes bars to repeat.
+- **141 styles & an XY pad:** Bass lines, chord comping, arpeggios, melodies and pads in 17 genres. Move the pad from simple to complex and soft to hard, then Reroll for another take. Drag any part into your DAW as `.mid`.
+- **Songs with several tracks:** 42 starter songs split chords, bass and lead across Casal instances that share the same chords and parts.
+
+## With Pazo: optional AI copilot
+
+Describe a track in Claude, Codex, LM Studio, or another AI app and get the whole session: drums, harmony, Vital and Surge XT presets and a DAW project. Then refine it live while you listen, without overwriting your manual tweaks. See [Pazo](https://valongoaudio.com/pazo/).
+
+**100% offline, zero telemetry:** Valongo Audio plug-ins have no internet access built in and require no account, activation, or DRM. Pazo runs locally on your Mac with whichever AI assistant you choose.
 
 ---
 
-## How to get started (macOS Beta 8)
+## How to get started (macOS)
 
 ### 1. Download & install
 
@@ -55,7 +64,7 @@ Casal is a polyrhythmic harmonic and melodic MIDI sequencer built to drive any s
    - **Casal MIDI** (`AU MIDI FX`) → `/Library/Audio/Plug-Ins/Components/Casal MIDI.component`
    - **Pazo local bridge, factory styles, Casal's Vital presets & docs** (always installed) → `/Library/Application Support/Valongo Audio/`
    - **Pazo — AI assistant** (optional, selected by default, needs internet) → installs [Pazo](https://github.com/valongo-audio/pazo) for your user and adds it to the AI apps it finds
-   - **Reza (Experimental)** (`VST3` and `AU`, optional, selected by default) → a drum synthesizer, with its factory kits and voices ([source code](https://github.com/valongo-audio/reza))
+   - **Reza** (`VST3` and `AU`, optional, selected by default) → the [drum synthesizer](https://valongoaudio.com/reza/), with its factory kits and voices ([source code](https://github.com/valongo-audio/reza))
 3. Restart your DAW (rescan plug-ins if needed).
 
 > **Upgrading from Beta 6 or earlier?** Projects saved with those versions do not keep the state of Trado and Casal; start new projects with this installer.
