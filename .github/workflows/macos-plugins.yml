@@ -11,6 +11,8 @@ permissions:
 
 jobs:
   validate:
+    # Hosted CI runs only in the public repository.
+    if: github.repository == 'valongo-audio/trado-casal'
     runs-on: macos-15
     timeout-minutes: 60
     defaults:
