@@ -14,7 +14,7 @@ Both plug-ins ship in one Apple Developer ID signed and notarized macOS installe
 - **Websites:** [valongoaudio.com/trado](https://valongoaudio.com/trado/) · [valongoaudio.com/casal](https://valongoaudio.com/casal/)
 - **Trado docs:** [Trado User Guide](https://valongoaudio.com/docs/trado/) · [User Guide (repo)](docs/USER-GUIDE-TRADO.md) · [Quick Start (repo)](docs/QUICKSTART-TRADO.md)
 - **Casal docs:** [Casal User Guide](https://valongoaudio.com/docs/casal/) · [User Guide (repo)](docs/USER-GUIDE-CASAL.md)
-- **Deep dives:** [Why Trado emits MIDI only](https://valongoaudio.com/blog/why-trado-emits-midi-only/) · [Polyrhythms, locks & repeatable chance](https://valongoaudio.com/blog/polyrhythms-locks-and-repeatable-chance/) · [Five drum workflows with Trado & Pazo](https://valongoaudio.com/blog/five-drum-workflows-with-trado-and-pazo/)
+- **Deep dives:** [Polyrhythms, locks & repeatable chance](https://valongoaudio.com/blog/polyrhythms-locks-and-repeatable-chance/) · [Example prompts for Pazo](https://valongoaudio.com/docs/pazo/#example-prompts)
 
 ---
 

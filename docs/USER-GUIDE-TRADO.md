@@ -424,7 +424,7 @@ Click **Presets** in the top bar to browse the **30 factory songs** alongside yo
 2. In Trado, choose **File (≡) → Import song from file…** and select the generated file. You can also drag the file onto Trado or paste its JSON using **File (≡) → Import song from clipboard**.
 3. Set the tempo in your DAW, switch **Settings → SONG → Loop | Song** to **Song**, and press Play. Adjust the steps or Drummer settings in Trado, then choose **File (≡) → Save song as…** to keep your version.
 
-For more examples, follow the [Pazo guide to full Song Mode arrangements](https://valongoaudio.com/docs/pazo/#full-song-mode-arrangements) or try the prompts in [Five practical drum workflows with Trado and Pazo](https://valongoaudio.com/blog/five-drum-workflows-with-trado-and-pazo/), including writing drums around an existing demo and creating a reusable Drummer style.
+For more examples, follow the [Pazo guide to full Song Mode arrangements](https://valongoaudio.com/docs/pazo/#full-song-mode-arrangements) or try the [example prompts](https://valongoaudio.com/docs/pazo/#example-prompts), including writing drums around an existing demo and creating a reusable Drummer style.
 
 ### Play parts in sequence (Song mode)
 
@@ -454,6 +454,7 @@ Open **Settings (gear) → MIDI OUT → Note map** to match Trado's rows, MIDI n
 | Factory note map | Target drum instrument |
 | --- | --- |
 | **General MIDI** | Default 14-row GM layout; works with standard GM kits. |
+| **Reza** | Valongo Audio Reza, one row per voice (16 rows). |
 | **Logic Drum Kit Designer** | Apple Logic Pro Drum Kit Designer keymap. |
 | **BFD (BFD Player)** | BFD Player default keymap. |
 | **Groove Agent** | Steinberg Groove Agent / Groove Agent SE (24 rows with extra articulations). |
