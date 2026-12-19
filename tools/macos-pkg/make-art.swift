@@ -50,7 +50,7 @@ for (name, ink) in [("background.png", graphite), ("background-dark.png", NSColo
 }
 
 // Welcome banner: brand line and one card per plug-in, on the brand's dark ground (both appearances).
-func card(_ file: String, crop: NSRect, frame: NSRect, name: String, line: String) {
+func card(_ file: String, crop: NSRect, frame: NSRect, name: String, line: String, stacked: Bool = false) {
     guard let img = NSImage(contentsOfFile: file), let rep = img.representations.first else {
         fatalError("missing screenshot: \(file)")
     }
@@ -64,6 +64,11 @@ func card(_ file: String, crop: NSRect, frame: NSRect, name: String, line: Strin
     NSColor(white: 1, alpha: 0.14).setStroke()
     NSBezierPath(roundedRect: frame, xRadius: 6, yRadius: 6).stroke()
     text(name, x: frame.minX, y: frame.minY - 19, size: 12, weight: .bold, color: .white)
+    if stacked {
+        text(line, x: frame.minX, y: frame.minY - 34, size: 11, weight: .regular,
+             color: NSColor(white: 0.66, alpha: 1))
+        return
+    }
     let nameWidth = (name as NSString).size(withAttributes: [.font: NSFont.systemFont(ofSize: 12, weight: .bold)]).width
     text(line, x: frame.minX + nameWidth + 6, y: frame.minY - 19, size: 11, weight: .regular,
          color: NSColor(white: 0.66, alpha: 1))
@@ -80,6 +85,21 @@ render("banner.png", 400, 168, scale: 0.96) {
          frame: NSRect(x: 14, y: 30, width: 180, height: 96), name: "Trado", line: "drum sequencer")
     card("docs/img/casal-screen.png", crop: NSRect(x: 0, y: 390, width: 1640, height: 875),
          frame: NSRect(x: 206, y: 30, width: 180, height: 96), name: "Casal", line: "chords & bass")
+}
+
+// The Reza package uses three narrower cards, with the descriptions on their own lines.
+render("banner-reza.png", 400, 180, scale: 0.96) {
+    graphite.setFill()
+    NSBezierPath(roundedRect: NSRect(x: 0, y: 0, width: 400, height: 180), xRadius: 10, yRadius: 10).fill()
+    mark(x: 14, y: 148, size: 20)
+    text("Valongo Audio", x: 42, y: 150, size: 13, weight: .bold, color: .white)
+    // Each crop has the same 116:80 aspect ratio as its frame.
+    card("docs/img/trado-drummer.png", crop: NSRect(x: 0, y: 150, width: 870, height: 600),
+         frame: NSRect(x: 14, y: 58, width: 116, height: 80), name: "Trado", line: "drum sequencer", stacked: true)
+    card("docs/img/casal-screen.png", crop: NSRect(x: 0, y: 300, width: 1450, height: 1000),
+         frame: NSRect(x: 142, y: 58, width: 116, height: 80), name: "Casal", line: "chords & bass", stacked: true)
+    card("docs/img/reza-kit.png", crop: NSRect(x: 20, y: 240, width: 1160, height: 800),
+         frame: NSRect(x: 270, y: 58, width: 116, height: 80), name: "Reza", line: "drum synth", stacked: true)
 }
 
 // Pages ----------------------------------------------------------------------
@@ -113,32 +133,31 @@ func save(_ name: String, _ parts: [NSAttributedString]) {
     try! data.write(to: URL(fileURLWithPath: "\(outDir)/\(name)"))
 }
 
-let bannerData = try! Data(contentsOf: URL(fileURLWithPath: "\(outDir)/banner.png"))
-let bannerFile = FileWrapper(regularFileWithContents: bannerData)
-bannerFile.preferredFilename = "banner.png"
-let banner = NSTextAttachment(fileWrapper: bannerFile)
-banner.bounds = NSRect(x: 0, y: 0, width: 384, height: 384 * 168 / 400)
-
-// The text agreed for every place that shows Reza: README, manual, web, installer.
-let experimental = "Experimental: the sound, parameters and kit format may change between versions, without migration. "
-    + "Keep the version you used for projects you care about."
+func banner(_ file: String, height: CGFloat) -> NSTextAttachment {
+    let data = try! Data(contentsOf: URL(fileURLWithPath: "\(outDir)/\(file)"))
+    let wrapper = FileWrapper(regularFileWithContents: data)
+    wrapper.preferredFilename = file
+    let attachment = NSTextAttachment(fileWrapper: wrapper)
+    attachment.bounds = NSRect(x: 0, y: 0, width: 384, height: 384 * height / 400)
+    return attachment
+}
 
 // The installer built with Reza (--reza-build) shows welcome-reza.rtfd and conclusion-reza.rtfd; without Reza, the originals.
-let welcomeHead = [
-    paragraph([NSAttributedString(attachment: banner)], after: 12),
-    paragraph([run("Two free, open-source MIDI plug-ins for your DAW. "), run("Trado", bold),
+func welcomeHead(reza: Bool) -> [NSAttributedString] { [
+    paragraph([NSAttributedString(attachment: banner(reza ? "banner-reza.png" : "banner.png", height: reza ? 180 : 168))], after: 12),
+    paragraph([run(reza ? "Free, open-source plug-ins for your DAW. " : "Two free, open-source MIDI plug-ins for your DAW. "), run("Trado", bold),
                run(" plays your drum instrument and "), run("Casal", bold),
                run(" plays your synth or piano, as VST3 and Audio Unit MIDI FX.")]),
-]
+] }
 let welcomeTail = [
     paragraph([run("Pazo", bold), run(" is optional: it connects your AI assistant to both. It needs internet "
                + "and may make the progress bar pause for a few minutes while it downloads.")]),
     paragraph([run("Apple Silicon and Intel · macOS 10.15 or later", small, [.foregroundColor: muted])]),
 ]
-save("welcome.rtfd", welcomeHead + welcomeTail)
-save("welcome-reza.rtfd", welcomeHead + [
-    paragraph([run("Reza (Experimental)", bold), run(" is a drum synthesizer with five engines, installed with Trado and Casal "
-               + "(untick it on the Customize screen if you do not want it). "), run(experimental), run(" Guide: "),
+save("welcome.rtfd", welcomeHead(reza: false) + welcomeTail)
+save("welcome-reza.rtfd", welcomeHead(reza: true) + [
+    paragraph([run("Reza", bold), run(" is a drum synthesizer with five engines, installed with Trado and Casal "
+               + "(untick it on the Customize screen if you do not want it). Guide: "),
                run("valongoaudio.com/docs/reza", body, [.link: URL(string: "https://valongoaudio.com/docs/reza/")!])]),
 ] + welcomeTail)
 
@@ -156,8 +175,8 @@ func conclusionPages(reza: Bool) -> [NSAttributedString] {
               + "under Audio Units → Valongo Audio.")]),
      step(2, [run("Put "), run("Trado", bold), run(" before your drum instrument or "), run("Casal", bold),
               run(" before your synth, turn on Sync and press play.")])]
-    + (reza ? [step(3, [run("If you kept Reza (Experimental) selected", bold), run(", load it as an instrument on a MIDI track. Its factory kits "
-                 + "and voices are also copied to Valongo Audio/Reza in your Application Support folder. "), run(experimental)])] : [])
+    + (reza ? [step(3, [run("If you kept Reza selected", bold), run(", load it as an instrument on a MIDI track. Its factory kits "
+                 + "and voices are also copied to Valongo Audio/Reza in your Application Support folder.")])] : [])
     + [step(reza ? 4 : 3, [run("If you kept Pazo selected", bold), run(", restart your AI app and ask it to run "),
               run("doctor", mono), run(". If its setup could not finish, a note opens on screen.")]),
        paragraph([run("Guides: "), run("valongoaudio.com/docs", body, [.link: URL(string: "https://valongoaudio.com/docs/")!])]

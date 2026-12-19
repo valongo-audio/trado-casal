@@ -108,6 +108,13 @@ juce::File defaultZoomFile();
 /** Remembers `percent` (`<TRADOZOOM version="1" percent="125"/>`). False if the file cannot be written. */
 bool saveZoom (const juce::File& file, int percent);
 
+/** View.xml, next to Zoom.xml: the view a new instance starts in (`<TRADOVIEW version="1" mode="drummer"/>`). */
+juce::File defaultViewFile();
+bool saveDrummerView (const juce::File& file, bool drummer);
+
+/** False only if the file says `sequencer`: without a file, or with one that cannot be read, a new instance starts in Drummer. */
+bool loadDrummerView (const juce::File& file);
+
 /** SongLists.xml inside the song folder: the favourites and lists of songs (bug 22). A missing or bad file gives no favourites and no lists. */
 juce::File songListsFile (const juce::File& songDirectory);
 bool saveSongLists (const juce::File& file, const trado::songlists::Lists& lists);

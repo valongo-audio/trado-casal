@@ -711,6 +711,8 @@ void CasalProcessor::applySong (const casal::LoadedSong& song, int track, const 
         songWorking.clear(); // a song loaded from elsewhere replaces the working copy
     const auto current = bank.snapshot();
     auto loaded = instanceBank (song, track);
+    if (keepWorking && current.active < songPartCount (song))
+        loaded.active = current.active; // a track change within the same song keeps its playing part
     for (auto& p : loaded.patterns) // the MIDI channel is the destination, not the song's: every part keeps the instance's
         p.channel = current.patterns[(size_t) std::clamp (current.active, 0, kPatterns - 1)].channel;
     const auto& t = song.tracks[(size_t) std::clamp (track, 0, (int) song.tracks.size() - 1)];
@@ -1593,7 +1595,11 @@ juce::String CasalProcessor::applyLivePatch (const casal::LoadedSong& song, int 
     }
 
     const int playing = bank.getActive();
-    const bool wait = sameSound && hostPlaying();
+    const int parts = songPartCount (song);
+    const bool removedPlaying = playing >= parts;
+    if (removedPlaying)
+        switchNow (parts - 1); // the removed part has no boundary to wait for; Trado also falls back to the last surviving part
+    const bool wait = sameSound && ! removedPlaying && hostPlaying();
     juce::StringArray changed;
     for (int i = 0; i < kPatterns; ++i)
     {
@@ -1618,6 +1624,8 @@ juce::String CasalProcessor::applyLivePatch (const casal::LoadedSong& song, int 
         changed.add (label);
     }
     bank.setVoiceLock (target.voiceLock);
+    if (removedPlaying)
+        songParts.store (link::partCount (bank), std::memory_order_relaxed);
     songWorking = juce::JSON::toString (song.root, true); // the other tracks too, as Pazo left them
     syncPadToRecipe();
     resetHarmonyReference(); // not an edit to send by Link: Pazo patches every instance it changes

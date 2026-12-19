@@ -209,6 +209,32 @@ int loadZoom (const juce::File& file)
     return percent == 100 || percent == 125 || percent == 150 ? percent : 0;
 }
 
+juce::File defaultViewFile()
+{
+    return baseDirectory().getChildFile ("View.xml");
+}
+
+bool saveDrummerView (const juce::File& file, bool drummer)
+{
+    juce::XmlElement root ("TRADOVIEW");
+    root.setAttribute ("version", 1);
+    root.setAttribute ("mode", drummer ? "drummer" : "sequencer");
+    return file.getParentDirectory().createDirectory() && file.replaceWithText (root.toString (juce::XmlElement::TextFormat().singleLine()));
+}
+
+bool loadDrummerView (const juce::File& file)
+{
+    if (! file.existsAsFile() || file.getSize() > kMaxFileBytes)
+        return true;
+
+    const auto xml = juce::parseXML (file);
+
+    if (xml == nullptr || ! xml->hasTagName ("TRADOVIEW") || xml->getIntAttribute ("version") != 1)
+        return true;
+
+    return xml->getStringAttribute ("mode") != "sequencer";
+}
+
 juce::File defaultWindowSizeFile()
 {
     return baseDirectory().getChildFile ("WindowSize.xml");

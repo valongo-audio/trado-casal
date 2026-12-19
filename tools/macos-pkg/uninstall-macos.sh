@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Uninstall the system-wide Trado, Casal and (if installed) Reza (Experimental) plug-ins, factory styles, Pazo helpers,
+# Uninstall the system-wide Trado, Casal and (if installed) Reza plug-ins, factory styles, Pazo helpers,
 # Casal presets, and optional Pazo CLI/MCP setup installed by the macOS .pkg.
 # Never deletes uv itself or user songs, styles, kits, voices, presets or settings under
 # ~/Library/Application Support/Valongo Audio or in the user's Vital folder. Of Reza it removes only the factory kit and
@@ -39,7 +39,7 @@ if [ -n "$TARGET_USER" ] && id -u "$TARGET_USER" >/dev/null 2>&1; then
   fi
 fi
 
-# Reza (Experimental): the factory kits and voices the installer copied for the desktop user. Only the files that exist in the
+# Reza: the factory kits and voices the installer copied for the desktop user. Only the files that exist in the
 # system master copy are removed; anything else in those folders (for example voices Reza refreshed itself) is left alone.
 REZA_MASTER="/Library/Application Support/Valongo Audio/Reza/Factory"
 if [ -n "${USER_HOME:-}" ] && [ -d "$REZA_MASTER" ]; then
@@ -92,5 +92,5 @@ done
 
 killall -9 AudioComponentRegistrar 2>/dev/null || true
 
-echo "Trado, Casal, Reza (Experimental, if it was installed) and Pazo system-wide plug-ins, helpers, factory styles, presets and Pazo CLI setup have been removed."
+echo "Trado, Casal, Reza (if it was installed) and Pazo system-wide plug-ins, helpers, factory styles, presets and Pazo CLI setup have been removed."
 echo "Your user songs, kits, presets and settings in ~/Library/Application Support/Valongo Audio were kept."

@@ -1,4 +1,5 @@
 #include "PluginProcessor.h"
+#include "DrummerStarter.h"
 #if ! TRADO_PROCESSOR_NO_EDITOR
  #include "PluginEditor.h"
 #endif
@@ -1067,7 +1068,15 @@ juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter()
     const auto window = trado::presets::loadWindowSize (trado::presets::defaultWindowSizeFile()); // the window as it was last closed
     processor->editorMemory.width.store (window.width);
     processor->editorMemory.height.store (window.height);
+    processor->editorMemory.drummerView.store (trado::presets::loadDrummerView (trado::presets::defaultViewFile()));
     processor->editorMemory.keepWindowSize = true;
+
+    if (trado::drummer::writeStarterStyle (processor->getPattern(), processor->getDrummerState()))
+    {
+        processor->editorMemory.starter = true;
+        processor->syncPadToRecipe();
+    }
+
     processor->startLink (linkbox::defaultMailbox()); // publish active part changes for Casal instances with Link on
 
     return processor;

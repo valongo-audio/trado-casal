@@ -142,7 +142,7 @@ From top to bottom:
 | --- | --- |
 | **≡ and CASAL** | The **File** menu and the name. |
 | **Presets ◀ ▶** | The loaded song (or *Presets*), with arrows to step through songs; a click opens the song browser. |
-| **Compose \| Lanes** | **Compose** is a two-column workspace with Voice, Clock, a big XY pad and a preview. **Lanes** shows the full stack of polyrhythmic lanes. |
+| **Compose \| Lanes** | **Compose** is a two-column workspace with Voice, Clock, a big XY pad and a preview. **Lanes** shows the full stack of polyrhythmic lanes. A new instance opens in **Compose**, then in whichever view you chose last. |
 | **↶ ↷** | Undo and redo for the part you are viewing. |
 | **.mid** | The handle that brings the part into your DAW as a MIDI clip: click to export, drag to drop it on a track. |
 | **Link · N** | When lit, instances share the song, part and chords (see [Link](#link-keep-several-instances-together)). |

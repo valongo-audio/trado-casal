@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Post-install hook for the Reza (Experimental) components: puts the factory kits and voices where Reza and Pazo look for them,
+# Post-install hook for the Reza components: puts the factory kits and voices where Reza and Pazo look for them,
 # in the desktop user's folder (~/Library/Application Support/Valongo Audio/Reza/{Kits,Voices}/Factory). The master copy is
 # /Library/Application Support/Valongo Audio/Reza/Factory (this package's payload; the uninstaller reads it).
 # Runs the copy as that user, never as root. Only the two Factory folders are replaced: the user's own kits and voices are never touched.

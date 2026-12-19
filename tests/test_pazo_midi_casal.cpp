@@ -53,6 +53,63 @@ bool sameNotes (const Notes& a, const Notes& b)
     return true;
 }
 
+// Compare all channel messages in a common tick resolution, including the note-offs, CC and pitch bend.
+using ChannelEvents = std::vector<std::tuple<int, int, int, double>>;
+
+ChannelEvents channelEvents (const juce::MidiMessageSequence& track, double tickScale)
+{
+    ChannelEvents events;
+    for (const auto* e : track)
+    {
+        const auto& m = e->message;
+        if (! (m.isNoteOnOrOff() || m.isController() || m.isPitchWheel()))
+            continue;
+        const auto* data = m.getRawData();
+        const int status = m.isNoteOff() ? 0x80 | (m.getChannel() - 1) : data[0];
+        events.emplace_back (status, data[1], m.isNoteOff() ? 0 : data[2], m.getTimeStamp() * tickScale);
+    }
+    std::sort (events.begin(), events.end());
+    return events;
+}
+
+bool sameChannelEvents (const juce::MidiMessageSequence& a, const juce::MidiMessageSequence& b)
+{
+    const auto live = channelEvents (a, 1.0), exported = channelEvents (b, 2.0);
+    if (live.size() != exported.size())
+        return false;
+    for (size_t i = 0; i < live.size(); ++i)
+        if (std::get<0> (live[i]) != std::get<0> (exported[i]) || std::get<1> (live[i]) != std::get<1> (exported[i])
+            || std::get<2> (live[i]) != std::get<2> (exported[i]) || std::abs (std::get<3> (live[i]) - std::get<3> (exported[i])) > 2.0)
+            return false;
+    return true;
+}
+
+void checkSongExports (const casal::BankSnapshot& bank, const juce::MidiMessageSequence& live, int beatsPerBar, double bpm)
+{
+    casal::PatternBank patterns;
+    patterns.load (bank);
+    patterns.setActive (1); // export the whole song from part 1, regardless of the current selection
+    const auto single = casal::exportSongMidi (patterns, casal::factoryShapes(), 0, beatsPerBar, bpm);
+    CHECK (sameChannelEvents (live, *single.getTrack (0)));
+    CHECK (patterns.getActive() == 1);
+
+    casal::LoadedSong song;
+    song.partNames = bank.names;
+    song.partBars = bank.bars;
+    song.library = casal::factoryLibrary();
+    song.tracks.push_back ({ "First", true, true, bank });
+    song.tracks.push_back ({ "Second", true, true, bank });
+
+    const auto multi = casal::exportMultiTrackSongMidi (song, 0, beatsPerBar, bpm);
+    CHECK (multi.getNumTracks() == 3);
+    for (int track = 0; track < 2; ++track)
+    {
+        const auto oneTrack = casal::exportSongTrackMidi (song, track, 0, beatsPerBar, bpm);
+        CHECK (sameChannelEvents (live, *oneTrack.getTrack (0)));
+        CHECK (sameChannelEvents (live, *multi.getTrack (1 + track)));
+    }
+}
+
 // Two parts of one bar: the second starts at step 16, not a multiple of the 12 steps of Pitch B.
 casal::BankSnapshot twoBarSong()
 {
@@ -170,16 +227,56 @@ TEST (pazo_midi_casal_keeps_the_phase_of_song_mode_as_the_processor_plays_it)
     }
     CHECK (sameNotes (notesBefore (smf.track, 2 * kBar, 1.0), notesBefore (live, 2 * kBar, 1.0)));
 
-    // The same two patterns exported part by part from their step 0 differ in part 2.
-    casal::PatternBank patterns;
-    patterns.load (bank);
-    juce::MidiMessageSequence restarted;
-    for (int part = 0; part < 2; ++part)
-        casal::detail::renderPatternInto (patterns.slot (part), casal::factoryShapes(), 1, 4, 120.0, casal::PlaySettings::of (bank), part * 1920.0, restarted);
+    // All three public whole-song exports must keep the same phase into part 2.
+    CHECK (smf.paired());
+    checkSongExports (bank, smf.track, 4, 120.0);
+}
 
-    const auto played = notesBefore (smf.track, 2 * kBar, 1.0), exported = notesBefore (restarted, 2 * kBar, 2.0);
-    CHECK (sameNotes (notesBefore (smf.track, kBar - 120.0, 1.0), notesBefore (restarted, kBar - 120.0, 2.0)));
-    CHECK (! sameNotes (played, exported));
+TEST (pazo_midi_casal_song_export_keeps_held_notes_and_controllers_across_parts)
+{
+    TempDir tmp;
+    const auto state = tmp ("legato.xml"), out = tmp ("legato.mid");
+    auto bank = twoBarSong();
+    bank.bars[1] = 2;
+    for (int part = 0; part < 2; ++part)
+    {
+        auto& p = bank.patterns[(size_t) part];
+        p.length[casal::Gate] = 1;
+        p.steps[casal::Gate][0] = 1;
+        p.length[casal::PitchA] = 5;
+        p.length[casal::ProbAB] = 1;
+        p.steps[casal::ProbAB][0] = 0;
+        const int degrees[] = { 0, 2, 4, 2, 2 };
+        for (int i = 0; i < 5; ++i)
+            p.steps[casal::PitchA][(size_t) i] = (uint8_t) degrees[i];
+        p.laneOn[casal::Hold] = true;
+        p.length[casal::Hold] = 1;
+        p.steps[casal::Hold][0] = 1;
+        p.laneOn[casal::Slide] = true;
+        p.length[casal::Slide] = 5;
+        p.steps[casal::Slide][1] = 1;
+        p.length[casal::Cc1] = 1;
+        p.steps[casal::Cc1][0] = 64; // the controller remains the same across the part boundary
+    }
+    bank.patterns[1].rate = casal::Rate8T;
+    CHECK (state.replaceWithText (casal::writeState (bank)->toString()));
+
+    // Non-integral sample boundary, unequal part bars, and a different rate in the second part.
+    const auto r = run ({ "render", "--state", state.getFullPathName(), "--out", out.getFullPathName(),
+                          "--bpm", "123.45", "--time-sig", "3/4" });
+    CHECK (r.exit == 0 && (int) r.json["bars"] == 3);
+    const auto smf = readSmf (out);
+    CHECK (smf.ok && smf.paired());
+    const auto markers = smf.markers();
+    CHECK (markers.size() == 2 && markers[1].second == "B" && std::abs (markers[1].first - 3 * 960.0) <= 1.0);
+    int ccs = 0, bends = 0;
+    for (const auto* e : smf.track)
+    {
+        ccs += e->message.isController() && e->message.getControllerNumber() == 74 ? 1 : 0;
+        bends += e->message.isPitchWheel() ? 1 : 0;
+    }
+    CHECK (ccs == 1 && bends > 0);
+    checkSongExports (bank, smf.track, 3, 123.45);
 }
 
 TEST (pazo_midi_casal_never_joins_the_link_bus)

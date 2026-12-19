@@ -80,11 +80,11 @@ bool loadComposePref()
 {
     const auto file = viewPrefFile();
     if (! file.existsAsFile() || file.getSize() > 4096)
-        return false; // default to Lanes for existing users unless switched or New song
+        return true; // first open: Compose, until the user switches
     const auto xml = juce::parseXML (file);
     if (xml == nullptr || ! xml->hasTagName ("CASALVIEW") || xml->getIntAttribute ("version") != 1)
-        return false;
-    return xml->getStringAttribute ("mode") == "compose";
+        return true;
+    return xml->getStringAttribute ("mode") != "lanes";
 }
 
 void saveComposePref (bool compose)
