@@ -219,12 +219,14 @@ public:
     struct EditorMemory
     {
         std::atomic<int> width { 0 }, height { 0 }; // the editor size in its own (unzoomed) points
-        bool keepWindowSize = false;                 // only a plugin instance writes the user's WindowSize.xml, not the tools or the tests
+        bool keepWindowSize = false;                 // only a plugin instance writes the user's WindowSize.xml and View.xml, not the tools or the tests
         std::atomic<int> zoomPercent { 100 };        // the interface zoom (100, 125 or 150): the editor is drawn at this scale, the layout is unchanged; a new instance starts with the last one chosen (Zoom.xml)
         std::atomic<bool> panelOpen { true }; // the bottom panel (Sequencer or Drummer) unfolded
-        std::atomic<bool> drummerView { false }; // Sequencer | Drummer: view state of the session, not saved in the project
+        std::atomic<bool> drummerView { false }; // Sequencer | Drummer: not saved in the project; a new instance starts with the last one chosen (View.xml)
         std::atomic<bool> sequencerAdvanced { false }; // the face of the Sequencer panel, Generate (Basic | Advanced, E10.6); the Drummer's is DrummerState::advanced
         trado::presetlist::View presetsView; // the Presets window's search, tags and order (bug 21): kept while the host runs and in PresetsView.xml for the next instance
+        bool starter = false;                        // the instance began with the starter style (message thread only)
+        std::uint64_t starterFingerprint = 0;        // its content as first seen by an editor: while unchanged, replacing it asks nothing
         std::atomic<bool> tracksPage { false }; // the grid shows the Tracks page (the settings of every track) instead of the step cells
         std::atomic<bool> ccPage { false };     // the grid area shows the CC lanes page  instead of the drum step grid
 

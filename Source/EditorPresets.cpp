@@ -401,7 +401,10 @@ std::uint64_t TradoEditor::songFingerprint() const
 bool TradoEditor::songUnchanged() const
 {
     const auto& song = processorRef.getDrummerState().song;
-    return ! song.name.empty() && songFingerprint() == song.savedFingerprint; // the same rule as the * of the status line
+    if (song.name.empty()) // the untouched starter style of a new instance is nobody's work
+        return processorRef.editorMemory.starter && songFingerprint() == processorRef.editorMemory.starterFingerprint;
+
+    return songFingerprint() == song.savedFingerprint; // the same rule as the * of the status line
 }
 
 void TradoEditor::markSongSaved()

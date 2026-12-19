@@ -6,7 +6,7 @@ CASAL_PLUGIN_AU := $(HOME)/Library/Audio/Plug-Ins/Components/Casal MIDI.componen
 PLUGINVAL ?= /Applications/pluginval.app/Contents/MacOS/pluginval
 VALONGO_BIN := $(HOME)/Library/Application Support/Valongo Audio/bin
 
-.PHONY: all build build-universal package-trado-pkg test validate snapshot vital-presets clean
+.PHONY: all build build-universal package-trado-pkg release-pkg test validate snapshot vital-presets clean
 
 all: build
 
@@ -41,9 +41,12 @@ build-universal:
 	mv -f "$(VALONGO_BIN)/pazo-midi.new" "$(VALONGO_BIN)/pazo-midi"
 
 # Package the Universal Trado & Casal macOS installer (.pkg) into dist/ (set CODESIGN_IDENTITY, INSTALLER_SIGN_IDENTITY, and NOTARY_* to sign/notarize).
-# PKG_ARGS adds options to the packaging script, e.g. PKG_ARGS="--reza-build ../drum-synth/build-universal" for the package with Reza (Experimental).
+# PKG_ARGS adds options to the packaging script, e.g. PKG_ARGS="--reza-build ../drum-synth/build-universal" for the package with Reza.
 package-trado-pkg: build-universal
 	bash tools/package-trado-macos-pkg.sh "$(UNI_DIR)" "$(BUILD_TYPE)" dist --require-universal $(PKG_ARGS)
+
+release-pkg:
+	@VERSION="$(VERSION)" bash tools/release-macos-pkg.sh
 
 # Unit tests (do not build or install the plugin)
 TEST_BUILD_DIR ?= build

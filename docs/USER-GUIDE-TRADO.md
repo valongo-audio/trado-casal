@@ -133,7 +133,7 @@ This walkthrough loads one of the 30 factory songs so you can hear Song Mode, Dr
 
 | Area | Controls |
 | --- | --- |
-| **Top bar** | **File (≡)** opens song, MIDI, folder, and help commands. **Presets** (or the current song name) opens the song browser; its **◀ ▶** arrows step through songs in the browser's filtered order. **Sequencer / Drummer** switches the bottom panel. **↶ / ↷** undo and redo. **Part \| Song** (`.mid` handle) drags or exports MIDI. **Sync** locks to the host transport and shows its tempo. The **gear icon** opens Settings. |
+| **Top bar** | **File (≡)** opens song, MIDI, folder, and help commands. **Presets** (or the current song name) opens the song browser; its **◀ ▶** arrows step through songs in the browser's filtered order. **Sequencer / Drummer** switches the bottom panel; a new instance opens in **Drummer**, then in whichever view you chose last. **↶ / ↷** undo and redo. **Part \| Song** (`.mid` handle) drags or exports MIDI. **Sync** locks to the host transport and shows its tempo. The **gear icon** opens Settings. |
 | **Song bar** | One block per part showing name, bar count, hit histogram, and Drummer style (or *Sequencer*). The amber outline marks the part you are editing, **▶** marks the part currently playing, and a dashed **next** badge marks the queued part. Click **+ Part** to insert a new section or **⤢** to open the Expanded Song View. |
 | **Grid controls** | **Step**, **Velocity**, **Repeat**, **Chance**, and **Condition** switch the grid's edit mode (clicking the active mode returns to **Step**). **Tracks** opens per-track parameters and **CC** opens MIDI controller lanes. When a part has more than 16 steps, page tabs (`1–16`, `17–32`…) appear and **Follow** tracks playback across pages. |
 | **Pattern controls** | **Steps**, **Rate**, and **Groove** apply to the selected part. The two small **MIDI** and **blocks** indicator lights on the far right show outgoing MIDI activity and host audio-block processing. |
@@ -315,6 +315,8 @@ Click **CC** to sequence up to four lanes of MIDI Control Change alongside your 
 Double-click any slider to reset it. **Apply to all parts** copies the selected part's seven Groove settings and its **Rate** to every existing part in the song.
 
 ## Drummer
+
+A new instance starts with the factory **Pop** style written into its first part, so pressing Play makes sound at once. Pick another style, move the pad, or use **New song** for an empty grid.
 
 Switch the top bar to **Drummer** and choose a style. Drummer writes ordinary, fully editable steps straight into the selected part while remembering its **recipe** (style, XY position, seed, active pieces, Ways, and Fills). Switching parts recalls each part's own recipe and steps.
 

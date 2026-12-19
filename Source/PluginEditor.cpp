@@ -245,8 +245,13 @@ TradoEditor::TradoEditor (TradoProcessor& p)
 
     // Drummer view: the selector sits in the pattern row; the panel replaces Generate while the view is chosen.
     viewSwitch.setTooltip ("Sequencer: the grid and the Generate panel. Drummer: the grid and the Drummer panel, which writes the selected "
-                           "part while you move its controls. The view is not saved in the project");
-    viewSwitch.onChange = [this] (bool on) { setDrummerView (on); };
+                           "part while you move its controls. The view is not saved in the project; a new instance starts with the last one chosen");
+    viewSwitch.onChange = [this] (bool on)
+    {
+        setDrummerView (on);
+        if (processorRef.editorMemory.keepWindowSize)
+            trado::presets::saveDrummerView (trado::presets::defaultViewFile(), on); // a failure only loses it
+    };
     addAndMakeVisible (viewSwitch);
     drummerPanel.onPatternWritten = [this] { grid.repaint(); };
     drummerPanel.onGestureEnded = [this] { updateUndoButtons(); grid.repaint(); };
@@ -292,6 +297,9 @@ TradoEditor::TradoEditor (TradoProcessor& p)
         syncPages();
     };
     addChildComponent (ccLanesView);
+
+    if (processorRef.editorMemory.starter && processorRef.editorMemory.starterFingerprint == 0)
+        processorRef.editorMemory.starterFingerprint = songFingerprint();
 
     // Size and fold state of the last editor of this instance (kept in the processor for the session, not in the project).
     panelOpen = processorRef.editorMemory.panelOpen.load();
