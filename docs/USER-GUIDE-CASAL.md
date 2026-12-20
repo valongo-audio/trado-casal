@@ -2,8 +2,6 @@
 
 Casal is a macOS polyrhythmic chord, arpeggio and bass sequencer. It sends MIDI notes and CC to the instrument plug-in you load after it (a synth, sampler, piano or pad: any VST3 or Audio Unit instrument), which provides the sound. The VST3 passes incoming audio through unchanged, and the Audio Unit runs as a MIDI FX plug-in in Logic Pro and UA LUNA.
 
-> The Compose view below was generated from the current development build. Other screenshots may show an earlier beta layout; labels and placement can differ.
-
 ## First sound
 
 You need a macOS DAW, Casal (VST3 or AU MIDI FX) and a MIDI instrument such as a piano or synth. No AI tools are required.
@@ -56,7 +54,7 @@ Casal makes no sound of its own — it is the hands, and your instrument plug-in
 
 ## macOS and DAW setup
 
-Casal ships in the same signed and notarized macOS `.pkg` installer as Trado (Universal `arm64` + `x86_64`, macOS 10.15+). Run it once to install both products system-wide, then restart and rescan plug-ins in your DAW. For a manual build from source, copy the bundles into the matching user plug-in folders.
+Casal ships in the same [signed and notarized macOS `.pkg` installer](https://valongoaudio.com/download/trado-beta) as Trado (Universal `arm64` + `x86_64`, macOS 10.15+). Run it once to install both products system-wide, then restart and rescan plug-ins in your DAW. For a manual build from source, copy the bundles into the matching user plug-in folders.
 
 | Bundle | System installer (`.pkg`) | Manual / source install |
 | --- | --- | --- |
