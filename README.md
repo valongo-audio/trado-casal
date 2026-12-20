@@ -57,6 +57,16 @@ Both plug-ins generate from a style and a position on the same two axes: left to
 
 Describe a track in Claude, Codex, LM Studio, or another AI app and get the whole session: drums, harmony, Vital and Surge XT presets and a DAW project. Then refine it live while you listen, without overwriting your manual tweaks. See [Pazo](https://valongoaudio.com/pazo/).
 
+### DAW integrations (optional, experimental)
+
+With Pazo, your AI app can also work with your DAW through a third-party DAW MCP: **REAPER** (`pazo setup --reaper-mcp`), **Ableton Live** (`--ableton-mcp`) or **Bitwig Studio** (`--bitwig-mcp`). REAPER is the one we have tested most, with very good results. Try:
+
+- *“Build my template in REAPER with Trado and Reza, then write a 112 BPM indie pop verse and chorus.”*
+- *“List the FX parameters on the Bass track in REAPER, then close the filter a little for the verse.”*
+- *“Add a sidechain in REAPER so the bass ducks under the Trado kick.”*
+
+Credits: [REAPER MCP](https://github.com/TwelveTake-Studios/reaper-mcp) by TwelveTake Studios LLC, [AbletonMCP](https://github.com/ahujasid/ableton-mcp) by Siddharth Ahuja (`ahujasid`) and [WigAI](https://github.com/fabb/WigAI) by fabb, all MIT. They are independent projects, not bundled with Pazo. [Setup and limits](https://valongoaudio.com/docs/pazo/#optional-third-party-daw-mcp-servers-experimental).
+
 **100% offline, zero telemetry:** Valongo Audio plug-ins have no internet access built in and require no account, activation, or DRM. Pazo runs locally on your Mac with whichever AI assistant you choose.
 
 ---

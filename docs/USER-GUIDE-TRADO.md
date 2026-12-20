@@ -541,6 +541,15 @@ Trado exposes **37 automatable parameters** to your DAW:
 | **UA LUNA** | Select the plug-in parameter from the track's automation view selector, or record live in **Touch** / **Latch**. | [Automation — Universal Audio LUNA Support](https://help.uaudio.com/hc/en-us/articles/360041530913-Automation) |
 | **MorningDAW** | Expose **Drummer Complexity** / **Drummer Intensity** on the track's automation lane. | — |
 
+## DAW integrations (optional, experimental)
+
+With Pazo, your AI app can also work with your DAW through a third-party DAW MCP: **REAPER** (`pazo setup --reaper-mcp`), **Ableton Live** (`--ableton-mcp`) or **Bitwig Studio** (`--bitwig-mcp`). REAPER is the one we have tested most, with very good results. Try:
+
+- *“Build my template in REAPER with Trado and Reza, then write a 112 BPM indie pop verse and chorus.”*
+- *“Add a sidechain in REAPER so the bass ducks under the Trado kick.”*
+
+Credits: [REAPER MCP](https://github.com/TwelveTake-Studios/reaper-mcp) by TwelveTake Studios LLC, [AbletonMCP](https://github.com/ahujasid/ableton-mcp) by Siddharth Ahuja (`ahujasid`) and [WigAI](https://github.com/fabb/WigAI) by fabb, all MIT. They are independent projects, not bundled with Pazo. [Setup and limits](https://valongoaudio.com/docs/pazo/#optional-third-party-daw-mcp-servers-experimental).
+
 ## Pazo
 
 Trado is a complete instrument on its own — no AI required. When you want a copilot, connect your own AI app (Claude, Codex, LM Studio and others) to **Pazo**, the free local MCP server and CLI, and ask for music the way you would brief a drummer or a producer:
