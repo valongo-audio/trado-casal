@@ -280,6 +280,22 @@ inline bool choose (PatternBank& bank, const Table& table, const std::string& id
     return true;
 }
 
+/** The last profile picked in any instance, which a new plugin instance starts with (a project's state still wins: it loads afterwards). */
+inline juce::File lastChoiceFile() { return defaultDirectory().getSiblingFile ("LastSynthProfile.txt"); }
+
+inline bool saveLastChoice (const juce::File& file, const std::string& id)
+{
+    return file.getParentDirectory().createDirectory() && file.replaceWithText (juce::String::fromUTF8 (id.c_str()));
+}
+
+/** Picks the saved profile as the menu would. No file, Generic, or an id the table no longer has: nothing changes. */
+inline void applyLastChoice (PatternBank& bank, const Table& table, const juce::File& file)
+{
+    const auto id = file.loadFileAsString().trim().toStdString();
+    if (! id.empty())
+        choose (bank, table, id);
+}
+
 /** The profile the instance points at, or nullptr for Generic and for an id the table no longer has ("(missing)" in the selector). */
 inline const Profile* active (const PatternBank& bank, const Table& table) { return table.find (bank.getSynthProfile()); }
 } // namespace casal::synth

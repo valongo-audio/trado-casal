@@ -1,3 +1,4 @@
+#include "CasalOctaveControl.h"
 #include "CasalBrowserViews.h"
 #include "check.h"
 
@@ -601,4 +602,21 @@ TEST (casal_state_v1_contract_round_trip_and_other_versions_rejected)
         copy.setAttribute ("bindOn", 2);
         CHECK (! casal::readState (&copy).has_value());
     }
+}
+
+TEST (casal_octave_steps_preserve_semitones_and_limits)
+{
+    using namespace casal::octave;
+    for (int value = -24; value <= 24; ++value)
+        for (const int direction : { -1, 1 })
+        {
+            const int next = value + direction * 12;
+            const bool valid = next >= -24 && next <= 24;
+            CHECK (canStep (value, direction) == valid);
+            CHECK (step (value, direction) == (valid ? next : value));
+            if (valid) CHECK (step (next, -direction) == value);
+        }
+    CHECK (step (0, 1) == 12 && step (0, -1) == -12);
+    CHECK (step (15, -1) == 3 && step (-15, 1) == -3);
+    CHECK (step (13, 1) == 13 && step (-13, -1) == -13);
 }

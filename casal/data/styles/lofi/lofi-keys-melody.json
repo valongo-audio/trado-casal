@@ -362,8 +362,8 @@
  "suggested": {
   "swing": 60,
   "register": [
-   60,
-   88
+   48,
+   72
   ],
   "humanize_velocity": 12,
   "humanize_timing_ms": 12

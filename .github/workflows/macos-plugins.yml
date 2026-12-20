@@ -14,7 +14,9 @@ jobs:
     # Hosted CI runs only in the public repository.
     if: github.repository == 'valongo-audio/trado-casal'
     runs-on: macos-15
-    timeout-minutes: 60
+    timeout-minutes: 90
+    env:
+      REZA_COMMIT: 853f05695178b2907482f8f4f861f7df68257694
     defaults:
       run:
         shell: bash
@@ -22,6 +24,14 @@ jobs:
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
+          persist-credentials: false
+
+      - name: Check out Reza at the pinned public commit
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          repository: valongo-audio/reza
+          ref: ${{ env.REZA_COMMIT }}
+          path: reza-ci
           persist-credentials: false
 
       - name: Ensure Ninja is available
@@ -33,6 +43,11 @@ jobs:
 
       - name: Build Universal plugins and Pazo helpers
         run: make build-universal
+
+      - name: Build Reza Universal and its factory kits tool
+        run: |
+          make -C reza-ci build-universal
+          cmake --build reza-ci/build-universal --target reza_factory_kits_install
 
       - name: Check both architectures in the installed plugins and Pazo helpers
         run: |
@@ -77,7 +92,7 @@ jobs:
 
       - name: Build and verify Trado & Casal macOS .pkg installer (unsigned CI check)
         run: |
-          bash tools/package-trado-macos-pkg.sh build-universal Release dist --require-universal --name Trado-Casal-macOS-ci
+          bash tools/package-trado-macos-pkg.sh build-universal Release dist --require-universal --name Trado-Casal-macOS-ci --reza-build "$GITHUB_WORKSPACE/reza-ci/build-universal" --reza-root "$GITHUB_WORKSPACE/reza-ci" --reza-kits-tool "$GITHUB_WORKSPACE/reza-ci/build-universal/reza_factory_kits_install"
           bash tools/verify-macos-pkg.sh dist/Trado-Casal-macOS-ci.pkg "$RUNNER_TEMP/valongo-pkg-check"
 
       - name: Upload Trado & Casal macOS .pkg installer (unsigned)

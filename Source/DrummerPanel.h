@@ -1,13 +1,11 @@
 #pragma once
 
-// The Drummer view's panel. It takes the bottom
-// Generate panel's place while the Drummer view is chosen; the grid stays above it, visible and editable. Message thread only.
+// The dedicated Drummer workspace (D163). In Drummer view it takes the full body below Row 1 and SongBar; in Sequencer view it is hidden.
+// Message thread only.
 //
 // Every control edits the processor's DrummerState (saved with the project) and every gesture writes the plan live through
 // trado::drummer::live::LiveGesture (DrummerLive.h): pinned section, at most 30 writes a second, the final state on release, one undo
 // edit in that section's history. Nothing is written when the panel appears or a project loads: only a gesture writes.
-//
-// E4.5-E4.8 (decision 49): the header says which tracks the next gesture keeps (Drummer locks, DrummerLocks.h) and shows the notices.
 
 #include "DrummerGroove.h"
 #include "DrummerLive.h"
@@ -15,6 +13,7 @@
 #include "DrummerPreview.h"
 #include "DrummerWidgets.h"
 #include "Library.h"
+#include "PartRateBox.h"
 #include "PluginProcessor.h"
 #include "StylePicker.h"
 #include "Theme.h"
@@ -27,8 +26,11 @@
 namespace trado::drummerui
 {
 
-/** The body of the Drummer panel, under BottomPanel's header. The header shows what noticeList() and keepText() say. */
+/** The dedicated Drummer workspace: contextual header strip (active kit badge, transport pill, notices/status, Keep summary),
+    left column (style selector + tags/description, prominent XY pad, Fills, Lock protection, Reroll Groove), right column
+    (3x3 Kit Pieces grid with toggle/lock/reroll/manner + compact Groove section), and bottom live pattern preview strip. */
 class DrummerPanel : public juce::Component,
+                     public juce::TooltipClient,
                      private juce::Timer
 {
 public:
@@ -38,16 +40,25 @@ public:
     DrummerPanel (TradoProcessor&, icons::Cache&);
     ~DrummerPanel() override;
 
-    /** A gesture wrote cells (the grid has to repaint). */
+    /** A gesture wrote cells (the grid/preview has to repaint). */
     std::function<void()> onPatternWritten;
     /** A gesture ended and may have recorded an undo edit (the undo buttons have to update). */
     std::function<void()> onGestureEnded;
-    /** The Advanced face was chosen or left, here or by a state load (the editor updates the header's switch). */
+    /** Legacy callback kept for editor compatibility. */
     std::function<void()> onAdvancedChanged;
-    /** The notices or the keep text changed (the editor passes them to the header). */
+    /** The notices or the keep text changed. */
     std::function<void()> onHeaderChanged;
-    /** A gesture changed nothing, or less than it seems to promise: a short message for the header's status line. */
+    /** A gesture changed nothing, or less than it seems to promise: a short message for the status line. */
     std::function<void (const juce::String&)> onTransient;
+    /** Switches back to the Sequencer view ("Edit N tracks in Sequencer ->"). */
+    std::function<void()> onOpenSequencer;
+    /** Opens the Groove overlay panel ("Groove..."). */
+    std::function<void()> onOpenGroove;
+    /** Changes the selected part's step length (with undo and extension, handled by the editor). */
+    std::function<void (int newSteps)> onStepsChanged;
+    /** Provides the Note Map / Kit menu and active kit name for the contextual header badge. */
+    std::function<juce::PopupMenu()> buildKitMenu;
+    std::function<juce::String()> currentNoteMapName;
 
     /** While a gesture is open the editor must not undo, redo or select another pattern from the UI. */
     bool isGestureOpen() const noexcept { return gesture.isOpen(); }
@@ -58,15 +69,22 @@ public:
     /** Drops an open gesture without recording it (the host loaded a state: the history was cleared). */
     void cancelGesture();
 
-    /** Re-reads the DrummerState when it changed behind the panel's back (a state load) and the section letter. Never writes cells. */
+    /** Re-reads the DrummerState and Pattern when changed behind the panel's back. Never writes cells. */
     void sync();
 
-    /** The face: Basic or Advanced (DrummerState::advanced, saved with the project). */
+    /** Sets the hover help text (from StatusHelp) and transient feedback in the contextual status line. */
+    void setHelp (const juce::String& text);
+    void showTransient (const juce::String& text);
+    juce::String getStatusText() const;
+
+    /** Updates the contextual transport pill and live preview playhead from the audio/editor timer. */
+    void setTransportStatus (bool playing, int playingSlot, int playingStep, int stepsPerBar, int numSteps);
+    void setGrooveActive (bool active);
+
+    /** Kept for DrummerState::advanced persistence compatibility. */
     bool isAdvancedOpen() const noexcept { return processorRef.getDrummerState().advanced; }
 
-    /** The notices of DrummerNotices.h for the header's status line, most important first (style not available or none chosen, a
-        length the Drummer cannot write, choke, track settings, silent pieces). `warning` is the first one's kind. Recomputed on the
-        editor's timer (sync) and after every gesture, so each one goes away when its cause is corrected. */
+    /** The notices of DrummerNotices.h for the status line, most important first. */
     juce::StringArray noticeList (bool& warning) const;
 
     /** What the next gesture keeps and rewrites in the selected section: "Rewrites 12 · keeps SD, CH", and its tooltip. */
@@ -81,46 +99,69 @@ public:
     /** The expanded song bar's Style cell: the style window of the selected part, and a new seed for all its rows. */
     void chooseStyleFromBar() { openStylePicker(); }
     void rerollFromBar() { reroll (kEveryRow); }
-    /** Chooses the Advanced or the Basic face as the header's switch does. */
     void setAdvanced (bool open);
+
 #if TRADO_UI_SNAPSHOT
-    /** Shades the pad as the mouse over `piece` does (-1 clears it). */
     void hoverPieceForSnapshot (int piece) { pieceHovered (piece); }
-    /** Opens the style browser as the style button does; returns it (it lives over the whole editor). */
     StylePicker* openStylePickerForSnapshot() { openStylePicker(); return stylePicker.get(); }
-    /** Closes the style browser as Done (`keep`) or Cancel / Esc do. */
     void closeStylePickerForSnapshot (bool keep) { closeStylePicker (keep); }
-    /** Drags the pad to (x, y) and releases, as the mouse does: on a manual part this starts its recipe. */
     void setPadForSnapshot (double x, double y);
-    /** Whether the pad shows a manual part (pad off with its hint) and can be dragged (used by the snapshot tool). */
     bool isPadManualForSnapshot() const noexcept { return pad.isManual(); }
     bool isPadEnabledForSnapshot() const noexcept { return pad.isEnabled(); }
-    /** Switches a piece on or off as a click on it does (one gesture). */
     void togglePieceForSnapshot (int piece, bool on);
-    /** Chooses a Fills button as a click does (0 = None .. 3 = Bar). */
+    void togglePieceLockForSnapshot (int piece) { togglePieceLock (piece); }
     void chooseFillsForSnapshot (int button);
-    /** The die of one piece on the Advanced face, as a click does. */
     void rerollPieceForSnapshot (int piece);
-    /** The whole dice, as a click does. */
     void rerollForSnapshot() { reroll (kEveryRow); }
-    /** Makes the dice's entropy a fixed sequence (first, first + 1, ...) instead of the clock, so the snapshot tool's results repeat from
-        run to run. 0 = the clock again. */
     void setEntropyForSnapshot (std::uint64_t first) noexcept { snapshotEntropy = first; }
-    /** Drags the way of `piece` to `manner` and releases, as the mouse does (one gesture). */
     void moveMannerForSnapshot (int piece, double manner);
+    void setPlayingStepForSnapshot (int step);
+    PieceCardsGrid& getCardsForSnapshot() noexcept { return pieceCards; }
+    FillsButtons& getFillsForSnapshot() noexcept { return fills; }
+    juce::Button& getKitButtonForSnapshot() noexcept { return kitButton; }
+    juce::Button& getEditSequencerButtonForSnapshot() noexcept { return editSequencerButton; }
 #endif
     const style::Library& getLibrary() const noexcept { return library; }
 
     void paint (juce::Graphics&) override;
     void paintOverChildren (juce::Graphics&) override;
     void resized() override;
+    void mouseDown (const juce::MouseEvent&) override;
+    juce::String getTooltip() override;
 
 private:
+    class KitBadgeButton : public juce::Button
+    {
+    public:
+        KitBadgeButton() : juce::Button ("Kit") {}
+        void setKitName (const juce::String& name);
+        void paintButton (juce::Graphics&, bool isMouseOver, bool isButtonDown) override;
+
+    private:
+        juce::String kitName { "General MIDI" };
+    };
+
+    class RerollActionButton : public juce::Button
+    {
+    public:
+        explicit RerollActionButton (icons::Cache& c) : juce::Button ("Reroll Groove"), icons (c) {}
+        void paintButton (juce::Graphics&, bool isMouseOver, bool isButtonDown) override;
+
+    private:
+        icons::Cache& icons;
+    };
+
+    struct TransientTimer : private juce::Timer
+    {
+        std::function<void()> onTimeout;
+        void trigger (int ms) { startTimer (ms); }
+        void cancel() { stopTimer(); }
+        void timerCallback() override { stopTimer(); if (onTimeout) onTimeout(); }
+    };
+
     void timerCallback() override;
 
     drummer::DrummerState& state() noexcept { return processorRef.getDrummerState(); }
-
-    /** The part whose recipe the panel shows and edits: the open gesture's part, otherwise the selected one. */
     int recipeSlot() const noexcept { return gesture.isOpen() ? gesture.slot() : processorRef.getPattern().getSelectedPattern(); }
     drummer::Recipe& recipe() noexcept { return state().recipe (recipeSlot()); }
     const drummer::Recipe& recipe() const noexcept { return processorRef.getDrummerState().recipe (recipeSlot()); }
@@ -128,79 +169,108 @@ private:
     const style::Style* currentStyle() const;
     double now() const;
 
-    // Gestures. Each one begins BEFORE it changes the recipe, so its undo edit gives the recipe back.
     void beginGesture();
-    void beginPadGesture();             // the pad's: on a manual part, its recipe starts as a copy of startRecipe()
-    drummer::Recipe startRecipe() const; // what a drag on a manual part copies (live::startRecipe; no style = nothing to copy)
+    void beginPadGesture();
+    drummer::Recipe startRecipe() const;
     void gestureChanged();
     void endGesture (std::uint32_t extraProtectedRows = 0);
     void oneShotGesture (std::uint32_t extraProtectedRows = 0);
     void applyStyleChosen (const style::LibraryEntry& entry);
-    std::string copyToSong (const style::LibraryEntry& entry); // the style goes into the song's own; returns the id it has there
+    std::string copyToSong (const style::LibraryEntry& entry);
     void afterWrite (int written);
 
-    // Widgets <- state.
     std::vector<drummer::notices::PanelNotice> currentNotices() const;
     void refresh();
-    void refreshGroove(); // Swing and the style's suggestion <- the Groove panel's values (they may change there)
-    void updateManners(); // the ways' notches (Advanced face) <- the generator, sampled along each way
-    void showFace();      // shows the widgets of the face DrummerState::advanced names
+    void refreshGroove();
+    void syncStepsBox();
+    void updatePreview();
+    void updateLivePreview();
+    void togglePieceLock (int piece);
     void rerollPiece (int piece);
 
-    // "Nothing happened" (E10.6 step 7): the generator's plans before and after a gesture, compared on the message thread.
-    drummer::DrumPlan currentPlan() const;  // what the part would get now (no writing)
-    void reroll (std::uint32_t rows);       // a new seed written into `rows` (all, or one piece's); says so if nothing moved
-    juce::String silentHint (int piece);    // where a piece that is on but silent would sound, cached per state
-    void say (const juce::String& message) { if (onTransient) onTransient (message); }
-    void updateHeader(); // recomputes the header's texts (locks, notices) and tells the editor if they changed
+    drummer::DrumPlan currentPlan() const;
+    void reroll (std::uint32_t rows);
+    juce::String silentHint (int piece);
+    void say (const juce::String& message);
+    void updateHeader();
     void pieceHovered (int piece);
-    void updatePreview(); // the pieces' looks and the pad's notches <- what the generator would write now
     void openStylePicker();
-    void closeStylePicker (bool keep);   // Done (keep the style chosen: one undo step) or Cancel (give back what there was)
-    void previewStyle (const std::string& id); // the browser chose a style: write it into the part now, inside the open gesture
-    void refreshStyleButton(); // the name, the < > buttons and the line under them
+    void closeStylePicker (bool keep);
+    void previewStyle (const std::string& id);
+    void refreshStyleButton();
     void reloadLibrary();
-    void saveSongStyleToYours (const std::string& id); // a style of the song copied to the user's folder
+    void saveSongStyleToYours (const std::string& id);
 
     TradoProcessor& processorRef;
     icons::Cache& icons;
-    const style::Library& library; // owned by processorRef.getDrummerService()
+    const style::Library& library;
     drummer::live::LiveGesture gesture;
-    drummer::DrummerState shown; // the state the widgets show (to notice changes made elsewhere)
+    std::uint32_t gestureProtectedRows = 0;
+    drummer::DrummerState shown;
     int shownSection = -1, shownSteps = 0;
     bool refreshed = false;
-    bool startedRecipe = false; // the open gesture gave a manual part its recipe (the status line says so when it ends)
+    bool startedRecipe = false;
 
+    // Contextual header strip.
+    KitBadgeButton kitButton;
+    juce::Rectangle<int> headerBar, transportPillArea, statusArea, keepArea;
+    bool transportPlaying = false;
+    int transportBar = 1, transportStep = 1, transportSteps = 16;
+    int snapshotPlayingStep = -1;
+    juce::String shownKitName, shownKeep, helpText, transientText;
+    juce::StringArray shownNotices;
+    bool noticeWarning = false;
+    TransientTimer transientTimer;
+
+    // Left column (Style + XY Pad + Fills + Lock protection + Reroll).
+    juce::Rectangle<int> leftCard, rightCard, previewCard;
+    juce::Rectangle<int> styleCaption, styleBadgeArea, styleInfoArea;
+    juce::Rectangle<int> lockCardArea, seedMetaArea;
     StyleButton styleButton;
     StepArrowButton prevStyleButton { false }, nextStyleButton { true };
-    std::unique_ptr<StylePicker> stylePicker; // a child of the editor while the style browser is open
-    drummer::stylegroove::GrooveValues grooveSaved; // the part's groove when the style window opened: previews start from it, Cancel gives it back
-    drummer::DrummerState styleSaved;         // what the state was when it opened: Cancel gives it back
-    juce::Rectangle<int> styleCaption, summaryArea, diceCaption;
-    juce::Rectangle<int> seedCaption, seedArea, seedTextArea, wayCaption, grooveCaption, swingLabelArea, suggestionArea;
-    juce::String suggestionText;
-    juce::String shownKeep;
-    juce::StringArray shownNotices;
+    std::unique_ptr<StylePicker> stylePicker;
+    drummer::stylegroove::GrooveValues grooveSaved;
+    drummer::DrummerState styleSaved;
     XYPad pad;
-    PieceStrip pieces;
     FillsButtons fills;
+    RerollActionButton diceButton { icons };
     int hoveredPiece = -1;
-    std::string mannerFigure; // the figure of the piece whose way is being dragged, at the start of the drag
+    std::string mannerFigure;
     std::array<juce::String, style::kNumPieces> silentHints;
-    std::uint32_t silentHintsValid = 0; // bit = piece: its hint is up to date
-    drummer::DrumPlan previewPlan;      // the plan and state updatePreview last saw (to know when the hints go stale)
+    std::uint32_t silentHintsValid = 0;
+    drummer::DrumPlan previewPlan;
     drummer::DrummerState previewState;
-#if TRADO_UI_SNAPSHOT
-    std::uint64_t snapshotEntropy = 0;  // setEntropyForSnapshot: the dice's next entropy, counting up; 0 = the clock
-#endif
 
-    // Advanced face.
-    MannerStrip manners;
-    theme::IconButton seedDice { icons, IconId::dice };
-    juce::Slider swingSlider; // the Groove panel's swing of the selected part, not undoable
-    int swingSuggestion = 0;  // the style's suggestion (0 = none): a green mark on the slider
+    // Cached manner notches so dragging XY or sliders stays fast.
+    std::array<std::vector<double>, style::kNumPieces> cachedNotches;
+    std::array<bool, style::kNumPieces> cachedRerollAvailable {};
+    std::string notchesStyle;
+    double notchesX = -1.0, notchesY = -1.0;
+    std::uint64_t notchesSeed = 0;
+    std::uint32_t notchesPieces = 0, notchesLocks = 0;
+    int notchesSlot = -1, notchesSteps = 0;
+
+    // Right column (3x3 Kit Pieces + compact Groove).
+    juce::Rectangle<int> piecesHeaderArea, grooveHeaderArea, grooveDividerArea;
+    juce::Rectangle<int> swingLabelArea, humanizeLabelArea, stepsLabelArea, rateLabelArea;
+    PieceCardsGrid pieceCards;
+    juce::Slider swingSlider;
+    juce::Slider humanizeSlider;
+    juce::ComboBox stepsBox;
+    trado::ui::PartRateBox rateBox;
+    int swingSuggestion = 0;
     juce::TextButton applyButton { "Apply style groove" };
-    theme::IconButton diceButton { icons, IconId::dice };
+    juce::TextButton grooveMoreButton { "Groove..." };
+
+    // Bottom live pattern preview strip.
+    juce::Rectangle<int> previewHeaderArea;
+    juce::String previewTitleText;
+    LiveGroovePreview livePreview;
+    juce::TextButton editSequencerButton;
+
+#if TRADO_UI_SNAPSHOT
+    std::uint64_t snapshotEntropy = 0;
+#endif
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (DrummerPanel)
 };

@@ -776,8 +776,8 @@
      ],
      "suggested": {
       "register": [
-       60,
-       88
+       48,
+       72
       ],
       "humanize_velocity": 10,
       "humanize_timing_ms": 6

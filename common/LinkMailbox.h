@@ -3,7 +3,8 @@
 // Shared Link mailbox for Trado and Casal (Casal C95/C111, Trado D128, E44.3):
 // One small JSON file, ~/Library/Application Support/Valongo Audio/link.json, written atomically (temporary file + rename)
 // and read/written only on the message thread. Holds only the last message:
-//   - Casal message (source "casal"): { id, from, source, song { path, factory, name }, part, atPpq }
+//   - Casal message (source "casal"): { id, from, source, song { path, factory, name }, part, atPpq };
+//     an empty path and factory carries only a part selection, not a song load.
 //   - Trado message (source "trado"): { id, from, source, part, atPpq } (no song: Trado drives part switches only)
 // Pure bar-line helpers (`barLineAtOrAfter`, `barLineAhead`) have zero allocation and are safe anywhere.
 #include <juce_core/juce_core.h>
@@ -38,7 +39,7 @@ struct Message
 {
     std::string id, from;        // id = "<from>:<n>": n counts the messages of that instance
     Source source = Source::casal;
-    SongRef song;                // required when source == casal (file XOR factory); empty when source == trado
+    SongRef song;                // Casal: file, factory, or neither for a part-only message; empty for Trado
     int part = 0;                // 0..kMaxParts-1
     std::optional<double> atPpq; // host quarter notes where every instance switches part; nullopt = immediate
 };
@@ -96,7 +97,7 @@ inline bool readIdentity (const juce::var& v, std::string& id, std::string& from
 }
 
 // Who sent a Casal message and which song it is about (shared with CasalHarmonyLink); false if any field is missing or wrong.
-inline bool readSender (const juce::var& v, std::string& id, std::string& from, SongRef& ref)
+inline bool readSender (const juce::var& v, std::string& id, std::string& from, SongRef& ref, bool allowPartOnly = false)
 {
     if (! readIdentity (v, id, from))
         return false;
@@ -113,7 +114,7 @@ inline bool readSender (const juce::var& v, std::string& id, std::string& from, 
         || ! str (song["factory"], ref.factory, (size_t) kMaxSongPath)
         || ! str (song["name"], ref.name, (size_t) kMaxSongPath))
         return false;
-    return ref.path.empty() != ref.factory.empty(); // a file or a factory song, exactly one
+    return allowPartOnly ? (ref.path.empty() || ref.factory.empty()) : (ref.path.empty() != ref.factory.empty());
 }
 
 // nullopt: not a valid message (bad JSON, missing or invalid field): the instance ignores it.
@@ -145,7 +146,7 @@ inline std::optional<Message> readMessage (const juce::String& text)
 
     if (m.source == Source::casal)
     {
-        if (! readSender (v, m.id, m.from, m.song))
+        if (! readSender (v, m.id, m.from, m.song, obj->hasProperty ("source")))
             return std::nullopt;
     }
     else

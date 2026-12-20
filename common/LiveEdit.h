@@ -81,6 +81,8 @@ struct SnapshotInfo
     std::string track, songName;
     int activePart = 0; // 0-based here; written from 1
     bool songMode = false, playing = false;
+    std::optional<std::string> noteMap;      // Trado: active note map name (or "Custom")
+    std::optional<std::string> synthProfile; // Casal: active synth profile id ("" = Generic)
 };
 
 // live/<id>.json: the envelope Pazo reads (`payload` is the plugin's own song file), with last_patch_cancelled when there is one.
@@ -96,6 +98,10 @@ inline juce::String snapshotJson (const SnapshotInfo& i, const juce::var& payloa
     o->setProperty ("active_part", i.activePart + 1);
     o->setProperty ("song_mode", i.songMode);
     o->setProperty ("playing", i.playing);
+    if (i.noteMap)
+        o->setProperty ("note_map", juce::String::fromUTF8 (i.noteMap->c_str()));
+    if (i.synthProfile)
+        o->setProperty ("synth_profile", juce::String::fromUTF8 (i.synthProfile->c_str()));
     if (! lastPatchCancelled.isVoid())
         o->setProperty ("last_patch_cancelled", lastPatchCancelled);
     o->setProperty ("payload", payload);
@@ -133,10 +139,13 @@ struct Patch
 {
     juce::int64 editRev = 0;
     juce::var payload; // the plugin's own song file
+    std::optional<bool> songMode;
+    std::optional<std::string> noteMap;
+    std::optional<std::string> synthProfile;
 };
 
-// live/<id>.patch.json as Pazo writes it: {"id", "kind", "edit_rev", "payload"}. A patch for another id or kind, or without edit_rev or
-// payload, is refused with the reason in `error`.
+// live/<id>.patch.json as Pazo writes it: {"id", "kind", "edit_rev", "payload"} plus optional instance settings
+// ("song_mode", "note_map", "synth_profile"). A patch for another id or kind, or without edit_rev or payload, is refused with `error`.
 inline std::optional<Patch> readPatch (const juce::String& text, const std::string& id, const juce::String& kind, juce::String& error)
 {
     const auto v = juce::JSON::parse (text);
@@ -154,6 +163,24 @@ inline std::optional<Patch> readPatch (const juce::String& text, const std::stri
     Patch p;
     p.editRev = (juce::int64) rev;
     p.payload = v["payload"];
+    if (v.hasProperty ("song_mode"))
+    {
+        if (! v["song_mode"].isBool())
+            return error = "song_mode must be a boolean", std::nullopt;
+        p.songMode = (bool) v["song_mode"];
+    }
+    if (v.hasProperty ("note_map"))
+    {
+        if (! v["note_map"].isString())
+            return error = "note_map must be a string", std::nullopt;
+        p.noteMap = v["note_map"].toString().toStdString();
+    }
+    if (v.hasProperty ("synth_profile"))
+    {
+        if (! v["synth_profile"].isString())
+            return error = "synth_profile must be a string", std::nullopt;
+        p.synthProfile = v["synth_profile"].toString().toStdString();
+    }
     return p;
 }
 } // namespace liveedit

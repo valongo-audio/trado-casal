@@ -2,7 +2,7 @@
 # Expand a Trado, Casal & Pazo macOS .pkg and check its layout: the six component packages,
 # Universal binaries, valid code signatures, non-relocatable plug-in bundles, the required helpers
 # choice, the optional Pazo choice (with no bundled Mach-O binaries), Casal's Vital presets, docs
-# and uninstaller. If the package has Reza (Experimental), it also checks its two ticked choices and the hidden content choice, the
+# and uninstaller. If the package has Reza, it also checks its two ticked choices and the hidden content choice, the
 # shared content package (factory kits and voices, licenses) and its postinstall; if it has not, that
 # nothing of Reza is in it.
 #
@@ -125,7 +125,7 @@ for pair in "Trado:styles" "Casal:casal/data/styles"; do
 done
 test -x "$CHECK_DIR/pazo-helpers.pkg/Scripts/preinstall"
 
-# Reza (Experimental): present in full or not at all.
+# Reza: present in full or not at all.
 if [ -d "$CHECK_DIR/reza-vst3.pkg" ]; then
   reza_vst3="$CHECK_DIR/reza-vst3.pkg/Payload/Library/Audio/Plug-Ins/VST3/Reza.vst3"
   reza_au="$CHECK_DIR/reza-au.pkg/Payload/Library/Audio/Plug-Ins/Components/Reza.component"
@@ -157,7 +157,7 @@ if [ -d "$CHECK_DIR/reza-vst3.pkg" ]; then
     echo "Error: a Reza factory voice is not <REZA_VOICE version=\"1\">" >&2
     exit 1
   fi
-  reza_note="Reza (Experimental): $reza_kits kits, $reza_voices voices"
+  reza_note="Reza: $reza_kits kits, $reza_voices voices"
 else
   for gone in reza-vst3 reza-au reza-content; do
     if [ -e "$CHECK_DIR/$gone.pkg" ]; then

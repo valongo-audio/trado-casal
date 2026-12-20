@@ -1040,3 +1040,113 @@ TEST (casal_live_answers_pazo_link_pull_and_push)
     CHECK ((juce::int64) result["new_edit_rev"] == (juce::int64) snap["edit_rev"] + 1);
     CHECK (rig.bank().slot (2).step (casal::Gate, 0) == 1);
 }
+
+TEST (casal_octave_editor_change_notifies_host_with_a_gesture)
+{
+    CasalHostSimulator sim (48000.0);
+    auto* param = sim.findParam ("transpose");
+    struct Listener : juce::AudioProcessorParameter::Listener
+    {
+        int begins = 0, ends = 0, changes = 0;
+        void parameterValueChanged (int, float) override { ++changes; }
+        void parameterGestureChanged (int, bool starting) override { starting ? ++begins : ++ends; }
+    } listener;
+    param->addListener (&listener);
+    param->setValue (param->getValueForText ("3"));
+    sim.processor.setHostTransposeFromEditor (15);
+    CHECK (sim.processor.getBank().getHostTranspose() == 15);
+    CHECK (listener.begins == 1 && listener.ends == 1 && listener.changes == 1);
+    param->removeListener (&listener);
+}
+
+TEST (casal_track_name_follows_daw_when_default_and_accepts_link_rename)
+{
+    LiveRig rig;
+    CHECK (rig.bank().getSongLink().track.empty());
+
+    // Host names the track "Bass" -> adopted while instance has default name.
+    juce::AudioProcessor::TrackProperties props;
+    props.name = juce::String ("Bass");
+    rig.sim.processor.updateTrackProperties (props);
+    rig.tick();
+    CHECK (rig.bank().getSongLink().track == "Bass");
+    CHECK (rig.bank().getWantedTrack() == "Bass");
+
+    // Host renames the track -> adopted as long as it was DAW-inherited.
+    props.name = juce::String ("Sub Bass");
+    rig.sim.processor.updateTrackProperties (props);
+    rig.tick();
+    CHECK (rig.bank().getSongLink().track == "Sub Bass");
+
+    // Link single-track patch can explicitly rename the track to "Acid Bass".
+    const auto snap = rig.pull();
+    const auto editRev = (juce::int64) snap["edit_rev"];
+    auto song = snap["payload"].clone();
+    auto* tracks = song.getProperty ("tracks", {}).getArray();
+    CHECK (tracks != nullptr && tracks->size() == 1);
+    tracks->getReference (0).getDynamicObject()->setProperty ("name", "Acid Bass");
+    const auto ack = rig.push (song, editRev);
+    CHECK (ack["status"].toString() == "applied");
+    CHECK (rig.bank().getSongLink().track == "Acid Bass");
+
+    // Host rename afterwards does NOT overwrite the explicit track name.
+    props.name = juce::String ("Other Track");
+    rig.sim.processor.updateTrackProperties (props);
+    rig.tick();
+    CHECK (rig.bank().getSongLink().track == "Acid Bass");
+}
+
+TEST (casal_live_patch_changes_song_mode_and_synth_profile_and_rejects_unknown_profile)
+{
+    LiveRig rig;
+    const auto snap0 = rig.pull();
+    CHECK (snap0.hasProperty ("synth_profile"));
+    CHECK (snap0["synth_profile"].toString().isEmpty());
+    CHECK (! (bool) snap0["song_mode"]);
+    const auto rev0 = (juce::int64) snap0["edit_rev"];
+
+    auto pushEnvelope = [&] (const juce::var& payload, juce::int64 editRev,
+                             const std::optional<bool>& songMode,
+                             const std::optional<juce::String>& synthProfile)
+    {
+        auto* o = new juce::DynamicObject();
+        o->setProperty ("id", juce::String (rig.id()));
+        o->setProperty ("kind", "casal");
+        o->setProperty ("edit_rev", editRev);
+        o->setProperty ("payload", payload);
+        if (songMode)
+            o->setProperty ("song_mode", *songMode);
+        if (synthProfile)
+            o->setProperty ("synth_profile", *synthProfile);
+        casal::live::writeAtomically (casal::live::patchFile (rig.live(), rig.id()), juce::JSON::toString (juce::var (o)));
+        rig.pazo.bump (linkbus::Generation::push);
+        rig.tick();
+        const auto f = casal::live::ackFile (rig.live(), rig.id());
+        const auto v = juce::JSON::parse (f.loadFileAsString());
+        f.deleteFile();
+        return v;
+    };
+
+    const auto badAck = pushEnvelope (snap0["payload"], rev0, true, juce::String ("no-such-synth"));
+    CHECK (badAck["status"].toString() == "error");
+    CHECK (badAck["message"].toString().containsIgnoreCase ("unknown synth profile"));
+    CHECK (rig.bank().getSynthProfile().empty());
+    CHECK (! rig.bank().getSongMode());
+
+    const auto okAck = pushEnvelope (snap0["payload"], rev0, true, juce::String ("arturia"));
+    CHECK (okAck["status"].toString() == "applied");
+    const auto rev1 = (juce::int64) okAck["new_edit_rev"];
+    CHECK (rev1 == rev0 + 1);
+    CHECK (rig.bank().getSynthProfile() == "arturia");
+    CHECK (rig.bank().getSongMode());
+
+    const auto snap1 = rig.pull();
+    CHECK (snap1["synth_profile"].toString() == "arturia");
+    CHECK ((bool) snap1["song_mode"]);
+
+    const auto resetAck = pushEnvelope (snap1["payload"], rev1, false, juce::String (""));
+    CHECK (resetAck["status"].toString() == "applied");
+    CHECK ((juce::int64) resetAck["new_edit_rev"] == rev1 + 1);
+    CHECK (rig.bank().getSynthProfile().empty());
+    CHECK (! rig.bank().getSongMode());
+}

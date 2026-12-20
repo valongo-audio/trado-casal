@@ -107,6 +107,65 @@ TEST (casal_factory_content_every_style_is_complete_and_always_plays)
     }
 }
 
+TEST (casal_factory_content_suggested_registers_preserve_the_written_octaves)
+{
+    const auto& styles = casal::factoryStyles();
+    const char* const ids[] = {
+        "ambient-bell-melody", "ambient-slow-arp", "cinema-ostinato", "cinema-piano-motif", "cinema-tremolo",
+        "country-banjo-roll", "country-steel-line", "folk-whistle-line", "funk-clav-lick", "melody-broken-chord",
+        "melody-chord-tone-lead", "melody-long-notes", "melody-octave-line", "melody-scale-run", "melody-sparse-motif",
+        "hiphop-bell-melody", "hiphop-piano-loop", "house-lead-riff", "latin-pop-guitar", "lofi-guitar-arp",
+        "lofi-keys-melody", "rock-minor-riff"
+    };
+    for (const auto* id : ids)
+    {
+        const int index = styles.names.indexOf (id);
+        CHECK (index >= 0);
+        if (index < 0)
+            continue;
+        auto s = casal::Pattern::emptySnapshot();
+        casal::applySuggested (s, styles.items[(size_t) index]);
+        if (s.registerLow != casal::kDefaultRegisterLow || s.registerHigh != casal::kDefaultRegisterHigh)
+            std::fprintf (stderr, "style %s folds the line before its written Octave lane\n", id);
+        CHECK (s.registerLow == casal::kDefaultRegisterLow && s.registerHigh == casal::kDefaultRegisterHigh);
+    }
+}
+
+TEST (casal_factory_content_acid_line_plays_its_octave_accents_with_the_suggested_register)
+{
+    const auto& styles = casal::factoryStyles();
+    const int index = styles.names.indexOf ("acid-line");
+    CHECK (index >= 0);
+    if (index < 0)
+        return;
+    const auto& style = styles.items[(size_t) index];
+    auto base = casal::Pattern::emptySnapshot();
+    base.root = 9; // A minor, one sustained triad
+    base.mode = 1;
+    base.chordLength = 1;
+    std::vector<bool> tried ((size_t) style.numFigures(), false);
+    for (uint32_t seed = 0; seed < 100; ++seed)
+    {
+        const auto variant = (size_t) casal::pickStyleFigure (style, seed);
+        if (tried[variant])
+            continue;
+        tried[variant] = true;
+        auto s = casal::generate (base, style, sources, seed, 100, 0);
+        casal::applySuggested (s, style);
+        CHECK (s.registerLow == 28 && s.registerHigh == 52);
+        casal::Pattern p;
+        p.load (s);
+        const auto midi = casal::exportMidi (p, casal::factoryShapes(), 2);
+        std::set<int> notes;
+        for (const auto* e : *midi.getTrack (0))
+            if (e->message.isNoteOn())
+                notes.insert (e->message.getNoteNumber());
+        CHECK (notes.count (33) == 1); // A0: bass root
+        CHECK (notes.count (45) == 1); // A1: the octave accent must survive the register
+    }
+    CHECK (std::all_of (tried.begin(), tried.end(), [] (bool seen) { return seen; }));
+}
+
 // a die never changes the note in the middle of a Hold, respects locks, and transposes by octaves only.
 TEST (casal_ties_randomize_keeps_a_tie_one_note)
 {

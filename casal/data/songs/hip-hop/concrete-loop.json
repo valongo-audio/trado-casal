@@ -897,8 +897,8 @@
      "suggested": {
       "swing": 56,
       "register": [
-       52,
-       80
+       48,
+       72
       ],
       "humanize_velocity": 8,
       "humanize_timing_ms": 6
@@ -1319,8 +1319,8 @@
      "suggested": {
       "swing": 54,
       "register": [
-       72,
-       96
+       48,
+       72
       ],
       "humanize_velocity": 6
      }

@@ -229,6 +229,55 @@ inline Change compare (const DrumPlan& before, const DrumPlan& after, std::uint3
     return velocities ? Change::velocitiesOnly : Change::nothing;
 }
 
+/** Try several seeds, preferring changed hit positions over changes to their attributes. The bounded search does not prove that no
+    other figure exists; it only describes the best candidate found. `in` must include the protected rows of the eventual write. */
+struct RerollCandidate
+{
+    std::uint64_t seed;
+    Change change;
+};
+
+inline RerollCandidate rerollCandidate (const Pattern& pattern, int slot, const Input& in, const Controls& controls,
+                                        std::uint64_t currentSeed, std::uint64_t entropy, std::uint32_t rows, int attempts = 24)
+{
+    RerollCandidate best { currentSeed, Change::nothing };
+    rows &= ~in.protectedRows;
+    if (! in.valid() || rows == 0 || attempts <= 0)
+        return best;
+
+    auto seed = currentSeed;
+    for (int i = 0; i < attempts; ++i)
+    {
+        seed = live::nextSeed (seed, entropy + static_cast<std::uint64_t> (i));
+        const auto plan = planFor (in, controls, seed);
+        auto change = Change::nothing;
+        for (int row = 0; row < pattern.getNumRows() && change != Change::figures; ++row)
+        {
+            if ((rows & (1u << row)) == 0 || pattern.getRoles (row).empty())
+                continue;
+            for (int step = 0; step < in.length; ++step)
+            {
+                if (pattern.getCellLockedAt (slot, row, step))
+                    continue;
+                const auto before = pattern.getRawAt (slot, row, step);
+                const auto after = cellBits (plan, pattern.getRoles (row), step);
+                if ((before & cell::kOnBit) != (after & cell::kOnBit))
+                {
+                    change = Change::figures;
+                    break;
+                }
+                if ((before & cell::kOnBit) && before != after)
+                    change = Change::velocitiesOnly;
+            }
+        }
+        if (change == Change::figures)
+            return { seed, change };
+        if (change == Change::velocitiesOnly && best.change == Change::nothing)
+            best = { seed, change };
+    }
+    return best;
+}
+
 /** Where a piece that is silent at the pad's point would sound, looking first along Y at the same X, then along X at the same Y. */
 struct Where
 {

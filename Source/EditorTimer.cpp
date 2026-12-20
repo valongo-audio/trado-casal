@@ -1,4 +1,5 @@
 #include "PluginEditor.h"
+#include "PartBlocks.h"
 
 // The TradoEditor's timer (30 Hz): it brings the widgets in line with the pattern and the audio thread (undo history, parts, pages,
 // the playhead of each track, the Groove button) and drives the lights. The rest of the editor is in PluginEditor.cpp and the
@@ -86,8 +87,12 @@ void TradoEditor::timerCallback()
 
     syncPages();
 
-    if (grooveButton.getToggleState() != GroovePanel::isActive (processorRef.getPattern()))
+    const bool grooveActive = GroovePanel::isActive (processorRef.getPattern());
+
+    if (grooveButton.getToggleState() != grooveActive)
         grooveButton.setToggleState (! grooveButton.getToggleState(), juce::dontSendNotification);
+
+    drummerPanel.setGrooveActive (grooveActive);
 
     const auto midiCount = processorRef.getMidiEventCount();
     const auto blockCount = processorRef.getBlockCount();
@@ -99,6 +104,32 @@ void TradoEditor::timerCallback()
         blockLed.trigger();
 
     ticksSinceBlock = blockCount != lastBlockCount ? 0 : std::min (ticksSinceBlock + 1, 1000);
+
+    {
+        const auto& pattern = processorRef.getPattern();
+        const int playingSlot = processorRef.getPlayingPattern();
+        const bool running = playingSlot >= 0 && ticksSinceBlock < 10;
+        int playingStep = -1;
+
+        if (running)
+        {
+            for (int voice = 0, rows = pattern.getNumRows(); voice < rows; ++voice)
+                if (pattern.getTrackLength (voice) == trado::tracklen::kFollowPattern
+                    && pattern.getTrackRate (voice) == trado::rate::kFollowPattern)
+                {
+                    playingStep = processorRef.getTrackStep (voice);
+                    break;
+                }
+
+            if (playingStep < 0)
+                playingStep = processorRef.getTrackStep (0);
+        }
+
+        const int slotForBar = running ? playingSlot : pattern.getSelectedPattern();
+        const int spb = trado::partblocks::stepsPerBar (pattern.getPatternRateAt (slotForBar));
+        const int numSteps = pattern.getNumStepsAt (slotForBar);
+        drummerPanel.setTransportStatus (running, playingSlot, playingStep, spb, numSteps);
+    }
 
     if (syncButton.getToggleState() != processorRef.getPattern().getHostSync()) // a state load
         syncButton.setToggleState (processorRef.getPattern().getHostSync(), juce::dontSendNotification);

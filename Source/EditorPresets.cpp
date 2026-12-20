@@ -401,7 +401,10 @@ std::uint64_t TradoEditor::songFingerprint() const
 bool TradoEditor::songUnchanged() const
 {
     const auto& song = processorRef.getDrummerState().song;
-    return ! song.name.empty() && songFingerprint() == song.savedFingerprint; // the same rule as the * of the status line
+    if (song.name.empty()) // the untouched starter style of a new instance is nobody's work
+        return processorRef.editorMemory.starter && songFingerprint() == processorRef.editorMemory.starterFingerprint;
+
+    return songFingerprint() == song.savedFingerprint; // the same rule as the * of the status line
 }
 
 void TradoEditor::markSongSaved()
@@ -1186,6 +1189,7 @@ void TradoEditor::afterRowsChanged()
 
 void TradoEditor::rememberNoteMap (bool user, const juce::String& name)
 {
+    processorRef.clearLiveNoteMapPreference();
     lastNoteMap = { user, name };
     trado::presets::saveLastNoteMap (lastNoteMapFile, lastNoteMap); // a failure only loses the default of the next instance
 }
@@ -1200,7 +1204,9 @@ juce::String TradoEditor::noteMapName() const
     // The last map chosen wins a tie (Drumazon 2 / TR-909 has General MIDI's notes); a kit of yours named like a factory map reads the same.
     auto maps = trado::notemap::factoryMaps();
     maps.insert (maps.end(), userNoteMaps.begin(), userNoteMaps.end());
-    const auto name = trado::notemap::matchingName (trado::notemap::current (processorRef.getPattern()), maps, lastNoteMap.name.toStdString());
+    const auto livePref = processorRef.getLiveNoteMapPreference();
+    const auto preferred = livePref.empty() ? lastNoteMap.name.toStdString() : livePref;
+    const auto name = trado::notemap::matchingName (trado::notemap::current (processorRef.getPattern()), maps, preferred);
     return name.empty() ? juce::String ("Custom") : juce::String (name);
 }
 

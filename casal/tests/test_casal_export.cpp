@@ -1,3 +1,4 @@
+#include "CasalOctaveControl.h"
 #include "check.h"
 
 #include "CasalExport.h"
@@ -791,4 +792,23 @@ TEST (casal_export_song_bars_are_the_part_bars_then_the_chord_lane_as_song_mode)
         const auto notes = auditTrack (multi.getTrack (1));
         CHECK (notes.balanced && (long long) std::llround (notes.endTick) == cond.end);
     }
+}
+
+TEST (casal_octave_steps_shift_export_after_range_folding)
+{
+    casal::Pattern pattern;
+    auto snapshot = pattern.snapshot();
+    snapshot.registerLow = 60;
+    snapshot.registerHigh = 72;
+    pattern.load (snapshot);
+    const auto render = [&] (int transpose)
+    {
+        return count (casal::exportMidi (pattern, casal::factoryShapes(), 1, 4, 120.0, 2, 0, 40, transpose));
+    };
+    const auto base = render (0);
+    const auto up = render (casal::octave::step (0, 1));
+    const auto down = render (casal::octave::step (0, -1));
+    CHECK (base.on > 0 && base.firstNote == 60); // default C3 (48) is folded up first
+    CHECK (up.on == base.on && down.on == base.on);
+    CHECK (up.firstNote == 72 && down.firstNote == 48); // results outside the band are not folded again
 }

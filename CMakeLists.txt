@@ -312,6 +312,7 @@ if(TRADO_BUILD_TESTS)
         tests/test_partrate.cpp
         tests/test_partrateplay.cpp
         tests/test_presets.cpp
+        tests/test_starter.cpp
         tests/test_activity.cpp
         tests/test_offline.cpp
         tests/test_midiexport.cpp

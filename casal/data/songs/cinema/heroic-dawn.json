@@ -1252,8 +1252,8 @@
      ],
      "suggested": {
       "register": [
-       52,
-       84
+       48,
+       72
       ],
       "humanize_velocity": 5
      }
@@ -2244,8 +2244,8 @@
      ],
      "suggested": {
       "register": [
-       60,
-       88
+       48,
+       72
       ],
       "humanize_velocity": 8,
       "humanize_timing_ms": 6

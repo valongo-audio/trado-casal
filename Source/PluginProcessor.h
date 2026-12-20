@@ -164,7 +164,7 @@ public:
     trado::drummer::DrummerService& getDrummerService() noexcept { return drummerService; }
     unsigned getDrummerWriteCount() const noexcept { return drummerWriteCount.load (std::memory_order_relaxed); }
 
-    /** Trado -> Casal Link publisher: enabled only in plugin instances (createPluginFilter), never in tools/snapshots. */
+    /** Link: enabled only in plugin instances (createPluginFilter), never in tools/snapshots. */
     void startLink (const juce::File& mailbox, const char* segment = nullptr); // segment: tests only (see LinkPublisher::start)
 
     /** Zero-telemetry local diagnostic log. The message thread performs all writes.
@@ -181,6 +181,10 @@ public:
     liveedit::Notice getLiveNotice() const { return liveNotice; }
     void dismissLiveNotice();
     unsigned getLivePatchWrites() const noexcept { return livePatchWrites; }
+    std::string getLiveNoteMapPreference() const { return liveNoteMapPreference; }
+    void clearLiveNoteMapPreference() { liveNoteMapPreference.clear(); }
+    std::string currentNoteMapName() const;
+    void setLiveKitDirectoryForTests (const juce::File& dir) { liveKitDirOverride = dir; }
     bool isLivePatchWaiting() const noexcept { return liveStage.isArmed(); }
     /** Resyncs the publisher's observed part without writing to the mailbox (used after state load or structural song/part edits). */
     void syncLinkObservedPart();
@@ -219,12 +223,14 @@ public:
     struct EditorMemory
     {
         std::atomic<int> width { 0 }, height { 0 }; // the editor size in its own (unzoomed) points
-        bool keepWindowSize = false;                 // only a plugin instance writes the user's WindowSize.xml, not the tools or the tests
+        bool keepWindowSize = false;                 // only a plugin instance writes the user's WindowSize.xml and View.xml, not the tools or the tests
         std::atomic<int> zoomPercent { 100 };        // the interface zoom (100, 125 or 150): the editor is drawn at this scale, the layout is unchanged; a new instance starts with the last one chosen (Zoom.xml)
         std::atomic<bool> panelOpen { true }; // the bottom panel (Sequencer or Drummer) unfolded
-        std::atomic<bool> drummerView { false }; // Sequencer | Drummer: view state of the session, not saved in the project
+        std::atomic<bool> drummerView { false }; // Sequencer | Drummer: not saved in the project; a new instance starts with the last one chosen (View.xml)
         std::atomic<bool> sequencerAdvanced { false }; // the face of the Sequencer panel, Generate (Basic | Advanced, E10.6); the Drummer's is DrummerState::advanced
         trado::presetlist::View presetsView; // the Presets window's search, tags and order (bug 21): kept while the host runs and in PresetsView.xml for the next instance
+        bool starter = false;                        // the instance began with the starter style (message thread only)
+        std::uint64_t starterFingerprint = 0;        // its content as first seen by an editor: while unchanged, replacing it asks nothing
         std::atomic<bool> tracksPage { false }; // the grid shows the Tracks page (the settings of every track) instead of the step cells
         std::atomic<bool> ccPage { false };     // the grid area shows the CC lanes page  instead of the drum step grid
 
@@ -349,9 +355,11 @@ private:
     static_assert (std::atomic<unsigned>::is_always_lock_free, "std::atomic<unsigned> must be lock-free");
     trado::EventList events; // reused every block: processBlock never allocates it
 
-    // Trado -> Casal Link: audio thread publishes host position atomically; message thread timer publishes part changes.
+    // Link: audio thread publishes host position atomically; the message thread exchanges part changes.
     std::atomic<double> lastHostPpq { 0.0 };
     std::atomic<double> lastBeatsPerBar { 4.0 };
+    std::atomic<double> linkPartAt { -1.0 };
+    std::atomic<int> linkPartTarget { -1 };
     std::atomic<bool> lastPlaying { false };
     trado::link::LinkPublisher linkPublisher; // message thread only
     unsigned linkBlocks = 0;                  // message thread: last blockCount seen moving
@@ -378,9 +386,12 @@ private:
     void cancelLiveStage();
     void writeLiveSnapshot();
     void takeLivePatch();
-    juce::String applyLivePatch (const trado::drummer::batch::BatchResult& plan, juce::int64 gen);
+    juce::String applyLivePatch (const trado::drummer::batch::BatchResult& plan, juce::int64 gen,
+                                 const trado::rows::Layout* kitLayout = nullptr, int kitChannel = 0,
+                                 const std::string& kitName = {}, std::optional<bool> songMode = std::nullopt);
     void setLiveNotice (const juce::String& parts, int state);
     const trado::Pattern* waitingView (const trado::drummer::DrummerState*& state); // the state with the waiting part landed, or nullptr
+    juce::File effectiveKitDirectory() const;
 
     juce::File liveDir;                                // <mailbox folder>/live
     linkbus::GenerationWatch pullWatch, pushWatch;
@@ -398,6 +409,8 @@ private:
     } liveWaiting;
     liveedit::Notice liveNotice;
     unsigned livePatchWrites = 0;
+    std::string liveNoteMapPreference;                 // last note map applied via Link (tie-breaker for matchingName)
+    juce::File liveKitDirOverride;                     // optional test override for user note maps
     juce::var lastPatchCancelled;                      // said once, in the next snapshot
     std::unique_ptr<trado::Pattern> overlayPattern;    // waitingView's copy (allocated once, message thread)
     trado::drummer::DrummerState overlayState;
