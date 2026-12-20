@@ -1,6 +1,6 @@
 # Trado & Casal by Valongo Audio
 
-**Music tools for your DAW, with AI as an optional copilot**
+**Your instruments. Your DAW. Your creative freedom.**
 
 Free, open-source music plug-ins for your DAW: Casal for chords and bass, Trado for MIDI drums. They emit MIDI only: your own instruments make the sound.
 
@@ -53,11 +53,11 @@ Both plug-ins generate from a style and a position on the same two axes: left to
 | Trado | **Drummer** view | *Drummer Complexity*, *Drummer Intensity* |
 | Casal | **Compose** view | *Generate Complexity*, *Generate Intensity* |
 
-## With Pazo: optional AI copilot
+## Create with Pazo
 
-Describe a track in Claude, Codex, LM Studio, or another AI app and get the whole session: drums, harmony, Vital and Surge XT presets and a DAW project. Then refine it live while you listen, without overwriting your manual tweaks. See [Pazo](https://valongoaudio.com/pazo/).
+Develop an arrangement in conversation with Claude, Codex, LM Studio or your favorite AI app. Build drum parts, harmony and original synth presets for your open DAW template, then refine the session while you listen with protection for your manual edits. Pair Trado with [Reza](https://valongoaudio.com/reza/) for drum sound design. See [Pazo](https://valongoaudio.com/pazo/).
 
-### DAW integrations (optional, experimental)
+### DAW integrations (optional, alpha)
 
 With Pazo, your AI app can also work with your DAW through an optional third-party DAW MCP. Follow the chosen project’s own installation and connection documentation. The assistant uses the connected server’s available tools while Pazo Link handles the sequencers and Reza. Try:
 
@@ -65,7 +65,7 @@ With Pazo, your AI app can also work with your DAW through an optional third-par
 - *“List the FX parameters on the Bass track in REAPER, then close the filter a little for the verse.”*
 - *“Add a sidechain in REAPER so the bass ducks under the Trado kick.”*
 
-Credits: [REAPER MCP](https://github.com/TwelveTake-Studios/reaper-mcp) by TwelveTake Studios LLC, [AbletonMCP](https://github.com/ahujasid/ableton-mcp) by Siddharth Ahuja (`ahujasid`) and [wigai-full](https://github.com/glassdimly/wigai-full) by glassdimly (fork of fabb’s WigAI), all MIT. They are independent projects, not bundled with Pazo. [Setup and limits](https://valongoaudio.com/docs/pazo/#optional-third-party-daw-mcp-servers-experimental).
+Credits: [REAPER MCP](https://github.com/TwelveTake-Studios/reaper-mcp) by TwelveTake Studios LLC, [AbletonMCP](https://github.com/ahujasid/ableton-mcp) by Siddharth Ahuja (`ahujasid`) and [wigai-full](https://github.com/glassdimly/wigai-full) by glassdimly (fork of fabb’s WigAI), all MIT. They are independent projects, not bundled with Pazo. [Setup and limits](https://valongoaudio.com/docs/pazo/#optional-third-party-daw-mcp-servers-alpha).
 
 **100% offline, zero telemetry:** Valongo Audio plug-ins have no internet access built in and require no account, activation, or DRM. Pazo runs locally on your Mac with whichever AI assistant you choose.
 

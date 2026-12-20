@@ -4,7 +4,7 @@ Trado is a macOS drum step sequencer with a built-in Drummer and multi-part Song
 
 ## First sound
 
-You need a macOS DAW, Trado (VST3 or AU MIDI FX) and a drum instrument. No AI tools are required.
+You need a macOS DAW, Trado (VST3 or AU MIDI FX) and a drum instrument such as Reza.
 
 1. Route Trado to your drum instrument as described in [DAW setup](#macos-and-daw-setup).
 2. Turn **Sync** on and start the DAW transport. Choose a Drummer style and move the XY pad: horizontal changes complexity, vertical changes intensity.
@@ -24,7 +24,7 @@ If you hear the wrong drum, choose a matching note map. If you hear nothing, che
 - [Build and author `.tradosong` arrangements](#songs-and-parts)
 - [Note maps](#note-maps) and [Import / export MIDI](#import-and-export-midi)
 - [Sync, MIDI input and automation](#sync-midi-input-and-automation)
-- [Pair with Pazo (optional AI workflows)](#pazo)
+- [Create with Pazo](#pazo)
 - [Recipes](#recipes), [Troubleshooting](#troubleshooting), and [Keyboard shortcuts](#keyboard-shortcuts)
 
 ## How Trado works
@@ -541,18 +541,20 @@ Trado exposes **37 automatable parameters** to your DAW:
 | **UA LUNA** | Select the plug-in parameter from the track's automation view selector, or record live in **Touch** / **Latch**. | [Automation — Universal Audio LUNA Support](https://help.uaudio.com/hc/en-us/articles/360041530913-Automation) |
 | **MorningDAW** | Expose **Drummer Complexity** / **Drummer Intensity** on the track's automation lane. | — |
 
-## DAW integrations (optional, experimental)
+<span id="daw-integrations-optional-experimental"></span>
+
+## DAW integrations (optional, alpha)
 
 With Pazo, your AI app can also work with your DAW through an optional third-party DAW MCP. Follow the chosen project’s own installation and connection documentation. The assistant uses the connected server’s available tools while Pazo Link handles the sequencers and Reza. Try:
 
 - *“Build my template in REAPER with Trado and Reza, then write a 112 BPM indie pop verse and chorus.”*
 - *“Add a sidechain in REAPER so the bass ducks under the Trado kick.”*
 
-Credits: [REAPER MCP](https://github.com/TwelveTake-Studios/reaper-mcp) by TwelveTake Studios LLC, [AbletonMCP](https://github.com/ahujasid/ableton-mcp) by Siddharth Ahuja (`ahujasid`) and [wigai-full](https://github.com/glassdimly/wigai-full) by glassdimly (fork of fabb’s WigAI), all MIT. They are independent projects, not bundled with Pazo. [Setup and limits](https://valongoaudio.com/docs/pazo/#optional-third-party-daw-mcp-servers-experimental).
+Credits: [REAPER MCP](https://github.com/TwelveTake-Studios/reaper-mcp) by TwelveTake Studios LLC, [AbletonMCP](https://github.com/ahujasid/ableton-mcp) by Siddharth Ahuja (`ahujasid`) and [wigai-full](https://github.com/glassdimly/wigai-full) by glassdimly (fork of fabb’s WigAI), all MIT. They are independent projects, not bundled with Pazo. [Setup and limits](https://valongoaudio.com/docs/pazo/#optional-third-party-daw-mcp-servers-alpha).
 
 ## Pazo
 
-Trado is a complete instrument on its own — no AI required. When you want a copilot, connect your own AI app (Claude, Codex, LM Studio and others) to **Pazo**, the free local MCP server and CLI, and ask for music the way you would brief a drummer or a producer:
+Connect your own AI app (Claude, Codex, LM Studio and others) to **Pazo**, the free local MCP server and CLI, to develop editable drum arrangements in conversation, then shape them directly in Trado. Ask for music the way you would brief a drummer or a producer:
 
 - **A full drum song.** *"Write a 118 BPM indie song in Song Mode: 4-bar intro on hat and rim, tight verses, a snare build into an open-hat chorus, a half-time bridge and a 1-bar tom fill."* Pazo writes a validated `.tradosong` you open with **File (≡) → Import song from file…**.
 - **A feel you can keep playing.** Describe an era or a drummer's pocket and get a custom Drummer `.style` that still moves on the XY pad and with Reroll.
