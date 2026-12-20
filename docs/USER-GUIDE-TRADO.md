@@ -2,8 +2,6 @@
 
 Trado is a macOS drum step sequencer with a built-in Drummer and multi-part Song Mode. It sends MIDI notes and CC to your drum instrument, which provides the sound. The VST3 passes incoming audio through unchanged, and the Audio Unit runs as a MIDI FX plug-in in Logic Pro and UA LUNA.
 
-> Screenshots other than the Drummer view may show an earlier beta layout; labels and placement can differ.
-
 ## First sound
 
 You need a macOS DAW, Trado (VST3 or AU MIDI FX) and a drum instrument. No AI tools are required.
@@ -53,7 +51,7 @@ Trado makes no sound of its own — it is the hands, and your drum instrument is
 
 ## macOS and DAW setup
 
-Run the signed and notarized macOS `.pkg` installer to install Trado and [Casal](https://valongoaudio.com/docs/casal/) (both in VST3 and AU MIDI FX formats) and the local Pazo helpers system-wide (Universal `arm64` + `x86_64`, macOS 10.15+), then restart and rescan plug-ins in your DAW. For a manual build from source, copy the bundles into the matching user plug-in folders.
+Run the [latest signed and notarized macOS `.pkg` installer](https://valongoaudio.com/download/trado-beta) to install Trado and [Casal](https://valongoaudio.com/docs/casal/) (both in VST3 and AU MIDI FX formats) and the local Pazo helpers system-wide (Universal `arm64` + `x86_64`, macOS 10.15+), then restart and rescan plug-ins in your DAW. For a manual build from source, copy the bundles into the matching user plug-in folders.
 
 | Bundle | System installer (`.pkg`) | Manual / source install |
 | --- | --- | --- |
@@ -132,7 +130,7 @@ This walkthrough loads one of the 30 factory songs so you can hear Song Mode, Dr
 2. **Step through the arrangement.** Press Play in your DAW. In the **Song bar**, click **Verse**, then **Chorus**, then **Final Chorus** (or use `Cmd+Up` / `Cmd+Down`). The white outline and `▶` show the playing part; a dashed `next` badge shows the queued part waiting for the next bar line. Notice the subtitle inside each block: **Sequencer** parts are hand-programmed steps (*Count-In, Stop Pickup, Tom Break, Half-Time Outro*), while **Drummer** parts show their style name (*Verse, Pre-Chorus, Chorus, Solo, Final Chorus*).
 3. **Sculpt a part with Drummer.** Select **Chorus**, switch the top bar from **Sequencer** to **Drummer**, and drag the **XY pad** while playback runs. Left-to-right moves from *Simple* to *Complex*; bottom-to-top moves from *Soft* to *Hard* (shifting the pulse from hi-hat to ride and bringing in crash hits). Every gesture writes directly to the grid and undoes in one `Cmd+Z`.
 4. **Inspect the generated steps.** Switch back to **Sequencer** and click the small triangle on the **CH** track strip to open its **Velocity** sub-row. Drummer does not write flat velocities — every hit is an ordinary editable cell with musical dynamics.
-5. **Edit by hand and lock a guide.** Toggle an extra **BD** step on the grid. A small black dot appears in the bottom-right corner (**cell lock**), protecting that hit from Drummer and Generate. In **Drummer** view, hand-editing a row also locks that row for the current part so Drummer plays around your kick instead of overwriting it.
+5. **Edit by hand and lock a guide.** Toggle an extra **BD** step on the grid. A small black dot appears in the bottom-right corner (**cell lock**), protecting that hit from Drummer and Generate. To keep the whole kick, switch to **Drummer** and lock the **Kick** card: Drummer plays around it instead of overwriting it.
 6. **Add micro-timing feel.** Click **Tracks** in the grid bar and drag **SD → Offset** up to **+12 ms** for a laid-back snare. Double-click any Tracks value to reset it.
 7. **Save as your own song.** Open **File (≡) → Save song as…**, give it a name and tags (genre, use, energy, BPM, feel), and save. It now appears under **Presets → Source: Yours**.
 8. **Turn on Song Mode or drag MIDI out.** Open the gear icon (**Settings**) and switch **SONG → Loop | Song** to **Song** to hear all nine parts play end-to-end automatically. When you are ready to print to your DAW timeline, drag **Part** or **Song** from the top bar's export control directly onto your drum track.
@@ -332,34 +330,27 @@ A new instance starts with the factory **Pop** style written into its first part
 
 Switch the top bar to **Drummer** and choose a style. Drummer writes ordinary, fully editable steps straight into the selected part while remembering its **recipe** (style, XY position, seed, active pieces, Ways, and Fills). Switching parts recalls each part's own recipe and steps.
 
-### Basic view
+![Trado Drummer view showing the style selector, XY pad, kit piece cards, Fills, Reroll, the Groove strip and the live pattern preview](img/trado-drummer.png)
 
-![Trado Drummer Basic view showing style selector, XY pad, piece toggles, Fills, and Reroll](img/trado-drummer.png)
-
-*Drummer Basic view: pick a style, drag the XY pad from Simple/Soft to Complex/Hard, toggle pieces, choose Fills, or click Reroll.*
+*Drummer view: pick a style, drag the XY pad from Simple/Soft to Complex/Hard, shape each kit piece on its card, choose Fills, or click Reroll.*
 
 - **Style** opens the style browser with **80 built-in factory styles** plus your own (`Yours`) and any styles embedded in the active song (`Song`). Filter by search text, genre, tempo, feel, or source. Clicking a style writes it immediately for instant auditioning; **Done** commits it as one undoable edit, while **Cancel** or **Esc** restores what you had. The **◀ ▶** arrows step through the filtered list.
 - **XY pad**: drag horizontally from **Simple** to **Complex** and vertically from **Soft** to **Hard**. Styles can shift instrumentation as well as velocity (for example, moving from closed hats to ride and crash near the top).
-- **Pieces**: click any drum piece to turn it on or off. Hover a piece to see highlighted zones on the XY pad where that piece has material.
+- **Kit pieces**: each card has an **ON / OFF** switch, a part lock, its own **dice** and a **Way** slider. Click a card to turn that piece on or off; hover it to see highlighted zones on the XY pad where the piece has material.
 - **Fills**: choose **None**, **Beat**, **Half**, or **Bar** to add a turnaround fill at the end of 32- or 64-step parts.
 - **Reroll (dice)**: searches for another take using the same style, pad position, and pieces, preferring changes in hit positions. If no different figure is found, it may change only dynamics or timing, or report that it found no variation. Locked tracks stay untouched.
-
-### Advanced view
-
-![Trado Drummer Advanced view showing per-piece Way sliders and dice, and Style Groove](img/trado-drummer-advanced.png)
-
-*Drummer Advanced view: tune each piece's complexity independently with Way sliders and per-piece dice, or apply the style's suggested groove.*
 
 - **Your own styles** are `.style` or `.json` files in `~/Library/Application Support/Valongo Audio/Trado/Styles/` (**File (≡) → Open folder → Styles**), in sub-folders if you like. Press **Reload** in the style browser after adding one. The factory styles are built into Trado; the installer also leaves a read-only copy in `/Library/Application Support/Valongo Audio/Trado/Styles/` to look at or copy from.
 - The saved recipe retains the internal seed used to reproduce a generated variation.
 - **Way** nudges each piece simpler or richer independently, and its individual **dice** button rerolls just that piece while keeping the rest of the kit in place. The slider changes the figure at its notches. Unavailable controls are dimmed; hover over them for the reason. A piece can still have no alternate figure at the current position even when its dice is enabled.
-- **Swing** adjusts the part's Groove swing directly. **Apply style groove** copies the style's recommended swing and timing/velocity humanization into the part.
+- **Groove · this part**: adjust **Swing**, **Humanize**, **Steps** and **Rate** directly, or open **Groove…** for the full panel. **Apply style groove** copies the style's recommended swing and timing/velocity humanization into the part.
+- **Live pattern preview**: shows the steps of the active voices. **Edit … tracks in Sequencer** opens the full grid.
 
 ### Drummer parts, locks and guides
 
 - A **Drummer part** holds a recipe; a **Sequencer part** holds manual steps with no recipe. Selecting a style or dragging the inactive XY pad on a Sequencer part starts a recipe for that part (copied from the last style you used) and writes steps.
-- In Drummer view, each mapped row shows a **part lock** next to its note field. Clicking it — or editing any step on that row by hand in Drummer view — locks that row for this part.
-- **Locked rows act as guides:** draw your own kick pattern on `BD`, let it lock, and move the XY pad. Drummer keeps your kick untouched, chooses figures that fit around it, and avoids colliding snare ghosts. An empty locked row tells Drummer to leave that piece silent.
+- Each kit piece card has a **part lock** (padlock). Clicking it keeps that piece as it is in this part.
+- **Locked rows act as guides:** draw your own kick pattern on `BD` in **Sequencer**, switch to **Drummer**, lock the **Kick** card and move the XY pad. Drummer keeps your kick untouched, chooses figures that fit around it, and avoids colliding snare ghosts. An empty locked row tells Drummer to leave that piece silent.
 - Drummer is designed for **16, 32, or 64 steps** on a straight 4/4 sixteenth-note grid and writes to rows with matching **Piece** roles. Track overrides (rate, length, direction, swing, rotation) still apply during playback.
 
 ## Generate
@@ -594,7 +585,7 @@ To get started, follow the [Pazo installation guide](https://valongoaudio.com/do
 ### 5. Make Drummer play around your own kick
 
 1. Switch to **Drummer** view and pick a style.
-2. Click your custom kick pattern directly on the `BD` row — hand-editing automatically sets `BD`'s part lock (amber padlock next to its note).
+2. In **Sequencer**, click your custom kick pattern on the `BD` row; then return to **Drummer** and lock the **Kick** card (padlock).
 3. Drag the **XY pad** or hit **Reroll**. Drummer keeps your `BD` untouched and adapts snare, hats, and fills around it (watch the header confirm *"keeps BD"*).
 
 ## Troubleshooting
