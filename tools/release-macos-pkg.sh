@@ -3,14 +3,14 @@
 set -euo pipefail
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"
 reza="$(cd "${REZA_ROOT:-$root/../drum-synth}" && pwd -P)"
-: "${VERSION:?Set VERSION, for example 1.0.0-beta.10}"
+: "${VERSION:?Set VERSION, for example 1.0.0-beta.11}"
 : "${PAZO_WHEEL:?Set PAZO_WHEEL to the verified wheel}"
 : "${PAZO_WHEEL_SHA256:?Set PAZO_WHEEL_SHA256 to its expected SHA-256}"
 : "${CODESIGN_IDENTITY:?Set CODESIGN_IDENTITY}"
 : "${INSTALLER_SIGN_IDENTITY:?Set INSTALLER_SIGN_IDENTITY}"
 : "${NOTARY_KEYCHAIN_PROFILE:?Set NOTARY_KEYCHAIN_PROFILE}"
 if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+-beta\.([0-9]+)$ ]]; then
-  echo "Error: VERSION must have the form 1.0.0-beta.10" >&2; exit 1
+  echo "Error: VERSION must have the form 1.0.0-beta.11" >&2; exit 1
 fi
 name="Trado-Casal-macOS-beta${BASH_REMATCH[1]}"
 if [[ ! "$PAZO_WHEEL_SHA256" =~ ^[[:xdigit:]]{64}$ ]]; then

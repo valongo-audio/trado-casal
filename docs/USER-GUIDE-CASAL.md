@@ -581,6 +581,15 @@ Switch on **CC 1**, draw a slow rising line over 32 steps and choose the control
 
 Create a song with **File → New song** (chords, bass and lead), save it, and load it in three Casal instances: one per track. Edit the chords in one and Link updates the others.
 
+## DAW integrations (optional, experimental)
+
+With Pazo, your AI app can also work with your DAW through a third-party DAW MCP: **REAPER** (`pazo setup --reaper-mcp`), **Ableton Live** (`--ableton-mcp`) or **Bitwig Studio** (`--bitwig-mcp`). REAPER is the one we have tested most, with very good results. Try:
+
+- *“Build my template in REAPER with Casal and Vital, then write chords and bass for a slow neo-soul verse.”*
+- *“List the FX parameters on the Bass track in REAPER, then close the filter a little for the verse.”*
+
+Credits: [REAPER MCP](https://github.com/TwelveTake-Studios/reaper-mcp) by TwelveTake Studios LLC, [AbletonMCP](https://github.com/ahujasid/ableton-mcp) by Siddharth Ahuja (`ahujasid`) and [WigAI](https://github.com/fabb/WigAI) by fabb, all MIT. They are independent projects, not bundled with Pazo. [Setup and limits](https://valongoaudio.com/docs/pazo/#optional-third-party-daw-mcp-servers-experimental).
+
 ## Pazo
 
 Casal is a complete instrument on its own — no AI required. If you use an AI assistant (Claude, Codex, LM Studio…), connect it to **Pazo**, our free local MCP server, and ask in plain words. Pazo writes real, editable files; Casal plays the notes and your instrument makes the sound.

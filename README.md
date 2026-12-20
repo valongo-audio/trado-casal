@@ -20,7 +20,7 @@ Both plug-ins ship in one Apple Developer ID signed and notarized macOS installe
 
 ## Trado
 
-**Free MIDI drum sequencer that plays your drum plug-ins.**
+**From sparse verse to hard-hitting chorus in one XY gesture.** A free MIDI drum sequencer that plays your drum plug-ins.
 
 Program 32-part drum arrangements by hand, or start from 80 Drummer styles and move a pattern musically from a sparse, soft verse to a busy, hard-hitting chorus with one simple XY gesture. Trado sends real MIDI to Logic Drum Kit Designer, BFD, Groove Agent, or any drum instrument in your DAW.
 
@@ -33,7 +33,7 @@ Trado emits MIDI only; it has no built-in sound engine. Your drum plug-in makes 
 
 ## Casal
 
-**Chords, arpeggios and bass that play any instrument.**
+**One XY pad. 141 styles. Polyrhythms that play your synths.** Chords, arpeggios and bass that play any instrument.
 
 Chords and bass for the instruments you already own. Pick one of 105 progressions or play your own, choose a voicing and a strum, and let polyrhythmic lanes turn it into a living chord part, arpeggio or bass line. Casal sends real MIDI to any instrument plug-in in your DAW — a synth, sampler, piano or pad. Vital and Surge XT have ready-made profiles; nothing is limited to them. Your instrument makes the sound.
 
@@ -44,9 +44,28 @@ Casal emits MIDI only; it has no built-in sound engine. Your instrument makes th
 - **141 styles & an XY pad:** Bass lines, chord comping, arpeggios, melodies and pads in 17 genres. Move the pad from simple to complex and soft to hard, then Reroll for another take. Drag any part into your DAW as `.mid`.
 - **Songs with several tracks:** 42 starter songs split chords, bass and lead across Casal instances that share the same chords and parts.
 
+## The XY pad
+
+Both plug-ins generate from a style and a position on the same two axes: left to right goes from simple to complex, bottom to top from soft to hard. Moving it rewrites ordinary, editable steps; locked cells and parts are kept.
+
+| | Where | Host parameters |
+| --- | --- | --- |
+| Trado | **Drummer** view | *Drummer Complexity*, *Drummer Intensity* |
+| Casal | **Compose** view | *Generate Complexity*, *Generate Intensity* |
+
 ## With Pazo: optional AI copilot
 
 Describe a track in Claude, Codex, LM Studio, or another AI app and get the whole session: drums, harmony, Vital and Surge XT presets and a DAW project. Then refine it live while you listen, without overwriting your manual tweaks. See [Pazo](https://valongoaudio.com/pazo/).
+
+### DAW integrations (optional, experimental)
+
+With Pazo, your AI app can also work with your DAW through a third-party DAW MCP: **REAPER** (`pazo setup --reaper-mcp`), **Ableton Live** (`--ableton-mcp`) or **Bitwig Studio** (`--bitwig-mcp`). REAPER is the one we have tested most, with very good results. Try:
+
+- *“Build my template in REAPER with Trado and Reza, then write a 112 BPM indie pop verse and chorus.”*
+- *“List the FX parameters on the Bass track in REAPER, then close the filter a little for the verse.”*
+- *“Add a sidechain in REAPER so the bass ducks under the Trado kick.”*
+
+Credits: [REAPER MCP](https://github.com/TwelveTake-Studios/reaper-mcp) by TwelveTake Studios LLC, [AbletonMCP](https://github.com/ahujasid/ableton-mcp) by Siddharth Ahuja (`ahujasid`) and [WigAI](https://github.com/fabb/WigAI) by fabb, all MIT. They are independent projects, not bundled with Pazo. [Setup and limits](https://valongoaudio.com/docs/pazo/#optional-third-party-daw-mcp-servers-experimental).
 
 **100% offline, zero telemetry:** Valongo Audio plug-ins have no internet access built in and require no account, activation, or DRM. Pazo runs locally on your Mac with whichever AI assistant you choose.
 
@@ -56,8 +75,8 @@ Describe a track in Claude, Codex, LM Studio, or another AI app and get the whol
 
 ### 1. Download & install
 
-1. Download **`Trado-Casal-macOS-beta10.pkg`** from the [v1.0.0-beta.10 release](https://github.com/valongo-audio/trado-casal/releases/tag/v1.0.0-beta.10).
-2. Double-click **`Trado-Casal-macOS-beta10.pkg`** and follow the macOS Installer. It is **signed with an Apple Developer ID and notarized by Apple** (Universal `arm64` + `x86_64`, macOS 10.15+) and installs:
+1. Download **`Trado-Casal-macOS-beta11.pkg`** from the [v1.0.0-beta.11 release](https://github.com/valongo-audio/trado-casal/releases/tag/v1.0.0-beta.11).
+2. Double-click **`Trado-Casal-macOS-beta11.pkg`** and follow the macOS Installer. It is **signed with an Apple Developer ID and notarized by Apple** (Universal `arm64` + `x86_64`, macOS 10.15+) and installs:
    - **Trado** (`VST3`) → `/Library/Audio/Plug-Ins/VST3/Trado.vst3`
    - **Trado MIDI** (`AU MIDI FX`) → `/Library/Audio/Plug-Ins/Components/Trado MIDI.component`
    - **Casal** (`VST3`) → `/Library/Audio/Plug-Ins/VST3/Casal.vst3`
