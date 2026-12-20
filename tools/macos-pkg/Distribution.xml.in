@@ -55,14 +55,14 @@
     <!-- Reza is ticked like Trado and Casal. Its factory kits and voices (reza.content.pkg) live in a hidden choice that follows the
          two visible ones: installed once when either is ticked, skipped when neither is. No package is shared between visible choices. -->
     <choice id="choice_reza_vst3"
-            title="Reza (Experimental) — VST3"
-            description="Drum synthesizer with five engines for Bitwig Studio, REAPER, Cubase, Fender Studio Pro, Ableton Live and MorningDAW. Experimental: the sound, parameters and kit format may change between versions, without migration. Keep the version you used for projects you care about."
+            title="Reza — VST3"
+            description="Drum synthesizer with five engines for Bitwig Studio, REAPER, Cubase, Fender Studio Pro, Ableton Live and MorningDAW."
             selected="true">
         <pkg-ref id="com.valongoaudio.reza.vst3.pkg"/>
     </choice>
     <choice id="choice_reza_au"
-            title="Reza (Experimental) — Audio Unit"
-            description="Drum synthesizer for Logic Pro and UA LUNA. Experimental: the sound, parameters and kit format may change between versions, without migration. Keep the version you used for projects you care about."
+            title="Reza — Audio Unit"
+            description="Drum synthesizer for Logic Pro and UA LUNA."
             selected="true">
         <pkg-ref id="com.valongoaudio.reza.au.pkg"/>
     </choice>

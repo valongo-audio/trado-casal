@@ -2,7 +2,7 @@
 # Build, optionally sign (Developer ID + Hardened Runtime), and optionally notarize/staple
 # the Universal macOS .pkg installer for Trado and Casal (VST3 + AU MIDI FX each), the Pazo local
 # helpers, Casal's factory Vital presets, and the optional Pazo AI Orchestrator component.
-# With --reza-build it also adds Reza (Experimental), VST3 and AU, as two ticked choices (like Trado and Casal) plus a hidden content choice that follows them.
+# With --reza-build it also adds Reza, VST3 and AU, as two ticked choices (like Trado and Casal) plus a hidden content choice that follows them.
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -16,10 +16,10 @@ POS_INDEX=0
 REQUIRE_UNIVERSAL=0
 REQUIRE_SIGNED=0
 DO_NOTARIZE=0
-PACKAGE_NAME="${TRADO_PKG_NAME:-Trado-Casal-macOS-beta9}"
+PACKAGE_NAME="${TRADO_PKG_NAME:-Trado-Casal-macOS-beta10}"
 PKG_VERSION="${TRADO_PKG_VERSION:-}"
 DISPLAY_VERSION="${TRADO_DISPLAY_VERSION:-}"
-DEFAULT_PAZO_WHEEL_URL="https://github.com/valongo-audio/pazo/releases/download/v1.0.0-beta.10/pazo-1.0.0b10-py3-none-any.whl"
+DEFAULT_PAZO_WHEEL_URL="https://github.com/valongo-audio/pazo/releases/download/v1.0.0-beta.12/pazo-1.0.0b12-py3-none-any.whl"
 PAZO_WHEEL="${PAZO_WHEEL:-}"
 PAZO_WHEEL_URL="${PAZO_WHEEL_URL:-}"
 CODESIGN_IDENTITY="${CODESIGN_IDENTITY:-}"
@@ -42,12 +42,12 @@ Usage:
   bash tools/package-trado-macos-pkg.sh [BUILD_DIR] [BUILD_TYPE] [OUT_DIR] [options]
 
 Options:
-  --name <name>                 Output package basename without .pkg (default: Trado-Casal-macOS-beta9)
+  --name <name>                 Output package basename without .pkg (default: Trado-Casal-macOS-beta10)
   --pkg-version <x.y.z>         Numeric pkgbuild version (default: CMake project VERSION)
   --display-version <label>     Display version shown in Installer UI (default: derived from --name / --pkg-version)
   --pazo-wheel <path.whl>       Bundle a local Pazo .whl inside the optional Pazo component (or set PAZO_WHEEL)
   --pazo-wheel-url <url>        Configure the optional Pazo component to install from this wheel URL (or set PAZO_WHEEL_URL)
-  --reza-build <dir>            Add Reza (Experimental) from this Reza build directory (the one that holds
+  --reza-build <dir>            Add Reza from this Reza build directory (the one that holds
                                 Reza_artefacts/<BUILD_TYPE>/{VST3,AU}; use the Universal one for a release), or set REZA_BUILD.
                                 Without it the package is the one without Reza.
   --reza-root <dir>             Reza checkout that supplies LICENSE, NOTICE.md and library/ (default: the parent of --reza-build)
@@ -168,7 +168,7 @@ case "$OUT_DIR" in
   *) OUT_DIR="$REPO_ROOT/$OUT_DIR" ;;
 esac
 
-# Reza (Experimental) is optional: with no --reza-build the package is exactly the one without it.
+# Reza is optional: with no --reza-build the package is exactly the one without it.
 WITH_REZA=0
 REZA_VST3_SRC=""
 REZA_AU_SRC=""
@@ -472,7 +472,7 @@ fi
 cp "$PKG_ASSETS/pazo-scripts/postinstall" "$STAGE_PAZO_SCRIPTS/postinstall"
 chmod 0755 "$STAGE_PAZO_SCRIPTS/postinstall"
 
-# Reza (Experimental): the plug-ins, and one content package that a hidden choice installs when either plug-in is ticked. The content package holds the factory kits and
+# Reza: the plug-ins, and one content package that a hidden choice installs when either plug-in is ticked. The content package holds the factory kits and
 # voices (a master copy under /Library; its postinstall copies them to the desktop user's Reza/{Kits,Voices}/Factory, where
 # Reza and Pazo look for them) and Reza's licenses under Docs/Reza.
 if [ "$WITH_REZA" -eq 1 ]; then
@@ -514,7 +514,7 @@ if [ "$WITH_REZA" -eq 1 ]; then
   chmod 0644 "$REZA_SUPPORT_STAGED/Docs/Reza/LICENSE" "$REZA_SUPPORT_STAGED/Docs/Reza/NOTICE.md" "$REZA_SUPPORT_STAGED/Docs/Reza/LICENSE-CC0"
   cp "$PKG_ASSETS/reza-scripts/postinstall" "$STAGE_REZA_SCRIPTS/postinstall"
   chmod 0755 "$STAGE_REZA_SCRIPTS/postinstall"
-  echo "Reza (Experimental): $staged_kits factory kits, $staged_voices factory voices."
+  echo "Reza: $staged_kits factory kits, $staged_voices factory voices."
 fi
 
 # Strip any extended attributes that would break codesign or leave detritus.
@@ -713,7 +713,7 @@ fi
 # Welcome and conclusion pages and window backgrounds (see tools/macos-pkg/make-art.swift).
 cp "$PKG_ASSETS/art/background.png" "$PKG_ASSETS/art/background-dark.png" "$STAGE_RES/"
 if [ "$WITH_REZA" -eq 1 ]; then
-  # The pages that mention Reza (Experimental), shipped under the names Installer expects.
+  # The pages that mention Reza, shipped under the names Installer expects.
   cp "$PKG_ASSETS/art/welcome-reza.rtfd" "$STAGE_RES/welcome.rtfd"
   cp "$PKG_ASSETS/art/conclusion-reza.rtfd" "$STAGE_RES/conclusion.rtfd"
 else
@@ -734,8 +734,6 @@ fi
   if [ "$WITH_REZA" -eq 1 ]; then
     printf 'Reza Samples:     The sample tables inside Reza are CC0 1.0 (see Docs/Reza/NOTICE.md and Docs/Reza/LICENSE-CC0).\n'
     printf 'Reza Kits:        The factory kits and voices of Reza are part of Reza (AGPL-3.0-or-later).\n'
-    printf 'Reza (Experimental): the sound, parameters and kit format may change between versions, without migration.\n'
-    printf '                  Keep the version you used for projects you care about.\n'
   fi
   printf 'Trademarks:       "Valongo Audio", "Trado", "Casal"%s and "Pazo" are trademarks of Valongo Audio (see TRADEMARK.md).\n\n' "$( [ "$WITH_REZA" -eq 1 ] && printf ', "Reza"' )"
   printf 'Your Music & Presets:\n'

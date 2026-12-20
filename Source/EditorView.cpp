@@ -1,6 +1,7 @@
 #include "PluginEditor.h"
 #include "DrummerLocks.h"
 #include "Roles.h"
+#include "StepsExtend.h"
 
 // The TradoEditor members that change what the window shows: the selected track, the edit mode and the Tracks page, the pages of
 // the grid, the fold of the bottom panel and its header, the Drummer view, and the Groove and settings windows. The rest of the editor
@@ -76,12 +77,11 @@ void TradoEditor::setTracksPage (bool on)
     {
         ccPage = false;
         processorRef.editorMemory.ccPage.store (false);
-        ccLanesView.setVisible (false);
-        grid.setVisible (true);
     }
 
     processorRef.editorMemory.tracksPage.store (on);
     grid.setTracksPage (on);
+    updateViewVisibility();
     syncPages();
     ruler.repaint(); // the column titles, or the step numbers
 
@@ -104,8 +104,7 @@ void TradoEditor::setCcPage (bool on)
 
     ccPage = on;
     processorRef.editorMemory.ccPage.store (on);
-    grid.setVisible (! on);
-    ccLanesView.setVisible (on);
+    updateViewVisibility();
 
     if (on)
     {
@@ -184,19 +183,67 @@ void TradoEditor::setPanelOpen (bool open, bool resizeWindow)
         resized();
 }
 
+void TradoEditor::updateViewVisibility()
+{
+    const bool seq = ! drummerView;
+
+    for (auto& b : modeButtons)
+        b->setVisible (seq);
+
+    tracksButton.setVisible (seq);
+    ccButton.setVisible (seq);
+    pageStrip.setVisible (seq);
+    lengthLabel.setVisible (seq);
+    lengthBox.setVisible (seq);
+    rateLabel.setVisible (seq);
+    rateBox.setVisible (seq);
+    grooveButton.setVisible (seq);
+    followButton.setVisible (seq);
+    midiLed.setVisible (seq);
+    blockLed.setVisible (seq);
+    ruler.setVisible (seq);
+    grid.setVisible (seq && ! ccPage);
+    ccLanesView.setVisible (seq && ccPage);
+    bottomPanel.setVisible (seq);
+    drummerPanel.setVisible (drummerView);
+}
+
+void TradoEditor::setPartLength (int newSteps)
+{
+    auto& pattern = processorRef.getPattern();
+    const int oldSteps = pattern.getNumSteps();
+
+    if (newSteps <= 0 || newSteps == oldSteps)
+        return;
+
+    // Decision 53: growing from the selector copies the pattern into the empty revealed steps, as one undoable edit.
+    beginUndoEdit();
+    pattern.setNumSteps (newSteps);
+    trado::stepsextend::extend (pattern, pattern.getSelectedPattern(), oldSteps, newSteps);
+    endUndoEdit();
+
+    syncLengthBox();
+    grid.repaint();
+    syncPages();
+    drummerPanel.sync();
+    updatePanelHeader();
+}
+
 void TradoEditor::setDrummerView (bool on)
 {
-    // The Drummer is active only while its view is chosen: leaving it closes any gesture. Switching never writes cells, and it
-    // does not unfold the panel: folded, the header still shows the Drummer's notices.
+    // The Drummer is active only while its view is chosen: leaving it closes any gesture. Switching never writes cells.
     drummerPanel.finishGesture();
     drummerView = on;
     processorRef.editorMemory.drummerView.store (on);
     viewSwitch.setDrummer (on);
     grid.setDrummerLocks (on);
     bottomPanel.setDrummerMode (on);
-    bottomPanel.setAdvanced (on ? drummerPanel.isAdvancedOpen() : generatePanel.isAdvanced());
+    bottomPanel.setAdvanced (generatePanel.isAdvanced());
     drummerPanel.sync();
     updatePanelHeader();
+    updateViewVisibility();
+    resized();
+    repaint();
 }
 
 void TradoEditor::updatePanelHeader()

@@ -74,6 +74,23 @@ TEST (casal_synth_profiles_the_factory_surge_xt_profile_is_the_contract)
     CHECK (casal::synth::findCc (*surge, 74) != nullptr && casal::synth::findCc (*surge, 11) == nullptr);
 }
 
+TEST (casal_synth_profiles_the_factory_arturia_profile_names_the_default_controllers)
+{
+    const auto& t = casal::synth::factoryTable();
+    const auto* arturia = t.find ("arturia");
+    CHECK (arturia != nullptr);
+    if (arturia == nullptr)
+        return;
+    CHECK (arturia->name == "Arturia" && arturia->bendRange == 2 && arturia->slideMode == 0 && arturia->rank == 3 && ! arturia->user);
+    CHECK (arturia->cc.size() == 3);
+    if (arturia->cc.size() == 3)
+    {
+        CHECK ((arturia->cc[0] == casal::synth::CcInfo { 74, "Brightness", 64 }));
+        CHECK ((arturia->cc[1] == casal::synth::CcInfo { 71, "Timbre", 64 }));
+        CHECK ((arturia->cc[2] == casal::synth::CcInfo { 77, "Movement", 64 }));
+    }
+}
+
 TEST (casal_synth_profiles_the_validator_rejects_what_the_schema_does_not_allow)
 {
     CHECK (accepts (profileText ("a1-b"), "a1-b"));
@@ -311,4 +328,28 @@ TEST (casal_cc_names_assign_sets_the_neutral_only_on_an_undrawn_lane_and_is_one_
     CHECK (! casal::ccnames::assign (q, lane, 11, nullptr) && q.ccNumber (lane) == 11 && q.step (lane, 0) == 0);
     CHECK (! casal::ccnames::assign (q, lane, 99, &*parsed) && q.ccNumber (lane) == 99 && q.step (lane, 0) == 0);
     CHECK (! casal::ccnames::assign (q, lane, casal::kCcOff, &*parsed) && q.ccNumber (lane) == casal::kCcOff);
+}
+
+TEST (casal_synth_profiles_the_last_choice_starts_a_new_instance)
+{
+    juce::TemporaryFile temp ("txt");
+    const auto file = temp.getFile();
+    const auto& table = casal::synth::factoryTable();
+
+    casal::PatternBank untouched;
+    casal::synth::applyLastChoice (untouched, table, file); // no file yet
+    CHECK (untouched.getSynthProfile().empty());
+
+    CHECK (casal::synth::saveLastChoice (file, "arturia"));
+    casal::PatternBank fresh;
+    casal::synth::applyLastChoice (fresh, table, file);
+    CHECK (fresh.getSynthProfile() == "arturia" && fresh.getBendRange() == 2 && fresh.getSlideMode() == 0);
+
+    for (const char* id : { "", "deleted-synth" })
+    {
+        CHECK (casal::synth::saveLastChoice (file, id));
+        casal::PatternBank other;
+        casal::synth::applyLastChoice (other, table, file);
+        CHECK (other.getSynthProfile().empty());
+    }
 }

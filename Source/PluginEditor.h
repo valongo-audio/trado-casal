@@ -54,6 +54,7 @@ public:
         grid.setPlayingStep (step);
         ccLanesView.setPlayingStepAll (step);
         pageStrip.setPlayingPage (step / StepGrid::kVisibleSteps);
+        drummerPanel.setPlayingStepForSnapshot (step);
     }
 
     /** Unfolds sub-rows under a track (used by the snapshot tool). */
@@ -474,6 +475,8 @@ private:
     void paintLiveNotice (juce::Graphics& g);
     bool drummerView = false;
     void setDrummerView (bool on);
+    void updateViewVisibility();
+    void setPartLength (int newSteps);
     void setZoom (int percent);
     void updatePanelHeader(); // title of the part, the notices of the view and the Drummer's keep text
 

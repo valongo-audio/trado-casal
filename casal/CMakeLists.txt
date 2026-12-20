@@ -44,6 +44,7 @@ casal_generate_data(${CMAKE_CURRENT_SOURCE_DIR}/data ${CASAL_GENERATED_DIR}/casa
 foreach(plugin Casal CasalMIDI)
     target_sources(${plugin} PRIVATE
         src/CasalState.h
+        src/CasalStarter.h
         src/CasalAudition.h
         src/CasalMidiBind.h
         src/CasalPalette.h
@@ -77,6 +78,7 @@ foreach(plugin Casal CasalMIDI)
         src/CasalEngine.h
         src/CasalFreeClock.h
         src/CasalLookAndFeel.h
+        src/CasalComposeWidgets.h
         src/CasalLaneView.h
         src/CasalLink.h
         src/CasalPeers.h
@@ -145,6 +147,8 @@ if(TRADO_BUILD_TESTS)
         tests/test_casal_styles.cpp
         tests/test_casal_import_midi.cpp
         tests/test_casal_song.cpp
+        tests/test_casal_song_processor.cpp
+        src/CasalProcessor.cpp
         tests/test_casal_song_mode.cpp
         tests/test_casal_browser.cpp
         tests/test_casal_undo.cpp
@@ -176,11 +180,19 @@ if(TRADO_BUILD_TESTS)
         tests/test_casal_field_list.cpp
         tests/test_casal_cell_data.cpp
         tests/test_casal_preview.cpp
+        tests/test_casal_starter.cpp
     )
     target_include_directories(casal_tests PRIVATE src ${CMAKE_SOURCE_DIR}/common ${CASAL_GENERATED_DIR})
     target_compile_definitions(casal_tests PRIVATE JUCE_USE_CURL=0 JUCE_WEB_BROWSER=0
         CASAL_DOCS_DIR="${CMAKE_CURRENT_SOURCE_DIR}/docs")
-    target_link_libraries(casal_tests PRIVATE juce::juce_core juce::juce_audio_basics)
+    target_compile_definitions(casal_tests PRIVATE
+        JucePlugin_Name="Casal"
+        JucePlugin_IsMidiEffect=0
+        JucePlugin_WantsMidiInput=1
+        JucePlugin_ProducesMidiOutput=1
+        JucePlugin_IsSynth=0
+        CASAL_PROCESSOR_NO_EDITOR=1)
+    target_link_libraries(casal_tests PRIVATE juce::juce_audio_processors_headless)
     add_test(NAME casal_tests COMMAND casal_tests)
 
     # stress test of a part rewritten with Pattern::load while the engine plays it (two threads, 10^6 blocks; its own binary).

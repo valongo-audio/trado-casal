@@ -1,4 +1,5 @@
 #include "PluginProcessor.h"
+#include "DrummerStarter.h"
 #if ! TRADO_PROCESSOR_NO_EDITOR
  #include "PluginEditor.h"
 #endif
@@ -88,6 +89,7 @@ void TradoProcessor::setSelectedPatternFromEditor (int slot)
     if (! trado::isValidPatternSlot (slot))
         return;
 
+    linkPartTarget.store (-1, std::memory_order_release);
     activePartParameter->beginChangeGesture();
     activePartParameter->setValueNotifyingHost (activepart::slotToNormalised (slot));
     activePartParameter->endChangeGesture();
@@ -300,6 +302,7 @@ void TradoProcessor::logDiag (diaglog::Level level, const juce::String& category
 
 void TradoProcessor::syncLinkObservedPart()
 {
+    linkPartTarget.store (-1, std::memory_order_release);
     linkPublisher.syncObserved (pattern.getSelectedPattern());
 }
 
@@ -322,6 +325,17 @@ void TradoProcessor::publishLinkIfChanged()
 {
     noteBlocks();
     linkPublisher.setSending (pattern.getSendToCasal()); // off, nothing is written
+    const auto incoming = linkPublisher.receiveCasal();
+    if (incoming && incoming->part < pattern.getNumParts())
+    {
+        linkPartAt.store (hostPlaying() ? incoming->atPpq.value_or (-2.0) : -1.0, std::memory_order_relaxed);
+        linkPartTarget.store (incoming->part, std::memory_order_release);
+        pattern.setSelectedPattern (incoming->part);
+        linkPublisher.syncObserved (incoming->part); // do not echo the received selection
+    }
+    else if (const int linked = linkPartTarget.load (std::memory_order_acquire);
+             linked >= 0 && linked != pattern.getSelectedPattern())
+        linkPartTarget.store (-1, std::memory_order_release); // a local selection superseded Link
     const int playing = playingPattern.load (std::memory_order_relaxed);
     const int slotForLength = (playing >= 0 && playing < trado::kNumPatterns) ? playing : pattern.getSelectedPattern();
     linkPublisher.publishIfChanged (pattern.getSelectedPattern(),
@@ -518,6 +532,27 @@ void TradoProcessor::followLive()
     }
 }
 
+juce::File TradoProcessor::effectiveKitDirectory() const
+{
+    return liveKitDirOverride != juce::File() ? liveKitDirOverride : trado::presets::defaultKitDirectory();
+}
+
+std::string TradoProcessor::currentNoteMapName() const
+{
+    auto maps = trado::notemap::factoryMaps();
+    const auto kitDir = effectiveKitDirectory();
+    if (kitDir.isDirectory())
+    {
+        auto users = trado::presets::userMaps (kitDir);
+        maps.insert (maps.end(), users.begin(), users.end());
+    }
+    std::string preferred = liveNoteMapPreference;
+    if (preferred.empty() && liveKitDirOverride == juce::File())
+        preferred = trado::presets::loadLastNoteMap (trado::presets::defaultLastNoteMapFile()).name.toStdString();
+    const auto name = trado::notemap::matchingName (trado::notemap::current (pattern), maps, preferred);
+    return name.empty() ? std::string ("Custom") : name;
+}
+
 void TradoProcessor::writeLiveSnapshot()
 {
     const auto& self = linkPublisher.selfId();
@@ -531,6 +566,7 @@ void TradoProcessor::writeLiveSnapshot()
     info.activePart = pattern.getSelectedPattern();
     info.songMode = pattern.getSongMode();
     info.playing = hostPlaying();
+    info.noteMap = currentNoteMapName();
 
     // The song in memory (unsaved edits included), with a waiting part as it will be; named as the song, or "Trado song" before it has a name.
     const trado::drummer::DrummerState* ds = &drummerState;
@@ -601,7 +637,67 @@ void TradoProcessor::takeLivePatch()
         return ack (liveedit::ackJson (self, "error", gen, std::nullopt, rev, message));
     }
 
-    const auto plan = trado::drummer::batch::plan (parsed.value, trado::drummer::batch::rowsOf (pattern));
+    std::optional<trado::rows::Layout> kitLayout;
+    int kitChannel = 0;
+    std::string resolvedKitName;
+    trado::drummer::batch::Rows targetRows = trado::drummer::batch::rowsOf (pattern);
+
+    if (patch->noteMap)
+    {
+        const auto wanted = juce::String::fromUTF8 (patch->noteMap->c_str()).trim();
+        if (wanted.isEmpty())
+            return ack (liveedit::ackJson (self, "error", gen, std::nullopt, rev, "note_map must not be empty"));
+
+        std::vector<trado::KitRow> resolvedRows;
+        bool found = false;
+        for (const auto& map : trado::notemap::factoryMaps())
+        {
+            if (juce::String::fromUTF8 (map.name.c_str()).equalsIgnoreCase (wanted))
+            {
+                resolvedRows = map.rows;
+                resolvedKitName = map.name;
+                found = true;
+                break;
+            }
+        }
+        if (! found)
+        {
+            const auto kitDir = effectiveKitDirectory();
+            if (kitDir.isDirectory())
+            {
+                for (const auto& name : trado::presets::listKits (kitDir))
+                {
+                    if (name.equalsIgnoreCase (wanted))
+                    {
+                        trado::state::Kit kit;
+                        if (trado::presets::parseKitFile (kitDir, name, kit) && trado::notemap::isValid (kit.rows))
+                        {
+                            resolvedRows = std::move (kit.rows);
+                            kitChannel = kit.channel;
+                            resolvedKitName = name.toStdString();
+                            found = true;
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+        if (! found || ! trado::notemap::isValid (resolvedRows))
+            return ack (liveedit::ackJson (self, "error", gen, std::nullopt, rev, "unknown note map: " + wanted));
+
+        kitLayout = trado::rows::planKit (pattern, resolvedRows, &drummerState).layout;
+        targetRows = {};
+        targetRows.count = static_cast<int> (kitLayout->rows.size());
+        for (int r = 0; r < targetRows.count; ++r)
+        {
+            const auto u = static_cast<std::size_t> (r);
+            targetRows.id[u] = kitLayout->rows[u].id;
+            targetRows.roles[u] = kitLayout->rows[u].roles;
+            targetRows.name[u] = kitLayout->rows[u].name;
+        }
+    }
+
+    const auto plan = trado::drummer::batch::plan (parsed.value, targetRows);
     if (! plan.ok())
     {
         const auto err = juce::String::fromUTF8 (plan.error.c_str());
@@ -609,7 +705,7 @@ void TradoProcessor::takeLivePatch()
         return ack (liveedit::ackJson (self, "error", gen, std::nullopt, rev, err));
     }
 
-    const auto status = applyLivePatch (plan, gen);
+    const auto status = applyLivePatch (plan, gen, kitLayout ? &*kitLayout : nullptr, kitChannel, resolvedKitName, patch->songMode);
     ack (liveedit::ackJson (self, status, gen, static_cast<juce::int64> (editRev)));
 }
 
@@ -617,10 +713,49 @@ void TradoProcessor::takeLivePatch()
 // boundary by the part change mode (stopped, now); one undo step in each part it changed (cells and recipe, D81). The song's own styles,
 // its instruments without a row and the track settings come in now (they are common to every part). If the patch drops the playing part,
 // all of it comes in now. One change of the state: editRev + 1 when anything changed. Returns "applied" or "queued".
-juce::String TradoProcessor::applyLivePatch (const trado::drummer::batch::BatchResult& plan, juce::int64 gen)
+juce::String TradoProcessor::applyLivePatch (const trado::drummer::batch::BatchResult& plan, juce::int64 gen,
+                                             const trado::rows::Layout* kitLayout, int kitChannel,
+                                             const std::string& kitName, std::optional<bool> songMode)
 {
     using trado::live::PartContent;
     cancelLiveStage(); // a part that still waited for an earlier patch: this one was checked against the same editRev and replaces it
+
+    bool any = false;
+    bool instanceSettingChanged = false;
+    const auto revBefore = editRev;
+    juce::StringArray changed;
+
+    if (kitLayout != nullptr)
+    {
+        const bool rowsChanged = ! (trado::rows::capture (pattern, &drummerState) == *kitLayout);
+        if (rowsChanged)
+        {
+            trado::rows::restore (pattern, *kitLayout, &drummerState);
+            any = true;
+            instanceSettingChanged = true;
+        }
+        if (kitChannel != 0 && pattern.getMidiChannel() != kitChannel)
+        {
+            pattern.setMidiChannel (kitChannel);
+            any = true;
+            instanceSettingChanged = true;
+        }
+        if (! kitName.empty() && kitName != liveNoteMapPreference)
+        {
+            liveNoteMapPreference = kitName;
+            instanceSettingChanged = true;
+        }
+        if (rowsChanged || instanceSettingChanged)
+            changed.add ("Note map");
+    }
+
+    if (songMode && *songMode != pattern.getSongMode())
+    {
+        pattern.setSongMode (*songMode);
+        any = true;
+        instanceSettingChanged = true;
+        changed.add (*songMode ? "Song mode" : "Loop mode");
+    }
 
     auto& stacks = editorMemory.undoStacks;
     const int oldCount = pattern.getNumParts();
@@ -629,7 +764,6 @@ juce::String TradoProcessor::applyLivePatch (const trado::drummer::batch::BatchR
     if (playing >= newCount)
         playing = -1;
 
-    bool any = false;
     if (drummerState.songStyles != plan.songStyles || drummerState.keptStyles != plan.keptStyles || drummerState.unmapped != plan.unmapped)
     {
         drummerState.songStyles = plan.songStyles;
@@ -645,7 +779,6 @@ juce::String TradoProcessor::applyLivePatch (const trado::drummer::batch::BatchR
             any = true;
         }
 
-    juce::StringArray changed;
     PartContent now, next;
 
     for (int i = 0; i < newCount; ++i)
@@ -709,6 +842,8 @@ juce::String TradoProcessor::applyLivePatch (const trado::drummer::batch::BatchR
     syncPadToRecipe();
     ++livePatchWrites;
     refreshEditRev(); // one change of the state, counted here and not again when the waiting part lands
+    if (instanceSettingChanged && editRev == revBefore)
+        ++editRev;
 
     if (! changed.isEmpty())
         setLiveNotice (changed.joinIntoString (", "), liveStage.isArmed() ? liveedit::Notice::waiting : liveedit::Notice::applied);
@@ -869,6 +1004,12 @@ void TradoProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::MidiB
     const int numSamples = buffer.getNumSamples();
     const bool rolling = transport.playing && transport.bpm > 0.0 && currentSampleRate > 0.0 && std::isfinite (transport.ppq);
     const double ppqPerSample = rolling ? transport.bpm / 60.0 / currentSampleRate : 0.0;
+    const int linkedPart = linkPartTarget.load (std::memory_order_acquire);
+    const double linkedHostAt = linkPartAt.load (std::memory_order_relaxed);
+    const double targetHostAt = linkedHostAt >= 0.0 && linkedHostAt < rawHostPpq - 1.0e-9
+                                    ? linkbox::barLineAtOrAfter (rawHostPpq, transport.beatsPerBar) : linkedHostAt;
+    const double linkedAt = linkedHostAt == -2.0 ? transport.ppq
+                            : linkedHostAt >= 0.0 ? transport.ppq + std::max (0.0, targetHostAt - rawHostPpq) : -1.0;
     int landAt = -1;
 
     if (liveStage.state() == trado::live::Stage::armed)
@@ -888,12 +1029,12 @@ void TradoProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::MidiB
 
     if (landAt > 0)
     {
-        scheduler.process (pattern, transport, landAt, events);
+        scheduler.process (pattern, transport, landAt, events, linkedAt, linkedPart);
         if (liveStage.begin())
             liveStage.land (pattern);
         auto rest = transport;
         rest.ppq += landAt * ppqPerSample;
-        scheduler.process (pattern, rest, numSamples - landAt, eventsTail);
+        scheduler.process (pattern, rest, numSamples - landAt, eventsTail, linkedAt, linkedPart);
         for (int i = 0; i < eventsTail.count; ++i)
         {
             auto e = eventsTail.events[static_cast<std::size_t> (i)];
@@ -902,7 +1043,13 @@ void TradoProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::MidiB
         }
     }
     else
-        scheduler.process (pattern, transport, numSamples, events);
+        scheduler.process (pattern, transport, numSamples, events, linkedAt, linkedPart);
+
+    if (linkedPart >= 0 && pattern.getSelectedPattern() == linkedPart && (! rolling || scheduler.getPlayingSlot() == linkedPart))
+    {
+        int expected = linkedPart;
+        linkPartTarget.compare_exchange_strong (expected, -1, std::memory_order_relaxed);
+    }
 
     liveExpectedKnown = rolling;
     liveExpectedPpq = transport.ppq + numSamples * ppqPerSample;
@@ -1067,7 +1214,15 @@ juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter()
     const auto window = trado::presets::loadWindowSize (trado::presets::defaultWindowSizeFile()); // the window as it was last closed
     processor->editorMemory.width.store (window.width);
     processor->editorMemory.height.store (window.height);
+    processor->editorMemory.drummerView.store (trado::presets::loadDrummerView (trado::presets::defaultViewFile()));
     processor->editorMemory.keepWindowSize = true;
+
+    if (trado::drummer::writeStarterStyle (processor->getPattern(), processor->getDrummerState()))
+    {
+        processor->editorMemory.starter = true;
+        processor->syncPadToRecipe();
+    }
+
     processor->startLink (linkbox::defaultMailbox()); // publish active part changes for Casal instances with Link on
 
     return processor;

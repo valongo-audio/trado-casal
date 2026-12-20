@@ -1,10 +1,9 @@
 #pragma once
 
-// Exporting a pattern as a standard MIDI file (docs/CASAL.md §4 bis, C21). Runs the same engine the plugin plays, offline, over a given
-// number of bars from step 0, and writes what it emits: notes (chords, strum, ratchet, hold, probability by hash...) and the CC lanes.
-// Message thread only (allocates). The engine is stateless in time (C1), so the file is what the host would have heard from the first
-// bar of that pattern, with the instance's Transpose parameter; live input (Transpose and Chord follow by MIDI, recall) is not part
-// of it, nor the Track offset (a compensation of the setup, not music, C55). The render is bounded to [0, end) (Transport::offlineEnd): nothing of the bar after the file comes in.
+// Exporting a pattern or song as standard MIDI (docs/CASAL.md §4 bis, C21). Runs the same engine the plugin plays, offline, from ppq 0.
+// A whole song keeps one engine and the global step across its parts, like Song mode (C1, C135).
+// Message thread only (allocates). The file uses the instance's Transpose parameter, excludes live input (Transpose and Chord follow by
+// MIDI, recall) and Track offset (C55), and is bounded to [0, end) by Transport::offlineEnd.
 #include "CasalCycle.h"
 #include "CasalEngine.h"
 #include "CasalSong.h"
@@ -51,22 +50,28 @@ struct LiveTrack
 
 namespace detail
 {
-// Renders one pattern offline for `bars` bars starting at `tickOffset`, appending notes/CC/bend into `notes` and closing all held notes at
-// part end. The engine plays only [0, bars) (Transport::offlineEnd) and no tick passes the end of the part.
-inline double renderPatternInto (const Pattern& pattern, const ChordShapes& shapes, int bars, int beatsPerBar, double bpm,
-                                 const PlaySettings& play, double tickOffset, juce::MidiMessageSequence& notes)
+struct RenderPart
+{
+    const Pattern* pattern;
+    int bars;
+};
+
+// Render a track from ppq 0, keeping the engine's held notes, controllers and global clock across part boundaries. Only the end of
+// the complete render is bounded (Transport::offlineEnd) and closes the transport, as in Song mode (C135, E77.2).
+inline double renderPartsInto (const std::vector<RenderPart>& parts, const ChordShapes& shapes, int beatsPerBar, double bpm,
+                               const PlaySettings& play, juce::MidiMessageSequence& notes)
 {
     constexpr double sampleRate = 48000.0;
     constexpr int block = 512;
-    bars = std::clamp (bars, 1, 256);
-    beatsPerBar = std::clamp (beatsPerBar, 1, 16);
-    bpm = std::clamp (bpm, 20.0, 400.0);
+    int totalBars = 0;
+    for (const auto& part : parts)
+        totalBars += part.bars;
 
-    const double beats = (double) bars * beatsPerBar;
+    const double beats = (double) totalBars * beatsPerBar;
     const double beatsPerSample = bpm / 60.0 / sampleRate;
     const long long totalSamples = (long long) std::ceil (beats / beatsPerSample);
-    const double endTick = tickOffset + beats * kExportPpqn;
-    const auto tickAt = [&] (long long sample) { return std::min (endTick, tickOffset + std::round ((double) sample * beatsPerSample * kExportPpqn)); };
+    const double endTick = beats * kExportPpqn;
+    const auto tickAt = [&] (long long sample) { return std::min (endTick, std::round ((double) sample * beatsPerSample * kExportPpqn)); };
 
     const auto add = [&] (const Event& e, long long sample)
     {
@@ -84,28 +89,51 @@ inline double renderPatternInto (const Pattern& pattern, const ChordShapes& shap
 
     Engine engine;
     std::array<Event, Engine::kMaxEvents> scratch {};
-    for (long long done = 0; done < totalSamples; done += block)
+    Transport t;
+    t.playing = true;
+    t.bpm = bpm;
+    t.bendRange = play.bendRange;
+    t.slideMode = play.slideMode;
+    t.portaTime = play.portaTime;
+    t.transpose = play.transpose;
+    t.offlineEnd = beats;
+
+    long long done = 0;
+    double partEnd = 0.0;
+    for (size_t part = 0; part < parts.size(); ++part)
     {
-        Transport t;
-        t.playing = true;
-        t.bpm = bpm;
-        t.bendRange = play.bendRange;
-        t.slideMode = play.slideMode;
-        t.portaTime = play.portaTime;
-        t.transpose = play.transpose;
-        t.offlineEnd = beats;
-        t.ppq = (double) done * beatsPerSample;
-        const int n = (int) std::min<long long> (block, totalSamples - done);
-        const int count = engine.process (pattern, shapes, t, sampleRate, n, scratch.data());
-        for (int i = 0; i < count; ++i)
-            add (scratch[(size_t) i], done + scratch[(size_t) i].sample);
+        partEnd += (double) parts[part].bars * beatsPerBar;
+        // processBlockWithRecall switches at the sample at or just before the bar line. Keep the 512-sample block grid
+        // across the split, and derive every boundary from the absolute PPQ so fractional samples do not accumulate drift.
+        const long long partEndSample = part + 1 == parts.size() ? totalSamples
+                                      : (long long) std::floor (partEnd / beatsPerSample + 1e-6);
+        while (done < partEndSample)
+        {
+            t.ppq = (double) done * beatsPerSample;
+            const int n = (int) std::min<long long> (block - done % block, partEndSample - done);
+            const int count = engine.process (*parts[part].pattern, shapes, t, sampleRate, n, scratch.data());
+            for (int i = 0; i < count; ++i)
+                add (scratch[(size_t) i], done + scratch[(size_t) i].sample);
+            done += n;
+        }
     }
-    Transport stopped; // closes the notes still sounding at the end of this part
-    const int count = engine.process (pattern, shapes, stopped, sampleRate, block, scratch.data());
+
+    Transport stopped;
+    const int count = engine.process (*parts.back().pattern, shapes, stopped, sampleRate, block, scratch.data());
     for (int i = 0; i < count; ++i)
         add (scratch[(size_t) i], totalSamples);
 
     return endTick;
+}
+
+inline double renderSongInto (const PatternBank& bank, const ChordShapes& shapes, const std::vector<int>& partBars,
+                              int beatsPerBar, double bpm, const PlaySettings& play, juce::MidiMessageSequence& notes)
+{
+    std::vector<RenderPart> parts;
+    parts.reserve (partBars.size());
+    for (size_t i = 0; i < partBars.size(); ++i)
+        parts.push_back ({ &bank.slot ((int) i), partBars[i] });
+    return renderPartsInto (parts, shapes, beatsPerBar, bpm, play, notes);
 }
 
 inline int usedPartCountForSong (const LoadedSong& song)
@@ -134,7 +162,7 @@ inline juce::MidiFile exportMidi (const Pattern& pattern, const ChordShapes& sha
     track.addEvent (juce::MidiMessage::tempoMetaEvent ((int) std::lround (60000000.0 / bpm)), 0.0);
     track.addEvent (juce::MidiMessage::timeSignatureMetaEvent (beatsPerBar, 4), 0.0);
 
-    const double end = detail::renderPatternInto (pattern, shapes, bars, beatsPerBar, bpm, { bendRange, slideMode, portaTime, transpose }, 0.0, track);
+    const double end = detail::renderPartsInto ({ { &pattern, bars } }, shapes, beatsPerBar, bpm, { bendRange, slideMode, portaTime, transpose }, track);
     track.addEvent (juce::MidiMessage::endOfTrack(), end);
     track.sort();
     track.updateMatchedPairs();
@@ -163,6 +191,8 @@ inline juce::MidiFile exportSongMidi (const PatternBank& bank, const ChordShapes
     track.addEvent (juce::MidiMessage::tempoMetaEvent ((int) std::lround (60000000.0 / bpm)), 0.0);
     track.addEvent (juce::MidiMessage::timeSignatureMetaEvent (beatsPerBar, 4), 0.0);
 
+    std::vector<int> partBars;
+    partBars.reserve ((size_t) numParts);
     double cursor = 0.0;
     for (int part = 0; part < numParts; ++part)
     {
@@ -171,10 +201,12 @@ inline juce::MidiFile exportSongMidi (const PatternBank& bank, const ChordShapes
                                 ? ("Part " + juce::String (part + 1))
                                 : juce::String::fromUTF8 (snap.names[(size_t) part].c_str());
         track.addEvent (juce::MidiMessage::textMetaEvent (6, marker), cursor);
-        cursor = detail::renderPatternInto (bank.slot (part), shapes, bars, beatsPerBar, bpm, PlaySettings::of (snap), cursor, track);
+        partBars.push_back (bars);
+        cursor += (double) bars * beatsPerBar * kExportPpqn;
     }
 
-    track.addEvent (juce::MidiMessage::endOfTrack(), cursor);
+    const double end = detail::renderSongInto (bank, shapes, partBars, beatsPerBar, bpm, PlaySettings::of (snap), track);
+    track.addEvent (juce::MidiMessage::endOfTrack(), end);
     track.sort();
     track.updateMatchedPairs();
 
@@ -260,10 +292,11 @@ inline juce::MidiFile exportSongTrackMidi (const LoadedSong& song, int trackInde
                                 ? ("Part " + juce::String (part + 1))
                                 : juce::String::fromUTF8 (song.partNames[(size_t) part].c_str());
         trackSeq.addEvent (juce::MidiMessage::textMetaEvent (6, marker), cursor);
-        cursor = detail::renderPatternInto (source.slot (part), trackShapes, partBars[(size_t) part], beatsPerBar, bpm, play, cursor, trackSeq);
+        cursor += (double) partBars[(size_t) part] * beatsPerBar * kExportPpqn;
     }
 
-    trackSeq.addEvent (juce::MidiMessage::endOfTrack(), cursor);
+    const double end = detail::renderSongInto (source, trackShapes, partBars, beatsPerBar, bpm, play, trackSeq);
+    trackSeq.addEvent (juce::MidiMessage::endOfTrack(), end);
     trackSeq.sort();
     trackSeq.updateMatchedPairs();
 
@@ -390,13 +423,8 @@ inline juce::MidiFile exportMultiTrackSongMidi (const LoadedSong& song, int bars
                                           : song.tracks[(size_t) t].name;
         trackSeq.addEvent (juce::MidiMessage::textMetaEvent (3, juce::String::fromUTF8 (trackName.c_str())), 0.0);
 
-        double cursor = 0.0;
-        for (int part = 0; part < numParts; ++part)
-        {
-            cursor = detail::renderPatternInto (source.slot (part), trackShapes, partBars[(size_t) part], beatsPerBar, bpm, play, cursor, trackSeq);
-        }
-
-        trackSeq.addEvent (juce::MidiMessage::endOfTrack(), cursor);
+        const double end = detail::renderSongInto (source, trackShapes, partBars, beatsPerBar, bpm, play, trackSeq);
+        trackSeq.addEvent (juce::MidiMessage::endOfTrack(), end);
         trackSeq.sort();
         trackSeq.updateMatchedPairs();
         file.addTrack (trackSeq);

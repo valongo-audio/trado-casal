@@ -106,13 +106,14 @@ bool XYPad::paintOff (juce::Graphics& g, juce::Rectangle<float> r)
         g.setColour (juce::Colour (0xff4a4a56));
         g.fillPath (dashed);
 
-        auto text = r.reduced (8.0f, 6.0f);
+        auto text = r.reduced (12.0f, 8.0f);
+        const bool tall = r.getHeight() > 120.0f;
         g.setColour (theme::text.withMultipliedAlpha (isEnabled() ? 0.85f : 0.5f));
-        g.setFont (juce::FontOptions (11.5f, juce::Font::bold));
-        g.drawText ("Sequencer part", text.removeFromTop (text.getHeight() * 0.42f), juce::Justification::centredBottom, true);
-        text.removeFromTop (2.0f);
+        g.setFont (juce::FontOptions (tall ? 13.5f : 11.5f, juce::Font::bold));
+        g.drawText ("Sequencer part", text.removeFromTop (text.getHeight() * 0.44f), juce::Justification::centredBottom, true);
+        text.removeFromTop (4.0f);
         g.setColour (theme::textDim.withMultipliedAlpha (isEnabled() ? 1.0f : 0.6f));
-        g.setFont (juce::FontOptions (10.0f));
+        g.setFont (juce::FontOptions (tall ? 11.5f : 10.0f));
         g.drawFittedText (manualHint, text.toNearestInt(), juce::Justification::centredTop, 2, 1.0f);
         return true;
     }
@@ -120,6 +121,23 @@ bool XYPad::paintOff (juce::Graphics& g, juce::Rectangle<float> r)
 
 void XYPad::paintUnder (juce::Graphics& g, juce::Rectangle<float> r, float alpha)
 {
+    // Subtle warm radial glow behind the active pad position when spacious.
+    if (r.getHeight() > 110.0f)
+    {
+        const float px = r.getX() + (float) getPos().x * r.getWidth();
+        const float py = r.getY() + (float) (1.0 - getPos().y) * r.getHeight();
+        const float radius = juce::jmax (r.getWidth(), r.getHeight()) * 0.55f;
+        juce::ColourGradient glow (theme::accent.withAlpha (0.14f * alpha), px, py,
+                                   theme::accent.withAlpha (0.0f), px + radius, py + radius, true);
+        g.setGradientFill (glow);
+        g.fillRoundedRectangle (r, 5.0f);
+
+        const auto coordText = "X " + juce::String (getPos().x, 2) + "  " + juce::String::charToString (0x00b7) + "  Y " + juce::String (getPos().y, 2);
+        g.setColour (theme::accent.withAlpha (0.85f * alpha));
+        g.setFont (juce::FontOptions (10.5f, juce::Font::bold));
+        g.drawText (coordText, r.toNearestInt().reduced (8, 5).removeFromTop (14), juce::Justification::centredRight, false);
+    }
+
     // Where the piece under the mouse sounds: the cells of the zone, striped in its colour.
     if (zoneCols > 0 && zoneRows > 0 && zoneCells.size() == static_cast<std::size_t> (zoneCols * zoneRows))
     {
@@ -350,8 +368,11 @@ void FillsButtons::setPart (int part, int numSteps)
 
 juce::Rectangle<int> FillsButtons::buttonBounds (int button) const
 {
-    const int w = (getWidth() - 2) / 2;
-    return { (button % 2) * (w + 2), 16 + (button / 2) * 26, w, 24 };
+    const int top = 16;
+    const int gap = 4;
+    const int w = (getWidth() - gap) / 2;
+    const int h = std::max (24, (getHeight() - top - gap) / 2);
+    return { (button % 2) * (w + gap), top + (button / 2) * (h + gap), w, h };
 }
 
 void FillsButtons::paint (juce::Graphics& g)
@@ -604,6 +625,533 @@ juce::String MannerStrip::getTooltip()
     return "Way of " + juce::String (PieceStrip::pieceLabel (i)).toLowerCase()
            + ": left plays its simpler material, right its richer one (centre = follow the pad). It changes only this piece. "
              "The notches mark where its figure changes. Drag sideways; double-click: centre. The die below rerolls only this piece";
+}
+
+// --- PieceCardsGrid ---------------------------------------------------------------------------------------------------------------
+
+void PieceCardsGrid::setCards (const std::array<Card, style::kNumPieces>& newCards, const juce::String& styleName)
+{
+    bool changed = styleName != style;
+
+    for (int i = 0; i < style::kNumPieces; ++i)
+    {
+        const auto& a = cards[static_cast<std::size_t> (i)];
+        const auto& b = newCards[static_cast<std::size_t> (i)];
+        changed = changed || a.available != b.available || a.on != b.on || a.sounds != b.sounds
+                  || a.locked != b.locked || a.genLocked != b.genLocked || a.hasRows != b.hasRows || a.rerollAvailable != b.rerollAvailable
+                  || ! juce::exactlyEqual (a.manner, b.manner) || a.notches != b.notches || a.noteLabel != b.noteLabel;
+    }
+
+    if (changed)
+    {
+        cards = newCards;
+        style = styleName;
+        repaint();
+    }
+}
+
+bool PieceCardsGrid::isMannerMute (int piece) const noexcept
+{
+    return cards[static_cast<std::size_t> (juce::jlimit (0, style::kNumPieces - 1, piece))].notches.empty();
+}
+
+juce::Rectangle<int> PieceCardsGrid::cardBounds (int piece) const
+{
+    constexpr int cols = 3, rows = 3, gap = 8;
+    const int col = piece % cols;
+    const int row = piece / cols;
+    const int cw = std::max (40, (getWidth() - gap * (cols - 1)) / cols);
+    const int ch = std::max (40, (getHeight() - gap * (rows - 1)) / rows);
+    const int w = col == cols - 1 ? std::max (cw, getWidth() - col * (cw + gap)) : cw;
+    const int h = row == rows - 1 ? std::max (ch, getHeight() - row * (ch + gap)) : ch;
+    return { col * (cw + gap), row * (ch + gap), w, h };
+}
+
+juce::Rectangle<int> PieceCardsGrid::diceBounds (int piece) const
+{
+    const auto r = cardBounds (piece).reduced (8, 6);
+    return { r.getRight() - 20, r.getY(), 20, 20 };
+}
+
+juce::Rectangle<int> PieceCardsGrid::lockBounds (int piece) const
+{
+    const auto d = diceBounds (piece);
+    return { d.getX() - 24, d.getY(), 20, 20 };
+}
+
+juce::Rectangle<int> PieceCardsGrid::toggleBounds (int piece) const
+{
+    const auto l = lockBounds (piece);
+    return { l.getX() - 32, l.getY() + 1, 28, 18 };
+}
+
+juce::Rectangle<int> PieceCardsGrid::headerToggleBounds (int piece) const
+{
+    const auto r = cardBounds (piece).reduced (8, 6);
+    const auto t = toggleBounds (piece);
+    return { r.getX(), r.getY(), std::max (20, t.getX() - r.getX() - 4), 22 };
+}
+
+juce::Rectangle<int> PieceCardsGrid::sliderBounds (int piece) const
+{
+    const auto r = cardBounds (piece).reduced (8, 6);
+    const int top = r.getY() + 22;
+    const int bottom = r.getBottom() - 15;
+    const int cy = (top + bottom) / 2;
+    return { r.getX(), cy - 9, r.getWidth(), 18 };
+}
+
+int PieceCardsGrid::cardAt (juce::Point<int> p) const
+{
+    for (int i = 0; i < style::kNumPieces; ++i)
+        if (cardBounds (i).contains (p))
+            return i;
+
+    return -1;
+}
+
+void PieceCardsGrid::paint (juce::Graphics& g)
+{
+    const bool hasStyle = style.isNotEmpty();
+
+    for (int i = 0; i < style::kNumPieces; ++i)
+    {
+        const auto& c = cards[static_cast<std::size_t> (i)];
+        const auto b = cardBounds (i).toFloat();
+        const auto colour = PieceStrip::pieceColour (i);
+        const bool usable = hasStyle && c.available;
+        const bool on = hasStyle && c.on;
+        const bool locked = c.locked || c.genLocked;
+        const bool sounds = on && c.sounds && c.available;
+        const bool hoveredCard = i == hovered;
+        const float dimAlpha = ! hasStyle ? 0.42f : ! c.available ? 0.45f : on ? 1.0f : 0.62f;
+
+        // Card surface and border.
+        const auto bg = sounds ? theme::background.interpolatedWith (colour, 0.08f)
+                               : theme::background.brighter (on ? 0.02f : 0.0f);
+        g.setColour (bg);
+        g.fillRoundedRectangle (b, 6.0f);
+
+        juce::Colour border = theme::panelRaised;
+        float borderWidth = 1.0f;
+        if (locked)
+        {
+            border = theme::accent.withAlpha (0.72f);
+            borderWidth = 1.2f;
+        }
+        else if (sounds)
+        {
+            border = colour.withAlpha (0.55f);
+        }
+        else if (on && c.available)
+        {
+            border = colour.withAlpha (0.35f);
+        }
+
+        if (hoveredCard)
+            border = border.brighter (0.28f);
+
+        g.setColour (border);
+        g.drawRoundedRectangle (b.reduced (0.5f), 6.0f, borderWidth);
+
+        // Top row: color dot + piece name.
+        const auto hdr = headerToggleBounds (i);
+        const float dotR = 4.0f;
+        const float dotX = (float) hdr.getX() + dotR;
+        const float dotY = (float) hdr.getCentreY();
+        if (on)
+        {
+            g.setColour (colour.withMultipliedAlpha (usable ? 1.0f : 0.45f));
+            g.fillEllipse (dotX - dotR, dotY - dotR, dotR * 2.0f, dotR * 2.0f);
+        }
+        else
+        {
+            g.setColour (colour.withAlpha (0.45f));
+            g.drawEllipse (dotX - dotR + 0.5f, dotY - dotR + 0.5f, dotR * 2.0f - 1.0f, dotR * 2.0f - 1.0f, 1.2f);
+        }
+
+        drawText (g, hdr.withTrimmedLeft (14), PieceStrip::pieceLabel (i),
+                  theme::text.withMultipliedAlpha (dimAlpha), 12.5f, juce::Justification::centredLeft, true);
+
+        // ON / OFF toggle pill.
+        const auto tb = toggleBounds (i).toFloat();
+        const float toggleAlpha = hasStyle ? 1.0f : 0.35f;
+        g.setColour ((on ? colour.withAlpha (usable ? 0.25f : 0.14f) : theme::panelRaised).withMultipliedAlpha (toggleAlpha));
+        g.fillRoundedRectangle (tb, 4.0f);
+        g.setColour ((on ? colour.withAlpha (0.75f) : theme::panelRaised.brighter (0.15f)).withMultipliedAlpha (toggleAlpha));
+        g.drawRoundedRectangle (tb.reduced (0.5f), 4.0f, 1.0f);
+        drawText (g, tb.toNearestInt(), on ? "ON" : "OFF",
+                  (on ? theme::text : theme::textDim).withMultipliedAlpha (toggleAlpha), 9.5f, juce::Justification::centred, on);
+
+        // Lock (Keep) button.
+        const auto lb = lockBounds (i).toFloat();
+        const float lockAlpha = c.hasRows ? 1.0f : 0.3f;
+        g.setColour ((locked ? theme::accent.withAlpha (0.24f) : theme::panelRaised).withMultipliedAlpha (lockAlpha));
+        g.fillRoundedRectangle (lb, 4.0f);
+        if (locked)
+        {
+            g.setColour (theme::accent.withAlpha (0.75f * lockAlpha));
+            g.drawRoundedRectangle (lb.reduced (0.5f), 4.0f, 1.0f);
+        }
+        icons.draw (g, IconId::lock, lb.reduced (3.5f), (locked ? theme::accent : theme::textDim).withMultipliedAlpha (lockAlpha));
+
+        // Individual Reroll (dice) button.
+        const auto db = diceBounds (i).toFloat();
+        const float diceAlpha = usable && c.on && c.hasRows && ! locked && c.rerollAvailable ? 1.0f : 0.3f;
+        g.setColour (theme::panelRaised.withMultipliedAlpha (diceAlpha));
+        g.fillRoundedRectangle (db, 4.0f);
+        icons.draw (g, IconId::dice, db.reduced (3.0f), theme::text.withMultipliedAlpha (diceAlpha));
+
+        // Manner bipolar slider.
+        const auto sr = sliderBounds (i).toFloat();
+        const float cy = sr.getCentreY(), x0 = sr.getX() + 4.0f, x1 = sr.getRight() - 4.0f;
+        const float t = (float) (std::clamp (c.manner, -drummer::kMannerRange, drummer::kMannerRange) / (2.0 * drummer::kMannerRange) + 0.5);
+        const float cx = (x0 + x1) * 0.5f, px = x0 + t * (x1 - x0);
+        const float sa = usable && on && c.hasRows && ! locked && ! c.notches.empty() ? 1.0f : 0.32f;
+
+        g.setColour (theme::panelRaised.withMultipliedAlpha (usable ? 0.9f : 0.4f));
+        g.fillRoundedRectangle (x0, cy - 2.0f, x1 - x0, 4.0f, 2.0f);
+        g.setColour (colour.withMultipliedAlpha (sa));
+        g.fillRoundedRectangle (std::min (cx, px), cy - 2.0f, std::abs (px - cx), 4.0f, 2.0f);
+        g.setColour (theme::textDim.withMultipliedAlpha (sa));
+        g.fillRect (cx - 0.5f, cy - 5.0f, 1.0f, 3.0f);
+
+        for (const double n : c.notches)
+        {
+            g.setColour (juce::Colour (0xffc9c9d1).withMultipliedAlpha (sa));
+            g.fillRect (x0 + (x1 - x0) * (float) n - 0.75f, cy - 5.5f, 1.5f, 11.0f);
+        }
+
+        g.setColour ((std::abs (c.manner) < 0.001 ? theme::textDim : theme::text).withMultipliedAlpha (sa));
+        g.fillEllipse (px - 4.5f, cy - 4.5f, 9.0f, 9.0f);
+
+        // Footer row: MIDI note + status text.
+        auto footer = cardBounds (i).reduced (8, 5).removeFromBottom (14);
+        drawText (g, footer.removeFromLeft (footer.getWidth() / 2), c.noteLabel.isNotEmpty() ? c.noteLabel : juce::String ("-"),
+                  theme::textDim.withMultipliedAlpha (c.hasRows ? 0.9f : 0.45f), 10.0f, juce::Justification::centredLeft);
+
+        juce::String status = "Off";
+        juce::Colour statusCol = theme::textDim;
+        if (locked)
+        {
+            status = "Locked";
+            statusCol = theme::accent;
+        }
+        else if (! hasStyle)
+        {
+            status = "No style";
+        }
+        else if (! c.available)
+        {
+            status = "No material";
+        }
+        else if (! c.on)
+        {
+            status = "Off";
+        }
+        else if (c.sounds)
+        {
+            status = "Active";
+            statusCol = theme::text.withAlpha (0.88f);
+        }
+        else
+        {
+            status = "Silent";
+            statusCol = theme::textDim;
+        }
+
+        drawText (g, footer, status, statusCol.withMultipliedAlpha (dimAlpha < 0.5f ? 0.7f : 1.0f), 10.0f, juce::Justification::centredRight);
+    }
+}
+
+void PieceCardsGrid::mouseDown (const juce::MouseEvent& e)
+{
+    dragging = -1;
+    const int i = cardAt (e.getPosition());
+
+    if (i < 0)
+        return;
+
+    const auto& c = cards[static_cast<std::size_t> (i)];
+    const auto p = e.getPosition();
+
+    if (lockBounds (i).expanded (2).contains (p))
+    {
+        if (c.hasRows && onToggleLock)
+            onToggleLock (i);
+        return;
+    }
+
+    if (diceBounds (i).expanded (2).contains (p))
+    {
+        if (style.isNotEmpty() && c.available && c.on && c.hasRows && ! c.locked && ! c.genLocked && c.rerollAvailable && onReroll)
+            onReroll (i);
+        return;
+    }
+
+    if (toggleBounds (i).expanded (2).contains (p) || headerToggleBounds (i).contains (p))
+    {
+        if (style.isNotEmpty() && onToggle)
+            onToggle (i, ! c.on);
+        return;
+    }
+
+    if (sliderBounds (i).expanded (0, 5).contains (p))
+    {
+        if (style.isNotEmpty() && c.available && c.on && c.hasRows && ! c.locked && ! c.genLocked && ! c.notches.empty())
+        {
+            dragging = i;
+            dragStartX = e.position.x;
+            dragStartManner = c.manner;
+
+            if (onMannerBegin)
+                onMannerBegin (i);
+        }
+        return;
+    }
+
+    // Clicking anywhere else on the card toggles ON/OFF (except empty corner gaps).
+    if (style.isNotEmpty() && onToggle)
+        onToggle (i, ! c.on);
+}
+
+void PieceCardsGrid::mouseDrag (const juce::MouseEvent& e)
+{
+    if (dragging < 0)
+        return;
+
+    const float width = std::max (20.0f, (float) sliderBounds (dragging).getWidth() - 8.0f);
+    double m = dragStartManner + (double) (e.position.x - dragStartX) / (double) width * (2.0 * drummer::kMannerRange);
+    m = std::clamp (std::round (m * 100.0) / 100.0, -drummer::kMannerRange, drummer::kMannerRange);
+    auto& c = cards[static_cast<std::size_t> (dragging)];
+
+    if (! juce::exactlyEqual (m, c.manner))
+    {
+        c.manner = m;
+        repaint();
+
+        if (onMannerMove)
+            onMannerMove (dragging, m);
+    }
+}
+
+void PieceCardsGrid::mouseUp (const juce::MouseEvent&)
+{
+    if (dragging < 0)
+        return;
+
+    const int piece = dragging;
+    dragging = -1;
+
+    if (onMannerEnd)
+        onMannerEnd (piece);
+}
+
+void PieceCardsGrid::mouseDoubleClick (const juce::MouseEvent& e)
+{
+    const int i = cardAt (e.getPosition());
+
+    if (i < 0 || dragging != i)
+        return;
+
+    auto& c = cards[static_cast<std::size_t> (i)];
+
+    if (! juce::exactlyEqual (c.manner, 0.0))
+    {
+        c.manner = 0.0;
+        repaint();
+
+        if (onMannerMove)
+            onMannerMove (i, 0.0);
+    }
+}
+
+void PieceCardsGrid::mouseMove (const juce::MouseEvent& e)
+{
+    const int i = cardAt (e.getPosition());
+
+    if (i != hovered)
+    {
+        hovered = i;
+        repaint();
+
+        if (onHover)
+            onHover (i);
+    }
+}
+
+void PieceCardsGrid::mouseExit (const juce::MouseEvent&)
+{
+    if (hovered >= 0)
+    {
+        hovered = -1;
+        repaint();
+
+        if (onHover)
+            onHover (-1);
+    }
+}
+
+juce::String PieceCardsGrid::describePiece (int i) const
+{
+    const auto& c = cards[static_cast<std::size_t> (i)];
+    const juce::String name (PieceStrip::pieceLabel (i));
+    const juce::String dot = "  " + juce::String::charToString (0x00b7) + "  ";
+
+    if (style.isEmpty())
+        return "Choose a style first";
+    if (! c.available)
+        return style + " has no " + name.toLowerCase() + ": switched on, it stays silent";
+    if (! c.on)
+        return name + ": off" + dot + "click card or ON/OFF to switch it on";
+    if (! c.sounds)
+    {
+        const auto hint = silentHint ? silentHint (i) : juce::String();
+        return name + ": on, but silent here" + (hint.isNotEmpty() ? ". " + hint : juce::String());
+    }
+
+    return name + ": plays here" + (c.locked ? " (locked)" : "") + dot + "click to toggle, drag slider for manner";
+}
+
+juce::String PieceCardsGrid::getHelp (juce::Point<int> pos, bool isDragging)
+{
+    const juce::String dot = "  " + juce::String::charToString (0x00b7) + "  ";
+    const int i = isDragging ? dragging : cardAt (pos);
+
+    if (i < 0)
+        return {};
+
+    const auto& c = cards[static_cast<std::size_t> (i)];
+    const juce::String name (PieceStrip::pieceLabel (i));
+
+    if (! isDragging && lockBounds (i).expanded (2).contains (pos))
+    {
+        if (! c.hasRows)
+            return name + ": your kit has no row for this piece";
+        return c.locked ? "Unlock " + name.toLowerCase() + ": let XY pad and Reroll rewrite it"
+                        : "Lock " + name.toLowerCase() + " (Keep): preserve its hits as a guide during XY pad and Reroll";
+    }
+
+    if (! isDragging && diceBounds (i).expanded (2).contains (pos))
+    {
+        if (style.isEmpty() || ! c.available || ! c.on)
+            return describePiece (i);
+        if (! c.hasRows)
+            return name + ": your kit has no row for this piece";
+        if (c.locked || c.genLocked)
+            return name + ": unlock its tracks to reroll";
+        if (! c.rerollAvailable)
+            return name + ": no variation found here; try another pad position or style";
+        return "Reroll only " + name.toLowerCase() + ": other choices for it, keeping every other track";
+    }
+
+    if (isDragging || sliderBounds (i).expanded (0, 5).contains (pos))
+    {
+        if (style.isEmpty() || ! c.available)
+            return describePiece (i);
+        if (! c.on)
+            return name + ": switch it on to change its manner";
+        if (! c.hasRows)
+            return name + ": your kit has no row for this piece";
+        if (c.locked || c.genLocked)
+            return name + ": unlock its tracks to change its manner";
+        const auto value = name + " manner " + (c.manner > 0.0 ? "+" : "") + juce::String (c.manner, 2);
+        if (c.notches.empty())
+            return name + ": no figure change found along this slider at the current pad position";
+        return value + dot + "left simpler, right richer" + dot + "double-click: centre";
+    }
+
+    return describePiece (i);
+}
+
+juce::String PieceCardsGrid::getTooltip()
+{
+    const auto pos = getMouseXYRelative();
+    return getHelp (pos, false);
+}
+
+// --- LiveGroovePreview -------------------------------------------------------------------------------------------------------------
+
+void LiveGroovePreview::setPreview (int numSteps, std::vector<Row> rows)
+{
+    if (numSteps != steps || rows != previewRows)
+    {
+        steps = juce::jlimit (1, kMaxSteps, numSteps);
+        previewRows = std::move (rows);
+        repaint();
+    }
+}
+
+void LiveGroovePreview::paint (juce::Graphics& g)
+{
+    const auto r = getLocalBounds();
+
+    if (previewRows.empty())
+    {
+        drawText (g, r, "No hits in this part yet — choose a style, drag the XY pad, or press Reroll",
+                  theme::textDim, 11.5f, juce::Justification::centred);
+        return;
+    }
+
+    // Every active voice is drawn (a hidden row would hide hits that do play): the rows shrink to fit the strip.
+    const int shown = static_cast<int> (previewRows.size());
+    const int gapY = shown > 5 ? 1 : (r.getHeight() < 70 ? 2 : 3);
+    const int rowH = std::max (5, std::min (18, (r.getHeight() - gapY * std::max (0, shown - 1)) / shown));
+    const float labelFont = rowH >= 12 ? 11.0f : (rowH >= 9 ? 9.0f : 7.5f);
+    const int labelW = 54;
+    const int gridX = r.getX() + labelW + 6;
+    const int gridW = std::max (40, r.getRight() - gridX);
+
+    // Beat grouping gaps so 16, 32, and 64 steps read clearly.
+    const int beats = std::max (1, (steps + 3) / 4);
+    const float beatGap = steps > 32 ? 2.0f : 4.0f;
+    const float stepGap = steps > 32 ? 1.0f : 2.0f;
+    const float totalGaps = (float) std::max (0, beats - 1) * beatGap + (float) std::max (0, steps - beats) * stepGap;
+    const float cellW = std::max (2.0f, ((float) gridW - totalGaps) / (float) steps);
+
+    for (int i = 0; i < shown; ++i)
+    {
+        const auto& row = previewRows[static_cast<std::size_t> (i)];
+        const int y = r.getY() + i * (rowH + gapY);
+        const auto labelRect = juce::Rectangle<int> (r.getX(), y, labelW, rowH);
+        drawText (g, labelRect, row.label, row.colour, labelFont, juce::Justification::centredLeft, true);
+
+        float x = (float) gridX;
+
+        for (int s = 0; s < steps; ++s)
+        {
+            const auto cell = juce::Rectangle<float> (x, (float) y + 1.0f, cellW, (float) rowH - 2.0f);
+            const std::uint8_t vel = row.velocities[static_cast<std::size_t> (s)];
+            const bool isPlaying = s == row.playingStep;
+
+            if (vel > 0)
+            {
+                const float alpha = 0.50f + 0.50f * (float) vel / 127.0f;
+                g.setColour (row.colour.withMultipliedAlpha (alpha));
+                g.fillRoundedRectangle (cell, 2.5f);
+
+                if (row.accents[static_cast<std::size_t> (s)])
+                {
+                    g.setColour (juce::Colours::white.withAlpha (0.45f));
+                    g.drawRoundedRectangle (cell.reduced (0.5f), 2.5f, 1.0f);
+                }
+            }
+            else
+            {
+                g.setColour (theme::background.brighter (0.04f));
+                g.fillRoundedRectangle (cell, 2.5f);
+            }
+
+            if (isPlaying)
+            {
+                g.setColour (theme::accent);
+                g.drawRoundedRectangle (cell.reduced (0.5f), 2.5f, 1.5f);
+            }
+
+            const bool endOfBeat = (s + 1) % 4 == 0;
+            x += cellW + (endOfBeat ? beatGap : stepGap);
+        }
+    }
 }
 
 } // namespace trado::drummerui

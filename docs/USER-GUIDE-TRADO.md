@@ -2,6 +2,18 @@
 
 Trado is a macOS drum step sequencer with a built-in Drummer and multi-part Song Mode. It sends MIDI notes and CC to your drum instrument, which provides the sound. The VST3 passes incoming audio through unchanged, and the Audio Unit runs as a MIDI FX plug-in in Logic Pro and UA LUNA.
 
+> Screenshots other than the Drummer view may show an earlier beta layout; labels and placement can differ.
+
+## First sound
+
+You need a macOS DAW, Trado (VST3 or AU MIDI FX) and a drum instrument. No AI tools are required.
+
+1. Route Trado to your drum instrument as described in [DAW setup](#macos-and-daw-setup).
+2. Turn **Sync** on and start the DAW transport. Choose a Drummer style and move the XY pad: horizontal changes complexity, vertical changes intensity.
+3. Edit a kick or snare step in **Sequencer**; its cell lock protects the edit when you generate again. Add parts for a verse and chorus, then export a part or song as MIDI.
+
+If you hear the wrong drum, choose a matching note map. If you hear nothing, check the instrument, MIDI routing and transport. See [Getting started](#getting-started) for a guided example.
+
 - [How Trado works](#how-trado-works)
 - [Set up Trado in your DAW](#macos-and-daw-setup)
 - [Getting started (first pattern & 10-minute tour)](#getting-started)
@@ -133,7 +145,7 @@ This walkthrough loads one of the 30 factory songs so you can hear Song Mode, Dr
 
 | Area | Controls |
 | --- | --- |
-| **Top bar** | **File (≡)** opens song, MIDI, folder, and help commands. **Presets** (or the current song name) opens the song browser; its **◀ ▶** arrows step through songs in the browser's filtered order. **Sequencer / Drummer** switches the bottom panel. **↶ / ↷** undo and redo. **Part \| Song** (`.mid` handle) drags or exports MIDI. **Sync** locks to the host transport and shows its tempo. The **gear icon** opens Settings. |
+| **Top bar** | **File (≡)** opens song, MIDI, folder, and help commands. **Presets** (or the current song name) opens the song browser; its **◀ ▶** arrows step through songs in the browser's filtered order. **Sequencer / Drummer** switches the bottom panel; a new instance opens in **Drummer**, then in whichever view you chose last. **↶ / ↷** undo and redo. **Part \| Song** (`.mid` handle) drags or exports MIDI. **Sync** locks to the host transport and shows its tempo. The **gear icon** opens Settings. |
 | **Song bar** | One block per part showing name, bar count, hit histogram, and Drummer style (or *Sequencer*). The amber outline marks the part you are editing, **▶** marks the part currently playing, and a dashed **next** badge marks the queued part. Click **+ Part** to insert a new section or **⤢** to open the Expanded Song View. |
 | **Grid controls** | **Step**, **Velocity**, **Repeat**, **Chance**, and **Condition** switch the grid's edit mode (clicking the active mode returns to **Step**). **Tracks** opens per-track parameters and **CC** opens MIDI controller lanes. When a part has more than 16 steps, page tabs (`1–16`, `17–32`…) appear and **Follow** tracks playback across pages. |
 | **Pattern controls** | **Steps**, **Rate**, and **Groove** apply to the selected part. The two small **MIDI** and **blocks** indicator lights on the far right show outgoing MIDI activity and host audio-block processing. |
@@ -316,6 +328,8 @@ Double-click any slider to reset it. **Apply to all parts** copies the selected 
 
 ## Drummer
 
+A new instance starts with the factory **Pop** style written into its first part, so pressing Play makes sound at once. Pick another style, move the pad, or use **New song** for an empty grid.
+
 Switch the top bar to **Drummer** and choose a style. Drummer writes ordinary, fully editable steps straight into the selected part while remembering its **recipe** (style, XY position, seed, active pieces, Ways, and Fills). Switching parts recalls each part's own recipe and steps.
 
 ### Basic view
@@ -328,17 +342,17 @@ Switch the top bar to **Drummer** and choose a style. Drummer writes ordinary, f
 - **XY pad**: drag horizontally from **Simple** to **Complex** and vertically from **Soft** to **Hard**. Styles can shift instrumentation as well as velocity (for example, moving from closed hats to ride and crash near the top).
 - **Pieces**: click any drum piece to turn it on or off. Hover a piece to see highlighted zones on the XY pad where that piece has material.
 - **Fills**: choose **None**, **Beat**, **Half**, or **Bar** to add a turnaround fill at the end of 32- or 64-step parts.
-- **Reroll (dice)**: generates another take using the same style, pad position, and pieces.
+- **Reroll (dice)**: searches for another take using the same style, pad position, and pieces, preferring changes in hit positions. If no different figure is found, it may change only dynamics or timing, or report that it found no variation. Locked tracks stay untouched.
 
 ### Advanced view
 
-![Trado Drummer Advanced view showing Seed, per-piece Way sliders and dice, and Style Groove](img/trado-drummer-advanced.png)
+![Trado Drummer Advanced view showing per-piece Way sliders and dice, and Style Groove](img/trado-drummer-advanced.png)
 
-*Drummer Advanced view: dial in a repeatable Seed, tune each piece's complexity independently with Way sliders and per-piece dice, or apply the style's suggested groove.*
+*Drummer Advanced view: tune each piece's complexity independently with Way sliders and per-piece dice, or apply the style's suggested groove.*
 
 - **Your own styles** are `.style` or `.json` files in `~/Library/Application Support/Valongo Audio/Trado/Styles/` (**File (≡) → Open folder → Styles**), in sub-folders if you like. Press **Reload** in the style browser after adding one. The factory styles are built into Trado; the installer also leaves a read-only copy in `/Library/Application Support/Valongo Audio/Trado/Styles/` to look at or copy from.
-- **Seed** fixes the exact variation — the same style, settings, and seed always reproduce the same pattern.
-- **Way** nudges each piece simpler or richer independently, and its individual **dice** button rerolls just that piece while keeping the rest of the kit locked in place.
+- The saved recipe retains the internal seed used to reproduce a generated variation.
+- **Way** nudges each piece simpler or richer independently, and its individual **dice** button rerolls just that piece while keeping the rest of the kit in place. The slider changes the figure at its notches. Unavailable controls are dimmed; hover over them for the reason. A piece can still have no alternate figure at the current position even when its dice is enabled.
 - **Swing** adjusts the part's Groove swing directly. **Apply style groove** copies the style's recommended swing and timing/velocity humanization into the part.
 
 ### Drummer parts, locks and guides
@@ -380,7 +394,7 @@ Open **File (≡) → New song** to build a multi-part arrangement with the wiza
 
 Trado creates all parts in the Song bar ready to play. Open **Settings → SONG → Loop | Song → Song** to hear the arrangement play through automatically.
 
-> **Tip:** With Casal in the same session, **Settings → SONG → Send to Casal** (on by default) sends every part change — including the ones Song mode makes — to the Casal instances that follow Trado, so the band changes section with the drummer. Turn it off to silence them all at once while Trado keeps playing.
+> **Tip:** With Casal in the same session, **Settings → SONG → Send to Casal** (on by default) sends every part change — including the ones Song mode makes — to the Casal instances that follow Trado, so the band changes section with the drummer. Turn it off to stop sending Trado’s changes. Trado still follows part selections made in linked Casal instances, including a return to part 1; during playback they switch together at the bar line. A request for a part that Trado does not have is ignored.
 
 ### Way 2: Build part by part in the Song bar and Expanded Song View
 
@@ -507,7 +521,34 @@ Trado exposes **37 automatable parameters** to your DAW:
 | **Global** | **Sync**, **Active Part** (`1–32`), **Generate Density** (`0–100%`). |
 | **Selected part** | **Swing**, **Humanize Velocity**, **Humanize Timing**, **Accent Velocity**. |
 | **Rows 1–14** | **Mute 1–14** and **Solo 1–14**. |
-| **Playing Drummer part** | **Drummer Complexity** and **Drummer Intensity** (`0–100%`). Regenerate unlocked steps live, even with the editor closed. |
+| **Playing Drummer part** | **Drummer Complexity** and **Drummer Intensity** (`0–100%`). Regenerate unlocked steps live (rate-limited to `≤ 30 Hz`), even with the editor closed, without touching cell/row locks, manual parts, or Undo history. |
+
+#### Use cases
+
+- **Independent dynamics across Trado and Casal:** Pazo Link syncs songs, chords, and part switches, while **Drummer Complexity** and **Drummer Intensity** stay independent per track. Automating them from your DAW lets drums, bass, and chords build on their own schedule (for example, pushing Casal's bass intensity up two bars before Trado climbs into a crash-heavy chorus), anchored to your arrangement timeline.
+- **Keep a locked anchor while the groove evolves:** Lock your kick (`BD`) or snare (`SD`) row and automate **Drummer Complexity** / **Drummer Intensity** across a pre-chorus. Trado rewrites the rest of the kit around your locked hits without overwriting them.
+- **Mix live grooves with printed MIDI:** Automate **Sync** off on sections where you dragged out and hand-edited a MIDI clip, and back on for live Drummer sections.
+- **Drops and breakdowns without new parts:** Automate **Mute 1–14** (for example, muting `BD` for the last two bars before a drop) or raise **Swing** / **Accent Velocity** on a bridge.
+- **Move multiple instances together when needed:** If you want one control to steer Trado and several Casal instances at once, link their `Complexity` and `Intensity` parameters through your DAW's macro or parameter-linking tools (such as **Macro Controls** in Fender Studio Pro 8 or **Parameter Modulation / Link** in REAPER).
+
+#### Reference example: Fender Studio Pro 8
+
+1. **Touch-record live:** Open Trado, set the device automation mode to **Touch** (or **Latch**), start playback, and drag the XY pad. Studio Pro creates **Drummer Complexity** and **Drummer Intensity** lanes automatically. (Remember that Studio Pro only processes FX inserts while the transport is running.)
+2. **Draw lanes manually:** Press `A` on the track (or click **Show Automation**), open the parameter menu (`Display: Off`), choose **Add/Remove…**, and add **Drummer Complexity** and **Drummer Intensity** to draw curves directly on the timeline.
+3. **Link Trado and Casal with Macro Controls:** Open the **Macro Controls** panel on your track or Multi Instrument / FX Chain, map `Complexity` from each Trado/Casal instance to Macro X and `Intensity` to Macro Y, and automate the single Macro XY pad.
+
+#### How to automate plug-in parameters in each DAW
+
+| DAW | Quick way to expose parameters | Official documentation |
+| --- | --- | --- |
+| **Fender Studio Pro 8** | Set device mode to **Touch** and move the XY pad, or press `A` → **Add/Remove…**; use **Macro Controls** to gang instances. | [Studio One / Studio Pro Reference Manual](https://s1manual.presonus.com/) *(also built in via **Help → Studio Pro Reference Manual**)* |
+| **Logic Pro** | Press `A` to show automation and pick the plug-in parameter from the track header menu, or record in **Touch** / **Latch**. | [Overview of automation in Logic Pro — Apple Support](https://support.apple.com/guide/logicpro/overview-of-automation-lpma327774dc/mac) |
+| **Ableton Live 12** | Click **Configure** on the plug-in device header, move the XY pad to expose the axes, then press `U` (or `A`) in Arrangement View. | [Automation — Ableton Live 12 Manual](https://www.ableton.com/en/live-manual/12/automation/) |
+| **Bitwig Studio** | Click the **Plug-in Parameters** icon on the device header or choose the parameter from the Arranger lane chooser and click **Add Lane**. | [Automation — Bitwig Studio User Guide](https://www.bitwig.com/userguide/latest/automation/) |
+| **Cubase** | Enable **Read (R)** and **Write (W)** and move the pad during playback, or open **Show Automation → More…** to add the lane. | [Steinberg Help — Cubase Documentation](https://steinberg.help/) |
+| **REAPER** | Move the pad, then click **Param → Show track envelope** in the FX header (or use *Parameter Modulation / Link* to gang instances). | [REAPER User Guide](https://www.reaper.fm/userguide.php) |
+| **UA LUNA** | Select the plug-in parameter from the track's automation view selector, or record live in **Touch** / **Latch**. | [Automation — Universal Audio LUNA Support](https://help.uaudio.com/hc/en-us/articles/360041530913-Automation) |
+| **MorningDAW** | Expose **Drummer Complexity** / **Drummer Intensity** on the track's automation lane. | — |
 
 ## Pazo
 

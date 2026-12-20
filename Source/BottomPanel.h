@@ -22,6 +22,7 @@ public:
 
     /** The two bodies (owned by the editor); only the one of the current mode is shown, under the header. */
     void setBodies (juce::Component& sequencer, juce::Component& drummer);
+    void setSequencerBody (juce::Component& sequencer);
 
     void setDrummerMode (bool drummer);
 
@@ -110,6 +111,10 @@ class StatusHelp : public juce::MouseListener
 public:
     StatusHelp (BottomPanel& panelToFeed, juce::Component& editorRoot) : panel (panelToFeed), root (editorRoot) {}
 
+    /** Optional mirror target (used by the dedicated Drummer workspace) and optional component whose own tooltip shouldn't overwrite status. */
+    std::function<void (const juce::String&)> onHelp;
+    juce::Component* suppressTarget = nullptr;
+
     /** The help for component `c` at `rootPos` (the editor's coordinates), walking up its parents to the editor. Public for the
         snapshot tool. */
     juce::String helpFor (juce::Component* c, juce::Point<int> rootPos, bool dragging) const;
@@ -118,7 +123,12 @@ public:
     void mouseMove (const juce::MouseEvent& e) override { update (e, false); }
     void mouseDrag (const juce::MouseEvent& e) override { update (e, true); }
     void mouseUp (const juce::MouseEvent& e) override { update (e, false); }
-    void mouseExit (const juce::MouseEvent&) override { panel.setHelp ({}); }
+    void mouseExit (const juce::MouseEvent&) override
+    {
+        panel.setHelp ({});
+        if (onHelp)
+            onHelp ({});
+    }
 
 private:
     void update (const juce::MouseEvent&, bool dragging);

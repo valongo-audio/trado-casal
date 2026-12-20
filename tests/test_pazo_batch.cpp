@@ -235,6 +235,29 @@ void editAll (BatchRig& rig)
 }
 } // namespace
 
+TEST (casal_part_selection_reaches_trado_and_other_casal_without_replacing_songs)
+{
+    BatchRig rig;
+    rig.bass.getBank().setPartName (1, "Verse");
+    rig.keys.getBank().setPartName (1, "Verse");
+    rig.keys.getBank().setSongLink ({ "", "Keys", false, "Other song", "other-song" });
+    rig.bass.selectPart (1);
+    rig.ticks (3);
+    CHECK (rig.drums.getPattern().getSelectedPattern() == 1);
+    CHECK (rig.keys.getBank().getActive() == 1);
+    CHECK (rig.keys.getBank().getSongLink().factory == "other-song");
+    rig.keys.selectPart (0);
+    rig.ticks (3);
+    CHECK (rig.drums.getPattern().getSelectedPattern() == 0);
+    CHECK (rig.bass.getBank().getActive() == 0);
+    CHECK (rig.bass.getBank().getSongLink().factory == "live-test");
+    rig.bass.getBank().setSongLink ({}); // a track with no song can lead too
+    rig.bass.selectPart (1);
+    rig.ticks (3);
+    CHECK (rig.drums.getPattern().getSelectedPattern() == 1);
+    CHECK (rig.keys.getBank().getActive() == 1);
+}
+
 TEST (pazo_batch_pull_has_the_unsaved_edits_and_one_push_changes_the_three)
 {
     BatchRig rig;

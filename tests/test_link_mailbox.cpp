@@ -46,7 +46,7 @@ TEST (link_mailbox_trado_and_casal_messages_round_trip_and_validate)
     const auto parsedCasal = readMessage (writeMessage (casalMsg));
     CHECK (parsedCasal.has_value() && parsedCasal->source == Source::casal && parsedCasal->song.path == "/Songs/demo.casalsong");
 
-    // Validation rejects bad source, Trado with song, Casal without song, out-of-range parts, bad atPpq.
+    // Validation rejects bad source, Trado with song, Casal without a song object, out-of-range parts, bad atPpq.
     CHECK (! readMessage (R"({"id":"t:1","from":"t","source":"other","part":0,"atPpq":null})").has_value());
     CHECK (! readMessage (R"({"id":"t:1","from":"t","source":1,"part":0,"atPpq":null})").has_value());
     CHECK (! readMessage (R"({"id":"t:1","from":"t","source":"trado","song":{"path":"/a","factory":"","name":""},"part":0,"atPpq":null})").has_value());
@@ -55,6 +55,39 @@ TEST (link_mailbox_trado_and_casal_messages_round_trip_and_validate)
     CHECK (! readMessage (R"({"id":"t:1","from":"t","source":"trado","part":-1,"atPpq":null})").has_value());
     CHECK (! readMessage (R"({"id":"t:1","from":"t","source":"trado","part":0,"atPpq":-1.0})").has_value());
     CHECK (! readMessage (R"({"id":"t:1","from":"t","source":"trado","part":0})").has_value());
+}
+
+TEST (trado_link_receives_casal_only_once_and_does_not_echo)
+{
+    const auto dir = juce::File::getSpecialLocation (juce::File::tempDirectory).getChildFile ("trado-link-follow-" + juce::Uuid().toString());
+    const auto box = dir.getChildFile ("link.json");
+    char name[linkbus::kMaxSegmentName + 1] {};
+    CHECK (linkbus::segmentName (name, "/pwlf.", (uint32_t) getpid()));
+    linkbus::unlinkSegment (name);
+    linkbus::Bus sender;
+    CHECK (sender.open (name, linkbus::nowMs()) == linkbus::OpenState::ready);
+    linkbox::Message m;
+    m.from = "casal"; m.id = "casal:1"; m.part = 1; m.atPpq = 8.0;
+    CHECK (linkbox::writeMailbox (box, m));
+    trado::link::LinkPublisher follower;
+    follower.start (box, 0, "trado", name);
+    CHECK (! follower.receiveCasal()); // a new instance does not follow stale messages
+    m.id = "casal:2"; m.part = 0;
+    CHECK (linkbox::writeMailbox (box, m));
+    CHECK (sender.announce (linkbus::Generation::mailbox, linkbus::nowMs()));
+    const auto incoming = follower.receiveCasal();
+    CHECK (incoming && incoming->part == 0 && incoming->atPpq && *incoming->atPpq == 8.0);
+    follower.syncObserved (0);
+    CHECK (! follower.publishIfChanged (0, true, trado::patswitch::kImmediate, 2.0, 4.0, 16, trado::rate::kDefault));
+    CHECK (linkbox::readMailbox (box)->id == "casal:2");
+    CHECK (! follower.receiveCasal());
+    m.id = "casal:3"; m.song.path = "/new-song";
+    CHECK (linkbox::writeMailbox (box, m));
+    CHECK (sender.announce (linkbus::Generation::mailbox, linkbus::nowMs()));
+    CHECK (! follower.receiveCasal()); // loading a song is not a request to move Trado
+    sender.close();
+    linkbus::unlinkSegment (name);
+    dir.deleteRecursively();
 }
 
 TEST (link_mailbox_bar_line_math_and_atomic_file_io)

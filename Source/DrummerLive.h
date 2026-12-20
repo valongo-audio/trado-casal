@@ -285,7 +285,7 @@ public:
 
     /** The state changed: writes the plan now if the limit allows, otherwise leaves it pending. `st` is the chosen style (nullptr = none
         or not available). Returns the cells written. */
-    int update (Pattern& pattern, const style::Style* st, const DrummerState& state, double now)
+    int update (Pattern& pattern, const style::Style* st, const DrummerState& state, double now, std::uint32_t extraProtectedRows = 0)
     {
         if (! gesture.isOpen())
             return fail (WriteStatus::noGesture);
@@ -298,17 +298,17 @@ public:
         }
 
         limiter.mark (now);
-        return write (pattern, st, state);
+        return write (pattern, st, state, extraProtectedRows);
     }
 
     /** Timer: writes a pending request once the interval has passed. */
-    int tick (Pattern& pattern, const style::Style* st, const DrummerState& state, double now)
+    int tick (Pattern& pattern, const style::Style* st, const DrummerState& state, double now, std::uint32_t extraProtectedRows = 0)
     {
         if (! gesture.isOpen() || ! pendingWrite || ! limiter.ready (now))
             return 0;
 
         limiter.mark (now);
-        return write (pattern, st, state);
+        return write (pattern, st, state, extraProtectedRows);
     }
 
     /** Release: writes the final state (whatever the limiter says; only differing cells, so usually few or none), then records the

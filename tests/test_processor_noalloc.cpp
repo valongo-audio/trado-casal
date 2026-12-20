@@ -868,6 +868,46 @@ int countOns (const std::vector<CapturedEvent>& events, int note, std::int64_t f
 }
 } // namespace
 
+TEST (trado_follows_casal_part_at_its_boundary_without_echo)
+{
+    TradoLiveRig rig;
+    auto& p = rig.pattern();
+    p.setSwitchMode (trado::patswitch::kImmediate); // Casal's boundary overrides this instance's mode
+    p.setSelectedPattern (1);
+    rig.tick();
+    rig.play (2);
+    CHECK (rig.sim.processor.getPlayingPattern() == 1);
+    linkbox::Message m;
+    m.from = "casal"; m.id = "casal:1"; m.part = 0; m.atPpq = 4.0;
+    CHECK (linkbox::writeMailbox (rig.dir.getChildFile ("link.json"), m));
+    CHECK (rig.pazo.announce (linkbus::Generation::mailbox, linkbus::nowMs()));
+    rig.tick();
+    CHECK (p.getSelectedPattern() == 0);
+    CHECK (linkbox::readMailbox (rig.dir.getChildFile ("link.json"))->id == "casal:1");
+    rig.play (10);
+    CHECK (rig.sim.processor.getPlayingPattern() == 1);
+    while (rig.sim.playHead.ppq < 3.95)
+        rig.play (1);
+    CHECK (rig.sim.processor.getPlayingPattern() == 1);
+    while (rig.sim.playHead.ppq < 4.03)
+        rig.play (1);
+    CHECK (rig.sim.processor.getPlayingPattern() == 0);
+    rig.tick();
+    CHECK (linkbox::readMailbox (rig.dir.getChildFile ("link.json"))->id == "casal:1");
+    m.id = "casal:2"; m.part = 2; // nonexistent part is ignored
+    CHECK (linkbox::writeMailbox (rig.dir.getChildFile ("link.json"), m));
+    CHECK (rig.pazo.announce (linkbus::Generation::mailbox, linkbus::nowMs()));
+    rig.tick();
+    CHECK (p.getSelectedPattern() == 0);
+    p.setSwitchMode (trado::patswitch::kPatternEnd);
+    m.id = "casal:3"; m.part = 1; m.atPpq.reset();
+    CHECK (linkbox::writeMailbox (rig.dir.getChildFile ("link.json"), m));
+    CHECK (rig.pazo.announce (linkbus::Generation::mailbox, linkbus::nowMs()));
+    rig.tick();
+    rig.play (1);
+    CHECK (rig.sim.processor.getPlayingPattern() == 1); // null boundary means immediate, regardless of switch mode
+}
+
 TEST (trado_live_pull_writes_unsaved_edits_with_gen_and_edit_rev)
 {
     TradoLiveRig rig;
@@ -1163,4 +1203,67 @@ TEST (processor_diaglog_logs_lifecycle_and_errors_without_touching_audio_thread)
     }
 
     tempDir.deleteRecursively();
+}
+
+TEST (trado_live_patch_changes_note_map_and_song_mode_and_rejects_unknown_map)
+{
+    TradoLiveRig rig;
+    const auto emptyKitDir = juce::File::getSpecialLocation (juce::File::tempDirectory)
+                                 .getChildFile ("trado_live_kits_" + juce::String (juce::Random::getSystemRandom().nextInt64()));
+    emptyKitDir.createDirectory();
+    rig.sim.processor.setLiveKitDirectoryForTests (emptyKitDir);
+
+    const auto snap0 = rig.pull();
+    CHECK (snap0["note_map"].toString() == "General MIDI");
+    CHECK (! (bool) snap0["song_mode"]);
+    const auto rev0 = (juce::int64) snap0["edit_rev"];
+
+    auto pushEnvelope = [&] (const juce::var& payload, juce::int64 editRev,
+                             const std::optional<juce::String>& noteMap,
+                             const std::optional<bool>& songMode)
+    {
+        auto* o = new juce::DynamicObject();
+        o->setProperty ("id", juce::String (rig.id()));
+        o->setProperty ("kind", "trado");
+        o->setProperty ("edit_rev", editRev);
+        o->setProperty ("payload", payload);
+        if (noteMap)
+            o->setProperty ("note_map", *noteMap);
+        if (songMode)
+            o->setProperty ("song_mode", *songMode);
+        liveedit::writeAtomically (liveedit::patchFile (rig.live(), rig.id()), juce::JSON::toString (juce::var (o)));
+        rig.pazo.bump (linkbus::Generation::push);
+        rig.tick();
+        const auto f = liveedit::ackFile (rig.live(), rig.id());
+        const auto v = juce::JSON::parse (f.loadFileAsString());
+        f.deleteFile();
+        return v;
+    };
+
+    // Unknown note map is rejected atomically without changing rows or song_mode.
+    const auto badAck = pushEnvelope (snap0["payload"], rev0, juce::String ("Nonexistent Kit"), true);
+    CHECK (badAck["status"].toString() == "error");
+    CHECK (badAck["message"].toString().containsIgnoreCase ("unknown note map"));
+    CHECK (rig.sim.processor.currentNoteMapName() == "General MIDI");
+    CHECK (! rig.pattern().getSongMode());
+
+    // Factory map "MY DRUM CORE" + song_mode=true apply cleanly in one patch.
+    const auto okAck = pushEnvelope (snap0["payload"], rev0, juce::String ("MY DRUM CORE"), true);
+    CHECK (okAck["status"].toString() == "applied");
+    const auto rev1 = (juce::int64) okAck["new_edit_rev"];
+    CHECK (rev1 == rev0 + 1);
+    CHECK (rig.sim.processor.currentNoteMapName() == "MY DRUM CORE");
+    CHECK (rig.pattern().getSongMode());
+
+    const auto snap1 = rig.pull();
+    CHECK (snap1["note_map"].toString() == "MY DRUM CORE");
+    CHECK ((bool) snap1["song_mode"]);
+
+    // Toggling song_mode alone back to false bumps edit_rev.
+    const auto loopAck = pushEnvelope (snap1["payload"], rev1, std::nullopt, false);
+    CHECK (loopAck["status"].toString() == "applied");
+    CHECK ((juce::int64) loopAck["new_edit_rev"] == rev1 + 1);
+    CHECK (! rig.pattern().getSongMode());
+
+    emptyKitDir.deleteRecursively();
 }
