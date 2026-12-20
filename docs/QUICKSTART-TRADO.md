@@ -4,7 +4,7 @@ Get your first beat playing in about three minutes once Trado is installed. You'
 
 ## 1. Connect Trado to your drum instrument
 
-Double-click **`Trado-Casal-macOS-beta11.pkg`** to install the signed and notarized Universal (`arm64` + `x86_64`) VST3 plug-in, AU MIDI FX plug-in, and Pazo local helpers into `/Library/Audio/Plug-Ins/` and `/Library/Application Support/Valongo Audio/`. Untick **Pazo — AI assistant** if you only want the plug-ins. Restart your DAW (and rescan plug-ins if needed). A manual install from source puts `Trado.vst3` in `~/Library/Audio/Plug-Ins/VST3` or `Trado MIDI.component` in `~/Library/Audio/Plug-Ins/Components` for Logic Pro and UA LUNA.
+Double-click **`Trado-Casal-macOS-beta12.pkg`** to install the signed and notarized Universal (`arm64` + `x86_64`) VST3 plug-in, AU MIDI FX plug-in, and Pazo local helpers into `/Library/Audio/Plug-Ins/` and `/Library/Application Support/Valongo Audio/`. Untick **Pazo — AI assistant** if you only want the plug-ins. Restart your DAW (and rescan plug-ins if needed). A manual install from source puts `Trado.vst3` in `~/Library/Audio/Plug-Ins/VST3` or `Trado MIDI.component` in `~/Library/Audio/Plug-Ins/Components` for Logic Pro and UA LUNA.
 
 ### Logic Pro
 
