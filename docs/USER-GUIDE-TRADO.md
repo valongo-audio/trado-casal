@@ -2,6 +2,18 @@
 
 Trado is a macOS drum step sequencer with a built-in Drummer and multi-part Song Mode. It sends MIDI notes and CC to your drum instrument, which provides the sound. The VST3 passes incoming audio through unchanged, and the Audio Unit runs as a MIDI FX plug-in in Logic Pro and UA LUNA.
 
+> Screenshots other than the Drummer view may show an earlier beta layout; labels and placement can differ.
+
+## First sound
+
+You need a macOS DAW, Trado (VST3 or AU MIDI FX) and a drum instrument. No AI tools are required.
+
+1. Route Trado to your drum instrument as described in [DAW setup](#macos-and-daw-setup).
+2. Turn **Sync** on and start the DAW transport. Choose a Drummer style and move the XY pad: horizontal changes complexity, vertical changes intensity.
+3. Edit a kick or snare step in **Sequencer**; its cell lock protects the edit when you generate again. Add parts for a verse and chorus, then export a part or song as MIDI.
+
+If you hear the wrong drum, choose a matching note map. If you hear nothing, check the instrument, MIDI routing and transport. See [Getting started](#getting-started) for a guided example.
+
 - [How Trado works](#how-trado-works)
 - [Set up Trado in your DAW](#macos-and-daw-setup)
 - [Getting started (first pattern & 10-minute tour)](#getting-started)
@@ -330,17 +342,17 @@ Switch the top bar to **Drummer** and choose a style. Drummer writes ordinary, f
 - **XY pad**: drag horizontally from **Simple** to **Complex** and vertically from **Soft** to **Hard**. Styles can shift instrumentation as well as velocity (for example, moving from closed hats to ride and crash near the top).
 - **Pieces**: click any drum piece to turn it on or off. Hover a piece to see highlighted zones on the XY pad where that piece has material.
 - **Fills**: choose **None**, **Beat**, **Half**, or **Bar** to add a turnaround fill at the end of 32- or 64-step parts.
-- **Reroll (dice)**: generates another take using the same style, pad position, and pieces.
+- **Reroll (dice)**: searches for another take using the same style, pad position, and pieces, preferring changes in hit positions. If no different figure is found, it may change only dynamics or timing, or report that it found no variation. Locked tracks stay untouched.
 
 ### Advanced view
 
-![Trado Drummer Advanced view showing Seed, per-piece Way sliders and dice, and Style Groove](img/trado-drummer-advanced.png)
+![Trado Drummer Advanced view showing per-piece Way sliders and dice, and Style Groove](img/trado-drummer-advanced.png)
 
-*Drummer Advanced view: dial in a repeatable Seed, tune each piece's complexity independently with Way sliders and per-piece dice, or apply the style's suggested groove.*
+*Drummer Advanced view: tune each piece's complexity independently with Way sliders and per-piece dice, or apply the style's suggested groove.*
 
 - **Your own styles** are `.style` or `.json` files in `~/Library/Application Support/Valongo Audio/Trado/Styles/` (**File (≡) → Open folder → Styles**), in sub-folders if you like. Press **Reload** in the style browser after adding one. The factory styles are built into Trado; the installer also leaves a read-only copy in `/Library/Application Support/Valongo Audio/Trado/Styles/` to look at or copy from.
-- **Seed** fixes the exact variation — the same style, settings, and seed always reproduce the same pattern.
-- **Way** nudges each piece simpler or richer independently, and its individual **dice** button rerolls just that piece while keeping the rest of the kit locked in place.
+- The saved recipe retains the internal seed used to reproduce a generated variation.
+- **Way** nudges each piece simpler or richer independently, and its individual **dice** button rerolls just that piece while keeping the rest of the kit in place. The slider changes the figure at its notches. Unavailable controls are dimmed; hover over them for the reason. A piece can still have no alternate figure at the current position even when its dice is enabled.
 - **Swing** adjusts the part's Groove swing directly. **Apply style groove** copies the style's recommended swing and timing/velocity humanization into the part.
 
 ### Drummer parts, locks and guides
@@ -382,7 +394,7 @@ Open **File (≡) → New song** to build a multi-part arrangement with the wiza
 
 Trado creates all parts in the Song bar ready to play. Open **Settings → SONG → Loop | Song → Song** to hear the arrangement play through automatically.
 
-> **Tip:** With Casal in the same session, **Settings → SONG → Send to Casal** (on by default) sends every part change — including the ones Song mode makes — to the Casal instances that follow Trado, so the band changes section with the drummer. Turn it off to silence them all at once while Trado keeps playing.
+> **Tip:** With Casal in the same session, **Settings → SONG → Send to Casal** (on by default) sends every part change — including the ones Song mode makes — to the Casal instances that follow Trado, so the band changes section with the drummer. Turn it off to stop sending Trado’s changes. Trado still follows part selections made in linked Casal instances, including a return to part 1; during playback they switch together at the bar line. A request for a part that Trado does not have is ignored.
 
 ### Way 2: Build part by part in the Song bar and Expanded Song View
 

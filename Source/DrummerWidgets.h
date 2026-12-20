@@ -191,4 +191,106 @@ private:
     double dragStartManner = 0.0;
 };
 
+/** 3x3 Kit Pieces grid (D163): each of the 9 Drummer pieces has a card with ON/OFF toggle, individual Lock (Keep) toggle,
+    individual Reroll (dice) button, direct Manner slider (-0.5..+0.5 with figure notches), MIDI note readout, and status. */
+class PieceCardsGrid : public juce::Component,
+                       public juce::TooltipClient,
+                       public HelpSource
+{
+public:
+    explicit PieceCardsGrid (icons::Cache& c) : icons (c) {}
+
+    struct Card
+    {
+        bool available = false;      // style has material for this piece
+        bool on = false;             // recipe.isPieceOn(piece)
+        bool sounds = false;         // soundingPieces(plan) includes this piece
+        bool locked = false;         // Drummer lock on rows of this piece in this part
+        bool genLocked = false;      // Generate lock on rows of this piece
+        bool hasRows = true;         // current kit has at least one row for this piece
+        bool rerollAvailable = false; // a bounded search found a writable variation
+        double manner = 0.0;         // -0.5..+0.5
+        std::vector<double> notches; // 0..1 along the slider (drummer::preview::mannerNotches)
+        juce::String noteLabel;      // e.g. "C1", "F1-D2", or "-"
+    };
+
+    void setCards (const std::array<Card, style::kNumPieces>& newCards, const juce::String& styleName);
+
+    std::function<void (int piece, bool on)> onToggle;
+    std::function<void (int piece)> onToggleLock;
+    std::function<void (int piece)> onReroll;
+    std::function<void (int piece)> onHover; // -1 = mouse left
+    std::function<void (int piece)> onMannerBegin, onMannerEnd;
+    std::function<void (int piece, double manner)> onMannerMove;
+    std::function<juce::String (int piece)> silentHint;
+
+    bool isMannerMute (int piece) const noexcept;
+
+#if TRADO_UI_SNAPSHOT
+    juce::Rectangle<int> cardBoundsForSnapshot (int piece) const { return cardBounds (piece); }
+    juce::Rectangle<int> toggleBoundsForSnapshot (int piece) const { return toggleBounds (piece); }
+    juce::Rectangle<int> lockBoundsForSnapshot (int piece) const { return lockBounds (piece); }
+    juce::Rectangle<int> diceBoundsForSnapshot (int piece) const { return diceBounds (piece); }
+    juce::Rectangle<int> mannerBoundsForSnapshot (int piece) const { return sliderBounds (piece); }
+#endif
+
+    void paint (juce::Graphics&) override;
+    void mouseDown (const juce::MouseEvent&) override;
+    void mouseDrag (const juce::MouseEvent&) override;
+    void mouseUp (const juce::MouseEvent&) override;
+    void mouseDoubleClick (const juce::MouseEvent&) override;
+    void mouseMove (const juce::MouseEvent&) override;
+    void mouseExit (const juce::MouseEvent&) override;
+    juce::String getTooltip() override;
+    juce::String getHelp (juce::Point<int> pos, bool dragging) override;
+
+private:
+    juce::Rectangle<int> cardBounds (int piece) const;
+    juce::Rectangle<int> toggleBounds (int piece) const;
+    juce::Rectangle<int> headerToggleBounds (int piece) const;
+    juce::Rectangle<int> lockBounds (int piece) const;
+    juce::Rectangle<int> diceBounds (int piece) const;
+    juce::Rectangle<int> sliderBounds (int piece) const;
+    int cardAt (juce::Point<int>) const;
+    juce::String describePiece (int piece) const;
+
+    icons::Cache& icons;
+    std::array<Card, style::kNumPieces> cards {};
+    juce::String style;
+    int hovered = -1;
+    int dragging = -1;
+    float dragStartX = 0.0f;
+    double dragStartManner = 0.0;
+};
+
+/** Compact live pattern preview at the bottom of the Drummer workspace: displays active rows (rows with hits) with their step pills
+    and live playhead position. */
+class LiveGroovePreview : public juce::Component
+{
+public:
+    struct Row
+    {
+        juce::String label;
+        juce::Colour colour;
+        bool locked = false;
+        int playingStep = -1;
+        std::array<std::uint8_t, kMaxSteps> velocities {};
+        std::array<bool, kMaxSteps> accents {};
+
+        bool operator== (const Row& other) const noexcept
+        {
+            return label == other.label && colour == other.colour && locked == other.locked
+                   && playingStep == other.playingStep && velocities == other.velocities && accents == other.accents;
+        }
+        bool operator!= (const Row& other) const noexcept { return ! (*this == other); }
+    };
+
+    void setPreview (int numSteps, std::vector<Row> rows);
+    void paint (juce::Graphics&) override;
+
+private:
+    int steps = kDefaultSteps;
+    std::vector<Row> previewRows;
+};
+
 } // namespace trado::drummerui

@@ -89,6 +89,7 @@ void TradoProcessor::setSelectedPatternFromEditor (int slot)
     if (! trado::isValidPatternSlot (slot))
         return;
 
+    linkPartTarget.store (-1, std::memory_order_release);
     activePartParameter->beginChangeGesture();
     activePartParameter->setValueNotifyingHost (activepart::slotToNormalised (slot));
     activePartParameter->endChangeGesture();
@@ -301,6 +302,7 @@ void TradoProcessor::logDiag (diaglog::Level level, const juce::String& category
 
 void TradoProcessor::syncLinkObservedPart()
 {
+    linkPartTarget.store (-1, std::memory_order_release);
     linkPublisher.syncObserved (pattern.getSelectedPattern());
 }
 
@@ -323,6 +325,17 @@ void TradoProcessor::publishLinkIfChanged()
 {
     noteBlocks();
     linkPublisher.setSending (pattern.getSendToCasal()); // off, nothing is written
+    const auto incoming = linkPublisher.receiveCasal();
+    if (incoming && incoming->part < pattern.getNumParts())
+    {
+        linkPartAt.store (hostPlaying() ? incoming->atPpq.value_or (-2.0) : -1.0, std::memory_order_relaxed);
+        linkPartTarget.store (incoming->part, std::memory_order_release);
+        pattern.setSelectedPattern (incoming->part);
+        linkPublisher.syncObserved (incoming->part); // do not echo the received selection
+    }
+    else if (const int linked = linkPartTarget.load (std::memory_order_acquire);
+             linked >= 0 && linked != pattern.getSelectedPattern())
+        linkPartTarget.store (-1, std::memory_order_release); // a local selection superseded Link
     const int playing = playingPattern.load (std::memory_order_relaxed);
     const int slotForLength = (playing >= 0 && playing < trado::kNumPatterns) ? playing : pattern.getSelectedPattern();
     linkPublisher.publishIfChanged (pattern.getSelectedPattern(),
@@ -870,6 +883,12 @@ void TradoProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::MidiB
     const int numSamples = buffer.getNumSamples();
     const bool rolling = transport.playing && transport.bpm > 0.0 && currentSampleRate > 0.0 && std::isfinite (transport.ppq);
     const double ppqPerSample = rolling ? transport.bpm / 60.0 / currentSampleRate : 0.0;
+    const int linkedPart = linkPartTarget.load (std::memory_order_acquire);
+    const double linkedHostAt = linkPartAt.load (std::memory_order_relaxed);
+    const double targetHostAt = linkedHostAt >= 0.0 && linkedHostAt < rawHostPpq - 1.0e-9
+                                    ? linkbox::barLineAtOrAfter (rawHostPpq, transport.beatsPerBar) : linkedHostAt;
+    const double linkedAt = linkedHostAt == -2.0 ? transport.ppq
+                            : linkedHostAt >= 0.0 ? transport.ppq + std::max (0.0, targetHostAt - rawHostPpq) : -1.0;
     int landAt = -1;
 
     if (liveStage.state() == trado::live::Stage::armed)
@@ -889,12 +908,12 @@ void TradoProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::MidiB
 
     if (landAt > 0)
     {
-        scheduler.process (pattern, transport, landAt, events);
+        scheduler.process (pattern, transport, landAt, events, linkedAt, linkedPart);
         if (liveStage.begin())
             liveStage.land (pattern);
         auto rest = transport;
         rest.ppq += landAt * ppqPerSample;
-        scheduler.process (pattern, rest, numSamples - landAt, eventsTail);
+        scheduler.process (pattern, rest, numSamples - landAt, eventsTail, linkedAt, linkedPart);
         for (int i = 0; i < eventsTail.count; ++i)
         {
             auto e = eventsTail.events[static_cast<std::size_t> (i)];
@@ -903,7 +922,13 @@ void TradoProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::MidiB
         }
     }
     else
-        scheduler.process (pattern, transport, numSamples, events);
+        scheduler.process (pattern, transport, numSamples, events, linkedAt, linkedPart);
+
+    if (linkedPart >= 0 && pattern.getSelectedPattern() == linkedPart && (! rolling || scheduler.getPlayingSlot() == linkedPart))
+    {
+        int expected = linkedPart;
+        linkPartTarget.compare_exchange_strong (expected, -1, std::memory_order_relaxed);
+    }
 
     liveExpectedKnown = rolling;
     liveExpectedPpq = transport.ppq + numSamples * ppqPerSample;

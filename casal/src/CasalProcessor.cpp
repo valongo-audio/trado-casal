@@ -1,4 +1,6 @@
 #include "CasalProcessor.h"
+#include "CasalStarter.h"
+#include "CasalSynthProfiles.h"
 #include "CasalPinnedVoice.h"
 #include "CasalMusicData.h"
 #if ! CASAL_PROCESSOR_NO_EDITOR
@@ -693,6 +695,7 @@ void CasalProcessor::loadState (const void* data, int sizeInBytes)
         return;
 
     cancelLiveStage(); // so does a part of a Pazo patch that waited
+    clearStarter();
     setLibrary (lib);
     handoff.cancel(); // a part that waited belongs to the state that goes away
     bank.load (*snapshot);
@@ -753,6 +756,7 @@ void CasalProcessor::applySong (const casal::LoadedSong& song, int track, const 
     const auto carried = carryPinnedVoice (current.pinnedVoice, *library, song.library); // the instance's pin outlives the song
     loaded.pinnedVoice = carried.pin;
     cancelLiveStage(); // and so does a part of a Pazo patch that waited
+    clearStarter();
     setLibrary (carried.library);
     handoff.cancel(); // a part that waited belongs to the song that goes away
     bank.load (loaded);
@@ -783,12 +787,35 @@ bool CasalProcessor::hasUnsaved() const
 
 bool CasalProcessor::needsWarning() const
 {
+    if (isUntouchedStarter())
+        return false;
     if (! bank.getSongLink().track.empty() && songClean)
         return hasUnsaved();
     for (int i = 0; i < casal::kPatterns; ++i)
         if (bank.slot (i).hasNotes() || ! bank.partName (i).empty())
             return true;
     return false;
+}
+
+bool CasalProcessor::applyStarterStyle()
+{
+    if (library == nullptr || ! casal::starter::writeStarterStyle (bank, *library))
+        return false;
+    starterActive = true;
+    starterBaseline = bank.snapshot();
+    syncPadToRecipe();
+    return true;
+}
+
+void CasalProcessor::clearStarter() noexcept
+{
+    starterActive = false;
+    starterBaseline = {};
+}
+
+bool CasalProcessor::isUntouchedStarter() const
+{
+    return starterActive && casal::starter::isUntouchedStarter (bank.snapshot(), starterBaseline);
 }
 
 // Versions before C121 kept one heartbeat file per instance here. Once, at start: only their files, then the folder if it is empty.
@@ -962,7 +989,7 @@ void CasalProcessor::pollPeers()
 }
 
 // a new instance, blank and with Link on, takes the song the live instances play (the most played), on a free track, and the
-// part of the mailbox's last message when it is about that song. Once, within 3 s of startLink; nothing is published (no echo).
+// part of the mailbox's last message when it is part-only or about that song. Once, within 3 s of startLink; no echo.
 void CasalProcessor::joinLiveSong()
 {
     using namespace casal;
@@ -976,7 +1003,7 @@ void CasalProcessor::joinLiveSong()
     if (! peerBus.ready())
         return; // still opening: try on a later tick
     joinPending = false;
-    if (! bank.getLinkOn() || ! bank.getSongLink().track.empty() || ! link::isBlank (bank.snapshot()))
+    if (! bank.getLinkOn() || ! bank.getSongLink().track.empty() || ! (link::isBlank (bank.snapshot()) || isUntouchedStarter()))
         return;
     const auto song = peers::songToJoin (readPeersFromBus(), linkSelf, linkbus::nowMs());
     if (! song)
@@ -987,7 +1014,9 @@ void CasalProcessor::joinLiveSong()
     if (! linkLoadSong (m))
         return;
     if (const auto last = link::readMailbox (linkFile);
-        last && last->source != link::Source::trado && link::sameSong (last->song, bank.getSongLink()) && last->part < link::partCount (bank))
+        last && last->source != link::Source::trado
+        && ((last->song.path.empty() && last->song.factory.empty()) || link::sameSong (last->song, bank.getSongLink()))
+        && last->part < link::partCount (bank))
         switchNow (last->part);
 }
 
@@ -1091,7 +1120,7 @@ void CasalProcessor::followMailbox()
     if (! m)
         return;
     const link::Instance me { bank.getLinkOn(), bank.getFollowTrado(), linkSelf, linkSeen, bank.getSongLink(),
-                              bank.getSongLink().track.empty() && link::isBlank (bank.snapshot()), link::partCount (bank) };
+                              bank.getSongLink().track.empty() && (link::isBlank (bank.snapshot()) || isUntouchedStarter()), link::partCount (bank) };
     linkSeen = m->id;
     if (bank.getLinkOn() && bank.getFollowTrado() && m->source == link::Source::trado && m->id != me.lastSeen)
         linkFollowsTrado.store (true, std::memory_order_relaxed); // with Link, Trado leads; Song mode does not advance by itself
@@ -1281,15 +1310,16 @@ bool CasalProcessor::canPublishLink() const
     return linkFile != juce::File() && ! linkApplying && bank.getLinkOn() && (! l.path.empty() || ! l.factory.empty());
 }
 
-void CasalProcessor::publishLink (int part, std::optional<double> atPpq)
+void CasalProcessor::publishLink (int part, std::optional<double> atPpq, bool includeSong)
 {
-    if (! canPublishLink())
+    if (linkFile == juce::File() || linkApplying || ! bank.getLinkOn())
         return;
     const auto& l = bank.getSongLink();
     casal::link::Message m;
     m.from = linkSelf;
     m.id = linkSelf + ":" + std::to_string (++linkCount);
-    m.song = { l.path, l.factory, l.name };
+    if (includeSong)
+        m.song = { l.path, l.factory, l.name };
     m.part = part;
     m.atPpq = atPpq;
     if (casal::link::writeMailbox (linkFile, m))
@@ -1301,13 +1331,14 @@ void CasalProcessor::publishLink (int part, std::optional<double> atPpq)
 
 void CasalProcessor::linkSongLoaded()
 {
-    publishLink (bank.getActive(), std::nullopt);
+    if (canPublishLink())
+        publishLink (bank.getActive(), std::nullopt, true);
 }
 
 void CasalProcessor::selectPart (int part)
 {
     part = std::clamp (part, 0, casal::kPatterns - 1);
-    if (canPublishLink() && hostPlaying())
+    if (linkFile != juce::File() && ! linkApplying && bank.getLinkOn() && hostPlaying())
     {
         // With Link on and in Play, this instance too waits for the bar line it sends to the others.
         const double at = casal::link::barLineAhead (lastPpq.load (std::memory_order_relaxed), lastBpm.load (std::memory_order_relaxed),
@@ -1578,6 +1609,7 @@ juce::String CasalProcessor::applyLivePatch (const casal::LoadedSong& song, int 
 {
     using namespace casal;
     cancelLiveStage(); // a part that still waited for an earlier patch: this one was checked against the same editRev and replaces it
+    clearStarter();
     const auto current = bank.snapshot();
     auto target = instanceBank (song, track);
     for (auto& p : target.patterns) // the MIDI channel is the destination, the instance's (as applySong)
@@ -1642,11 +1674,18 @@ juce::String CasalProcessor::applyLivePatch (const casal::LoadedSong& song, int 
 }
 
 // The entry point JUCE looks for in every plugin.
+void CasalProcessor::applyLastSynthChoice()
+{
+    casal::synth::applyLastChoice (bank, casal::synth::loadTable (casal::synth::defaultDirectory()), casal::synth::lastChoiceFile());
+}
+
 juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter()
 {
     auto* processor = new CasalProcessor();
     processor->keepBrowserViews = true;
     processor->browserViews = casal::browserviews::load();
+    processor->applyLastSynthChoice();
+    processor->applyStarterStyle();
     processor->startLink (casal::link::defaultMailbox()); // only a plugin instance reads and writes the user's mailbox
     return processor;
 }

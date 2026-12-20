@@ -384,7 +384,8 @@ public:
     /** True if the voice has a noteOff still to come (a note is sounding). */
     bool isPending (int voice) const noexcept { return pendingOff[static_cast<std::size_t> (voice)] != kNone; }
 
-    void process (const Pattern& pattern, const Transport& transport, int numSamples, EventList& out) noexcept
+    void process (const Pattern& pattern, const Transport& transport, int numSamples, EventList& out,
+                  double linkBoundary = -1.0, int linkTarget = -1) noexcept
     {
         out.count = 0;
 
@@ -451,7 +452,9 @@ public:
             else if (mode == patswitch::kPatternEnd)
                 period = pattern.getNumStepsAt (playingSlot) * rate::stepPpq (pattern.getPatternRateAt (playingSlot)); // its length at ITS rate
 
-            if (period > 0.0)
+            if (target == linkTarget && linkBoundary >= 0.0)
+                boundary = std::max (transport.ppq, linkBoundary);
+            else if (period > 0.0)
                 boundary = std::ceil ((transport.ppq - kEps) / period) * period;
             else
             {

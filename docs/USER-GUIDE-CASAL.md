@@ -2,6 +2,18 @@
 
 Casal is a macOS polyrhythmic chord, arpeggio and bass sequencer. It sends MIDI notes and CC to the instrument plug-in you load after it (a synth, sampler, piano or pad: any VST3 or Audio Unit instrument), which provides the sound. The VST3 passes incoming audio through unchanged, and the Audio Unit runs as a MIDI FX plug-in in Logic Pro and UA LUNA.
 
+> The Compose view below was generated from the current development build. Other screenshots may show an earlier beta layout; labels and placement can differ.
+
+## First sound
+
+You need a macOS DAW, Casal (VST3 or AU MIDI FX) and a MIDI instrument such as a piano or synth. No AI tools are required.
+
+1. Route Casal to the instrument using [DAW setup](#macos-and-daw-setup), turn **Sync** on and start the DAW transport.
+2. Choose a key and a progression in **Chords**. In **Voice**, try **Chords**, then **Arpeggio**; edit **Gate** and **Pitch A** to shape the phrase.
+3. Try a style and the XY pad to vary the part. Save a `.casalsong` or export MIDI to your DAW.
+
+For chords and bass together, use a separate Casal instance and instrument for each line. If you hear nothing, check routing, instrument and transport. See [Getting started](#getting-started) for a guided example.
+
 - [How Casal works](#how-casal-works)
 - [Set up Casal in your DAW](#macos-and-daw-setup)
 - [Getting started (first part & 10-minute tour)](#getting-started)
@@ -97,7 +109,7 @@ Casal routes exactly like Trado: it must sit **before** your instrument so its M
 2. On the instrument track, choose the Casal track in the upper **MIDI From** chooser and **Casal** in the lower chooser.
 3. Set **Monitor** to **In** on the instrument track.
 
-Once routed, turn **Sync** on in Casal, start your DAW transport and you should hear the demo part. If the notes sound wrong or the glide is off, open the gear icon: if you use Vital or Surge XT, pick it under **Settings → Synth profile**; with any other instrument, leave *Generic* and set **Slide mode** and **Pitch bend range** to what your instrument expects.
+Once routed, turn **Sync** on in Casal, start your DAW transport and you should hear the demo part. If the notes sound wrong or the glide is off, open the gear icon: if you use Vital, Surge XT or an Arturia instrument, pick it under **Settings → Synth profile**; with any other instrument, leave *Generic* and set **Slide mode** and **Pitch bend range** to what your instrument expects.
 
 > **Tip:** Want Casal to come in only for the chorus? Automate **Sync** in your DAW: off in the verse, on in the chorus. With Sync off, Casal stays silent and only lets the MIDI already on the track through.
 
@@ -105,7 +117,7 @@ Once routed, turn **Sync** on in Casal, start your DAW transport and you should 
 
 ### Your first part in five minutes
 
-![Casal with a four-chord part, the Voice strip, the four fixed lanes and the Clock and Generate footer](img/casal-screen.png)
+![Casal Compose view with a chord progression, style, XY pad and Voice controls](img/casal-compose.png)
 
 1. **Route Casal** in front of your instrument (see above) and press play.
 2. In the **Key** bar, pick a key, for example **C · Natural minor**.
@@ -153,7 +165,7 @@ From top to bottom:
 | **Key** | Tonic and scale in one selector, a clickable mini keyboard, the chord **Palette**, **MIDI Bind** and **cycle N bars**. |
 | **Chords** | The progression browser, *In key \| Same shape*, *Default length*, **Rotate** and **Save prog…**. |
 | **Chord row** | Your harmony, with **Capture**. |
-| **Voice** | *Play as*, *Spread*, *Strum*, *Passing chord*, *Range* and *Smooth*. |
+| **Voice** | *Play as*, *Spread*, *Strum*, *Passing chord*, *Range*, *Octave* and *Smooth*. |
 | **Lanes** | Gate, Pitch A, Prob A/B, Pitch B, plus the optional lanes you switch on. |
 | **Clock & Generate** | Rate, swing, velocity, humanize, the XY pad, the style button and Reroll. |
 
@@ -254,11 +266,12 @@ The **Voice** strip sits between the chord row and Gate.
 | **Play as** | **Chords** plays the whole chord (up to 8 notes). **Arpeggio** plays one note per step and **follows the chords**. **Notes** plays one note per step from the scale and **ignores the chords**. |
 | **Spread** | How the chord is spread: Closed, Triad, Drop 2, Drop 2 and 4, Drop 3, Open, Spread, Bass and triad, Root and fifth, Shell, Guitar barre. |
 | **Range** | The band of keys where the part plays (default C2–C4). Drag an end or the middle. Narrow ranges give compact chords. |
+| **Octave** | Shift this instance up or down by octaves after Range, from −2 to +2 octaves. |
 | **Smooth** | Each chord takes the inversion closest to the previous one, like a pianist would. |
 | **Strum** | Staggers the notes: guitar down/up/alternate, piano roll, harp, human, lo-fi lazy, crescendo, pad bloom… 34 options. |
 | **Passing chord** | See above. |
 
-Casal greys out controls that don't apply in the current mode: *Spread*, *Smooth* and *Strum* are for whole chords; *Range* works in all three modes.
+Casal greys out controls that don't apply in the current mode: *Spread*, *Smooth* and *Strum* are for whole chords; *Range* and *Octave* work in all three modes.
 
 | Spread | Over C (C E G) | When to use it |
 | --- | --- | --- |
@@ -273,6 +286,8 @@ Casal greys out controls that don't apply in the current mode: *Spread*, *Smooth
 > - For a guitar, use *Guitar down-stroke* or *Alternate*; for a piano, *Piano roll* or *Human, tight*; for a pad, *Harp slow*, *Pad bloom* or *Crescendo*.
 > - Short strums (*Rake*, *Fast*) suit fast rhythms; *Slow* and *Ballad* suit one chord per bar. A strum never outlasts its note.
 > - Casal doesn't hear the chord row unless something reads it: with **Notes** and both pitch lanes on **Scale**, changing chords changes nothing. Casal tells you ("not heard") and one click on the warning makes Pitch A follow the chords.
+
+**Octave** adjusts the host’s *Transpose* parameter for this instance, independent of the Octave lane and Voice lock. It stays when you load another song and is saved with the DAW project; exported MIDI includes it. If host automation sets an intermediate semitone value, the display shows the octave and remaining semitones (for example, `+1 oct +3 st`); each button changes the value by 12 without losing those semitones. A button is unavailable when its next step would exceed −24 or +24 semitones.
 
 ### Lock the voice across the song
 
@@ -438,7 +453,7 @@ With **Link** lit (the default) the Casal instances in your session follow each 
 - Part names, keys, chord rows (progression, each chord and its length, *In key* / *Same shape*, *Default length*) travel live. Lanes, styles, voice and clock stay per track.
 - A new Casal dropped on a track joins the song that is playing, taking the first track nobody plays.
 
-Turn Link off on an instance to let it go its own way. With Trado, **Link** also keeps parts in step: when Trado changes part, Casal follows (switch off **Follow Trado** in Settings to opt out).
+Turn Link off on an instance to let it go its own way. With Trado, **Link** also keeps parts in step: selecting a part in Casal moves Trado and the other linked Casal instances to that part, even when their songs differ. Select part 1 to return to the first section without opening Trado. While playing, the change takes effect at the shared bar line; stopped, it is immediate. An instance without that part stays where it is. Trado can also lead Casal (switch off **Follow Trado** in Settings to opt out of Trado’s changes).
 
 ## Files and MIDI
 
@@ -496,7 +511,7 @@ Open **Settings** with the gear. Settings belong to the instance (saved with you
 | Setting | What it does |
 | --- | --- |
 | **Channel** | MIDI output channel 1–16 (a multitimbral instrument can receive one Casal per channel). |
-| **Synth profile** | *Generic* (the default, right for any instrument) or a ready-made profile for a specific instrument; **Vital** and **Surge XT** come included, and you can add profiles for others as JSON files. Choosing one sets *Slide mode* and *Pitch bend range* to what that instrument expects and names the CC lanes after its controllers. It never sends or assigns anything by itself. |
+| **Synth profile** | *Generic* (the default, right for any instrument) or a ready-made profile for a specific instrument; **Vital**, **Surge XT** and **Arturia** come included, and you can add profiles for others as JSON files. Choosing one sets *Slide mode* and *Pitch bend range* to what that instrument expects and names the CC lanes after its controllers. It never sends or assigns anything by itself. The last profile you pick is also the one new instances start with; a saved project keeps its own. |
 | **Slide mode** | *Pitch bend* (any instrument) or *Portamento (CC 65 and CC 5)*. |
 | **Portamento time** | Value sent with CC 5 in portamento mode. |
 | **Pitch bend range** | ±1 to ±24 semitones; must match your instrument for Slide to reach the next note. |
@@ -505,7 +520,7 @@ Open **Settings** with the gear. Settings belong to the instance (saved with you
 | **Loop \| Song**, **Follow Trado** | See [Parts](#songs-and-parts). |
 
 > **Tips**
-> - With Vital or Surge XT, choose its profile once and the glide and the CC names are ready. With any other instrument, stay on *Generic* and set the pitch bend range by hand.
+> - With Vital, Surge XT or an Arturia instrument, choose its profile once and the glide and the CC names are ready. With any other instrument, stay on *Generic* and set the pitch bend range by hand.
 > - Track offset of +10 ms gives a relaxed bass behind the kick.
 > - Zoom the interface in Settings → DISPLAY on large or high-resolution screens.
 
@@ -537,7 +552,7 @@ Pitch A on **Chord**, Pitch B on **Scale**, Prob A/B at 25–40 %. Mostly chord 
 
 ### 7. Control an instrument's filter from the sequence
 
-Switch on **CC 1**, draw a slow rising line over 32 steps and choose the controller your instrument listens to for its filter (with the Vital or Surge XT profile the menu names it for you; elsewhere, **CC 74** is the usual brightness). Give it a length different from the Gate for a filter movement that drifts against the rhythm.
+Switch on **CC 1**, draw a slow rising line over 32 steps and choose the controller your instrument listens to for its filter (with the Vital, Surge XT or Arturia profile the menu names it for you; elsewhere, **CC 74** is the usual brightness). Give it a length different from the Gate for a filter movement that drifts against the rhythm.
 
 ### 8. One song, three instruments
 

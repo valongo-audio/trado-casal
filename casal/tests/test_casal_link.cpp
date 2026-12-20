@@ -125,6 +125,25 @@ TEST (casal_link_decides_what_to_apply_and_what_to_ignore)
     CHECK (decide (message ("me", 9, other, "", 0), withSong (mine)) == Verdict::ignore);
 }
 
+TEST (casal_link_part_only_follows_without_changing_song)
+{
+    casal::link::Message m;
+    m.from = "casal-other";
+    m.id = "casal-other:1";
+    m.part = 1;
+    const auto parsed = casal::link::readMessage (casal::link::writeMessage (m));
+    CHECK (parsed.has_value());
+    if (parsed)
+    {
+        auto me = withSong ("/other-song");
+        CHECK (casal::link::decide (*parsed, me) == casal::link::Verdict::part);
+        me.parts = 1;
+        CHECK (casal::link::decide (*parsed, me) == casal::link::Verdict::ignore);
+        me.linkOn = false;
+        CHECK (casal::link::decide (*parsed, me) == casal::link::Verdict::ignore);
+    }
+}
+
 TEST (casal_link_picks_the_track_and_counts_the_parts)
 {
     using namespace casal::link;

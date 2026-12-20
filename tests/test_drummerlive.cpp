@@ -625,3 +625,60 @@ TEST (drummerlive_a_manual_part_starts_from_the_last_recipe_used_or_the_nearest_
     CHECK (! live::startRecipe (state, 0, 1, nullptr, any).hasStyle());
     CHECK (! live::startRecipe (state, 1, 3, nullptr, [] (const std::string& id) { return id != "rock"; }).hasStyle()); // part 3 does not exist
 }
+
+TEST (drummerlive_piece_reroll_respects_other_rows_and_undoes_in_one_step)
+{
+    Pattern p;
+    undo::SectionStacks stacks;
+    const auto* st = &rock();
+    auto state = rockState();
+    live::LiveGesture g;
+    CHECK (live::oneShot (g, p, st, state, stacks));
+    const auto before = cellsOf (p, 0);
+    const auto seedBefore = state.recipe (0).seed;
+
+    const int ch = style::roleRow (style::Role::hat);
+    const int oh = style::roleRow (style::Role::hatOpen);
+    const std::uint32_t hatRows = (1u << ch) | (1u << oh);
+
+    // Reroll only the hat rows across several seeds until hat changes; non-hat rows must stay identical.
+    bool changed = false;
+    for (int i = 1; i <= 8 && ! changed; ++i)
+    {
+        g.begin (p, state);
+        state.recipe (0).seed = live::nextSeed (state.recipe (0).seed, static_cast<std::uint64_t> (i) * 12345u);
+        changed = g.end (p, st, state, stacks, ~hatRows);
+
+        for (int v = 0; v < kDefaultRows; ++v)
+            if (((hatRows >> v) & 1u) == 0)
+                for (int s = 0; s < kMaxSteps; ++s)
+                    CHECK (p.getRawAt (0, v, s) == before[static_cast<std::size_t> (v * kMaxSteps + s)]);
+    }
+
+    CHECK (changed);
+    CHECK (undo::undoSection (p, stacks, 0, &state));
+    CHECK (slotEquals (p, 0, before) && state.recipe (0).seed == seedBefore);
+}
+
+TEST (drummerlive_piece_gesture_protects_other_rows_during_update_and_tick)
+{
+    Pattern pattern;
+    auto state = rockState();
+    live::LiveGesture gesture;
+    undo::SectionStacks stacks;
+    live::oneShot (gesture, pattern, &rock(), state, stacks);
+    const auto before = cellsOf (pattern, 0);
+    const auto kick = static_cast<unsigned> (pattern.getRowOfRole (static_cast<int> (style::Role::kick)));
+    const std::uint32_t protectedRows = ~(1u << kick);
+    gesture.begin (pattern, state);
+    state.recipe (0).complexity = 0.9;
+    gesture.update (pattern, &rock(), state, 0.0, protectedRows);
+    state.recipe (0).complexity = 0.4;
+    gesture.update (pattern, &rock(), state, 0.001, protectedRows);
+    gesture.tick (pattern, &rock(), state, 1.0, protectedRows);
+    gesture.end (pattern, &rock(), state, stacks, protectedRows);
+    for (int row = 0; row < kDefaultRows; ++row)
+        if (static_cast<unsigned> (row) != kick)
+            for (int step = 0; step < kMaxSteps; ++step)
+                CHECK (pattern.getRawAt (0, row, step) == before[static_cast<std::size_t> (row * kMaxSteps + step)]);
+}

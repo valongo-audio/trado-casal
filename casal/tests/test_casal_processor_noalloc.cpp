@@ -1040,3 +1040,21 @@ TEST (casal_live_answers_pazo_link_pull_and_push)
     CHECK ((juce::int64) result["new_edit_rev"] == (juce::int64) snap["edit_rev"] + 1);
     CHECK (rig.bank().slot (2).step (casal::Gate, 0) == 1);
 }
+
+TEST (casal_octave_editor_change_notifies_host_with_a_gesture)
+{
+    CasalHostSimulator sim (48000.0);
+    auto* param = sim.findParam ("transpose");
+    struct Listener : juce::AudioProcessorParameter::Listener
+    {
+        int begins = 0, ends = 0, changes = 0;
+        void parameterValueChanged (int, float) override { ++changes; }
+        void parameterGestureChanged (int, bool starting) override { starting ? ++begins : ++ends; }
+    } listener;
+    param->addListener (&listener);
+    param->setValue (param->getValueForText ("3"));
+    sim.processor.setHostTransposeFromEditor (15);
+    CHECK (sim.processor.getBank().getHostTranspose() == 15);
+    CHECK (listener.begins == 1 && listener.ends == 1 && listener.changes == 1);
+    param->removeListener (&listener);
+}

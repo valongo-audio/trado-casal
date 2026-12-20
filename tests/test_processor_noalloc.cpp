@@ -868,6 +868,46 @@ int countOns (const std::vector<CapturedEvent>& events, int note, std::int64_t f
 }
 } // namespace
 
+TEST (trado_follows_casal_part_at_its_boundary_without_echo)
+{
+    TradoLiveRig rig;
+    auto& p = rig.pattern();
+    p.setSwitchMode (trado::patswitch::kImmediate); // Casal's boundary overrides this instance's mode
+    p.setSelectedPattern (1);
+    rig.tick();
+    rig.play (2);
+    CHECK (rig.sim.processor.getPlayingPattern() == 1);
+    linkbox::Message m;
+    m.from = "casal"; m.id = "casal:1"; m.part = 0; m.atPpq = 4.0;
+    CHECK (linkbox::writeMailbox (rig.dir.getChildFile ("link.json"), m));
+    CHECK (rig.pazo.announce (linkbus::Generation::mailbox, linkbus::nowMs()));
+    rig.tick();
+    CHECK (p.getSelectedPattern() == 0);
+    CHECK (linkbox::readMailbox (rig.dir.getChildFile ("link.json"))->id == "casal:1");
+    rig.play (10);
+    CHECK (rig.sim.processor.getPlayingPattern() == 1);
+    while (rig.sim.playHead.ppq < 3.95)
+        rig.play (1);
+    CHECK (rig.sim.processor.getPlayingPattern() == 1);
+    while (rig.sim.playHead.ppq < 4.03)
+        rig.play (1);
+    CHECK (rig.sim.processor.getPlayingPattern() == 0);
+    rig.tick();
+    CHECK (linkbox::readMailbox (rig.dir.getChildFile ("link.json"))->id == "casal:1");
+    m.id = "casal:2"; m.part = 2; // nonexistent part is ignored
+    CHECK (linkbox::writeMailbox (rig.dir.getChildFile ("link.json"), m));
+    CHECK (rig.pazo.announce (linkbus::Generation::mailbox, linkbus::nowMs()));
+    rig.tick();
+    CHECK (p.getSelectedPattern() == 0);
+    p.setSwitchMode (trado::patswitch::kPatternEnd);
+    m.id = "casal:3"; m.part = 1; m.atPpq.reset();
+    CHECK (linkbox::writeMailbox (rig.dir.getChildFile ("link.json"), m));
+    CHECK (rig.pazo.announce (linkbus::Generation::mailbox, linkbus::nowMs()));
+    rig.tick();
+    rig.play (1);
+    CHECK (rig.sim.processor.getPlayingPattern() == 1); // null boundary means immediate, regardless of switch mode
+}
+
 TEST (trado_live_pull_writes_unsaved_edits_with_gen_and_edit_rev)
 {
     TradoLiveRig rig;

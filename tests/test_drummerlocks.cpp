@@ -196,3 +196,37 @@ TEST (drummerlocks_the_panel_summary_names_what_the_next_gesture_keeps)
     CHECK (locks::summary (locks::planRows (bit (snare) | bit (hat), 0, (1u << kDefaultRows) - 1u)) == "Rewrites 12 \xc2\xb7 keeps SD, CH");
     CHECK (locks::rowNames (bit (0) | bit (1) | bit (2) | bit (3) | bit (4) | bit (5), 4) == "BD, SD, RS, CP +2");
 }
+
+TEST (drummerlocks_piece_card_lock_protects_all_rows_of_piece_across_reroll)
+{
+    Pattern p;
+    undo::SectionStacks stacks;
+    auto state = rockState();
+    state.recipe (0).complexity = 0.85;
+    state.recipe (0).intensity = 0.85;
+    live::LiveGesture g;
+    CHECK (live::oneShot (g, p, &rock(), state, stacks));
+
+    const int oh = style::roleRow (style::Role::hatOpen);
+    const std::uint32_t hatMask = bit (hat) | bit (oh);
+    for (int row : { hat, oh })
+        state.setLocked (0, row, true);
+
+    CHECK ((locks::drummerLockedRows (state, 0) & hatMask) == hatMask);
+
+    std::array<std::uint32_t, kMaxSteps> chBefore {}, ohBefore {};
+    for (int s = 0; s < kMaxSteps; ++s)
+    {
+        chBefore[static_cast<std::size_t> (s)] = p.getRawAt (0, hat, s);
+        ohBefore[static_cast<std::size_t> (s)] = p.getRawAt (0, oh, s);
+    }
+
+    state.recipe (0).seed = live::nextSeed (state.recipe (0).seed, 98765u);
+    live::oneShot (g, p, &rock(), state, stacks);
+
+    for (int s = 0; s < kMaxSteps; ++s)
+    {
+        CHECK (p.getRawAt (0, hat, s) == chBefore[static_cast<std::size_t> (s)]);
+        CHECK (p.getRawAt (0, oh, s) == ohBefore[static_cast<std::size_t> (s)]);
+    }
+}

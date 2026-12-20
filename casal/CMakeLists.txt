@@ -44,6 +44,7 @@ casal_generate_data(${CMAKE_CURRENT_SOURCE_DIR}/data ${CASAL_GENERATED_DIR}/casa
 foreach(plugin Casal CasalMIDI)
     target_sources(${plugin} PRIVATE
         src/CasalState.h
+        src/CasalStarter.h
         src/CasalAudition.h
         src/CasalMidiBind.h
         src/CasalPalette.h
@@ -77,6 +78,7 @@ foreach(plugin Casal CasalMIDI)
         src/CasalEngine.h
         src/CasalFreeClock.h
         src/CasalLookAndFeel.h
+        src/CasalComposeWidgets.h
         src/CasalLaneView.h
         src/CasalLink.h
         src/CasalPeers.h
@@ -178,6 +180,7 @@ if(TRADO_BUILD_TESTS)
         tests/test_casal_field_list.cpp
         tests/test_casal_cell_data.cpp
         tests/test_casal_preview.cpp
+        tests/test_casal_starter.cpp
     )
     target_include_directories(casal_tests PRIVATE src ${CMAKE_SOURCE_DIR}/common ${CASAL_GENERATED_DIR})
     target_compile_definitions(casal_tests PRIVATE JUCE_USE_CURL=0 JUCE_WEB_BROWSER=0

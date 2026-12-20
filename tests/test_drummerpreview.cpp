@@ -62,6 +62,30 @@ TEST (drummerpreview_plan_is_what_the_next_gesture_writes_and_writes_nothing)
     CHECK (g.hasPlan() && g.lastPlan().sameAs (plan));
 }
 
+TEST (drummerpreview_reroll_prefers_a_figure_and_respects_the_role_mask)
+{
+    Pattern pattern;
+    const auto& cinema = fixture::factory ("ballad-cinema-pulse-86");
+    DrummerState state;
+    live::chooseStyle (state.recipe (0), cinema);
+    state.recipe (0).complexity = 0.64;
+    state.recipe (0).intensity = 0.68;
+    state.recipe (0).seed = 2902;
+    state.fills[0] = 1.0;
+    pattern.setNumStepsAt (0, 64);
+    live::LiveGesture gesture;
+    undo::SectionStacks stacks;
+    live::oneShot (gesture, pattern, &cinema, state, stacks);
+    const auto in = preview::inputFor (pattern, 0, &cinema, state);
+    const auto controls = live::controlsFrom (state, 0);
+    const auto original = state.recipe (0).seed;
+    const auto candidate = preview::rerollCandidate (pattern, 0, in, controls, original, 42, ~0u);
+    CHECK (candidate.change == preview::Change::figures);
+    CHECK (candidate.seed != original);
+    const auto none = preview::rerollCandidate (pattern, 0, in, controls, original, 42, 0);
+    CHECK (none.seed == original && none.change == preview::Change::nothing);
+}
+
 TEST (drummerpreview_sounding_pieces_and_guides)
 {
     Pattern pattern;

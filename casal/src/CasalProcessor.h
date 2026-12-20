@@ -160,6 +160,7 @@ public:
     // The browser windows as they were left: kept here while the editor is closed, and in a file for the next instance.
     casal::browserviews::Views browserViews;
     bool keepBrowserViews = false; // only a plugin instance reads and writes the user's file, not the tools or the tests
+    void applyLastSynthChoice();   // a new plugin instance starts with the last synth profile picked (a project's state loads afterwards)
     std::optional<casal::BankSnapshot> songClean;
     // What Save song needs to write this track later (message thread; kept while the editor is closed): the chordKey and keyKey of each
     // part when this instance last loaded or saved (see writeSongFile), the file's modification time then, whether the file changed on
@@ -177,6 +178,10 @@ public:
     bool hasUnsaved() const;
     bool needsWarning() const;
 
+    // Starter style on fresh open (C146): applies pop-piano-blocks to part 1; while untouched, replacing it asks no confirmation.
+    bool applyStarterStyle();
+    void clearStarter() noexcept;
+    bool isUntouchedStarter() const;
     // Link (C95, docs/CASAL.md §5; message thread). `startLink` turns the mailbox on (only a plugin instance does: not the tools or the
     // tests) and takes what is in it as seen. The editor calls the other two on the user's actions only, never on a message received:
     // the user loaded a song with a file or from the factory (publishes it with its active part), and the user picked a part in the
@@ -302,7 +307,7 @@ private:
     void timerCallback() override;               // Link: looks at the mailbox
     void markLinkSeen();                         // what the mailbox holds now is not applied
     bool canPublishLink() const;
-    void publishLink (int part, std::optional<double> atPpq);
+    void publishLink (int part, std::optional<double> atPpq, bool includeSong = false);
     bool linkLoadSong (const casal::link::Message& m);
     void followMailbox();                        // a song or a part of another instance
     void followHarmony();                        // names, keys and chords of another instance with the same song
@@ -441,6 +446,8 @@ private:
     unsigned livePatchWrites = 0;
     unsigned liveArmSeen = 0;                   // audio thread: the arm it computed `liveLoopAt` for
     double liveLoopAt = -1.0;                   // audio thread: the bar line a waiting part comes in at in Loop
+    bool starterActive = false;                 // message thread: instance began with starter style (C146)
+    casal::BankSnapshot starterBaseline;        // message thread: snapshot when starter was applied
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (CasalProcessor)
 };

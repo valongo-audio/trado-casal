@@ -78,7 +78,7 @@ From clean, committed Trado/Casal and Reza checkouts, supply a previously downlo
 CODESIGN_IDENTITY="Developer ID Application: Your Name (YOURTEAMID)" \
 INSTALLER_SIGN_IDENTITY="Developer ID Installer: Your Name (YOURTEAMID)" \
 NOTARY_KEYCHAIN_PROFILE="valongo-notary" \
-PAZO_WHEEL="/path/to/pazo-1.0.0b11-py3-none-any.whl" \
+PAZO_WHEEL="/path/to/pazo-1.0.0b12-py3-none-any.whl" \
 PAZO_WHEEL_SHA256="<sha256 from the release SHA256SUMS.txt>" \
 make release-pkg VERSION=1.0.0-beta.10
 ```

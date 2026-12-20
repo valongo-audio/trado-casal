@@ -1,8 +1,6 @@
 #pragma once
 
-// Trado -> Casal Link publisher:
-// Unidirectional: Trado only writes its active part changes to the shared mailbox (`common/LinkMailbox.h`) with source = "trado"
-// and no song. Trado never reads the mailbox, so Trado <-> Casal feedback loops are impossible.
+// Trado publishes its changes and follows part selections received from Casal through the shared mailbox.
 // It also holds Trado's presence in the bus: a Kind::trado slot while Send to Casal is on, so that Pazo sees the instance.
 // Message thread only for LinkPublisher (allocates / file I/O); `switchBoundaryPpq` is pure and allocation-free.
 #include "LinkBus.h"
@@ -63,6 +61,10 @@ public:
                                    : std::strlen (segment) <= linkbus::kMaxSegmentName && std::snprintf (name, sizeof (name), "%s", segment) > 0))
             bus.open (name, linkbus::nowMs());
         self = instanceId.empty() ? juce::Uuid().toString().substring (0, 16).toStdString() : std::move (instanceId);
+        watch.rebase (bus, linkbus::Generation::mailbox);
+        stamp = linkbox::stampOf (mailbox);
+        if (const auto m = linkbox::readMailbox (mailbox))
+            seen = m->id;
         lastObservedPart = std::clamp (currentPart, 0, linkbox::kMaxParts - 1);
         active = (mailbox != juce::File());
     }
@@ -138,6 +140,30 @@ public:
     int lastPart() const noexcept { return lastObservedPart; }
     const std::string& selfId() const noexcept { return self; }
 
+    // Ignore old messages, our own writes and Trado messages. The caller applies a Casal message without republishing it.
+    std::optional<linkbox::Message> receiveCasal()
+    {
+        if (! active)
+            return std::nullopt;
+        const auto poll = watch.poll (bus, linkbus::Generation::mailbox);
+        if (poll == linkbus::GenerationWatch::Poll::unchanged)
+            return std::nullopt;
+        if (poll == linkbus::GenerationWatch::Poll::noBus)
+        {
+            const auto now = linkbox::stampOf (mailbox);
+            if (now == stamp)
+                return std::nullopt;
+            stamp = now;
+        }
+        auto m = linkbox::readMailbox (mailbox);
+        if (! m || m->id == seen)
+            return std::nullopt;
+        seen = m->id;
+        if (m->source != linkbox::Source::casal || m->from == self || ! m->song.path.empty() || ! m->song.factory.empty())
+            return std::nullopt;
+        return m;
+    }
+
     // Publishes a Trado part message iff active and `currentPart` differs from `lastObservedPart`.
     bool publishIfChanged (int currentPart, bool hostPlaying, int switchMode, double hostPpq, double beatsPerBar,
                            int playingNumSteps, int playingRate)
@@ -174,6 +200,9 @@ public:
 
 private:
     linkbus::Bus bus;
+    linkbus::GenerationWatch watch;
+    linkbox::Stamp stamp;
+    std::string seen;
     juce::File mailbox;
     std::string self;
     int count = 0;

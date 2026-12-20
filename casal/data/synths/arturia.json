@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "id": "arturia",
+  "name": "Arturia",
+  "bendRange": 2,
+  "slideMode": "pitch-bend",
+  "defaultCc": [
+    { "cc": 74, "name": "Brightness", "neutral": 64 },
+    { "cc": 71, "name": "Timbre", "neutral": 64 },
+    { "cc": 77, "name": "Movement", "neutral": 64 }
+  ],
+  "rank": 3
+}

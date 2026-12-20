@@ -164,7 +164,7 @@ public:
     trado::drummer::DrummerService& getDrummerService() noexcept { return drummerService; }
     unsigned getDrummerWriteCount() const noexcept { return drummerWriteCount.load (std::memory_order_relaxed); }
 
-    /** Trado -> Casal Link publisher: enabled only in plugin instances (createPluginFilter), never in tools/snapshots. */
+    /** Link: enabled only in plugin instances (createPluginFilter), never in tools/snapshots. */
     void startLink (const juce::File& mailbox, const char* segment = nullptr); // segment: tests only (see LinkPublisher::start)
 
     /** Zero-telemetry local diagnostic log. The message thread performs all writes.
@@ -351,9 +351,11 @@ private:
     static_assert (std::atomic<unsigned>::is_always_lock_free, "std::atomic<unsigned> must be lock-free");
     trado::EventList events; // reused every block: processBlock never allocates it
 
-    // Trado -> Casal Link: audio thread publishes host position atomically; message thread timer publishes part changes.
+    // Link: audio thread publishes host position atomically; the message thread exchanges part changes.
     std::atomic<double> lastHostPpq { 0.0 };
     std::atomic<double> lastBeatsPerBar { 4.0 };
+    std::atomic<double> linkPartAt { -1.0 };
+    std::atomic<int> linkPartTarget { -1 };
     std::atomic<bool> lastPlaying { false };
     trado::link::LinkPublisher linkPublisher; // message thread only
     unsigned linkBlocks = 0;                  // message thread: last blockCount seen moving

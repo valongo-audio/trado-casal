@@ -42,7 +42,16 @@ void BottomPanel::setBodies (juce::Component& sequencer, juce::Component& drumme
     sequencerBody = &sequencer;
     drummerBody = &drummer;
     addChildComponent (sequencer);
-    addChildComponent (drummer);
+    if (&drummer != &sequencer)
+        addChildComponent (drummer);
+    setDrummerMode (drummerMode);
+}
+
+void BottomPanel::setSequencerBody (juce::Component& sequencer)
+{
+    sequencerBody = &sequencer;
+    drummerBody = nullptr;
+    addChildComponent (sequencer);
     setDrummerMode (drummerMode);
 }
 
@@ -376,5 +385,8 @@ void StatusHelp::update (const juce::MouseEvent& e, bool dragging)
     // The event's component is the one under the mouse (or, while dragging, the one the drag began on).
     const auto pos = e.getEventRelativeTo (&root).getPosition();
     auto* c = e.eventComponent;
-    panel.setHelp (c == &panel ? juce::String() : helpFor (c, pos, dragging)); // over the header itself: let the notices show
+    const auto text = (c == &panel || c == suppressTarget) ? juce::String() : helpFor (c, pos, dragging);
+    panel.setHelp (text); // over the header itself: let the notices show
+    if (onHelp)
+        onHelp (text);
 }

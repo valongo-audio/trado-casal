@@ -65,6 +65,8 @@ inline Verdict decide (const Message& m, const Instance& me)
         return Verdict::ignore;
     if (m.source == Source::trado)
         return me.followTrado && m.part < me.parts ? Verdict::part : Verdict::ignore;
+    if (m.song.path.empty() && m.song.factory.empty())
+        return m.part < me.parts ? Verdict::part : Verdict::ignore;
     if (sameSong (m.song, me.link))
         return m.part < me.parts ? Verdict::part : Verdict::ignore;
     // A song of another instance replaces whatever this one had, saved or not. Only work that belongs to no song stays: there is

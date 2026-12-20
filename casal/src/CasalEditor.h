@@ -30,6 +30,7 @@
 #include "CasalLinkButton.h"
 #include "CasalLockButton.h"
 #include "CasalMenuButton.h"
+#include "CasalComposeWidgets.h"
 #include "TopBarWidgets.h"
 
 #include <optional>
@@ -50,6 +51,7 @@ public:
     explicit CasalEditor (CasalProcessor&);
 #if CASAL_UI_SNAPSHOT
     void openNewSongSheetForSnapshot() { openNewSongSheet(); }   // the snapshot tool draws the sheet and the song it makes
+    void selectComposeTabForSnapshot (casal::ui::ComposeTab tab) { selectComposeTab (tab); }
     void createGuidedSongForSnapshot() // as Create song, without the question a fresh instance would ask
     {
         const auto choice = newSongSheet->choice (1);
@@ -184,6 +186,14 @@ private:
     void mouseUp (const juce::MouseEvent&) override;
     void setPaletteOpen (bool open);
     void setComposeView (bool on, bool persist = true);
+    void updateComposeVisibility();
+    void selectComposeTab (casal::ui::ComposeTab tab);
+    void syncRoleChipsFromFilter();
+    void applyComposeRoleFilter (const std::string& role);
+    void showHarmonyMoreMenu();
+    void showComposeCcMenu (int lane, juce::Component& target);
+    void updateComposeStatus();
+    void paintComposeStudioSplit (juce::Graphics& g);
     void paintComposePreview (juce::Graphics& g);
     void paintPatternRows (juce::Graphics& g, juce::Rectangle<int> area, const casal::Snapshot& pat, const std::vector<int>& marks, int gatePlay, int pitchPlay,
                            const casal::ui::PreviewData* notes);
@@ -281,6 +291,9 @@ private:
     void bindSelector (casal::ui::FieldSelector& sel, juce::ComboBox& model, BrowserKind kind);
     void setKey (int tonic, int scale);
     casal::ui::RangeStrip registerStrip;
+    juce::TextButton octaveDown { "-" }, octaveUp { "+" };
+    juce::Label octaveValue;
+    void updateOctaveControl();
     casal::ui::LockButton voiceLockButton; // in the Voice header: one voice for every part of the track
     juce::ToggleButton voiceLeading { "Smooth" };
     juce::Slider swing, velocity, stepsPerChord, humanTime, humanVelocity, trackOffset;
@@ -291,6 +304,16 @@ private:
     casal::synth::Table synthTable = casal::synth::loadTable (casal::synth::defaultDirectory());                  // the profiles: factory plus the user's folder, read when the editor opens
     std::string synthMissingShown;                     // the profile id of the state that the table does not have (shown as "(missing)"); "" = none
     void fillSynthProfileBox();                        // the items of synthProfileBox (and its "(missing)" row); relabels the CC lane headers' source
+    casal::ui::ComposeTab activeComposeTab = casal::ui::ComposeTab::Voice;
+    casal::ui::ComposeRoleChips roleChips;
+    casal::ui::ComposeTransportPill transportPill;
+    casal::ui::ComposeInspectorTabs inspectorTabs;
+    casal::ui::ComposeCycleCard composeCycleCard;
+    casal::ui::SegmentedToggle composeClockToggle { "Host", "Free" };
+    juce::ComboBox composeSynthProfileBox;
+    std::array<std::unique_ptr<casal::ui::ComposeCcRow>, casal::kCcLanes> ccRows;
+    juce::TextButton moreHarmonyButton { "..." };
+    bool hasLoopWarning = false;
     juce::ComboBox slideMode;                          // how Slide glides: pitch bend or the synth's portamento; lives in Settings
     juce::Slider portaTime;                            // the portamento time sent with it
     juce::ComboBox bendRange;                          // the pitch bend range of the synth, for Slide; lives in Settings
@@ -371,7 +394,8 @@ private:
     casal::CaptureSession captureSession;
     std::vector<casal::DetectedChord> captured;
     long long shownCycle = -1;                        // the cycle last drawn, to repaint the Cycle panel when it changes
-    juce::Rectangle<int> chordBarBox, voiceBox, playAsLabelBox, voicingLabelBox, registerLabelBox, strumLabelBox, passingLabelBox, smoothLabelBox, chipsLabelBox, clockBox, keyBox, generateBox, recipeBox, cycleTitleBox, harmonyLabelBox, rateLabelBox, swingLabelBox, velocityLabelBox, humanTimeLabelBox, humanVelocityLabelBox, humanizeCaptionBox, stepsLabelBox;
+    juce::Rectangle<int> chordBarBox, voiceBox, playAsLabelBox, voicingLabelBox, registerLabelBox, octaveLabelBox, strumLabelBox, passingLabelBox, smoothLabelBox, chipsLabelBox, clockBox, keyBox, generateBox, recipeBox, cycleTitleBox, harmonyLabelBox, rateLabelBox, swingLabelBox, velocityLabelBox, humanTimeLabelBox, humanVelocityLabelBox, humanizeCaptionBox, stepsLabelBox;
+    juce::Rectangle<int> harmonyCardBox, composeKeysBox, roleLabelBox, padCaptionBox, inspectorBox, inspectorBodyBox, quickFeelBox, quickFeelSummaryBox, cycleLabelBox, clockModeLabelBox, clockLoopStatusBox, synthProfileLabelBox, synthInfoLabelBox, synthInfoValueBox, ccLanesLabelBox;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (CasalEditor)
 };

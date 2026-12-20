@@ -126,22 +126,7 @@ TradoEditor::TradoEditor (TradoProcessor& p)
     lengthBox.setTooltip ("Steps of this part: 16, 32 and 64 are 1, 2 and 4 bars of 4/4 at 1/16 (the Drummer writes only those); "
                           "12 is a bar of 3/4 or 6/8, 20 of 5/4, 28 of 7/4. Growing it repeats the part into the new empty steps (one undo step). "
                           "A track can loop over its own length: Track steps, on the Tracks page");
-    lengthBox.onChange = [this]
-    {
-        auto& pattern = processorRef.getPattern();
-        const int oldSteps = pattern.getNumSteps();
-        const int newSteps = lengthBox.getSelectedId();
-
-        // Decision 53: growing from the selector copies the pattern into the empty revealed steps, as one undoable edit.
-        beginUndoEdit();
-        pattern.setNumSteps (newSteps);
-        trado::stepsextend::extend (pattern, pattern.getSelectedPattern(), oldSteps, newSteps);
-        endUndoEdit();
-
-        syncLengthBox();
-        grid.repaint();
-        syncPages();
-    };
+    lengthBox.onChange = [this] { setPartLength (lengthBox.getSelectedId()); };
     addAndMakeVisible (lengthBox);
 
     rateLabel.setText ("Rate", juce::dontSendNotification);
@@ -158,6 +143,7 @@ TradoEditor::TradoEditor (TradoProcessor& p)
     kitDirectory = trado::presets::defaultKitDirectory();
     lastNoteMapFile = trado::presets::defaultLastNoteMapFile();
     lastNoteMap = trado::presets::loadLastNoteMap (lastNoteMapFile);
+    refreshUserNoteMaps();
 
     // The song bar: the parts as blocks in song order; it replaces the part selector of row 1 and the parts window.
     {
@@ -243,9 +229,9 @@ TradoEditor::TradoEditor (TradoProcessor& p)
 
     addAndMakeVisible (ruler);
 
-    // Drummer view: the selector sits in the pattern row; the panel replaces Generate while the view is chosen.
-    viewSwitch.setTooltip ("Sequencer: the grid and the Generate panel. Drummer: the grid and the Drummer panel, which writes the selected "
-                           "part while you move its controls. The view is not saved in the project; a new instance starts with the last one chosen");
+    // Dedicated Drummer workspace (D163): full body below Row 1 and SongBar when Drummer view is selected.
+    viewSwitch.setTooltip ("Sequencer: the 14-track step grid and Generate panel. Drummer: dedicated style, XY pad, kit pieces, and live preview workspace. "
+                           "The view is not saved in the project; a new instance starts with the last one chosen");
     viewSwitch.onChange = [this] (bool on)
     {
         setDrummerView (on);
@@ -253,28 +239,38 @@ TradoEditor::TradoEditor (TradoProcessor& p)
             trado::presets::saveDrummerView (trado::presets::defaultViewFile(), on); // a failure only loses it
     };
     addAndMakeVisible (viewSwitch);
-    drummerPanel.onPatternWritten = [this] { grid.repaint(); };
-    drummerPanel.onGestureEnded = [this] { updateUndoButtons(); grid.repaint(); };
+    drummerPanel.onPatternWritten = [this] { grid.repaint(); updateSongBar(); };
+    drummerPanel.onGestureEnded = [this] { updateUndoButtons(); grid.repaint(); updateSongBar(); };
     drummerPanel.onAdvancedChanged = [this]
     {
         if (drummerView)
-            bottomPanel.setAdvanced (drummerPanel.isAdvancedOpen());
+            bottomPanel.setAdvanced (generatePanel.isAdvanced());
     };
     drummerPanel.onHeaderChanged = [this] { updatePanelHeader(); };
     drummerPanel.onTransient = [this] (const juce::String& message) { bottomPanel.showTransient (message); };
+    drummerPanel.onOpenSequencer = [this]
+    {
+        setDrummerView (false);
+        if (processorRef.editorMemory.keepWindowSize)
+            trado::presets::saveDrummerView (trado::presets::defaultViewFile(), false);
+    };
+    drummerPanel.onOpenGroove = [this] { openGroovePanel(); };
+    drummerPanel.onStepsChanged = [this] (int newSteps) { setPartLength (newSteps); };
+    drummerPanel.buildKitMenu = [this] { return buildKitMenu(); };
+    drummerPanel.currentNoteMapName = [this] { return noteMapName(); };
+    addChildComponent (drummerPanel);
 
-    // The bottom panel: one header and one fold for both views; its body is Generate or the Drummer's.
-    bottomPanel.setBodies (generatePanel, drummerPanel);
+    // The bottom panel hosts Generate in Sequencer view; hidden in dedicated Drummer view.
+    bottomPanel.setSequencerBody (generatePanel);
     bottomPanel.onFold = [this] { setPanelOpen (! panelOpen, true); };
     bottomPanel.onFaceChanged = [this] (bool advanced)
     {
-        if (drummerView)
-            drummerPanel.setAdvanced (advanced); // DrummerState::advanced: the Drummer's face, saved with the project
-        else
-            generatePanel.setAdvanced (advanced);
+        generatePanel.setAdvanced (advanced);
     };
     bottomPanel.keepTooltip = [this] { return drummerPanel.keepTooltip(); };
     addAndMakeVisible (bottomPanel);
+    statusHelp.suppressTarget = &drummerPanel;
+    statusHelp.onHelp = [this] (const juce::String& text) { drummerPanel.setHelp (text); };
     addMouseListener (&statusHelp, true);
     liveNoticeDismiss.onDown = [this] { processorRef.dismissLiveNotice(); };
     addMouseListener (&liveNoticeDismiss, true);
@@ -308,7 +304,8 @@ TradoEditor::TradoEditor (TradoProcessor& p)
     grid.setDrummerLocks (drummerView);
     bottomPanel.setOpen (panelOpen);
     bottomPanel.setDrummerMode (drummerView);
-    bottomPanel.setAdvanced (drummerView ? drummerPanel.isAdvancedOpen() : generatePanel.isAdvanced());
+    bottomPanel.setAdvanced (generatePanel.isAdvanced());
+    drummerPanel.sync();
     updatePanelHeader();
     setResizeLimits (kMinWidth, panelOpen ? kMinOpenHeight : kMinFoldedHeight, 1600, 1100);
     setResizable (true, true);
@@ -324,6 +321,7 @@ TradoEditor::TradoEditor (TradoProcessor& p)
     else
         setTracksPage (processorRef.editorMemory.tracksPage.load());
 
+    updateViewVisibility();
     selectVoice (0);
     startTimerHz (30);
 }
@@ -426,56 +424,64 @@ void TradoEditor::resized()
     bar.removeFromLeft (groupGap);
     viewSwitch.setBounds (bar.removeFromLeft (std::min (switchWidth, std::max (bar.getWidth(), 0))));
 
-    // The song bar: one block per part, between row 1 and the modes.
+    // The song bar: one block per part, between row 1 and the body.
     area.removeFromTop (8);
     songBarArea = area.removeFromTop (trado::ui::SongBarView::kHeightTall);
     songBar.setBounds (shownLiveNotice.state != liveedit::Notice::none ? songBarArea.withTrimmedBottom (kLiveNoticeHeight - 5) : songBarArea);
 
-    // Row 2: how you edit. The five modes, Tracks and CC pages, the pages of the grid, then what belongs to the part (Steps, Rate, Groove)
-    // and the quiet things: Follow and the two LEDs.
-    area.removeFromTop (10);
-    auto stripRow = area.removeFromTop (30); // always reserved, so the grid does not jump when the length changes
-    blockLed.setBounds (stripRow.removeFromRight (18));
-    midiLed.setBounds (stripRow.removeFromRight (18));
-    stripRow.removeFromRight (6);
-    followButton.setBounds (stripRow.removeFromRight (56).reduced (0, 1));
-    stripRow.removeFromRight (6);
-    grooveButton.setBounds (stripRow.removeFromRight (66).reduced (0, 1));
-    stripRow.removeFromRight (8);
-    rateBox.setBounds (stripRow.removeFromRight (64).reduced (0, 1));
-    rateLabel.setBounds (stripRow.removeFromRight (30));
-    stripRow.removeFromRight (6);
-    lengthBox.setBounds (stripRow.removeFromRight (54).reduced (0, 1)); // Steps: the length of the part, beside the pages of the grid
-    lengthLabel.setBounds (stripRow.removeFromRight (36));
-    stripRow.removeFromRight (8); // the page tabs never touch Steps
-
-    const int widths[] = { 64, 84, 76, 76, 94 };
-
-    for (size_t i = 0; i < modeButtons.size(); ++i)
+    if (drummerView)
     {
-        modeButtons[i]->setBounds (stripRow.removeFromLeft (widths[i]).reduced (0, 1));
-        stripRow.removeFromLeft (2);
+        area.removeFromTop (8);
+        drummerPanel.setBounds (area);
     }
+    else
+    {
+        // Row 2: how you edit. The five modes, Tracks and CC pages, the pages of the grid, then what belongs to the part (Steps, Rate, Groove)
+        // and the quiet things: Follow and the two LEDs.
+        area.removeFromTop (10);
+        auto stripRow = area.removeFromTop (30); // always reserved, so the grid does not jump when the length changes
+        blockLed.setBounds (stripRow.removeFromRight (18));
+        midiLed.setBounds (stripRow.removeFromRight (18));
+        stripRow.removeFromRight (6);
+        followButton.setBounds (stripRow.removeFromRight (56).reduced (0, 1));
+        stripRow.removeFromRight (6);
+        grooveButton.setBounds (stripRow.removeFromRight (66).reduced (0, 1));
+        stripRow.removeFromRight (8);
+        rateBox.setBounds (stripRow.removeFromRight (64).reduced (0, 1));
+        rateLabel.setBounds (stripRow.removeFromRight (30));
+        stripRow.removeFromRight (6);
+        lengthBox.setBounds (stripRow.removeFromRight (54).reduced (0, 1)); // Steps: the length of the part, beside the pages of the grid
+        lengthLabel.setBounds (stripRow.removeFromRight (36));
+        stripRow.removeFromRight (8); // the page tabs never touch Steps
 
-    stripRow.removeFromLeft (6); // Tracks and CC are pages, not step edit modes: a little apart
-    tracksButton.setBounds (stripRow.removeFromLeft (66).reduced (0, 1));
-    stripRow.removeFromLeft (2);
-    ccButton.setBounds (stripRow.removeFromLeft (56).reduced (0, 1));
-    stripRow.removeFromLeft (10);
-    pageStrip.setBounds (stripRow);
-    area.removeFromTop (6);
+        const int widths[] = { 64, 84, 76, 76, 94 };
 
-    auto rulerRow = area.removeFromTop (kRulerHeight); // step numbers, over the cells
-    rulerRow.removeFromLeft (StepGrid::kHeaderWidth);
-    ruler.setBounds (rulerRow);
-    area.removeFromTop (2);
+        for (size_t i = 0; i < modeButtons.size(); ++i)
+        {
+            modeButtons[i]->setBounds (stripRow.removeFromLeft (widths[i]).reduced (0, 1));
+            stripRow.removeFromLeft (2);
+        }
 
-    const auto panel = area.removeFromBottom (panelOpen ? BottomPanel::kHeight : BottomPanel::kHeaderHeight);
-    bottomPanel.setBounds (panel);
-    area.removeFromBottom (kPanelGap);
+        stripRow.removeFromLeft (6); // Tracks and CC are pages, not step edit modes: a little apart
+        tracksButton.setBounds (stripRow.removeFromLeft (66).reduced (0, 1));
+        stripRow.removeFromLeft (2);
+        ccButton.setBounds (stripRow.removeFromLeft (56).reduced (0, 1));
+        stripRow.removeFromLeft (10);
+        pageStrip.setBounds (stripRow);
+        area.removeFromTop (6);
 
-    grid.setBounds (area);
-    ccLanesView.setBounds (area);
+        auto rulerRow = area.removeFromTop (kRulerHeight); // step numbers, over the cells
+        rulerRow.removeFromLeft (StepGrid::kHeaderWidth);
+        ruler.setBounds (rulerRow);
+        area.removeFromTop (2);
+
+        const auto panel = area.removeFromBottom (panelOpen ? BottomPanel::kHeight : BottomPanel::kHeaderHeight);
+        bottomPanel.setBounds (panel);
+        area.removeFromBottom (kPanelGap);
+
+        grid.setBounds (area);
+        ccLanesView.setBounds (area);
+    }
 
     if (songView != nullptr)
         songView->setBounds (getLocalBounds().withTrimmedTop (kSongViewTop)); // the expanded song covers the body; row 1 stays
@@ -495,8 +501,8 @@ bool TradoEditor::keyPressed (const juce::KeyPress& key)
     const int code = key.getKeyCode();
     const int letter = code >= 'A' && code <= 'Z' ? code - 'A' + 'a' : code; // Shift gives the capital letter
 
-    // The Tracks and CC pages show no drum steps: the commands that act on them do nothing there.
-    const bool steps = ! grid.isTracksPage() && ! ccPage;
+    // The Tracks, CC, and dedicated Drummer pages do not show the step grid: step selection/edit commands do nothing there.
+    const bool steps = ! drummerView && ! grid.isTracksPage() && ! ccPage;
 
     // Drummer view: Cmd+Left / Cmd+Right write the previous / next style of the style window's list.
     if (drummerView && mods.isCommandDown() && ! mods.isAltDown() && ! mods.isShiftDown()
@@ -536,8 +542,8 @@ bool TradoEditor::keyPressed (const juce::KeyPress& key)
     if (steps && (code == juce::KeyPress::deleteKey || code == juce::KeyPress::backspaceKey)) { grid.clearSteps(); return true; }
     if (steps && code == juce::KeyPress::escapeKey) { grid.clearSelection(); return true; }
 
-    if (! mods.isShiftDown() && letter == 'm') { grid.toggleMuteOfSelectedTrack(); return true; }
-    if (! mods.isShiftDown() && letter == 's') { grid.toggleSoloOfSelectedTrack(); return true; }
+    if (! drummerView && ! mods.isShiftDown() && letter == 'm') { grid.toggleMuteOfSelectedTrack(); return true; }
+    if (! drummerView && ! mods.isShiftDown() && letter == 's') { grid.toggleSoloOfSelectedTrack(); return true; }
 
     return false;
 }
