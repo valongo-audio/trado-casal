@@ -4,7 +4,7 @@ Casal is a macOS polyrhythmic chord, arpeggio and bass sequencer. It sends MIDI 
 
 ## First sound
 
-You need a macOS DAW, Casal (VST3 or AU MIDI FX) and a MIDI instrument such as a piano or synth. No AI tools are required.
+You need a macOS DAW, Casal (VST3 or AU MIDI FX) and a MIDI instrument such as a piano or synth.
 
 1. Route Casal to the instrument using [DAW setup](#macos-and-daw-setup), turn **Sync** on and start the DAW transport.
 2. Choose a key and a progression in **Chords**. In **Voice**, try **Chords**, then **Arpeggio**; edit **Gate** and **Pitch A** to shape the phrase.
@@ -26,7 +26,7 @@ For chords and bass together, use a separate Casal instance and instrument for e
 - [MIDI input, sync and automation](#sync-midi-input-and-automation)
 - [Settings and instrument profiles](#settings-and-instrument-profiles)
 - [Recipes](#recipes)
-- [Pair with Pazo: songs and presets (optional)](#pazo)
+- [Create with Pazo: songs and presets](#pazo)
 - [Troubleshooting](#troubleshooting) and [Keyboard shortcuts](#keyboard-shortcuts)
 
 ## How Casal works
@@ -581,18 +581,20 @@ Switch on **CC 1**, draw a slow rising line over 32 steps and choose the control
 
 Create a song with **File → New song** (chords, bass and lead), save it, and load it in three Casal instances: one per track. Edit the chords in one and Link updates the others.
 
-## DAW integrations (optional, experimental)
+<span id="daw-integrations-optional-experimental"></span>
+
+## DAW integrations (optional, alpha)
 
 With Pazo, your AI app can also work with your DAW through an optional third-party DAW MCP. Follow the chosen project’s own installation and connection documentation. The assistant uses the connected server’s available tools while Pazo Link handles the sequencers and Reza. Try:
 
 - *“Build my template in REAPER with Casal and Vital, then write chords and bass for a slow neo-soul verse.”*
 - *“List the FX parameters on the Bass track in REAPER, then close the filter a little for the verse.”*
 
-Credits: [REAPER MCP](https://github.com/TwelveTake-Studios/reaper-mcp) by TwelveTake Studios LLC, [AbletonMCP](https://github.com/ahujasid/ableton-mcp) by Siddharth Ahuja (`ahujasid`) and [wigai-full](https://github.com/glassdimly/wigai-full) by glassdimly (fork of fabb’s WigAI), all MIT. They are independent projects, not bundled with Pazo. [Setup and limits](https://valongoaudio.com/docs/pazo/#optional-third-party-daw-mcp-servers-experimental).
+Credits: [REAPER MCP](https://github.com/TwelveTake-Studios/reaper-mcp) by TwelveTake Studios LLC, [AbletonMCP](https://github.com/ahujasid/ableton-mcp) by Siddharth Ahuja (`ahujasid`) and [wigai-full](https://github.com/glassdimly/wigai-full) by glassdimly (fork of fabb’s WigAI), all MIT. They are independent projects, not bundled with Pazo. [Setup and limits](https://valongoaudio.com/docs/pazo/#optional-third-party-daw-mcp-servers-alpha).
 
 ## Pazo
 
-Casal is a complete instrument on its own — no AI required. If you use an AI assistant (Claude, Codex, LM Studio…), connect it to **Pazo**, our free local MCP server, and ask in plain words. Pazo writes real, editable files; Casal plays the notes and your instrument makes the sound.
+Connect your AI app (Claude, Codex, LM Studio…) to **Pazo**, our free local MCP server, and develop harmony, bass and melody in conversation. Pazo writes editable songs and styles that Casal plays through your chosen instrument.
 
 - **A whole track.** *"A 3-minute melodic techno track at 124 BPM for Bitwig: drums, rolling bass, stab chords, an arp and a wide pad."* Pazo plans the sections, writes the drums for Trado and every Casal track, designs a preset for each Vital or Surge XT track and builds a project you just open — or fills your own template live in Logic Pro, Ableton Live and more.
 
