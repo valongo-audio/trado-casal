@@ -2,7 +2,7 @@
 # Uninstall the system-wide Trado, Casal and (if installed) Reza plug-ins, factory styles, Pazo helpers,
 # Casal presets, and optional Pazo CLI/MCP setup installed by the macOS .pkg.
 # Never deletes uv itself or user songs, styles, kits, voices, presets or settings under
-# ~/Library/Application Support/Valongo Audio or in the user's Vital folder. Of Reza it removes only the factory kit and
+# ~/Library/Application Support/Valongo Audio or in the user's Vital or Surge XT folders. Of Reza it removes only the factory kit and
 # voice files the installer copied to the user's Reza/{Kits,Voices}/Factory folders (and those folders if they end up empty).
 set -euo pipefail
 

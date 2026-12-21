@@ -82,7 +82,7 @@
     <!-- Required: pazo-link and pazo-midi must always come from the same build as the plug-ins. -->
     <choice id="choice_helpers"
             title="Shared files (required)"
-            description="The local bridge between Pazo and the plug-ins, the factory styles, Casal factory Vital presets, license, quick start and uninstaller."
+            description="The local bridge between Pazo and the plug-ins, the factory styles, Casal factory Vital and Surge XT presets, license, quick start and uninstaller."
             selected="true"
             enabled="false">
         <pkg-ref id="com.valongoaudio.pazo-helpers.pkg"/>

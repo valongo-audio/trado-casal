@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+# Copy only missing factory presets as the desktop user; never overwrite user files.
+set -euo pipefail
+[ "${3:-/}" = / ] || exit 0
+LOG_TAG="com.valongoaudio.casal-presets"
+resolve_target_user() {
+  local user=""
+  user="$(stat -f %Su /dev/console 2>/dev/null || true)"
+  case "$user" in
+    ""|root|loginwindow|_mbsetupuser)
+      user="${SUDO_USER:-}"
+      ;;
+  esac
+  case "$user" in
+    ""|root|loginwindow|_mbsetupuser)
+      return 1
+      ;;
+  esac
+  if ! id -u "$user" >/dev/null 2>&1; then
+    return 1
+  fi
+  printf '%s\n' "$user"
+}
+
+resolve_user_home() {
+  local user="$1"
+  local home_dir=""
+  home_dir="$(dscl . -read "/Users/$user" NFSHomeDirectory 2>/dev/null | sed -n 's/^NFSHomeDirectory:[[:space:]]*//p' | head -n 1 || true)"
+  if [ -z "$home_dir" ] || [ ! -d "$home_dir" ]; then
+    home_dir="$(python3 -c 'import pwd, sys; print(pwd.getpwnam(sys.argv[1]).pw_dir)' "$user" 2>/dev/null || true)"
+  fi
+  if [ -z "$home_dir" ] || [ ! -d "$home_dir" ]; then
+    return 1
+  fi
+  printf '%s\n' "$home_dir"
+}
+
+TARGET_USER="$(resolve_target_user || true)"
+[ -n "$TARGET_USER" ] || exit 0
+USER_HOME="$(resolve_user_home "$TARGET_USER" || true)"
+[ -n "$USER_HOME" ] || exit 0
+SUPPORT="/Library/Application Support/Valongo Audio/Casal/Presets"
+copy_bank() {
+  local source="$1" destination="$2"
+  [ -d "$source" ] || return 0
+  sudo -u "$TARGET_USER" -H mkdir -p "$destination" &&
+    sudo -u "$TARGET_USER" -H rsync -a --ignore-existing "$source/" "$destination/" ||
+    logger -t "$LOG_TAG" "Could not copy factory presets to $destination" || true
+}
+copy_bank "$SUPPORT/Vital" "$USER_HOME/Music/Vital/User/Presets/Casal"
+copy_bank "$SUPPORT/Surge XT" "$USER_HOME/Documents/Surge XT/Patches/Casal"
+exit 0

@@ -1,0 +1,2267 @@
+{
+  "format": "casal-song",
+  "version": 1,
+  "id": "neon-horizon",
+  "name": "Neon horizon",
+  "bpm": 115,
+  "use": "dance",
+  "energy": 4,
+  "tags": [
+    "synthpop",
+    "electronic",
+    "minor",
+    "driving"
+  ],
+  "description": "Driving 115 bpm synth-pop in A natural minor: atmospheric intro pad, bouncing 8th verse, anthemic chorus with lead hook, filter-sweep break, and peak four-on-the-floor lift.",
+  "key": {
+    "root": "A",
+    "scale": "Natural minor"
+  },
+  "parts": [
+    {
+      "name": "Intro",
+      "bars": 4,
+      "chord": {
+        "harmonize": "diatonic",
+        "shape": "maj",
+        "stepsPerChord": 16,
+        "cells": [
+          {
+            "degree": 0,
+            "quality": "auto"
+          },
+          {
+            "degree": 5,
+            "quality": "auto"
+          },
+          {
+            "degree": 2,
+            "quality": "auto"
+          },
+          {
+            "degree": 6,
+            "quality": "auto"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Verse",
+      "bars": 8,
+      "chord": {
+        "harmonize": "diatonic",
+        "shape": "maj",
+        "stepsPerChord": 16,
+        "cells": [
+          {
+            "degree": 0,
+            "quality": "auto"
+          },
+          {
+            "degree": 4,
+            "quality": "auto"
+          },
+          {
+            "degree": 5,
+            "quality": "auto"
+          },
+          {
+            "degree": 6,
+            "quality": "auto"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Chorus",
+      "bars": 4,
+      "chord": {
+        "harmonize": "diatonic",
+        "shape": "maj",
+        "stepsPerChord": 16,
+        "cells": [
+          {
+            "degree": 5,
+            "quality": "auto"
+          },
+          {
+            "degree": 2,
+            "quality": "auto"
+          },
+          {
+            "degree": 6,
+            "quality": "auto"
+          },
+          {
+            "degree": 0,
+            "quality": "auto"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Break",
+      "bars": 4,
+      "chord": {
+        "harmonize": "diatonic",
+        "shape": "maj",
+        "stepsPerChord": 16,
+        "cells": [
+          {
+            "degree": 3,
+            "quality": "auto"
+          },
+          {
+            "degree": 5,
+            "quality": "auto"
+          },
+          {
+            "degree": 0,
+            "quality": "auto"
+          },
+          {
+            "degree": 6,
+            "quality": "sus4"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Peak",
+      "bars": 4,
+      "chord": {
+        "harmonize": "diatonic",
+        "shape": "maj",
+        "stepsPerChord": 16,
+        "cells": [
+          {
+            "degree": 5,
+            "quality": "auto"
+          },
+          {
+            "degree": 2,
+            "quality": "auto"
+          },
+          {
+            "degree": 6,
+            "quality": "auto"
+          },
+          {
+            "degree": 0,
+            "quality": "auto"
+          }
+        ]
+      }
+    }
+  ],
+  "tracks": [
+    {
+      "name": "Chords",
+      "active": 1,
+      "styles": [
+        {
+          "id": "horizon-pad-swell",
+          "name": "Horizon Pad Swell",
+          "rate": "1/16",
+          "kind": "pad",
+          "energy": 2,
+          "tags": [
+            "synthpop",
+            "pad",
+            "chords"
+          ],
+          "description": "Atmospheric sustained chords that pulse subtly as X rises while CC1 sweeps the filter.",
+          "variants": [
+            {
+              "name": "Blooming swell",
+              "voice": "chord",
+              "pitchA": "chord",
+              "voicing": {
+                "name": "Open triad",
+                "indices": [
+                  0,
+                  2,
+                  4
+                ]
+              },
+              "strum": {
+                "name": "Pad bloom",
+                "order": "up",
+                "offsetsMs": [
+                  0,
+                  14,
+                  28
+                ],
+                "velocity": [
+                  -4,
+                  0,
+                  4
+                ]
+              },
+              "voiceLeading": true,
+              "lanes": {
+                "gate": {
+                  "length": 32,
+                  "steps": [
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1
+                  ],
+                  "weights": [
+                    100,
+                    35,
+                    45,
+                    35,
+                    80,
+                    35,
+                    55,
+                    40,
+                    88,
+                    35,
+                    60,
+                    40,
+                    80,
+                    40,
+                    50,
+                    35,
+                    100,
+                    35,
+                    50,
+                    35,
+                    80,
+                    40,
+                    60,
+                    40,
+                    88,
+                    40,
+                    65,
+                    45,
+                    82,
+                    45,
+                    55,
+                    40
+                  ]
+                },
+                "hold": {
+                  "length": 32,
+                  "steps": [
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    0,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    0
+                  ]
+                },
+                "length": {
+                  "length": 1,
+                  "steps": [
+                    92
+                  ]
+                },
+                "velocity": {
+                  "length": 8,
+                  "steps": [
+                    64,
+                    58,
+                    70,
+                    60,
+                    74,
+                    62,
+                    78,
+                    68
+                  ]
+                },
+                "cc1": {
+                  "length": 8,
+                  "rate": "/2",
+                  "steps": [
+                    42,
+                    48,
+                    56,
+                    66,
+                    76,
+                    84,
+                    72,
+                    58
+                  ]
+                },
+                "cc2": {
+                  "length": 4,
+                  "rate": "/4",
+                  "steps": [
+                    16,
+                    22,
+                    28,
+                    20
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Half-bar pulse",
+              "voice": "chord",
+              "pitchA": "chord",
+              "voicing": {
+                "name": "Drop 2",
+                "indices": [
+                  0,
+                  2,
+                  1,
+                  3
+                ]
+              },
+              "voiceLeading": true,
+              "lanes": {
+                "gate": {
+                  "length": 16,
+                  "steps": [
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1
+                  ],
+                  "weights": [
+                    100,
+                    35,
+                    45,
+                    35,
+                    78,
+                    35,
+                    55,
+                    40,
+                    92,
+                    35,
+                    60,
+                    40,
+                    78,
+                    40,
+                    65,
+                    45
+                  ]
+                },
+                "hold": {
+                  "length": 16,
+                  "steps": [
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    0,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    0
+                  ]
+                },
+                "length": {
+                  "length": 1,
+                  "steps": [
+                    86
+                  ]
+                },
+                "velocity": {
+                  "length": 8,
+                  "steps": [
+                    70,
+                    60,
+                    74,
+                    64,
+                    78,
+                    66,
+                    82,
+                    72
+                  ]
+                },
+                "cc1": {
+                  "length": 8,
+                  "rate": "/2",
+                  "steps": [
+                    46,
+                    54,
+                    64,
+                    74,
+                    84,
+                    92,
+                    78,
+                    62
+                  ]
+                },
+                "cc2": {
+                  "length": 4,
+                  "rate": "/4",
+                  "steps": [
+                    20,
+                    26,
+                    34,
+                    24
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "horizon-synth-pulse",
+          "name": "Horizon Synth Pulse",
+          "rate": "1/16",
+          "kind": "chords",
+          "energy": 4,
+          "tags": [
+            "synthpop",
+            "stabs",
+            "chords"
+          ],
+          "description": "Tight pulsing synth-pop chords: X low holds quarter-note blocks, X high drives synced eighth/sixteenth stabs.",
+          "passing": {
+            "name": "Diatonic above",
+            "steps": 2,
+            "degrees": 1,
+            "quality": "auto",
+            "chance": 65
+          },
+          "passingFrom": 70,
+          "variants": [
+            {
+              "name": "Sync push stabs",
+              "voice": "chord",
+              "pitchA": "chord",
+              "voicing": {
+                "name": "Open triad",
+                "indices": [
+                  0,
+                  2,
+                  4
+                ]
+              },
+              "strum": {
+                "name": "Tight up",
+                "order": "up",
+                "offsetsMs": [
+                  0,
+                  6,
+                  12
+                ],
+                "velocity": [
+                  0,
+                  2,
+                  4
+                ]
+              },
+              "voiceLeading": true,
+              "lanes": {
+                "gate": {
+                  "length": 16,
+                  "steps": [
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1
+                  ],
+                  "weights": [
+                    100,
+                    35,
+                    76,
+                    42,
+                    95,
+                    35,
+                    84,
+                    48,
+                    100,
+                    35,
+                    76,
+                    45,
+                    95,
+                    40,
+                    88,
+                    55
+                  ]
+                },
+                "length": {
+                  "length": 8,
+                  "steps": [
+                    58,
+                    40,
+                    52,
+                    44,
+                    62,
+                    42,
+                    54,
+                    48
+                  ]
+                },
+                "velocity": {
+                  "length": 8,
+                  "steps": [
+                    94,
+                    70,
+                    86,
+                    74,
+                    96,
+                    72,
+                    90,
+                    80
+                  ]
+                },
+                "cc1": {
+                  "length": 8,
+                  "rate": "/2",
+                  "steps": [
+                    64,
+                    72,
+                    80,
+                    90,
+                    96,
+                    88,
+                    82,
+                    74
+                  ]
+                },
+                "cc2": {
+                  "length": 4,
+                  "rate": "/4",
+                  "steps": [
+                    10,
+                    14,
+                    18,
+                    12
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Anthem 8th drive",
+              "voice": "chord",
+              "pitchA": "chord",
+              "voicing": {
+                "name": "Power octave",
+                "indices": [
+                  0,
+                  2,
+                  3
+                ]
+              },
+              "voiceLeading": true,
+              "lanes": {
+                "gate": {
+                  "length": 16,
+                  "steps": [
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1
+                  ],
+                  "weights": [
+                    100,
+                    42,
+                    86,
+                    52,
+                    98,
+                    40,
+                    88,
+                    55,
+                    100,
+                    42,
+                    86,
+                    55,
+                    98,
+                    45,
+                    90,
+                    62
+                  ]
+                },
+                "length": {
+                  "length": 4,
+                  "steps": [
+                    50,
+                    42,
+                    58,
+                    46
+                  ]
+                },
+                "velocity": {
+                  "length": 8,
+                  "steps": [
+                    98,
+                    74,
+                    90,
+                    78,
+                    100,
+                    76,
+                    94,
+                    84
+                  ]
+                },
+                "cc1": {
+                  "length": 8,
+                  "rate": "/2",
+                  "steps": [
+                    72,
+                    82,
+                    92,
+                    104,
+                    110,
+                    98,
+                    88,
+                    78
+                  ]
+                },
+                "cc2": {
+                  "length": 4,
+                  "rate": "/4",
+                  "steps": [
+                    12,
+                    16,
+                    20,
+                    14
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "patterns": [
+        {
+          "recipe": {
+            "style": "horizon-pad-swell",
+            "seed": 1,
+            "x": 30,
+            "y": 38
+          },
+          "humanizeTime": 2,
+          "humanizeVelocity": 4,
+          "voice": {
+            "registerLow": 52,
+            "registerHigh": 67
+          },
+          "lanes": {
+            "cc1": {
+              "controller": 1,
+              "on": true
+            },
+            "cc2": {
+              "controller": 74,
+              "on": true
+            }
+          }
+        },
+        {
+          "recipe": {
+            "style": "horizon-synth-pulse",
+            "seed": 2,
+            "x": 45,
+            "y": 48
+          },
+          "humanizeTime": 2,
+          "humanizeVelocity": 5,
+          "voice": {
+            "registerLow": 52,
+            "registerHigh": 67
+          },
+          "lanes": {
+            "cc1": {
+              "controller": 1,
+              "on": true
+            },
+            "cc2": {
+              "controller": 74,
+              "on": true
+            }
+          }
+        },
+        {
+          "recipe": {
+            "style": "horizon-synth-pulse",
+            "seed": 3,
+            "x": 78,
+            "y": 78
+          },
+          "humanizeTime": 2,
+          "humanizeVelocity": 5,
+          "voice": {
+            "registerLow": 52,
+            "registerHigh": 68
+          },
+          "lanes": {
+            "cc1": {
+              "controller": 1,
+              "on": true,
+              "length": 8,
+              "rate": "/2",
+              "steps": [
+                76,
+                86,
+                96,
+                106,
+                102,
+                92,
+                84,
+                78
+              ]
+            },
+            "cc2": {
+              "controller": 74,
+              "on": true
+            }
+          }
+        },
+        {
+          "recipe": {
+            "style": "horizon-pad-swell",
+            "seed": 4,
+            "x": 26,
+            "y": 58
+          },
+          "humanizeTime": 2,
+          "humanizeVelocity": 4,
+          "voice": {
+            "registerLow": 53,
+            "registerHigh": 69
+          },
+          "lanes": {
+            "cc1": {
+              "controller": 1,
+              "on": true,
+              "length": 16,
+              "rate": "/4",
+              "steps": [
+                36,
+                40,
+                44,
+                48,
+                52,
+                58,
+                64,
+                70,
+                76,
+                82,
+                88,
+                94,
+                100,
+                106,
+                112,
+                118
+              ]
+            },
+            "cc2": {
+              "controller": 74,
+              "on": true
+            }
+          }
+        },
+        {
+          "recipe": {
+            "style": "horizon-synth-pulse",
+            "seed": 5,
+            "x": 92,
+            "y": 92
+          },
+          "humanizeTime": 1,
+          "humanizeVelocity": 5,
+          "voice": {
+            "registerLow": 52,
+            "registerHigh": 69
+          },
+          "lanes": {
+            "cc1": {
+              "controller": 1,
+              "on": true,
+              "length": 8,
+              "rate": "/2",
+              "steps": [
+                88,
+                96,
+                104,
+                114,
+                118,
+                108,
+                98,
+                90
+              ]
+            },
+            "cc2": {
+              "controller": 74,
+              "on": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bass",
+      "active": 1,
+      "settings": {
+        "slide": {
+          "mode": "pitch-bend",
+          "bendRange": 2
+        }
+      },
+      "styles": [
+        {
+          "id": "horizon-synth-bass",
+          "name": "Horizon Synth Bass",
+          "rate": "1/16",
+          "kind": "bass",
+          "energy": 4,
+          "tags": [
+            "synthpop",
+            "octave",
+            "bass"
+          ],
+          "description": "Punchy mono synth bass bouncing from steady 8ths into rolling 16th octaves and fifth turnarounds.",
+          "variants": [
+            {
+              "name": "Octave bounce",
+              "voice": "mono",
+              "pitchA": "chord",
+              "pitchB": "chord",
+              "lanes": {
+                "gate": {
+                  "length": 32,
+                  "steps": [
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1
+                  ],
+                  "weights": [
+                    100,
+                    40,
+                    82,
+                    52,
+                    100,
+                    38,
+                    86,
+                    55,
+                    100,
+                    40,
+                    82,
+                    58,
+                    98,
+                    42,
+                    86,
+                    62,
+                    100,
+                    42,
+                    82,
+                    55,
+                    100,
+                    38,
+                    88,
+                    58,
+                    100,
+                    42,
+                    84,
+                    60,
+                    96,
+                    48,
+                    88,
+                    65
+                  ]
+                },
+                "pitchA": {
+                  "length": 32,
+                  "steps": [
+                    0,
+                    0,
+                    2,
+                    0,
+                    0,
+                    0,
+                    3,
+                    0,
+                    0,
+                    0,
+                    2,
+                    0,
+                    0,
+                    0,
+                    3,
+                    2,
+                    0,
+                    0,
+                    2,
+                    0,
+                    0,
+                    0,
+                    3,
+                    0,
+                    0,
+                    0,
+                    2,
+                    0,
+                    0,
+                    2,
+                    3,
+                    2
+                  ]
+                },
+                "pitchB": {
+                  "length": 16,
+                  "steps": [
+                    0,
+                    0,
+                    3,
+                    2,
+                    0,
+                    0,
+                    2,
+                    3,
+                    0,
+                    0,
+                    3,
+                    2,
+                    0,
+                    2,
+                    3,
+                    2
+                  ]
+                },
+                "probAB": {
+                  "length": 16,
+                  "steps": [
+                    0,
+                    0,
+                    20,
+                    35,
+                    0,
+                    0,
+                    30,
+                    25,
+                    0,
+                    0,
+                    25,
+                    30,
+                    0,
+                    40,
+                    35,
+                    50
+                  ]
+                },
+                "octave": {
+                  "length": 1,
+                  "steps": [
+                    2
+                  ]
+                },
+                "length": {
+                  "length": 8,
+                  "steps": [
+                    64,
+                    48,
+                    56,
+                    46,
+                    68,
+                    48,
+                    58,
+                    52
+                  ]
+                },
+                "velocity": {
+                  "length": 8,
+                  "steps": [
+                    110,
+                    76,
+                    98,
+                    82,
+                    108,
+                    78,
+                    102,
+                    88
+                  ]
+                },
+                "cc1": {
+                  "length": 8,
+                  "rate": "/2",
+                  "steps": [
+                    48,
+                    54,
+                    62,
+                    72,
+                    76,
+                    68,
+                    60,
+                    52
+                  ]
+                },
+                "cc2": {
+                  "length": 4,
+                  "rate": "/4",
+                  "steps": [
+                    8,
+                    12,
+                    16,
+                    10
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "horizon-break-sub",
+          "name": "Horizon Break Sub",
+          "rate": "1/16",
+          "kind": "bass",
+          "energy": 1,
+          "tags": [
+            "sub",
+            "break",
+            "bass"
+          ],
+          "description": "Deep sustained sub-bass anchor for dramatic breakdowns.",
+          "variants": [
+            {
+              "name": "Deep sub anchor",
+              "voice": "mono",
+              "pitchA": "chord",
+              "lanes": {
+                "gate": {
+                  "length": 16,
+                  "steps": [
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1
+                  ],
+                  "weights": [
+                    100,
+                    25,
+                    40,
+                    25,
+                    70,
+                    25,
+                    45,
+                    30,
+                    90,
+                    25,
+                    40,
+                    30,
+                    72,
+                    30,
+                    50,
+                    35
+                  ]
+                },
+                "hold": {
+                  "length": 16,
+                  "steps": [
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    0,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    0
+                  ]
+                },
+                "pitchA": {
+                  "length": 16,
+                  "steps": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    2
+                  ]
+                },
+                "octave": {
+                  "length": 1,
+                  "steps": [
+                    2
+                  ]
+                },
+                "length": {
+                  "length": 1,
+                  "steps": [
+                    92
+                  ]
+                },
+                "velocity": {
+                  "length": 4,
+                  "steps": [
+                    92,
+                    78,
+                    86,
+                    80
+                  ]
+                },
+                "cc1": {
+                  "length": 4,
+                  "rate": "/2",
+                  "steps": [
+                    38,
+                    44,
+                    52,
+                    46
+                  ]
+                },
+                "cc2": {
+                  "length": 4,
+                  "rate": "/4",
+                  "steps": [
+                    8,
+                    10,
+                    12,
+                    10
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "patterns": [
+        {
+          "recipe": {
+            "style": "horizon-synth-bass",
+            "seed": 11,
+            "x": 30,
+            "y": 38
+          },
+          "humanizeTime": 1,
+          "humanizeVelocity": 4,
+          "voice": {
+            "mode": "mono",
+            "registerLow": 33,
+            "registerHigh": 48
+          },
+          "lanes": {
+            "cc1": {
+              "controller": 1,
+              "on": true
+            },
+            "cc2": {
+              "controller": 74,
+              "on": true
+            }
+          }
+        },
+        {
+          "recipe": {
+            "style": "horizon-synth-bass",
+            "seed": 12,
+            "x": 54,
+            "y": 54
+          },
+          "humanizeTime": 1,
+          "humanizeVelocity": 4,
+          "voice": {
+            "mode": "mono",
+            "registerLow": 33,
+            "registerHigh": 48
+          },
+          "lanes": {
+            "cc1": {
+              "controller": 1,
+              "on": true
+            },
+            "cc2": {
+              "controller": 74,
+              "on": true
+            }
+          }
+        },
+        {
+          "recipe": {
+            "style": "horizon-synth-bass",
+            "seed": 13,
+            "x": 82,
+            "y": 80
+          },
+          "humanizeTime": 1,
+          "humanizeVelocity": 4,
+          "voice": {
+            "mode": "mono",
+            "registerLow": 33,
+            "registerHigh": 48
+          },
+          "lanes": {
+            "cc1": {
+              "controller": 1,
+              "on": true,
+              "length": 8,
+              "rate": "/2",
+              "steps": [
+                64,
+                72,
+                82,
+                92,
+                88,
+                78,
+                70,
+                66
+              ]
+            },
+            "cc2": {
+              "controller": 74,
+              "on": true
+            }
+          }
+        },
+        {
+          "recipe": {
+            "style": "horizon-break-sub",
+            "seed": 14,
+            "x": 22,
+            "y": 46
+          },
+          "humanizeTime": 2,
+          "humanizeVelocity": 3,
+          "voice": {
+            "mode": "mono",
+            "registerLow": 33,
+            "registerHigh": 45
+          },
+          "lanes": {
+            "cc1": {
+              "controller": 1,
+              "on": true
+            },
+            "cc2": {
+              "controller": 74,
+              "on": true
+            }
+          }
+        },
+        {
+          "recipe": {
+            "style": "horizon-synth-bass",
+            "seed": 15,
+            "x": 94,
+            "y": 94
+          },
+          "humanizeTime": 1,
+          "humanizeVelocity": 4,
+          "voice": {
+            "mode": "mono",
+            "registerLow": 33,
+            "registerHigh": 48
+          },
+          "lanes": {
+            "cc1": {
+              "controller": 1,
+              "on": true,
+              "length": 8,
+              "rate": "/2",
+              "steps": [
+                76,
+                86,
+                96,
+                108,
+                102,
+                92,
+                84,
+                78
+              ]
+            },
+            "cc2": {
+              "controller": 74,
+              "on": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Arp",
+      "active": 1,
+      "styles": [
+        {
+          "id": "horizon-crystal-arp",
+          "name": "Horizon Crystal Arp",
+          "rate": "1/16",
+          "kind": "arpeggio",
+          "energy": 4,
+          "tags": [
+            "synthpop",
+            "arp",
+            "sparkle"
+          ],
+          "description": "Cascading two-octave chord-tone sparkle that grows from sparse syncopated bells (low X) into shimmering 16th cascades (high X).",
+          "variants": [
+            {
+              "name": "Tresillo sparkle",
+              "voice": "mono",
+              "pitchA": "chord",
+              "pitchB": "chord",
+              "lanes": {
+                "gate": {
+                  "length": 16,
+                  "steps": [
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1
+                  ],
+                  "weights": [
+                    100,
+                    42,
+                    68,
+                    96,
+                    45,
+                    76,
+                    100,
+                    48,
+                    84,
+                    52,
+                    94,
+                    42,
+                    80,
+                    58,
+                    90,
+                    50
+                  ]
+                },
+                "pitchA": {
+                  "length": 16,
+                  "steps": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    4,
+                    3,
+                    4,
+                    3,
+                    3,
+                    4,
+                    5,
+                    4,
+                    6,
+                    5,
+                    4,
+                    3
+                  ]
+                },
+                "pitchB": {
+                  "length": 16,
+                  "steps": [
+                    3,
+                    4,
+                    5,
+                    6,
+                    5,
+                    6,
+                    5,
+                    4,
+                    4,
+                    5,
+                    6,
+                    5,
+                    7,
+                    6,
+                    5,
+                    4
+                  ]
+                },
+                "probAB": {
+                  "length": 16,
+                  "steps": [
+                    10,
+                    20,
+                    25,
+                    35,
+                    15,
+                    30,
+                    40,
+                    20,
+                    20,
+                    35,
+                    45,
+                    25,
+                    30,
+                    40,
+                    55,
+                    35
+                  ]
+                },
+                "octave": {
+                  "length": 1,
+                  "steps": [
+                    2
+                  ]
+                },
+                "length": {
+                  "length": 8,
+                  "steps": [
+                    42,
+                    34,
+                    38,
+                    48,
+                    36,
+                    40,
+                    44,
+                    38
+                  ]
+                },
+                "velocity": {
+                  "length": 8,
+                  "steps": [
+                    94,
+                    68,
+                    78,
+                    90,
+                    72,
+                    84,
+                    96,
+                    76
+                  ]
+                },
+                "cc1": {
+                  "length": 8,
+                  "rate": "/2",
+                  "steps": [
+                    64,
+                    74,
+                    86,
+                    98,
+                    106,
+                    96,
+                    84,
+                    72
+                  ]
+                },
+                "cc2": {
+                  "length": 4,
+                  "rate": "/4",
+                  "steps": [
+                    10,
+                    16,
+                    22,
+                    14
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Up-down shimmer",
+              "voice": "mono",
+              "pitchA": "chord",
+              "pitchB": "chord",
+              "lanes": {
+                "gate": {
+                  "length": 16,
+                  "steps": [
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1
+                  ],
+                  "weights": [
+                    100,
+                    48,
+                    80,
+                    92,
+                    45,
+                    78,
+                    96,
+                    52,
+                    86,
+                    48,
+                    90,
+                    45,
+                    84,
+                    62,
+                    92,
+                    58
+                  ]
+                },
+                "pitchA": {
+                  "length": 16,
+                  "steps": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    4,
+                    3,
+                    2,
+                    3,
+                    1,
+                    2,
+                    3,
+                    5,
+                    4,
+                    3,
+                    4,
+                    5
+                  ]
+                },
+                "pitchB": {
+                  "length": 8,
+                  "steps": [
+                    4,
+                    5,
+                    6,
+                    4,
+                    3,
+                    4,
+                    5,
+                    6
+                  ]
+                },
+                "probAB": {
+                  "length": 8,
+                  "steps": [
+                    15,
+                    30,
+                    45,
+                    25,
+                    20,
+                    35,
+                    50,
+                    30
+                  ]
+                },
+                "octave": {
+                  "length": 1,
+                  "steps": [
+                    2
+                  ]
+                },
+                "length": {
+                  "length": 4,
+                  "steps": [
+                    40,
+                    34,
+                    46,
+                    36
+                  ]
+                },
+                "velocity": {
+                  "length": 8,
+                  "steps": [
+                    96,
+                    70,
+                    82,
+                    92,
+                    74,
+                    88,
+                    98,
+                    80
+                  ]
+                },
+                "cc1": {
+                  "length": 8,
+                  "rate": "/2",
+                  "steps": [
+                    70,
+                    80,
+                    92,
+                    104,
+                    112,
+                    102,
+                    90,
+                    78
+                  ]
+                },
+                "cc2": {
+                  "length": 4,
+                  "rate": "/4",
+                  "steps": [
+                    12,
+                    18,
+                    24,
+                    16
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "patterns": [
+        {
+          "recipe": {
+            "style": "horizon-crystal-arp",
+            "seed": 21,
+            "x": 36,
+            "y": 42
+          },
+          "humanizeTime": 2,
+          "humanizeVelocity": 5,
+          "voice": {
+            "mode": "mono",
+            "registerLow": 59,
+            "registerHigh": 79
+          },
+          "lanes": {
+            "cc1": {
+              "controller": 1,
+              "on": true
+            },
+            "cc2": {
+              "controller": 74,
+              "on": true
+            }
+          }
+        },
+        {
+          "recipe": {
+            "style": "horizon-crystal-arp",
+            "seed": 22,
+            "x": 52,
+            "y": 54
+          },
+          "humanizeTime": 2,
+          "humanizeVelocity": 5,
+          "voice": {
+            "mode": "mono",
+            "registerLow": 59,
+            "registerHigh": 79
+          },
+          "lanes": {
+            "cc1": {
+              "controller": 1,
+              "on": true
+            },
+            "cc2": {
+              "controller": 74,
+              "on": true
+            }
+          }
+        },
+        {
+          "recipe": {
+            "style": "horizon-crystal-arp",
+            "seed": 23,
+            "x": 84,
+            "y": 82
+          },
+          "humanizeTime": 1,
+          "humanizeVelocity": 5,
+          "voice": {
+            "mode": "mono",
+            "registerLow": 59,
+            "registerHigh": 79
+          },
+          "lanes": {
+            "cc1": {
+              "controller": 1,
+              "on": true
+            },
+            "cc2": {
+              "controller": 74,
+              "on": true
+            }
+          }
+        },
+        {
+          "recipe": {
+            "style": "horizon-crystal-arp",
+            "seed": 24,
+            "x": 38,
+            "y": 56
+          },
+          "humanizeTime": 2,
+          "humanizeVelocity": 5,
+          "voice": {
+            "mode": "mono",
+            "registerLow": 59,
+            "registerHigh": 79
+          },
+          "lanes": {
+            "cc1": {
+              "controller": 1,
+              "on": true,
+              "length": 16,
+              "rate": "/4",
+              "steps": [
+                48,
+                52,
+                58,
+                64,
+                70,
+                76,
+                82,
+                88,
+                94,
+                100,
+                106,
+                112,
+                116,
+                118,
+                120,
+                122
+              ]
+            },
+            "cc2": {
+              "controller": 74,
+              "on": true
+            }
+          }
+        },
+        {
+          "recipe": {
+            "style": "horizon-crystal-arp",
+            "seed": 25,
+            "x": 96,
+            "y": 95
+          },
+          "humanizeTime": 1,
+          "humanizeVelocity": 5,
+          "voice": {
+            "mode": "mono",
+            "registerLow": 59,
+            "registerHigh": 79
+          },
+          "lanes": {
+            "cc1": {
+              "controller": 1,
+              "on": true
+            },
+            "cc2": {
+              "controller": 74,
+              "on": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Lead",
+      "active": 1,
+      "ownHarmony": true,
+      "settings": {
+        "slide": {
+          "mode": "pitch-bend",
+          "bendRange": 2
+        }
+      },
+      "styles": [
+        {
+          "id": "horizon-anthem-lead",
+          "name": "Horizon Anthem Lead",
+          "rate": "1/8",
+          "kind": "melody",
+          "energy": 4,
+          "tags": [
+            "synthpop",
+            "lead",
+            "hook"
+          ],
+          "description": "Four-bar lyrical synth-pop chorus hook tailored to F-C-G-Am.",
+          "variants": [
+            {
+              "name": "Euphoric hook",
+              "voice": "mono",
+              "pitchA": "scale",
+              "pitchB": "scale",
+              "lanes": {
+                "gate": {
+                  "length": 32,
+                  "steps": [
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    0,
+                    0,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    0,
+                    0
+                  ],
+                  "weights": [
+                    92,
+                    96,
+                    100,
+                    100,
+                    100,
+                    88,
+                    88,
+                    88,
+                    100,
+                    100,
+                    100,
+                    100,
+                    0,
+                    0,
+                    74,
+                    78,
+                    90,
+                    96,
+                    100,
+                    100,
+                    100,
+                    100,
+                    88,
+                    88,
+                    100,
+                    100,
+                    100,
+                    100,
+                    82,
+                    82,
+                    0,
+                    0
+                  ]
+                },
+                "hold": {
+                  "length": 32,
+                  "steps": [
+                    0,
+                    0,
+                    1,
+                    1,
+                    0,
+                    1,
+                    1,
+                    0,
+                    1,
+                    1,
+                    1,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1,
+                    1,
+                    1,
+                    0,
+                    1,
+                    0,
+                    1,
+                    1,
+                    1,
+                    0,
+                    1,
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                "pitchA": {
+                  "length": 32,
+                  "steps": [
+                    2,
+                    4,
+                    7,
+                    7,
+                    7,
+                    6,
+                    6,
+                    6,
+                    4,
+                    4,
+                    4,
+                    4,
+                    4,
+                    4,
+                    2,
+                    3,
+                    3,
+                    6,
+                    8,
+                    8,
+                    8,
+                    8,
+                    7,
+                    7,
+                    7,
+                    7,
+                    7,
+                    7,
+                    4,
+                    4,
+                    4,
+                    4
+                  ]
+                },
+                "pitchB": {
+                  "length": 32,
+                  "steps": [
+                    4,
+                    5,
+                    7,
+                    7,
+                    7,
+                    6,
+                    6,
+                    6,
+                    4,
+                    4,
+                    4,
+                    4,
+                    4,
+                    4,
+                    5,
+                    4,
+                    6,
+                    7,
+                    9,
+                    9,
+                    9,
+                    9,
+                    8,
+                    8,
+                    7,
+                    7,
+                    7,
+                    7,
+                    6,
+                    6,
+                    4,
+                    4
+                  ]
+                },
+                "probAB": {
+                  "length": 32,
+                  "steps": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    20,
+                    25,
+                    0,
+                    0,
+                    35,
+                    35,
+                    35,
+                    35,
+                    25,
+                    25,
+                    0,
+                    0,
+                    0,
+                    0,
+                    20,
+                    20,
+                    0,
+                    0
+                  ]
+                },
+                "octave": {
+                  "length": 1,
+                  "steps": [
+                    3
+                  ]
+                },
+                "length": {
+                  "length": 1,
+                  "steps": [
+                    92
+                  ]
+                },
+                "velocity": {
+                  "length": 8,
+                  "steps": [
+                    98,
+                    92,
+                    108,
+                    100,
+                    94,
+                    90,
+                    104,
+                    96
+                  ]
+                },
+                "cc1": {
+                  "length": 8,
+                  "rate": "/2",
+                  "steps": [
+                    82,
+                    90,
+                    98,
+                    106,
+                    110,
+                    102,
+                    94,
+                    88
+                  ]
+                },
+                "cc2": {
+                  "length": 4,
+                  "rate": "/4",
+                  "steps": [
+                    18,
+                    24,
+                    30,
+                    22
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "patterns": [
+        {},
+        {},
+        {
+          "recipe": {
+            "style": "horizon-anthem-lead",
+            "seed": 31,
+            "x": 76,
+            "y": 82
+          },
+          "humanizeTime": 2,
+          "humanizeVelocity": 4,
+          "lanes": {
+            "cc1": {
+              "controller": 1,
+              "on": true
+            },
+            "cc2": {
+              "controller": 74,
+              "on": true
+            }
+          }
+        },
+        {},
+        {
+          "recipe": {
+            "style": "horizon-anthem-lead",
+            "seed": 32,
+            "x": 92,
+            "y": 95
+          },
+          "humanizeTime": 2,
+          "humanizeVelocity": 4,
+          "lanes": {
+            "cc1": {
+              "controller": 1,
+              "on": true,
+              "length": 8,
+              "rate": "/2",
+              "steps": [
+                86,
+                94,
+                104,
+                114,
+                118,
+                108,
+                98,
+                90
+              ]
+            },
+            "cc2": {
+              "controller": 74,
+              "on": true
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

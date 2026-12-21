@@ -54,7 +54,7 @@ bool rejectsText (const std::string& json, Code code)
 TEST (style_factory_catalogue_has_unique_ids_and_one_genre)
 {
     const auto sources = embeddedFactory();
-    CHECK (sources.size() == 80);
+    CHECK (sources.size() == 81);
     const std::array<std::string, 20> genres {
         "rock", "pop", "metal", "punk", "ballad", "funk", "soul", "rnb", "country", "blues",
         "jazz", "latin", "reggae", "hip-hop", "house", "techno", "electro", "breakbeat", "disco", "edm"

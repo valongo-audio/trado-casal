@@ -4,7 +4,7 @@
 #include "CasalStarter.h"
 #include "CasalState.h"
 
-TEST (casal_starter_writes_pop_piano_blocks_with_valid_recipe)
+TEST (casal_starter_writes_horizon_style_with_valid_recipe)
 {
     const auto lib = casal::factoryLibrary();
     CHECK (lib != nullptr);
@@ -14,21 +14,22 @@ TEST (casal_starter_writes_pop_piano_blocks_with_valid_recipe)
     casal::PatternBank bank;
     bank.slot (0).setChannel (4);
     CHECK (casal::starter::writeStarterStyle (bank, *lib));
-
-    const auto& pat = bank.slot (0);
-    const auto& recipe = bank.recipe (0);
-    CHECK (recipe.has());
-    CHECK (recipe.valid());
-    CHECK (recipe.style == casal::starter::kStarterStyle);
-    CHECK (recipe.seed == casal::starter::kStarterSeed);
-    CHECK (recipe.x == casal::starter::kStarterX);
-    CHECK (recipe.y == casal::starter::kStarterY);
-
-    CHECK (pat.hasNotes());
-    CHECK (pat.getChannel() == 4);
-    CHECK (pat.getRate() == casal::Rate8);
-    CHECK (pat.getVoiceMode() == casal::VoiceChord);
-    CHECK (pat.getPitchMode (casal::PitchA) == casal::PitchChord);
+    CHECK (! bank.getSongMode());
+    CHECK (bank.getActive() == 0);
+    CHECK (bank.getSongLink().factory.empty());
+    CHECK (bank.getSongLink().name.empty());
+    CHECK (bank.slot (0).hasNotes());
+    CHECK (bank.slot (0).getChannel() == 4);
+    CHECK (bank.recipe (0).valid());
+    CHECK (bank.recipe (0).style == casal::starter::kStarterStyle);
+    CHECK (bank.recipe (0).seed == casal::starter::kStarterSeed);
+    CHECK (bank.recipe (0).x == casal::starter::kStarterX);
+    CHECK (bank.recipe (0).y == casal::starter::kStarterY);
+    CHECK (bank.slot (0).laneOn (casal::Cc1));
+    CHECK (bank.slot (0).laneOn (casal::Cc2));
+    CHECK (bank.slot (0).ccNumber (casal::Cc1) == 1);
+    CHECK (bank.slot (0).ccNumber (casal::Cc2) == 74);
+    CHECK (! bank.recipe (1).has());
 }
 
 TEST (casal_starter_untouched_skips_warning_and_edits_mark_dirty)

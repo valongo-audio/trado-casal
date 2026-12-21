@@ -6,7 +6,7 @@ CASAL_PLUGIN_AU := $(HOME)/Library/Audio/Plug-Ins/Components/Casal MIDI.componen
 PLUGINVAL ?= /Applications/pluginval.app/Contents/MacOS/pluginval
 VALONGO_BIN := $(HOME)/Library/Application Support/Valongo Audio/bin
 
-.PHONY: all build build-universal package-trado-pkg release-pkg test validate snapshot vital-presets clean
+.PHONY: all build build-universal package-trado-pkg release-pkg test validate snapshot vital-presets surge-presets clean
 
 all: build
 
@@ -89,6 +89,11 @@ vital-presets:
 		count=0; \
 	fi; \
 	echo "Installed $$count Vital preset(s) to $(VITAL_PRESETS_DST)"
+
+# Install missing Surge XT factory presets without replacing user files.
+surge-presets:
+	@mkdir -p "$(HOME)/Documents/Surge XT/Patches/Casal"
+	@rsync -a --ignore-existing "casal/presets/surge/" "$(HOME)/Documents/Surge XT/Patches/Casal/"
 
 clean:
 	rm -rf build build-universal

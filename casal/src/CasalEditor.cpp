@@ -771,7 +771,7 @@ CasalEditor::CasalEditor (CasalProcessor& p)
     addAndMakeVisible (settingsButton);
     shapeSel.setVisible (false); // only in Fixed shape; refreshControls shows it
 
-    // The width and the height are the user's: 1260 to 2000 wide (1640 to start with, E65.1), at least 620 high (the lanes scroll).
+    // The width and the height are the user's: 1260 to 2000 wide (1260 to start with), at least 620 high (the lanes scroll).
     setResizeLimits (casal::windowsize::kMinWidth, kMinHeight, casal::windowsize::kMaxWidth, 4000);
     setResizable (true, true);
 
@@ -812,7 +812,7 @@ int CasalEditor::desiredHeight() const
     if (composeView)
     {
         const int harmonyH = 40 + 6 + palH + kChordHeight + 12;
-        return kTop + trado::ui::SongBarView::kHeightCompact + 6 + harmonyH + 8 + 442 + 10;
+        return kTop + trado::ui::SongBarView::kHeightCompact + 6 + harmonyH + 8 + 501 + 10;
     }
     const int topChrome = kTop + trado::ui::SongBarView::kHeightCompact + 6 + kKeyHeight + 6 + palH + kChordBarHeight + 6 + kChordHeight + 6;
     return topChrome + kVoiceHeight + 6 + 6 + kGenerateHeight + 8 + laneContentHeight(); // one footer row
@@ -5409,11 +5409,11 @@ void CasalEditor::resized()
             roleChips.setBounds (roleRow);
             gb.removeFromTop (10);
 
-            composePreviewBox = gb.removeFromBottom (86);
+            composePreviewBox = gb.removeFromBottom (98);
             openLanesButton.setBounds (composePreviewBox.getRight() - 112, composePreviewBox.getY() + 4, 104, 18);
             gb.removeFromBottom (10);
 
-            const int padSide = std::clamp (std::min (gb.getHeight() - 16, (int) ((float) gb.getWidth() * 0.44f)), 176, 268);
+            const int padSide = std::clamp (std::min (gb.getHeight() - 16, (int) ((float) gb.getWidth() * 0.44f)), 176, 296);
             auto padCol = gb.removeFromLeft (padSide);
             padCaptionBox = padCol.removeFromTop (16);
             pad.setBounds (padCol.removeFromTop (padSide));
@@ -5438,18 +5438,18 @@ void CasalEditor::resized()
             genSeedLabel.setBounds (diceRow);
         }
 
-        quickFeelBox = rightCol.removeFromBottom (86);
+        quickFeelBox = rightCol.removeFromBottom (96);
         rightCol.removeFromBottom (8);
         inspectorBox = rightCol;
         {
-            auto qf = quickFeelBox.reduced (12, 8);
+            auto qf = quickFeelBox.reduced (12, 10);
             auto qfHeader = qf.removeFromTop (16);
             quickFeelSummaryBox = qfHeader.withTrimmedLeft (90);
-            qf.removeFromTop (4);
+            qf.removeFromTop (6);
             auto swingRow = qf.removeFromTop (24);
             swingLabelBox = swingRow.removeFromLeft (62);
             swing.setBounds (swingRow);
-            qf.removeFromTop (4);
+            qf.removeFromTop (6);
             auto velRow = qf.removeFromTop (24);
             velocityLabelBox = velRow.removeFromLeft (62);
             velocity.setBounds (velRow);
@@ -5460,18 +5460,18 @@ void CasalEditor::resized()
             voiceLockButton.setBounds (tabHeader.removeFromRight (casal::ui::LockButton::kWidth).withSizeKeepingCentre (casal::ui::LockButton::kWidth, casal::ui::LockButton::kHeight));
             tabHeader.removeFromRight (8);
             inspectorTabs.setBounds (tabHeader);
-            insp.removeFromTop (10);
+            insp.removeFromTop (14);
             inspectorBodyBox = insp;
 
             // VOICE tab layout
             {
                 auto body = inspectorBodyBox;
                 auto row1 = body.removeFromTop (38);
-                body.removeFromTop (14);
+                body.removeFromTop (22);
                 auto row2 = body.removeFromTop (38);
-                body.removeFromTop (14);
+                body.removeFromTop (22);
                 auto row3 = body.removeFromTop (38);
-                body.removeFromTop (14);
+                body.removeFromTop (22);
                 auto row4 = body.removeFromTop (38);
 
                 const int playAsW = std::min (198, std::max (168, row1.getWidth() - 180));
@@ -5505,13 +5505,13 @@ void CasalEditor::resized()
                     rateChips[(size_t) i].setBounds (chipsRow.removeFromLeft (chipW));
                     chipsRow.removeFromLeft (4);
                 }
-                body.removeFromTop (12);
+                body.removeFromTop (18);
                 auto lenCycleRow = body.removeFromTop (40);
                 const int halfW = (lenCycleRow.getWidth() - 12) / 2;
                 lengthSel.setBounds (column (lenCycleRow, halfW, stepsLabelBox));
                 composeCycleCard.setBounds (column (lenCycleRow, lenCycleRow.getWidth(), cycleLabelBox));
 
-                body.removeFromTop (12);
+                body.removeFromTop (18);
                 humanizeCaptionBox = body.removeFromTop (14);
                 body.removeFromTop (4);
                 auto humRow = body.removeFromTop (24);
@@ -5522,7 +5522,7 @@ void CasalEditor::resized()
                 humanVelocityLabelBox = humRow.removeFromLeft (50);
                 humanVelocity.setBounds (humRow);
 
-                body.removeFromTop (12);
+                body.removeFromTop (18);
                 auto clockRow = body.removeFromTop (40);
                 composeClockToggle.setBounds (column (clockRow, 152, clockModeLabelBox));
                 clockLoopStatusBox = clockRow.withTrimmedTop (14).withHeight (24);
@@ -5536,13 +5536,13 @@ void CasalEditor::resized()
                 composeSynthProfileBox.setBounds (column (synthRow, halfW, synthProfileLabelBox));
                 synthInfoValueBox = column (synthRow, synthRow.getWidth(), synthInfoLabelBox);
 
-                body.removeFromTop (12);
+                body.removeFromTop (16);
                 ccLanesLabelBox = body.removeFromTop (14);
-                body.removeFromTop (4);
+                body.removeFromTop (6);
                 for (int i = 0; i < kCcLanes; ++i)
                 {
-                    ccRows[(size_t) i]->setBounds (body.removeFromTop (42));
-                    body.removeFromTop (8);
+                    ccRows[(size_t) i]->setBounds (body.removeFromTop (48));
+                    body.removeFromTop (10);
                 }
             }
         }

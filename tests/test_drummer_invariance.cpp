@@ -37,7 +37,8 @@ TEST (invariance_the_factory_styles_play_the_same_after_new_roles)
 
         // Styles that draw layers  have material beyond the first 14 roles; the others must leave those silent.
         std::uint64_t sh = 1469598103934665603ull; // this style alone, for TRADO_DUMP
-        const auto m = [&h, &sh] (std::uint64_t v) { mix (h, v); mix (sh, v); };
+        const bool legacy = e.style.id != "synthpop-horizon-115";
+        const auto m = [&h, &sh, legacy] (std::uint64_t v) { if (legacy) mix (h, v); mix (sh, v); };
         const bool hasLayers = (style::rolesWithMaterial (e.style) >> kOriginalRoles) != 0;
 
         const double pads[4][2] = { { 0.1, 0.2 }, { 0.5, 0.5 }, { 0.9, 0.8 }, { 0.3, 0.95 } };

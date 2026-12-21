@@ -124,7 +124,7 @@ If you have never used Trado before, build one bar by hand first so every contro
 
 ### Guided tour: ten minutes with a factory song
 
-This walkthrough loads one of the 30 factory songs so you can hear Song Mode, Drummer, locks, feel, and MIDI export working together.
+This walkthrough loads one of the 32 factory songs so you can hear Song Mode, Drummer, locks, feel, and MIDI export working together.
 
 1. **Load a factory song.** Click **Presets** in the top bar. In the left sidebar filter by **Genre → rock** and select **Rock · Live Band (120)**. A single click previews its description and nine parts (*Count-In, Verse, Pre-Chorus, Stop Pickup, Chorus, Tom Break, Solo, Final Chorus, Half-Time Outro*) without replacing your session. Double-click or click **Apply**, then set your DAW tempo to **120 BPM** (songs do not override host tempo).
 2. **Step through the arrangement.** Press Play in your DAW. In the **Song bar**, click **Verse**, then **Chorus**, then **Final Chorus** (or use `Cmd+Up` / `Cmd+Down`). The white outline and `▶` show the playing part; a dashed `next` badge shows the queued part waiting for the next bar line. Notice the subtitle inside each block: **Sequencer** parts are hand-programmed steps (*Count-In, Stop Pickup, Tom Break, Half-Time Outro*), while **Drummer** parts show their style name (*Verse, Pre-Chorus, Chorus, Solo, Final Chorus*).
@@ -326,7 +326,7 @@ Double-click any slider to reset it. **Apply to all parts** copies the selected 
 
 ## Drummer
 
-A new instance starts with the factory **Pop** style written into its first part, so pressing Play makes sound at once. Pick another style, move the pad, or use **New song** for an empty grid.
+A new instance starts with the factory **Synth-Pop · Horizon Drive** style written into its first part, so pressing Play makes sound at once. Pick another style, move the pad, or use **New song** for an empty grid.
 
 Switch the top bar to **Drummer** and choose a style. Drummer writes ordinary, fully editable steps straight into the selected part while remembering its **recipe** (style, XY position, seed, active pieces, Ways, and Fills). Switching parts recalls each part's own recipe and steps.
 
@@ -334,7 +334,7 @@ Switch the top bar to **Drummer** and choose a style. Drummer writes ordinary, f
 
 *Drummer view: pick a style, drag the XY pad from Simple/Soft to Complex/Hard, shape each kit piece on its card, choose Fills, or click Reroll.*
 
-- **Style** opens the style browser with **80 built-in factory styles** plus your own (`Yours`) and any styles embedded in the active song (`Song`). Filter by search text, genre, tempo, feel, or source. Clicking a style writes it immediately for instant auditioning; **Done** commits it as one undoable edit, while **Cancel** or **Esc** restores what you had. The **◀ ▶** arrows step through the filtered list.
+- **Style** opens the style browser with **81 built-in factory styles** plus your own (`Yours`) and any styles embedded in the active song (`Song`). Filter by search text, genre, tempo, feel, or source. Clicking a style writes it immediately for instant auditioning; **Done** commits it as one undoable edit, while **Cancel** or **Esc** restores what you had. The **◀ ▶** arrows step through the filtered list.
 - **XY pad**: drag horizontally from **Simple** to **Complex** and vertically from **Soft** to **Hard**. Styles can shift instrumentation as well as velocity (for example, moving from closed hats to ride and crash near the top).
 - **Kit pieces**: each card has an **ON / OFF** switch, a part lock, its own **dice** and a **Way** slider. Click a card to turn that piece on or off; hover it to see highlighted zones on the XY pad where the piece has material.
 - **Fills**: choose **None**, **Beat**, **Half**, or **Bar** to add a turnaround fill at the end of 32- or 64-step parts.
@@ -380,7 +380,7 @@ Open **File (≡) → New song** to build a multi-part arrangement with the wiza
 *The New song wizard: choose Genre & Feel, pick a Structure with per-part intensity and fills, and select your Kit note map.*
 
 1. **Genre and tempo:** pick one of 20 genres and set the feel (**Straight**, **Swing**, or **Shuffle**). Tempo always follows your DAW host.
-2. **Structure:** choose **Verse / Chorus** (7 parts), **Loop A / B** (2 parts), or **Build and drop** (6 parts), tweak the **Intensity per part** bars if desired, and keep **Fill at the end of each part, a transition before each Chorus** checked for automatic turnarounds. (Click **Start from a factory song…** to browse the 30 factory songs instead, or **Start empty** for a single blank part.)
+2. **Structure:** choose **Verse / Chorus** (7 parts), **Loop A / B** (2 parts), or **Build and drop** (6 parts), tweak the **Intensity per part** bars if desired, and keep **Fill at the end of each part, a transition before each Chorus** checked for automatic turnarounds. (Click **Start from a factory song…** to browse the 32 factory songs instead, or **Start empty** for a single blank part.)
 3. **Kit:** confirm your note map and click **Create song**. Using Casal too? Tick **Also make the Casal song (same parts)** and pick a key: Trado writes a matching `.casalsong` with the same parts, order and bar counts, so chords and bass line up with your drums.
 
 Trado creates all parts in the Song bar ready to play. Open **Settings → SONG → Loop | Song → Song** to hear the arrangement play through automatically.
@@ -411,7 +411,7 @@ Click any family cell to return to the grid on that part, click a Style cell to 
 
 ### Way 3: Start from a factory song or single-part library
 
-Click **Presets** in the top bar to browse the **30 factory songs** alongside your own saved songs:
+Click **Presets** in the top bar to browse the **32 factory songs** alongside your own saved songs:
 
 ![Trado Presets browser with left filter sidebar, sortable song table, and right-hand part breakdown](img/trado-presets.png)
 
