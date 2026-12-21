@@ -804,7 +804,8 @@ bool CasalProcessor::needsWarning() const
 
 bool CasalProcessor::applyStarterStyle()
 {
-    if (library == nullptr || ! casal::starter::writeStarterStyle (bank, *library))
+    const auto lib = getLibrary();
+    if (! lib || ! casal::starter::writeStarterStyle (bank, *lib))
         return false;
     starterActive = true;
     starterBaseline = bank.snapshot();

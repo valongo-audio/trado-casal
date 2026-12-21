@@ -1,49 +1,44 @@
 #pragma once
 
-// Starter style for a fresh Casal plugin instance (C146, mirrors Source/DrummerStarter.h in Trado):
-// applies factory style "pop-piano-blocks" in part 1 so Compose opens ready to play with an active recipe.
-// Only createPluginFilter() (and UI snapshot tools) call it; saved project states replace it and New song clears it.
-// Message thread only.
+// A fresh instance starts with one generated factory style in Part mode.
 #include "CasalGenerator.h"
 #include "CasalLibrary.h"
-#include "CasalPattern.h"
+#include "CasalStyles.h"
 
 namespace casal::starter
 {
-inline constexpr const char* kStarterStyle = "pop-piano-blocks";
+inline constexpr const char* kStarterStyle = "horizon-synth-pulse";
 inline constexpr uint32_t kStarterSeed = 1;
-inline constexpr int kStarterX = 50;
-inline constexpr int kStarterY = 50;
+inline constexpr int kStarterX = 55;
+inline constexpr int kStarterY = 60;
 
-/** Applies the starter style to part 1 of `bank` using `lib` (on top of Pattern::newSongSnapshot(), preserving channel).
-    Returns false (nothing changed) if the library does not contain kStarterStyle. */
 inline bool writeStarterStyle (PatternBank& bank, const Library& lib)
 {
-    const int styleIdx = lib.styles.names.indexOf (kStarterStyle);
-    if (styleIdx < 0 || styleIdx >= lib.styles.size())
+    const int index = lib.styles.names.indexOf (kStarterStyle);
+    if (index < 0)
         return false;
-
-    const auto& style = lib.styles.items[(size_t) styleIdx];
-    auto s = Pattern::newSongSnapshot();
-    s.channel = bank.slot (0).getChannel();
-    s = generate (s, style, lib.sources(), kStarterSeed, kStarterX, kStarterY);
-    applySuggested (s, style);
-
-    bank.slot (0).load (s);
+    auto snap = Pattern::newSongSnapshot();
+    snap.channel = bank.slot (0).getChannel();
+    const auto& style = lib.styles.items[(size_t) index];
+    snap = generate (snap, style, lib.sources(), kStarterSeed, kStarterX, kStarterY);
+    applySuggested (snap, style);
+    snap.laneOn[(size_t) Cc1] = true;
+    snap.laneOn[(size_t) Cc2] = true;
+    snap.ccNumber[0] = 1;
+    snap.ccNumber[1] = 74;
+    bank.slot (0).load (snap);
     bank.setRecipe (0, makeRecipe (kStarterStyle, kStarterSeed, kStarterX, kStarterY));
+    bank.setSongMode (false);
     return true;
 }
 
 /** True while the bank still holds the untouched starter state (ignoring instance MIDI channel changes). */
 inline bool isUntouchedStarter (const BankSnapshot& now, const BankSnapshot& baseline)
 {
-    if (! now.link.track.empty())
-        return false;
-
     auto adjusted = baseline;
     for (int i = 0; i < kPatterns; ++i)
         adjusted.patterns[(size_t) i].channel = now.patterns[(size_t) i].channel;
 
-    return sameWork (now, adjusted) && now.recipes == adjusted.recipes;
+    return sameWork (now, adjusted) && now.recipes == adjusted.recipes && now.link == adjusted.link;
 }
 } // namespace casal::starter

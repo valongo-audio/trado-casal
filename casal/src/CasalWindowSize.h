@@ -3,11 +3,11 @@
 #include <algorithm>
 #include <atomic>
 
-// The width of the editor window: 1640 by default, 1260 when the screen is narrower, and the user's own between 1260 and 2000
+// The width of the editor window: 1260 by default, and the user's own between 1260 and 2000
 // (remembered like the height, outside the saved state). Pure; the editor gives it the screen it opens on.
 namespace casal::windowsize
 {
-constexpr int kMinWidth = 1260, kDefaultWidth = 1640, kMaxWidth = 2000;
+constexpr int kMinWidth = 1260, kDefaultWidth = 1260, kMaxWidth = 2000;
 
 #if CASAL_UI_SNAPSHOT
 // A screen width the tools can force (the snapshot tool draws the same size on any Mac); 0 = ask the desktop.

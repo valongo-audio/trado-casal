@@ -295,7 +295,13 @@ TradoEditor::TradoEditor (TradoProcessor& p)
     addChildComponent (ccLanesView);
 
     if (processorRef.editorMemory.starter && processorRef.editorMemory.starterFingerprint == 0)
+    {
         processorRef.editorMemory.starterFingerprint = songFingerprint();
+        auto& song = processorRef.getDrummerState().song;
+        if (! song.name.empty() && song.savedFingerprint == 0)
+            song.savedFingerprint = processorRef.editorMemory.starterFingerprint;
+    }
+    updateSongStatus();
 
     // Size and fold state of the last editor of this instance (kept in the processor for the session, not in the project).
     panelOpen = processorRef.editorMemory.panelOpen.load();

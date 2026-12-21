@@ -217,6 +217,7 @@ TEST (songlib_the_factory_songs_are_the_thirty_clean_genre_songs)
         { "Metal · Thrash Odd Bridge (196)", "metal" },
         { "Pop · Clean Groove (105)", "pop" },
         { "Pop · Dance Night (120)", "pop" },
+        { "Pop · Sunny Verse (118)", "pop" },
         { "Punk · Basement Opener (175)", "punk" },
         { "R&B · Velvet Room (74)", "rnb" },
         { "Reggae · Slow Island (76)", "reggae" },
@@ -224,6 +225,7 @@ TEST (songlib_the_factory_songs_are_the_thirty_clean_genre_songs)
         { "Rock · Odd Time 7/4 (120)", "rock" },
         { "Rock · Slow Burn (76)", "rock" },
         { "Soul · Motown Stomp (108)", "soul" },
+        { "Synth-Pop · Neon Horizon (115)", "electro" },
         { "Techno · Warehouse 909 (132)", "techno" } };
     CHECK (lib.songs.size() == expected.size());
 

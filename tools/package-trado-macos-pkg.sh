@@ -16,10 +16,10 @@ POS_INDEX=0
 REQUIRE_UNIVERSAL=0
 REQUIRE_SIGNED=0
 DO_NOTARIZE=0
-PACKAGE_NAME="${TRADO_PKG_NAME:-Trado-Casal-macOS-beta13}"
+PACKAGE_NAME="${TRADO_PKG_NAME:-Trado-Casal-macOS-beta14}"
 PKG_VERSION="${TRADO_PKG_VERSION:-}"
 DISPLAY_VERSION="${TRADO_DISPLAY_VERSION:-}"
-DEFAULT_PAZO_WHEEL_URL="https://github.com/valongo-audio/pazo/releases/download/v1.0.0-beta.17/pazo-1.0.0b17-py3-none-any.whl"
+DEFAULT_PAZO_WHEEL_URL="https://github.com/valongo-audio/pazo/releases/download/v1.0.0-beta.18/pazo-1.0.0b18-py3-none-any.whl"
 PAZO_WHEEL="${PAZO_WHEEL:-}"
 PAZO_WHEEL_URL="${PAZO_WHEEL_URL:-}"
 CODESIGN_IDENTITY="${CODESIGN_IDENTITY:-}"
@@ -42,7 +42,7 @@ Usage:
   bash tools/package-trado-macos-pkg.sh [BUILD_DIR] [BUILD_TYPE] [OUT_DIR] [options]
 
 Options:
-  --name <name>                 Output package basename without .pkg (default: Trado-Casal-macOS-beta13)
+  --name <name>                 Output package basename without .pkg (default: Trado-Casal-macOS-beta14)
   --pkg-version <x.y.z>         Numeric pkgbuild version (default: CMake project VERSION)
   --display-version <label>     Display version shown in Installer UI (default: derived from --name / --pkg-version)
   --pazo-wheel <path.whl>       Bundle a local Pazo .whl inside the optional Pazo component (or set PAZO_WHEEL)
@@ -297,6 +297,7 @@ MIDI_SRC="$BUILD_DIR/pazo-midi"
 CASAL_VST3_SRC="$BUILD_DIR/casal/Casal_artefacts/$BUILD_TYPE/VST3/Casal.vst3"
 CASAL_AU_SRC="$BUILD_DIR/casal/CasalMIDI_artefacts/$BUILD_TYPE/AU/Casal MIDI.component"
 CASAL_VITAL_PRESETS_SRC="$REPO_ROOT/casal/presets/vital"
+CASAL_SURGE_PRESETS_SRC="$REPO_ROOT/casal/presets/surge"
 
 for required in \
   "$VST3_SRC" \
@@ -306,6 +307,8 @@ for required in \
   "$CASAL_VST3_SRC" \
   "$CASAL_AU_SRC" \
   "$CASAL_VITAL_PRESETS_SRC" \
+  "$CASAL_SURGE_PRESETS_SRC" \
+  "$PKG_ASSETS/helpers-scripts/postinstall" \
   "$PKG_ASSETS/Distribution.xml.in" \
   "$PKG_ASSETS/art/welcome.rtfd" \
   "$PKG_ASSETS/art/conclusion.rtfd" \
@@ -429,6 +432,10 @@ ditto --norsrc "$CASAL_AU_SRC" "$CASAL_AU_STAGED"
 ditto --norsrc "$CASAL_VITAL_PRESETS_SRC" "$CASAL_PRESETS_STAGED"
 find "$CASAL_PRESETS_STAGED" -type d -exec chmod 0755 {} +
 find "$CASAL_PRESETS_STAGED" -type f -exec chmod 0644 {} +
+CASAL_SURGE_STAGED="$STAGE_HELPERS/Library/Application Support/Valongo Audio/Casal/Presets/Surge XT"
+ditto --norsrc "$CASAL_SURGE_PRESETS_SRC" "$CASAL_SURGE_STAGED"
+find "$CASAL_SURGE_STAGED" -type d -exec chmod 0755 {} +
+find "$CASAL_SURGE_STAGED" -type f -exec chmod 0644 {} +
 # The factory styles the plug-ins embed, as files for Pazo and the user to read (the plug-ins never read them). Same genre folders as the sources.
 stage_styles() {
   local src="$1" dst="$2" rel
@@ -442,7 +449,8 @@ stage_styles() {
 stage_styles "$REPO_ROOT/styles" "$STAGE_HELPERS/Library/Application Support/Valongo Audio/Trado/Styles"
 stage_styles "$REPO_ROOT/casal/data/styles" "$STAGE_HELPERS/Library/Application Support/Valongo Audio/Casal/Styles"
 cp "$PKG_ASSETS/helpers-scripts/preinstall" "$STAGE_HELPERS_SCRIPTS/preinstall"
-chmod 0755 "$STAGE_HELPERS_SCRIPTS/preinstall"
+cp "$PKG_ASSETS/helpers-scripts/postinstall" "$STAGE_HELPERS_SCRIPTS/postinstall"
+chmod 0755 "$STAGE_HELPERS_SCRIPTS/preinstall" "$STAGE_HELPERS_SCRIPTS/postinstall"
 cp "$LINK_SRC" "$LINK_STAGED"
 cp "$MIDI_SRC" "$MIDI_STAGED"
 chmod 0755 "$LINK_STAGED" "$MIDI_STAGED"

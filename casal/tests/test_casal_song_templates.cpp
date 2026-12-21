@@ -50,7 +50,7 @@ TEST (casal_song_templates_every_factory_song_reads_and_is_complete)
             CHECK (moves);
         }
 
-        // A song comes complete: every track plays something in every named part, and the chord lanes are the parts'.
+        // Each track plays in every part except the intentional rests in Neon Horizon; shared harmony follows the part.
         for (size_t k = 0; k < song->tracks.size(); ++k)
         {
             const auto bank = casal::instanceBank (*song, (int) k);
@@ -59,8 +59,10 @@ TEST (casal_song_templates_every_factory_song_reads_and_is_complete)
             {
                 casal::Pattern p;
                 p.load (bank.patterns[(size_t) i]);
-                CHECK (p.hasNotes());
-                CHECK (bank.patterns[(size_t) i].chordLength == song->partChords[(size_t) i]->chordLength);
+                const bool intentionalRest = t.id == "neon-horizon" && song->tracks[k].name == "Lead" && (i == 0 || i == 1 || i == 3);
+                CHECK (p.hasNotes() != intentionalRest);
+                if (! song->tracks[k].ownHarmony)
+                    CHECK (bank.patterns[(size_t) i].chordLength == song->partChords[(size_t) i]->chordLength);
                 CHECK (bank.patterns[(size_t) i].root == song->partKeys[(size_t) i]->root && bank.patterns[(size_t) i].mode == song->partKeys[(size_t) i]->mode);
             }
         }

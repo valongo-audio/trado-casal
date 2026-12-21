@@ -1,0 +1,714 @@
+{
+  "schema": 1,
+  "type": "song",
+  "name": "Synth-Pop · Neon Horizon (115)",
+  "description": "115 bpm synth-pop companion to Neon horizon: spacious electro intro, bouncing verse pocket, four-on-the-floor chorus lift, tension tom-fill break and peak anthem drive.",
+  "use": "dance",
+  "energy": 4,
+  "bpm": 115,
+  "tags": [
+    "electro",
+    "synthpop",
+    "layers"
+  ],
+  "styles": [
+    {
+      "schema": 1,
+      "type": "style",
+      "id": "synthpop-horizon-115",
+      "name": "Synth-Pop · Horizon Drive (115 bpm)",
+      "description": "Tight modern electronic pop groove built for Reza Signature: X grows from sparse backbeat through bouncing electro-pop into driving four-on-the-floor; Y lifts claps, open hats, shaker and crash.",
+      "tags": [
+        "electro",
+        "synthpop",
+        "layers"
+      ],
+      "start": {
+        "x": 0.28,
+        "y": 0.36,
+        "pieces": [
+          "kick",
+          "snare",
+          "clap",
+          "hihat",
+          "perc"
+        ]
+      },
+      "suggested": {
+        "swing": 50,
+        "humanize_velocity": 3,
+        "humanize_timing_ms": 2
+      },
+      "choke": [
+        [
+          "hat",
+          "hat_open"
+        ]
+      ],
+      "dynamics": {
+        "y_scale": [
+          0.74,
+          1.0
+        ],
+        "default": {
+          "accent": [
+            100,
+            118
+          ],
+          "normal": [
+            74,
+            96
+          ],
+          "ghost": [
+            40,
+            62
+          ]
+        },
+        "roles": {
+          "kick": {
+            "accent": [
+              108,
+              122
+            ],
+            "normal": [
+              88,
+              108
+            ],
+            "ghost": [
+              48,
+              66
+            ]
+          },
+          "kick_sub": {
+            "accent": [
+              92,
+              108
+            ],
+            "normal": [
+              76,
+              94
+            ],
+            "ghost": [
+              45,
+              62
+            ]
+          },
+          "snare": {
+            "accent": [
+              104,
+              118
+            ],
+            "normal": [
+              82,
+              100
+            ],
+            "ghost": [
+              34,
+              52
+            ]
+          },
+          "snare_alt": {
+            "accent": [
+              98,
+              114
+            ],
+            "normal": [
+              76,
+              94
+            ],
+            "ghost": [
+              54,
+              74
+            ]
+          },
+          "clap": {
+            "accent": [
+              106,
+              124
+            ],
+            "normal": [
+              88,
+              106
+            ],
+            "ghost": [
+              50,
+              70
+            ]
+          },
+          "rim": {
+            "accent": [
+              90,
+              106
+            ],
+            "normal": [
+              68,
+              86
+            ],
+            "ghost": [
+              44,
+              60
+            ]
+          },
+          "hat": {
+            "accent": [
+              108,
+              125
+            ],
+            "normal": [
+              82,
+              106
+            ],
+            "ghost": [
+              54,
+              76
+            ]
+          },
+          "hat_open": {
+            "accent": [
+              84,
+              102
+            ],
+            "normal": [
+              64,
+              82
+            ]
+          },
+          "shaker": {
+            "accent": [
+              86,
+              104
+            ],
+            "normal": [
+              64,
+              84
+            ],
+            "ghost": [
+              44,
+              60
+            ]
+          },
+          "crash": {
+            "accent": [
+              102,
+              118
+            ],
+            "normal": [
+              82,
+              100
+            ]
+          },
+          "ride": {
+            "accent": [
+              88,
+              106
+            ],
+            "normal": [
+              66,
+              86
+            ]
+          },
+          "perc": {
+            "accent": [
+              78,
+              94
+            ],
+            "normal": [
+              54,
+              72
+            ],
+            "ghost": [
+              36,
+              52
+            ]
+          },
+          "tom1": {
+            "accent": [
+              96,
+              114
+            ],
+            "normal": [
+              74,
+              94
+            ]
+          },
+          "tom3": {
+            "accent": [
+              96,
+              114
+            ],
+            "normal": [
+              74,
+              94
+            ]
+          },
+          "tom5": {
+            "accent": [
+              98,
+              116
+            ],
+            "normal": [
+              76,
+              96
+            ]
+          }
+        }
+      },
+      "feel": {
+        "default": {
+          "ghost": 1
+        },
+        "roles": {
+          "snare": {
+            "normal": 2,
+            "accent": 2
+          },
+          "clap": {
+            "normal": -2,
+            "accent": -2
+          },
+          "hat": {
+            "normal": -2,
+            "accent": -2
+          },
+          "hat_open": {
+            "normal": -2,
+            "accent": -2
+          }
+        }
+      },
+      "chance": {
+        "default": {
+          "ghost": 82
+        }
+      },
+      "anchor": [
+        {
+          "id": "spacious-pulse",
+          "x": [
+            0,
+            0.35
+          ],
+          "pattern": {
+            "kick": "|O--- ---- O--- ----|O--- ---- O--- ----|",
+            "snare": "|---- O--- ---- O---|---- O--- ---- O---|"
+          }
+        },
+        {
+          "id": "electro-bounce",
+          "x": [
+            0.35,
+            0.7
+          ],
+          "pattern": {
+            "kick": "|O--- ---- O--o ----|O--- --o- O--- ----|",
+            "snare": "|---- O--- ---- O---|---- O--g ---- O---|"
+          }
+        },
+        {
+          "id": "four-on-floor",
+          "x": [
+            0.7,
+            1.0
+          ],
+          "pattern": {
+            "kick": "|O--- O--- O--- O---|O--- O--- O--- O--o|",
+            "snare": "|---- O--- ---- O---|---- O--g ---- O--g|"
+          }
+        }
+      ],
+      "roles": {
+        "clap": [
+          {
+            "x": [
+              0,
+              0.7
+            ],
+            "y": [
+              0.4,
+              1.0
+            ],
+            "pattern": "|---- O--- ---- O---|---- O--- ---- O---|"
+          },
+          {
+            "x": [
+              0.7,
+              1.0
+            ],
+            "y": [
+              0.4,
+              1.0
+            ],
+            "pattern": "|---- O--- ---- O---|---- O--- ---- O-g-|"
+          }
+        ],
+        "kick_sub": [
+          {
+            "x": [
+              0.45,
+              1.0
+            ],
+            "y": [
+              0.5,
+              1.0
+            ],
+            "pattern": "|X--- ---- X--- ----|X--- ---- X--- ----|"
+          }
+        ],
+        "snare_alt": [
+          {
+            "x": [
+              0.55,
+              1.0
+            ],
+            "y": [
+              0.4,
+              1.0
+            ],
+            "pattern": "|---- ---- --g- ----|---- --g- ---- --g-|"
+          }
+        ],
+        "hat": [
+          {
+            "x": [
+              0,
+              0.42
+            ],
+            "y": [
+              0,
+              1.0
+            ],
+            "pattern": "|X-x- X-x- X-x- X-x-|"
+          },
+          {
+            "x": [
+              0.42,
+              0.72
+            ],
+            "y": [
+              0,
+              0.65
+            ],
+            "pattern": "|X-x- X-x- X-xg X-x-|X-x- X-xg X-x- X-xg|"
+          },
+          {
+            "x": [
+              0.42,
+              0.72
+            ],
+            "y": [
+              0.65,
+              1.0
+            ],
+            "pattern": "|X-o- X-o- X-og X-o-|X-o- X-og X-o- X-og|"
+          },
+          {
+            "x": [
+              0.72,
+              1.0
+            ],
+            "y": [
+              0,
+              0.65
+            ],
+            "pattern": "|Xoxo Xoxo Xoxo Xoxo|"
+          },
+          {
+            "x": [
+              0.72,
+              1.0
+            ],
+            "y": [
+              0.65,
+              1.0
+            ],
+            "pattern": "|Xx-x Xx-x Xx-x Xx-x|"
+          }
+        ],
+        "hat_open": [
+          {
+            "x": [
+              0.72,
+              1.0
+            ],
+            "y": [
+              0.65,
+              1.0
+            ],
+            "pattern": "|--O- --O- --O- --O-|"
+          }
+        ],
+        "shaker": [
+          {
+            "x": [
+              0.55,
+              1.0
+            ],
+            "y": [
+              0.55,
+              1.0
+            ],
+            "euclid": {
+              "hits": 11,
+              "steps": 16,
+              "rotation": 1
+            },
+            "hit": "normal"
+          }
+        ],
+        "rim": [
+          {
+            "x": [
+              0.25,
+              1.0
+            ],
+            "y": [
+              0.45,
+              1.0
+            ],
+            "euclid": {
+              "hits": 3,
+              "steps": 16,
+              "rotation": 2
+            },
+            "hit": "normal"
+          }
+        ],
+        "perc": [
+          {
+            "x": [
+              0.45,
+              1.0
+            ],
+            "y": [
+              0.5,
+              1.0
+            ],
+            "euclid": {
+              "hits": 5,
+              "steps": 16,
+              "rotation": 3
+            },
+            "hit": "normal"
+          }
+        ],
+        "ride": [
+          {
+            "x": [
+              0.75,
+              1.0
+            ],
+            "y": [
+              0.88,
+              1.0
+            ],
+            "pattern": "|X-x- X-x- X-x- X-x-|"
+          }
+        ],
+        "crash": [
+          {
+            "x": [
+              0,
+              1.0
+            ],
+            "y": [
+              0.72,
+              1.0
+            ],
+            "pattern": "|X--- ---- ---- ----|---- ---- ---- ----|"
+          }
+        ]
+      },
+      "fills": {
+        "beat": [
+          {
+            "id": "synth-pick",
+            "x": [
+              0,
+              1.0
+            ],
+            "pattern": {
+              "kick": "|O---|",
+              "snare": "|o-OO|",
+              "clap": "|--O-|"
+            }
+          }
+        ],
+        "half": [
+          {
+            "id": "tom-snare-drop",
+            "x": [
+              0,
+              1.0
+            ],
+            "pattern": {
+              "kick": "|O--- O---|",
+              "snare": "|o-o- ----|",
+              "tom1": "|---- o-o-|",
+              "tom3": "|---- --o-|",
+              "tom5": "|---- ---O|",
+              "clap": "|---- --OO|"
+            }
+          }
+        ],
+        "bar": [
+          {
+            "id": "electro-climb",
+            "x": [
+              0,
+              1.0
+            ],
+            "pattern": {
+              "kick": "|O--- O--- O--- ----|",
+              "snare": "|---- o--- o-o- O-OO|",
+              "clap": "|---- ---- --O- O-OO|",
+              "tom1": "|---- --oo ---- ----|",
+              "tom3": "|---- ---- oo-- ----|",
+              "tom5": "|---- ---- --oo ----|"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "parts": [
+    {
+      "name": "Intro",
+      "length": 32,
+      "bars": 4,
+      "recipe": {
+        "style": "synthpop-horizon-115",
+        "x": 0.25,
+        "y": 0.34,
+        "pieces": [
+          "kick",
+          "snare",
+          "hihat",
+          "perc"
+        ],
+        "seed": 101,
+        "fill": "none"
+      },
+      "groove": {
+        "swing": 50,
+        "humanize_velocity": 3,
+        "humanize_timing_ms": 2,
+        "accent_velocity": 120,
+        "beat_emphasis": 4,
+        "note_length": 48
+      }
+    },
+    {
+      "name": "Verse",
+      "length": 32,
+      "bars": 8,
+      "recipe": {
+        "style": "synthpop-horizon-115",
+        "x": 0.5,
+        "y": 0.52,
+        "pieces": [
+          "kick",
+          "snare",
+          "clap",
+          "hihat",
+          "perc"
+        ],
+        "seed": 102,
+        "fill": "beat"
+      },
+      "groove": {
+        "swing": 50,
+        "humanize_velocity": 3,
+        "humanize_timing_ms": 2,
+        "accent_velocity": 120,
+        "beat_emphasis": 4,
+        "note_length": 48
+      }
+    },
+    {
+      "name": "Chorus",
+      "length": 32,
+      "bars": 4,
+      "recipe": {
+        "style": "synthpop-horizon-115",
+        "x": 0.78,
+        "y": 0.8,
+        "pieces": [
+          "kick",
+          "snare",
+          "clap",
+          "hihat",
+          "toms",
+          "perc",
+          "crash"
+        ],
+        "seed": 103,
+        "fill": "half"
+      },
+      "groove": {
+        "swing": 50,
+        "humanize_velocity": 2,
+        "humanize_timing_ms": 1,
+        "accent_velocity": 120,
+        "beat_emphasis": 6,
+        "note_length": 48
+      }
+    },
+    {
+      "name": "Break",
+      "length": 32,
+      "bars": 4,
+      "recipe": {
+        "style": "synthpop-horizon-115",
+        "x": 0.32,
+        "y": 0.58,
+        "pieces": [
+          "clap",
+          "rim",
+          "hihat",
+          "toms",
+          "perc"
+        ],
+        "seed": 104,
+        "fill": "bar"
+      },
+      "groove": {
+        "swing": 50,
+        "humanize_velocity": 4,
+        "humanize_timing_ms": 2,
+        "accent_velocity": 120,
+        "beat_emphasis": 4,
+        "note_length": 48
+      }
+    },
+    {
+      "name": "Peak",
+      "length": 32,
+      "bars": 4,
+      "recipe": {
+        "style": "synthpop-horizon-115",
+        "x": 0.92,
+        "y": 0.94,
+        "pieces": [
+          "kick",
+          "snare",
+          "clap",
+          "hihat",
+          "toms",
+          "perc",
+          "ride",
+          "crash"
+        ],
+        "seed": 105,
+        "fill": "bar"
+      },
+      "groove": {
+        "swing": 50,
+        "humanize_velocity": 2,
+        "humanize_timing_ms": 1,
+        "accent_velocity": 120,
+        "beat_emphasis": 8,
+        "note_length": 48
+      }
+    }
+  ]
+}

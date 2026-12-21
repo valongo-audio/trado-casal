@@ -6,7 +6,7 @@
 2. **Trado MIDI AU** (`com.valongoaudio.trado.au.pkg`) → `/Library/Audio/Plug-Ins/Components/Trado MIDI.component`
 3. **Casal VST3** (`com.valongoaudio.casal.vst3.pkg`) → `/Library/Audio/Plug-Ins/VST3/Casal.vst3`
 4. **Casal MIDI AU** (`com.valongoaudio.casal.au.pkg`) → `/Library/Audio/Plug-Ins/Components/Casal MIDI.component`
-5. **Pazo Local Bridge, Factory Styles, Presets & Docs** (`com.valongoaudio.pazo-helpers.pkg`, required) → `/Library/Application Support/Valongo Audio/` with `bin/{pazo-link,pazo-midi}`, `{Trado,Casal}/Styles/<genre>/` (the factory styles the plug-ins embed, as files Pazo and the user can read; a `preinstall` removes those two folders first, so no dropped style stays), `Casal/Presets/Vital/` (Casal's factory Vital presets; `pazo setup` copies them into the user's Vital `Casal` bank), `Docs/{LICENSE,NOTICE.md,TRADEMARK.md,QUICKSTART-TRADO.md}` and `uninstall.sh`
+5. **Pazo Local Bridge, Factory Styles, Presets & Docs** (`com.valongoaudio.pazo-helpers.pkg`, required) → `/Library/Application Support/Valongo Audio/` with `bin/{pazo-link,pazo-midi}`, `{Trado,Casal}/Styles/<genre>/` (the factory styles the plug-ins embed, as files Pazo and the user can read; a `preinstall` removes those two folders first, so no dropped style stays), `Casal/Presets/{Vital,Surge XT}/` (factory presets copied into the desktop user's `Casal` banks by the installer, without overwriting existing files; `pazo setup` can also install them), `Docs/{LICENSE,NOTICE.md,TRADEMARK.md,QUICKSTART-TRADO.md}` and `uninstall.sh`
 6. **Reza**, only when the script gets `--reza-build` (see section 5): **Reza — VST3** (`com.valongoaudio.reza.vst3.pkg`) → `/Library/Audio/Plug-Ins/VST3/Reza.vst3` and **Reza — Audio Unit** (`com.valongoaudio.reza.au.pkg`) → `/Library/Audio/Plug-Ins/Components/Reza.component`, both **ticked by default, like Trado and Casal**, signed like the other plug-ins. Each choice holds only its own plug-in package. A third, hidden choice (`choice_reza_content`, no checkbox) holds the content package, `com.valongoaudio.reza.content.pkg`, and follows them: installed once when either Reza choice is ticked, skipped when neither is (no package is shared between visible choices, which Installer handles badly): Reza's factory kits and voices (a master copy in `/Library/Application Support/Valongo Audio/Reza/Factory/{Kits,Voices}`, which its `postinstall` copies, as the desktop user and never as `root`, to `~/Library/Application Support/Valongo Audio/Reza/{Kits,Voices}/Factory`, the folders Reza and Pazo read; only those two `Factory` folders are replaced), and `LICENSE`, `NOTICE.md` and `LICENSE-CC0` under `Docs/Reza/`. Without `--reza-build` none of this exists in the package and the installer is the one it always was.
 7. **Pazo AI Orchestrator (MCP Server & Skills)** (`com.valongoaudio.pazo.pkg`, optional, selected by default) → `/Library/Application Support/Valongo Audio/pazo/` with `install-pazo.sh` and either a bundled `pazo-*.whl` (`--pazo-wheel`) or `pazo-wheel-url.txt` (`--pazo-wheel-url`). Its `postinstall` runs `install-pazo.sh` as the active desktop user (never as `root`) to download `uv` if missing, run `uv tool install --python 3.12 "pazo[mcp] @ ..."`, and run `pazo setup`. If the Mac is offline, `postinstall` logs a warning to `~/Library/Logs/Valongo Audio/pazo-install.log` and exits `0` so Trado & Casal still install; the user can run `install-pazo.sh` later once online.
 
@@ -22,14 +22,14 @@ The installer art and pages live in `tools/macos-pkg/art/`: a light and a dark w
 make package-trado-pkg
 ```
 
-This builds `dist/Trado-Casal-macOS-beta13.pkg` and `dist/Trado-Casal-macOS-beta13.pkg.sha256` without Developer ID signatures.
+This builds `dist/Trado-Casal-macOS-beta14.pkg` and `dist/Trado-Casal-macOS-beta14.pkg.sha256` without Developer ID signatures.
 
 ### Adding Reza
 
 ```bash
 bash tools/package-trado-macos-pkg.sh build-universal Release dist \
   --reza-build ../drum-synth/build-universal \
-  --name Trado-Casal-macOS-beta13 --require-universal
+  --name Trado-Casal-macOS-beta14 --require-universal
 ```
 
 - `--reza-build <dir>` is Reza's build directory, the one that holds `Reza_artefacts/<BUILD_TYPE>/{VST3,AU}` (`make build-universal` in the Reza checkout; use that one for a release so `--require-universal` also checks Reza). Also `REZA_BUILD`.
@@ -78,9 +78,9 @@ From clean, committed Trado/Casal and Reza checkouts, supply a previously downlo
 CODESIGN_IDENTITY="Developer ID Application: Your Name (YOURTEAMID)" \
 INSTALLER_SIGN_IDENTITY="Developer ID Installer: Your Name (YOURTEAMID)" \
 NOTARY_KEYCHAIN_PROFILE="valongo-notary" \
-PAZO_WHEEL="/path/to/pazo-1.0.0b17-py3-none-any.whl" \
+PAZO_WHEEL="/path/to/pazo-1.0.0b18-py3-none-any.whl" \
 PAZO_WHEEL_SHA256="<sha256 from the release SHA256SUMS.txt>" \
-make release-pkg VERSION=1.0.0-beta.13
+make release-pkg VERSION=1.0.0-beta.14
 ```
 
 `REZA_ROOT` optionally selects the Reza checkout (default: `../drum-synth`). The command rejects uncommitted changes in either checkout, verifies the wheel, tests both projects, builds their Universal plug-ins and Reza's factory-kits tool, signs and notarizes the package, and runs `verify-macos-pkg.sh`. It prints both source commits, the package path and its SHA-256. The build targets install plug-ins in the current user's Library as part of compilation.

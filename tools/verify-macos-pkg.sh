@@ -108,9 +108,24 @@ test -x "$support/uninstall.sh"
 test -f "$support/Docs/LICENSE"
 test -f "$support/Docs/TRADEMARK.md"
 test -f "$support/Docs/QUICKSTART-TRADO.md"
+# Preset installation belongs to the required helpers package, independent of Pazo.
+test -x "$CHECK_DIR/pazo-helpers.pkg/Scripts/postinstall"
+cmp -s "$CHECK_DIR/pazo-helpers.pkg/Scripts/postinstall" "$(dirname "${BASH_SOURCE[0]}")/macos-pkg/helpers-scripts/postinstall"
+for preset in \
+  "Vital/Bass/Horizon Warm Bass.vital" \
+  "Vital/Melody/Horizon Satin Lead.vital" \
+  "Surge XT/Chords/Horizon Warm Chords.fxp" \
+  "Surge XT/Arp/Horizon Velvet Pluck.fxp"; do
+  test -s "$support/Casal/Presets/$preset"
+done
 preset_count="$(find "$support/Casal/Presets/Vital" -name '*.vital' -type f | wc -l | tr -d ' ')"
 if [ "$preset_count" -lt 1 ]; then
   echo "Error: no Casal Vital presets in the helpers package" >&2
+  exit 1
+fi
+surge_count="$(find "$support/Casal/Presets/Surge XT" -name '*.fxp' -type f | wc -l | tr -d ' ')"
+if [ "$surge_count" -lt 1 ]; then
+  echo "Error: no Casal Surge XT presets in the helpers package" >&2
   exit 1
 fi
 # The factory styles on disk are the ones the plug-ins embed: every JSON of the source folders, no more.

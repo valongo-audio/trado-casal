@@ -376,7 +376,7 @@ Because every lane has its own length, **cycle N bars** (Key bar) tells you when
 The **Generate** panel writes a part's pattern and voice from a **style**.
 
 - **XY pad.** **X** runs Simple → Complex (more notes sound to the right). **Y** runs Soft → Hard (notes get stronger and more neighbour notes, B melody and passing chords appear toward the top). Releasing the pad writes the part.
-- **Style** button and **◀ ▶** (or `Cmd+←` / `Cmd+→`): the browser holds **141 factory styles in 17 genres**, grouped by **Role** (chords, arpeggio, bass, melody, pad), **Energy** and **Genre**: *Acid bassline*, *Walking bass*, *House offbeat chords*, *Bossa nova comping*, *Travis picking*, *Alberti bass*, *Three over four arpeggio*, and many more. Click a row to hear it instantly; **Done** keeps it and the whole visit is one undo, **Cancel** puts everything back.
+- **Style** button and **◀ ▶** (or `Cmd+←` / `Cmd+→`): the browser holds **142 factory styles in 17 genres**, grouped by **Role** (chords, arpeggio, bass, melody, pad), **Energy** and **Genre**: *Acid bassline*, *Walking bass*, *House offbeat chords*, *Bossa nova comping*, *Travis picking*, *Alberti bass*, *Three over four arpeggio*, and many more. Click a row to hear it instantly; **Done** keeps it and the whole visit is one undo, **Cancel** puts everything back.
 - **Reroll** writes another variation of the same style with a new seed.
 - **The recipe of this part** (beside the pad) tells you which pattern, intensity and passing chord the recipe wrote.
 - **File → Randomize all lanes** fills every visible lane with musical rules (strong beats on chord notes, accents on strong steps, ties stay a single note). It never touches key, chords or locked cells.
@@ -412,7 +412,7 @@ When you switch part during playback, the new part enters on the next bar line: 
 
 A **song** (`.casalsong`) has up to 32 parts shared by all tracks and up to 16 **tracks**. A track is what one instance plays (*Chords*, *Bass*, *Lead*…), with one pattern per part. **Chords belong to the part, not to the track**: every track plays the same chords, so changing a chord in one instance changes it for all (with Link right away; without it, after saving and reloading). A track with **Own harmony** (File menu) keeps its own chords instead, useful for a bridge.
 
-**Presets** opens the song browser with **42 factory songs** in 17 genres (*Pop ballad*, *Twelve-bar blues*, *Lo-fi study loop*, *Bossa nova evening*, *Metal chug*…). They are structures, not finished melodies: named parts, chords from a factory progression, alternative progressions that fit the key and a track per role.
+**Presets** opens the song browser with **43 factory songs** in 17 genres (*Pop ballad*, *Twelve-bar blues*, *Lo-fi study loop*, *Bossa nova evening*, *Metal chug*…). They are structures, not finished melodies: named parts, chords from a factory progression, alternative progressions that fit the key and a track per role.
 
 ![The Presets window with factory songs and details of one song](img/casal-presets.png)
 

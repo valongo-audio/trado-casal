@@ -1,0 +1,1113 @@
+{
+  "author": "Valongo Audio",
+  "comments": "Singing analog synth-pop mono lead with focused 12dB presence and smooth legato glide. Macros: Presence, Vibrato, Space, Soften.",
+  "preset_name": "Horizon Satin Lead",
+  "preset_style": "Lead",
+  "settings": {
+    "beats_per_minute": 2.0,
+    "bypass": 0.0,
+    "mpe_enabled": 0.0,
+    "pitch_bend_range": 2.0,
+    "oversampling": 0.0,
+    "voice_amplitude": 1.0,
+    "voice_priority": 4.0,
+    "stereo_routing": 1.0,
+    "portamento_scale": 1.0,
+    "portamento_slope": 0.0,
+    "macro_control_1": 0.0,
+    "macro_control_2": 0.0,
+    "macro_control_3": 0.0,
+    "macro_control_4": 0.0,
+    "sample_on": 0.0,
+    "sample_destination": 3.0,
+    "sample_level": 0.70710678,
+    "sample_loop": 1.0,
+    "filter_1_on": 1.0,
+    "filter_1_model": 0.0,
+    "filter_1_style": 0.0,
+    "filter_1_cutoff": 92.9014,
+    "filter_1_resonance": 0.18,
+    "filter_1_drive": 2.0,
+    "filter_1_blend": 0.0,
+    "filter_1_blend_transpose": 42.0,
+    "filter_1_keytrack": 0.7,
+    "filter_1_mix": 1.0,
+    "filter_2_on": 0.0,
+    "filter_2_model": 0.0,
+    "filter_2_style": 0.0,
+    "filter_2_cutoff": 60.0,
+    "filter_2_resonance": 0.25,
+    "filter_2_drive": 0.0,
+    "filter_2_blend": 0.0,
+    "filter_2_blend_transpose": 42.0,
+    "filter_2_mix": 1.0,
+    "filter_fx_on": 0.0,
+    "filter_fx_cutoff": 60.0,
+    "filter_fx_resonance": 0.25,
+    "filter_fx_blend_transpose": 42.0,
+    "filter_fx_mix": 1.0,
+    "chorus_on": 1.0,
+    "chorus_dry_wet": 0.1,
+    "chorus_cutoff": 93.3891,
+    "chorus_delay_1": -8.5,
+    "chorus_delay_2": -7.0,
+    "chorus_feedback": 0.12,
+    "chorus_frequency": -1.8,
+    "chorus_mod_depth": 0.3,
+    "chorus_spread": 0.4,
+    "chorus_sync": 0.0,
+    "chorus_tempo": 4.0,
+    "chorus_voices": 4.0,
+    "delay_on": 1.0,
+    "delay_dry_wet": 0.04,
+    "delay_feedback": 0.18,
+    "delay_filter_cutoff": 90.2326,
+    "delay_filter_spread": 1.0,
+    "delay_frequency": 2.0,
+    "delay_aux_frequency": 2.0,
+    "delay_sync": 1.0,
+    "delay_tempo": 9.0,
+    "delay_aux_sync": 1.0,
+    "delay_aux_tempo": 9.0,
+    "delay_style": 2.0,
+    "reverb_on": 1.0,
+    "reverb_dry_wet": 0.08,
+    "reverb_decay_time": -0.152,
+    "reverb_size": 0.4,
+    "reverb_pre_low_cutoff": 52.0,
+    "reverb_pre_high_cutoff": 105.3891,
+    "reverb_high_shelf_cutoff": 86.0,
+    "reverb_high_shelf_gain": -2.0,
+    "reverb_low_shelf_cutoff": 30.0,
+    "reverb_low_shelf_gain": 0.0,
+    "reverb_chorus_amount": 0.15,
+    "reverb_chorus_frequency": -2.0,
+    "distortion_on": 0.0,
+    "distortion_type": 0.0,
+    "distortion_drive": 0.0,
+    "distortion_mix": 0.0,
+    "distortion_filter_cutoff": 80.0,
+    "distortion_filter_resonance": 0.5,
+    "eq_on": 1.0,
+    "eq_low_mode": 1.0,
+    "eq_low_cutoff": 40.0,
+    "eq_low_gain": 0.0,
+    "eq_low_resonance": 0.3163,
+    "eq_band_mode": 0.0,
+    "eq_band_cutoff": 64.0,
+    "eq_band_gain": 0.0,
+    "eq_band_resonance": 0.5,
+    "eq_high_mode": 0.0,
+    "eq_high_cutoff": 92.0,
+    "eq_high_gain": 0.0,
+    "eq_high_resonance": 0.3163,
+    "compressor_on": 0.0,
+    "compressor_mix": 0.5,
+    "compressor_attack": 0.5,
+    "compressor_release": 0.5,
+    "flanger_on": 0.0,
+    "phaser_on": 0.0,
+    "osc_1_on": 1.0,
+    "osc_1_level": 0.85,
+    "osc_1_pan": 0.0,
+    "osc_1_transpose": 0.0,
+    "osc_1_tune": 0.0,
+    "osc_1_midi_track": 1.0,
+    "osc_1_destination": 0.0,
+    "osc_1_phase": 0.5,
+    "osc_1_random_phase": 0.25,
+    "osc_1_unison_voices": 2.0,
+    "osc_1_unison_detune": 1.6,
+    "osc_1_unison_blend": 0.8,
+    "osc_1_detune_power": 1.5,
+    "osc_1_detune_range": 2.0,
+    "osc_1_stereo_spread": 0.35,
+    "osc_1_wave_frame": 0.0,
+    "osc_1_distortion_amount": 0.5,
+    "osc_1_distortion_phase": 0.5,
+    "osc_1_spectral_morph_amount": 0.5,
+    "osc_1_spectral_unison": 1.0,
+    "osc_1_view_2d": 1.0,
+    "osc_2_on": 1.0,
+    "osc_2_level": 0.65,
+    "osc_2_pan": 0.0,
+    "osc_2_transpose": 12.0,
+    "osc_2_tune": 0.04,
+    "osc_2_midi_track": 1.0,
+    "osc_2_destination": 0.0,
+    "osc_2_phase": 0.5,
+    "osc_2_random_phase": 0.25,
+    "osc_2_unison_voices": 1.0,
+    "osc_2_unison_detune": 1.6,
+    "osc_2_unison_blend": 0.8,
+    "osc_2_detune_power": 1.5,
+    "osc_2_detune_range": 2.0,
+    "osc_2_stereo_spread": 0.0,
+    "osc_2_wave_frame": 0.0,
+    "osc_2_distortion_amount": 0.5,
+    "osc_2_distortion_phase": 0.5,
+    "osc_2_spectral_morph_amount": 0.5,
+    "osc_2_spectral_unison": 1.0,
+    "osc_2_view_2d": 1.0,
+    "osc_3_on": 0.0,
+    "osc_3_level": 0.7,
+    "osc_3_pan": 0.0,
+    "osc_3_transpose": 0.0,
+    "osc_3_tune": 0.0,
+    "osc_3_midi_track": 1.0,
+    "osc_3_destination": 0.0,
+    "osc_3_phase": 0.5,
+    "osc_3_random_phase": 0.25,
+    "osc_3_unison_voices": 1.0,
+    "osc_3_unison_detune": 1.6,
+    "osc_3_unison_blend": 0.8,
+    "osc_3_detune_power": 1.5,
+    "osc_3_detune_range": 2.0,
+    "osc_3_stereo_spread": 0.0,
+    "osc_3_wave_frame": 0.0,
+    "osc_3_distortion_amount": 0.5,
+    "osc_3_distortion_phase": 0.5,
+    "osc_3_spectral_morph_amount": 0.5,
+    "osc_3_spectral_unison": 1.0,
+    "osc_3_view_2d": 1.0,
+    "env_1_delay": 0.0,
+    "env_1_attack": 0.36628,
+    "env_1_attack_power": 0.0,
+    "env_1_hold": 0.0,
+    "env_1_decay": 0.81904,
+    "env_1_decay_power": -2.0,
+    "env_1_sustain": 0.86,
+    "env_1_release": 0.72743,
+    "env_1_release_power": -2.0,
+    "env_2_delay": 0.0,
+    "env_2_attack": 0.34398,
+    "env_2_attack_power": 0.0,
+    "env_2_hold": 0.0,
+    "env_2_decay": 0.72743,
+    "env_2_decay_power": -2.0,
+    "env_2_sustain": 0.4,
+    "env_2_release": 0.68487,
+    "env_2_release_power": -2.0,
+    "env_3_delay": 0.0,
+    "env_3_attack": 0.15,
+    "env_3_attack_power": 0.0,
+    "env_3_hold": 0.0,
+    "env_3_decay": 1.0,
+    "env_3_decay_power": -2.0,
+    "env_3_sustain": 1.0,
+    "env_3_release": 0.55,
+    "env_3_release_power": -2.0,
+    "env_4_delay": 0.0,
+    "env_4_attack": 0.15,
+    "env_4_attack_power": 0.0,
+    "env_4_hold": 0.0,
+    "env_4_decay": 1.0,
+    "env_4_decay_power": -2.0,
+    "env_4_sustain": 1.0,
+    "env_4_release": 0.55,
+    "env_4_release_power": -2.0,
+    "env_5_delay": 0.0,
+    "env_5_attack": 0.15,
+    "env_5_attack_power": 0.0,
+    "env_5_hold": 0.0,
+    "env_5_decay": 1.0,
+    "env_5_decay_power": -2.0,
+    "env_5_sustain": 1.0,
+    "env_5_release": 0.55,
+    "env_5_release_power": -2.0,
+    "env_6_delay": 0.0,
+    "env_6_attack": 0.15,
+    "env_6_attack_power": 0.0,
+    "env_6_hold": 0.0,
+    "env_6_decay": 1.0,
+    "env_6_decay_power": -2.0,
+    "env_6_sustain": 1.0,
+    "env_6_release": 0.55,
+    "env_6_release_power": -2.0,
+    "lfo_1_frequency": 2.433,
+    "lfo_1_sync": 0.0,
+    "lfo_1_tempo": 7.0,
+    "lfo_1_smooth_mode": 1.0,
+    "lfo_1_smooth_time": -7.5,
+    "lfo_1_keytrack_transpose": -12.0,
+    "lfo_2_frequency": 1.0,
+    "lfo_2_sync": 1.0,
+    "lfo_2_tempo": 7.0,
+    "lfo_2_smooth_mode": 1.0,
+    "lfo_2_smooth_time": -7.5,
+    "lfo_2_keytrack_transpose": -12.0,
+    "lfo_3_frequency": 1.0,
+    "lfo_3_sync": 1.0,
+    "lfo_3_tempo": 7.0,
+    "lfo_3_smooth_mode": 1.0,
+    "lfo_3_smooth_time": -7.5,
+    "lfo_3_keytrack_transpose": -12.0,
+    "lfo_4_frequency": 1.0,
+    "lfo_4_sync": 1.0,
+    "lfo_4_tempo": 7.0,
+    "lfo_4_smooth_mode": 1.0,
+    "lfo_4_smooth_time": -7.5,
+    "lfo_4_keytrack_transpose": -12.0,
+    "lfo_5_frequency": 1.0,
+    "lfo_5_sync": 1.0,
+    "lfo_5_tempo": 7.0,
+    "lfo_5_smooth_mode": 1.0,
+    "lfo_5_smooth_time": -7.5,
+    "lfo_5_keytrack_transpose": -12.0,
+    "lfo_6_frequency": 1.0,
+    "lfo_6_sync": 1.0,
+    "lfo_6_tempo": 7.0,
+    "lfo_6_smooth_mode": 1.0,
+    "lfo_6_smooth_time": -7.5,
+    "lfo_6_keytrack_transpose": -12.0,
+    "lfo_7_frequency": 1.0,
+    "lfo_7_sync": 1.0,
+    "lfo_7_tempo": 7.0,
+    "lfo_7_smooth_mode": 1.0,
+    "lfo_7_smooth_time": -7.5,
+    "lfo_7_keytrack_transpose": -12.0,
+    "lfo_8_frequency": 1.0,
+    "lfo_8_sync": 1.0,
+    "lfo_8_tempo": 7.0,
+    "lfo_8_smooth_mode": 1.0,
+    "lfo_8_smooth_time": -7.5,
+    "lfo_8_keytrack_transpose": -12.0,
+    "lfos": [
+      {
+        "name": "Sine",
+        "num_points": 3,
+        "points": [
+          0.0,
+          0.5,
+          0.5,
+          0.0,
+          1.0,
+          0.5
+        ],
+        "powers": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "smooth": true
+      },
+      {
+        "name": "Sine",
+        "num_points": 3,
+        "points": [
+          0.0,
+          0.5,
+          0.5,
+          0.0,
+          1.0,
+          0.5
+        ],
+        "powers": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "smooth": true
+      },
+      {
+        "name": "Sine",
+        "num_points": 3,
+        "points": [
+          0.0,
+          0.5,
+          0.5,
+          0.0,
+          1.0,
+          0.5
+        ],
+        "powers": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "smooth": true
+      },
+      {
+        "name": "Triangle",
+        "num_points": 3,
+        "points": [
+          0.0,
+          1.0,
+          0.5,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "powers": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "smooth": false
+      },
+      {
+        "name": "Triangle",
+        "num_points": 3,
+        "points": [
+          0.0,
+          1.0,
+          0.5,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "powers": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "smooth": false
+      },
+      {
+        "name": "Triangle",
+        "num_points": 3,
+        "points": [
+          0.0,
+          1.0,
+          0.5,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "powers": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "smooth": false
+      },
+      {
+        "name": "Triangle",
+        "num_points": 3,
+        "points": [
+          0.0,
+          1.0,
+          0.5,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "powers": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "smooth": false
+      },
+      {
+        "name": "Triangle",
+        "num_points": 3,
+        "points": [
+          0.0,
+          1.0,
+          0.5,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "powers": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "smooth": false
+      }
+    ],
+    "modulations": [
+      {
+        "source": "env_2",
+        "destination": "filter_1_cutoff"
+      },
+      {
+        "source": "velocity",
+        "destination": "filter_1_cutoff"
+      },
+      {
+        "source": "mod_wheel",
+        "destination": "filter_1_cutoff"
+      },
+      {
+        "source": "macro_control_1",
+        "destination": "filter_1_cutoff"
+      },
+      {
+        "source": "lfo_1",
+        "destination": "voice_tune"
+      },
+      {
+        "source": "macro_control_2",
+        "destination": "voice_tune"
+      },
+      {
+        "source": "slide",
+        "destination": "chorus_dry_wet"
+      },
+      {
+        "source": "slide",
+        "destination": "reverb_dry_wet"
+      },
+      {
+        "source": "slide",
+        "destination": "delay_dry_wet"
+      },
+      {
+        "source": "macro_control_3",
+        "destination": "reverb_dry_wet"
+      },
+      {
+        "source": "macro_control_4",
+        "destination": "env_1_attack"
+      },
+      {
+        "destination": "",
+        "source": ""
+      },
+      {
+        "destination": "",
+        "source": ""
+      },
+      {
+        "destination": "",
+        "source": ""
+      },
+      {
+        "destination": "",
+        "source": ""
+      },
+      {
+        "destination": "",
+        "source": ""
+      },
+      {
+        "destination": "",
+        "source": ""
+      },
+      {
+        "destination": "",
+        "source": ""
+      },
+      {
+        "destination": "",
+        "source": ""
+      },
+      {
+        "destination": "",
+        "source": ""
+      },
+      {
+        "destination": "",
+        "source": ""
+      },
+      {
+        "destination": "",
+        "source": ""
+      },
+      {
+        "destination": "",
+        "source": ""
+      },
+      {
+        "destination": "",
+        "source": ""
+      },
+      {
+        "destination": "",
+        "source": ""
+      },
+      {
+        "destination": "",
+        "source": ""
+      },
+      {
+        "destination": "",
+        "source": ""
+      },
+      {
+        "destination": "",
+        "source": ""
+      },
+      {
+        "destination": "",
+        "source": ""
+      },
+      {
+        "destination": "",
+        "source": ""
+      },
+      {
+        "destination": "",
+        "source": ""
+      },
+      {
+        "destination": "",
+        "source": ""
+      },
+      {
+        "destination": "",
+        "source": ""
+      },
+      {
+        "destination": "",
+        "source": ""
+      },
+      {
+        "destination": "",
+        "source": ""
+      },
+      {
+        "destination": "",
+        "source": ""
+      },
+      {
+        "destination": "",
+        "source": ""
+      },
+      {
+        "destination": "",
+        "source": ""
+      },
+      {
+        "destination": "",
+        "source": ""
+      },
+      {
+        "destination": "",
+        "source": ""
+      },
+      {
+        "destination": "",
+        "source": ""
+      },
+      {
+        "destination": "",
+        "source": ""
+      },
+      {
+        "destination": "",
+        "source": ""
+      },
+      {
+        "destination": "",
+        "source": ""
+      },
+      {
+        "destination": "",
+        "source": ""
+      },
+      {
+        "destination": "",
+        "source": ""
+      },
+      {
+        "destination": "",
+        "source": ""
+      },
+      {
+        "destination": "",
+        "source": ""
+      },
+      {
+        "destination": "",
+        "source": ""
+      },
+      {
+        "destination": "",
+        "source": ""
+      },
+      {
+        "destination": "",
+        "source": ""
+      },
+      {
+        "destination": "",
+        "source": ""
+      },
+      {
+        "destination": "",
+        "source": ""
+      },
+      {
+        "destination": "",
+        "source": ""
+      },
+      {
+        "destination": "",
+        "source": ""
+      },
+      {
+        "destination": "",
+        "source": ""
+      },
+      {
+        "destination": "",
+        "source": ""
+      },
+      {
+        "destination": "",
+        "source": ""
+      },
+      {
+        "destination": "",
+        "source": ""
+      },
+      {
+        "destination": "",
+        "source": ""
+      },
+      {
+        "destination": "",
+        "source": ""
+      },
+      {
+        "destination": "",
+        "source": ""
+      },
+      {
+        "destination": "",
+        "source": ""
+      },
+      {
+        "destination": "",
+        "source": ""
+      }
+    ],
+    "sample": {
+      "length": 64,
+      "name": "Silent",
+      "sample_rate": 44100,
+      "samples": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+    },
+    "wavetables": [
+      {
+        "author": "Valongo Audio",
+        "full_normalize": true,
+        "groups": [
+          {
+            "components": [
+              {
+                "interpolation": 1,
+                "interpolation_style": 1,
+                "keyframes": [
+                  {
+                    "position": 0,
+                    "wave_data": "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"
+                  }
+                ],
+                "type": "Wave Source"
+              }
+            ]
+          }
+        ],
+        "name": "Warm Saw",
+        "remove_all_dc": true,
+        "version": "1.0.7"
+      },
+      {
+        "author": "Valongo Audio",
+        "full_normalize": true,
+        "groups": [
+          {
+            "components": [
+              {
+                "interpolation": 1,
+                "interpolation_style": 1,
+                "keyframes": [
+                  {
+                    "position": 0,
+                    "wave_data": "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"
+                  }
+                ],
+                "type": "Wave Source"
+              }
+            ]
+          }
+        ],
+        "name": "Clean Triangle",
+        "remove_all_dc": true,
+        "version": "1.0.7"
+      },
+      {
+        "author": "Valongo Audio",
+        "full_normalize": true,
+        "groups": [
+          {
+            "components": [
+              {
+                "interpolation": 1,
+                "interpolation_style": 1,
+                "keyframes": [
+                  {
+                    "position": 0,
+                    "wave_data": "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"
+                  }
+                ],
+                "type": "Wave Source"
+              }
+            ]
+          }
+        ],
+        "name": "Pure Sine",
+        "remove_all_dc": true,
+        "version": "1.0.7"
+      }
+    ],
+    "modulation_1_amount": 0.16,
+    "modulation_1_power": -1.2,
+    "modulation_1_bipolar": 0.0,
+    "modulation_1_bypass": 0.0,
+    "modulation_1_stereo": 0.0,
+    "modulation_2_amount": 0.15,
+    "modulation_2_power": -1.2,
+    "modulation_2_bipolar": 0.0,
+    "modulation_2_bypass": 0.0,
+    "modulation_2_stereo": 0.0,
+    "modulation_3_amount": 0.2,
+    "modulation_3_power": 0.0,
+    "modulation_3_bipolar": 0.0,
+    "modulation_3_bypass": 0.0,
+    "modulation_3_stereo": 0.0,
+    "modulation_4_amount": 0.2,
+    "modulation_4_power": 0.0,
+    "modulation_4_bipolar": 0.0,
+    "modulation_4_bypass": 0.0,
+    "modulation_4_stereo": 0.0,
+    "modulation_5_amount": 0.015,
+    "modulation_5_power": 0.0,
+    "modulation_5_bipolar": 1.0,
+    "modulation_5_bypass": 0.0,
+    "modulation_5_stereo": 0.0,
+    "modulation_6_amount": 0.014,
+    "modulation_6_power": 0.0,
+    "modulation_6_bipolar": 1.0,
+    "modulation_6_bypass": 0.0,
+    "modulation_6_stereo": 0.0,
+    "modulation_7_amount": 0.14,
+    "modulation_7_power": 0.0,
+    "modulation_7_bipolar": 0.0,
+    "modulation_7_bypass": 0.0,
+    "modulation_7_stereo": 0.0,
+    "modulation_8_amount": 0.16,
+    "modulation_8_power": 0.0,
+    "modulation_8_bipolar": 0.0,
+    "modulation_8_bypass": 0.0,
+    "modulation_8_stereo": 0.0,
+    "modulation_9_amount": 0.12,
+    "modulation_9_power": 0.0,
+    "modulation_9_bipolar": 0.0,
+    "modulation_9_bypass": 0.0,
+    "modulation_9_stereo": 0.0,
+    "modulation_10_amount": 0.16,
+    "modulation_10_power": 0.0,
+    "modulation_10_bipolar": 0.0,
+    "modulation_10_bypass": 0.0,
+    "modulation_10_stereo": 0.0,
+    "modulation_11_amount": 0.16,
+    "modulation_11_power": 0.0,
+    "modulation_11_bipolar": 0.0,
+    "modulation_11_bypass": 0.0,
+    "modulation_11_stereo": 0.0,
+    "modulation_12_amount": 0.0,
+    "modulation_12_power": 0.0,
+    "modulation_12_bipolar": 0.0,
+    "modulation_12_bypass": 0.0,
+    "modulation_12_stereo": 0.0,
+    "modulation_13_amount": 0.0,
+    "modulation_13_power": 0.0,
+    "modulation_13_bipolar": 0.0,
+    "modulation_13_bypass": 0.0,
+    "modulation_13_stereo": 0.0,
+    "modulation_14_amount": 0.0,
+    "modulation_14_power": 0.0,
+    "modulation_14_bipolar": 0.0,
+    "modulation_14_bypass": 0.0,
+    "modulation_14_stereo": 0.0,
+    "modulation_15_amount": 0.0,
+    "modulation_15_power": 0.0,
+    "modulation_15_bipolar": 0.0,
+    "modulation_15_bypass": 0.0,
+    "modulation_15_stereo": 0.0,
+    "modulation_16_amount": 0.0,
+    "modulation_16_power": 0.0,
+    "modulation_16_bipolar": 0.0,
+    "modulation_16_bypass": 0.0,
+    "modulation_16_stereo": 0.0,
+    "modulation_17_amount": 0.0,
+    "modulation_17_power": 0.0,
+    "modulation_17_bipolar": 0.0,
+    "modulation_17_bypass": 0.0,
+    "modulation_17_stereo": 0.0,
+    "modulation_18_amount": 0.0,
+    "modulation_18_power": 0.0,
+    "modulation_18_bipolar": 0.0,
+    "modulation_18_bypass": 0.0,
+    "modulation_18_stereo": 0.0,
+    "modulation_19_amount": 0.0,
+    "modulation_19_power": 0.0,
+    "modulation_19_bipolar": 0.0,
+    "modulation_19_bypass": 0.0,
+    "modulation_19_stereo": 0.0,
+    "modulation_20_amount": 0.0,
+    "modulation_20_power": 0.0,
+    "modulation_20_bipolar": 0.0,
+    "modulation_20_bypass": 0.0,
+    "modulation_20_stereo": 0.0,
+    "modulation_21_amount": 0.0,
+    "modulation_21_power": 0.0,
+    "modulation_21_bipolar": 0.0,
+    "modulation_21_bypass": 0.0,
+    "modulation_21_stereo": 0.0,
+    "modulation_22_amount": 0.0,
+    "modulation_22_power": 0.0,
+    "modulation_22_bipolar": 0.0,
+    "modulation_22_bypass": 0.0,
+    "modulation_22_stereo": 0.0,
+    "modulation_23_amount": 0.0,
+    "modulation_23_power": 0.0,
+    "modulation_23_bipolar": 0.0,
+    "modulation_23_bypass": 0.0,
+    "modulation_23_stereo": 0.0,
+    "modulation_24_amount": 0.0,
+    "modulation_24_power": 0.0,
+    "modulation_24_bipolar": 0.0,
+    "modulation_24_bypass": 0.0,
+    "modulation_24_stereo": 0.0,
+    "modulation_25_amount": 0.0,
+    "modulation_25_power": 0.0,
+    "modulation_25_bipolar": 0.0,
+    "modulation_25_bypass": 0.0,
+    "modulation_25_stereo": 0.0,
+    "modulation_26_amount": 0.0,
+    "modulation_26_power": 0.0,
+    "modulation_26_bipolar": 0.0,
+    "modulation_26_bypass": 0.0,
+    "modulation_26_stereo": 0.0,
+    "modulation_27_amount": 0.0,
+    "modulation_27_power": 0.0,
+    "modulation_27_bipolar": 0.0,
+    "modulation_27_bypass": 0.0,
+    "modulation_27_stereo": 0.0,
+    "modulation_28_amount": 0.0,
+    "modulation_28_power": 0.0,
+    "modulation_28_bipolar": 0.0,
+    "modulation_28_bypass": 0.0,
+    "modulation_28_stereo": 0.0,
+    "modulation_29_amount": 0.0,
+    "modulation_29_power": 0.0,
+    "modulation_29_bipolar": 0.0,
+    "modulation_29_bypass": 0.0,
+    "modulation_29_stereo": 0.0,
+    "modulation_30_amount": 0.0,
+    "modulation_30_power": 0.0,
+    "modulation_30_bipolar": 0.0,
+    "modulation_30_bypass": 0.0,
+    "modulation_30_stereo": 0.0,
+    "modulation_31_amount": 0.0,
+    "modulation_31_power": 0.0,
+    "modulation_31_bipolar": 0.0,
+    "modulation_31_bypass": 0.0,
+    "modulation_31_stereo": 0.0,
+    "modulation_32_amount": 0.0,
+    "modulation_32_power": 0.0,
+    "modulation_32_bipolar": 0.0,
+    "modulation_32_bypass": 0.0,
+    "modulation_32_stereo": 0.0,
+    "modulation_33_amount": 0.0,
+    "modulation_33_power": 0.0,
+    "modulation_33_bipolar": 0.0,
+    "modulation_33_bypass": 0.0,
+    "modulation_33_stereo": 0.0,
+    "modulation_34_amount": 0.0,
+    "modulation_34_power": 0.0,
+    "modulation_34_bipolar": 0.0,
+    "modulation_34_bypass": 0.0,
+    "modulation_34_stereo": 0.0,
+    "modulation_35_amount": 0.0,
+    "modulation_35_power": 0.0,
+    "modulation_35_bipolar": 0.0,
+    "modulation_35_bypass": 0.0,
+    "modulation_35_stereo": 0.0,
+    "modulation_36_amount": 0.0,
+    "modulation_36_power": 0.0,
+    "modulation_36_bipolar": 0.0,
+    "modulation_36_bypass": 0.0,
+    "modulation_36_stereo": 0.0,
+    "modulation_37_amount": 0.0,
+    "modulation_37_power": 0.0,
+    "modulation_37_bipolar": 0.0,
+    "modulation_37_bypass": 0.0,
+    "modulation_37_stereo": 0.0,
+    "modulation_38_amount": 0.0,
+    "modulation_38_power": 0.0,
+    "modulation_38_bipolar": 0.0,
+    "modulation_38_bypass": 0.0,
+    "modulation_38_stereo": 0.0,
+    "modulation_39_amount": 0.0,
+    "modulation_39_power": 0.0,
+    "modulation_39_bipolar": 0.0,
+    "modulation_39_bypass": 0.0,
+    "modulation_39_stereo": 0.0,
+    "modulation_40_amount": 0.0,
+    "modulation_40_power": 0.0,
+    "modulation_40_bipolar": 0.0,
+    "modulation_40_bypass": 0.0,
+    "modulation_40_stereo": 0.0,
+    "modulation_41_amount": 0.0,
+    "modulation_41_power": 0.0,
+    "modulation_41_bipolar": 0.0,
+    "modulation_41_bypass": 0.0,
+    "modulation_41_stereo": 0.0,
+    "modulation_42_amount": 0.0,
+    "modulation_42_power": 0.0,
+    "modulation_42_bipolar": 0.0,
+    "modulation_42_bypass": 0.0,
+    "modulation_42_stereo": 0.0,
+    "modulation_43_amount": 0.0,
+    "modulation_43_power": 0.0,
+    "modulation_43_bipolar": 0.0,
+    "modulation_43_bypass": 0.0,
+    "modulation_43_stereo": 0.0,
+    "modulation_44_amount": 0.0,
+    "modulation_44_power": 0.0,
+    "modulation_44_bipolar": 0.0,
+    "modulation_44_bypass": 0.0,
+    "modulation_44_stereo": 0.0,
+    "modulation_45_amount": 0.0,
+    "modulation_45_power": 0.0,
+    "modulation_45_bipolar": 0.0,
+    "modulation_45_bypass": 0.0,
+    "modulation_45_stereo": 0.0,
+    "modulation_46_amount": 0.0,
+    "modulation_46_power": 0.0,
+    "modulation_46_bipolar": 0.0,
+    "modulation_46_bypass": 0.0,
+    "modulation_46_stereo": 0.0,
+    "modulation_47_amount": 0.0,
+    "modulation_47_power": 0.0,
+    "modulation_47_bipolar": 0.0,
+    "modulation_47_bypass": 0.0,
+    "modulation_47_stereo": 0.0,
+    "modulation_48_amount": 0.0,
+    "modulation_48_power": 0.0,
+    "modulation_48_bipolar": 0.0,
+    "modulation_48_bypass": 0.0,
+    "modulation_48_stereo": 0.0,
+    "modulation_49_amount": 0.0,
+    "modulation_49_power": 0.0,
+    "modulation_49_bipolar": 0.0,
+    "modulation_49_bypass": 0.0,
+    "modulation_49_stereo": 0.0,
+    "modulation_50_amount": 0.0,
+    "modulation_50_power": 0.0,
+    "modulation_50_bipolar": 0.0,
+    "modulation_50_bypass": 0.0,
+    "modulation_50_stereo": 0.0,
+    "modulation_51_amount": 0.0,
+    "modulation_51_power": 0.0,
+    "modulation_51_bipolar": 0.0,
+    "modulation_51_bypass": 0.0,
+    "modulation_51_stereo": 0.0,
+    "modulation_52_amount": 0.0,
+    "modulation_52_power": 0.0,
+    "modulation_52_bipolar": 0.0,
+    "modulation_52_bypass": 0.0,
+    "modulation_52_stereo": 0.0,
+    "modulation_53_amount": 0.0,
+    "modulation_53_power": 0.0,
+    "modulation_53_bipolar": 0.0,
+    "modulation_53_bypass": 0.0,
+    "modulation_53_stereo": 0.0,
+    "modulation_54_amount": 0.0,
+    "modulation_54_power": 0.0,
+    "modulation_54_bipolar": 0.0,
+    "modulation_54_bypass": 0.0,
+    "modulation_54_stereo": 0.0,
+    "modulation_55_amount": 0.0,
+    "modulation_55_power": 0.0,
+    "modulation_55_bipolar": 0.0,
+    "modulation_55_bypass": 0.0,
+    "modulation_55_stereo": 0.0,
+    "modulation_56_amount": 0.0,
+    "modulation_56_power": 0.0,
+    "modulation_56_bipolar": 0.0,
+    "modulation_56_bypass": 0.0,
+    "modulation_56_stereo": 0.0,
+    "modulation_57_amount": 0.0,
+    "modulation_57_power": 0.0,
+    "modulation_57_bipolar": 0.0,
+    "modulation_57_bypass": 0.0,
+    "modulation_57_stereo": 0.0,
+    "modulation_58_amount": 0.0,
+    "modulation_58_power": 0.0,
+    "modulation_58_bipolar": 0.0,
+    "modulation_58_bypass": 0.0,
+    "modulation_58_stereo": 0.0,
+    "modulation_59_amount": 0.0,
+    "modulation_59_power": 0.0,
+    "modulation_59_bipolar": 0.0,
+    "modulation_59_bypass": 0.0,
+    "modulation_59_stereo": 0.0,
+    "modulation_60_amount": 0.0,
+    "modulation_60_power": 0.0,
+    "modulation_60_bipolar": 0.0,
+    "modulation_60_bypass": 0.0,
+    "modulation_60_stereo": 0.0,
+    "modulation_61_amount": 0.0,
+    "modulation_61_power": 0.0,
+    "modulation_61_bipolar": 0.0,
+    "modulation_61_bypass": 0.0,
+    "modulation_61_stereo": 0.0,
+    "modulation_62_amount": 0.0,
+    "modulation_62_power": 0.0,
+    "modulation_62_bipolar": 0.0,
+    "modulation_62_bypass": 0.0,
+    "modulation_62_stereo": 0.0,
+    "modulation_63_amount": 0.0,
+    "modulation_63_power": 0.0,
+    "modulation_63_bipolar": 0.0,
+    "modulation_63_bypass": 0.0,
+    "modulation_63_stereo": 0.0,
+    "modulation_64_amount": 0.0,
+    "modulation_64_power": 0.0,
+    "modulation_64_bipolar": 0.0,
+    "modulation_64_bypass": 0.0,
+    "modulation_64_stereo": 0.0,
+    "volume": 6400.0,
+    "polyphony": 1.0,
+    "legato": 1.0,
+    "velocity_track": 0.35,
+    "portamento_force": 0.0,
+    "portamento_time": -4.0589
+  },
+  "synth_version": "1.0.7",
+  "tuning": {
+    "default": true,
+    "mapping_name": "",
+    "reference_midi_note": 0.0,
+    "scale": [
+      0.0,
+      1.0,
+      2.0,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      7.0,
+      8.0,
+      9.0,
+      10.0,
+      11.0,
+      12.0
+    ],
+    "scale_start_midi_note": 60,
+    "tuning_name": ""
+  },
+  "macro1": "Presence",
+  "macro2": "Vibrato",
+  "macro3": "Space",
+  "macro4": "Soften"
+}

@@ -1,0 +1,243 @@
+{
+  "id": "horizon-synth-pulse",
+  "name": "Horizon Synth Pulse",
+  "rate": "1/16",
+  "kind": "chords",
+  "energy": 4,
+  "tags": [
+    "synthpop",
+    "stabs",
+    "chords"
+  ],
+  "description": "Tight pulsing synth-pop chords: X low holds quarter-note blocks, X high drives synced eighth/sixteenth stabs.",
+  "passing": {
+    "name": "Diatonic above",
+    "steps": 2,
+    "degrees": 1,
+    "quality": "auto",
+    "chance": 65
+  },
+  "passingFrom": 70,
+  "variants": [
+    {
+      "name": "Sync push stabs",
+      "voice": "chord",
+      "pitchA": "chord",
+      "voicing": {
+        "name": "Open triad",
+        "indices": [
+          0,
+          2,
+          4
+        ]
+      },
+      "strum": {
+        "name": "Tight up",
+        "order": "up",
+        "offsetsMs": [
+          0,
+          6,
+          12
+        ],
+        "velocity": [
+          0,
+          2,
+          4
+        ]
+      },
+      "voiceLeading": true,
+      "lanes": {
+        "gate": {
+          "length": 16,
+          "steps": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "weights": [
+            100,
+            35,
+            76,
+            42,
+            95,
+            35,
+            84,
+            48,
+            100,
+            35,
+            76,
+            45,
+            95,
+            40,
+            88,
+            55
+          ]
+        },
+        "length": {
+          "length": 8,
+          "steps": [
+            58,
+            40,
+            52,
+            44,
+            62,
+            42,
+            54,
+            48
+          ]
+        },
+        "velocity": {
+          "length": 8,
+          "steps": [
+            94,
+            70,
+            86,
+            74,
+            96,
+            72,
+            90,
+            80
+          ]
+        },
+        "cc1": {
+          "length": 8,
+          "rate": "/2",
+          "steps": [
+            64,
+            72,
+            80,
+            90,
+            96,
+            88,
+            82,
+            74
+          ]
+        },
+        "cc2": {
+          "length": 4,
+          "rate": "/4",
+          "steps": [
+            10,
+            14,
+            18,
+            12
+          ]
+        }
+      }
+    },
+    {
+      "name": "Anthem 8th drive",
+      "voice": "chord",
+      "pitchA": "chord",
+      "voicing": {
+        "name": "Power octave",
+        "indices": [
+          0,
+          2,
+          3
+        ]
+      },
+      "voiceLeading": true,
+      "lanes": {
+        "gate": {
+          "length": 16,
+          "steps": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "weights": [
+            100,
+            42,
+            86,
+            52,
+            98,
+            40,
+            88,
+            55,
+            100,
+            42,
+            86,
+            55,
+            98,
+            45,
+            90,
+            62
+          ]
+        },
+        "length": {
+          "length": 4,
+          "steps": [
+            50,
+            42,
+            58,
+            46
+          ]
+        },
+        "velocity": {
+          "length": 8,
+          "steps": [
+            98,
+            74,
+            90,
+            78,
+            100,
+            76,
+            94,
+            84
+          ]
+        },
+        "cc1": {
+          "length": 8,
+          "rate": "/2",
+          "steps": [
+            72,
+            82,
+            92,
+            104,
+            110,
+            98,
+            88,
+            78
+          ]
+        },
+        "cc2": {
+          "length": 4,
+          "rate": "/4",
+          "steps": [
+            12,
+            16,
+            20,
+            14
+          ]
+        }
+      }
+    }
+  ]
+}
