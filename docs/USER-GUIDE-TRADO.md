@@ -334,7 +334,8 @@ Switch the top bar to **Drummer** and choose a style. Drummer writes ordinary, f
 
 *Drummer view: pick a style, drag the XY pad from Simple/Soft to Complex/Hard, shape each kit piece on its card, choose Fills, or click Reroll.*
 
-- **Style** opens the style browser with **81 built-in factory styles** plus your own (`Yours`) and any styles embedded in the active song (`Song`). Filter by search text, genre, tempo, feel, or source. Clicking a style writes it immediately for instant auditioning; **Done** commits it as one undoable edit, while **Cancel** or **Esc** restores what you had. The **◀ ▶** arrows step through the filtered list.
+- **Style** opens the style browser with **81 built-in factory styles** plus your own (`Yours`) and any styles embedded in the active song (`Song`). Filter by search text, genre, tempo, feel, or source. The detail panel shows an example groove generated at the style's starting XY position; the actual part can differ with its seed, pad position and locks. Clicking a style writes it immediately for instant auditioning; **Done** commits it as one undoable edit, while **Cancel** or **Esc** restores what you had. The **◀ ▶** arrows step through the filtered list.
+- **Explore filters** replaces the quick Type and Character chips with searchable Type, Genre, Character and Tempo lists while keeping results in view; the button counts active filters; **+N more** opens the same panel. Type finds styles with material for a drum piece. Multiple choices in one group are alternatives, and different groups combine. The sidebar appears only when a legacy selected tag needs to be removed.
 - **XY pad**: drag horizontally from **Simple** to **Complex** and vertically from **Soft** to **Hard**. Styles can shift instrumentation as well as velocity (for example, moving from closed hats to ride and crash near the top).
 - **Kit pieces**: each card has an **ON / OFF** switch, a part lock, its own **dice** and a **Way** slider. Click a card to turn that piece on or off; hover it to see highlighted zones on the XY pad where the piece has material.
 - **Fills**: choose **None**, **Beat**, **Half**, or **Bar** to add a turnaround fill at the end of 32- or 64-step parts.
@@ -344,7 +345,7 @@ Switch the top bar to **Drummer** and choose a style. Drummer writes ordinary, f
 - The saved recipe retains the internal seed used to reproduce a generated variation.
 - **Way** nudges each piece simpler or richer independently, and its individual **dice** button rerolls just that piece while keeping the rest of the kit in place. The slider changes the figure at its notches. Unavailable controls are dimmed; hover over them for the reason. A piece can still have no alternate figure at the current position even when its dice is enabled.
 - **Groove · this part**: adjust **Swing**, **Humanize**, **Steps** and **Rate** directly, or open **Groove…** for the full panel. **Apply style groove** copies the style's recommended swing and timing/velocity humanization into the part.
-- **Live pattern preview**: shows the steps of the active voices. **Edit … tracks in Sequencer** opens the full grid.
+- **Live pattern preview**: shows active voices in Sequencer order, with beat numbers and a live playhead. With more than seven active voices, closed and open hats and the toms are grouped where possible; grouped hits show the highest velocity and any accent. The voice count remains the actual count. For larger custom maps, scroll over the preview to see the remaining rows. **Edit … tracks in Sequencer** opens the full grid.
 
 ### Drummer parts, locks and guides
 

@@ -11,6 +11,8 @@
 // is given and calls back.
 
 #include "Library.h"
+#include "Drummer.h"
+#include "ExploreFilters.h"
 #include "PanelWidgets.h"
 #include "StyleFilter.h"
 #include "Theme.h"
@@ -94,6 +96,7 @@ private:
     std::string shown; // id of the style the detail column shows
     int partNumber = 1;
     style::StyleFilter& filter;
+    bool hasSidebar = false;
     bool selecting = false; // the table is being pointed at a style by the code, not by the user
 
     juce::TextEditor search;
@@ -104,6 +107,10 @@ private:
     juce::TextButton reloadButton { "Reload" }, folderButton { "Open folder..." };
     std::vector<std::size_t> rows; // indices into library.styles, in the order shown
     juce::Rectangle<int> titleArea, countArea, detailArea, discardedArea, writesArea;
+    trado::ui::ExploreFilters explore { theme::accent, theme::panelRaised, theme::text, theme::textDim };
+    std::string previewSource;
+    bool previewReady = false;
+    drummer::DrumPlan previewPlan;
 };
 
 } // namespace trado::drummerui

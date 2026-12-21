@@ -273,24 +273,28 @@ public:
         juce::String label;
         juce::Colour colour;
         bool locked = false;
+        int group = 0; // 1: hats, 2: toms; zero preserves an individual row
         int playingStep = -1;
         std::array<std::uint8_t, kMaxSteps> velocities {};
         std::array<bool, kMaxSteps> accents {};
 
         bool operator== (const Row& other) const noexcept
         {
-            return label == other.label && colour == other.colour && locked == other.locked
+            return label == other.label && colour == other.colour && locked == other.locked && group == other.group
                    && playingStep == other.playingStep && velocities == other.velocities && accents == other.accents;
         }
         bool operator!= (const Row& other) const noexcept { return ! (*this == other); }
     };
 
+    static bool compactRows (std::vector<Row>& rows);
     void setPreview (int numSteps, std::vector<Row> rows);
     void paint (juce::Graphics&) override;
+    void mouseWheelMove (const juce::MouseEvent&, const juce::MouseWheelDetails&) override;
 
 private:
     int steps = kDefaultSteps;
     std::vector<Row> previewRows;
+    int firstRow = 0;
 };
 
 } // namespace trado::drummerui

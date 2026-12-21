@@ -80,10 +80,12 @@ struct StyleFilter
     Sources sources;               // none lit = every origin
     std::string search;            // UTF-8; matched without case against the name, the description and the tags
     std::vector<std::string> tags; // per group a style must have one of the ticked ones, and that for every group with a ticked tag
+    std::vector<std::string> character; // Explore: alternatives across the character tags
+    std::uint32_t pieces = 0;           // Explore: styles with any selected piece
     SortKey sortKey = SortKey::name;
     bool ascending = true;
 
-    bool isActive() const { return sources.any() || ! juce::String::fromUTF8 (search.c_str()).trim().isEmpty() || ! tags.empty(); }
+    bool isActive() const { return sources.any() || ! juce::String::fromUTF8 (search.c_str()).trim().isEmpty() || ! tags.empty() || ! character.empty() || pieces != 0; }
 };
 
 inline bool hasTagIn (const std::vector<std::string>& tags, const std::string& tag)
@@ -132,10 +134,18 @@ inline bool passes (const LibraryEntry& e, const StyleFilter& f, const TagGroup*
     const auto needle = juce::String::fromUTF8 (f.search.c_str()).trim();
     auto contains = [&] (const std::string& text) { return juce::String::fromUTF8 (text.c_str()).containsIgnoreCase (needle); };
 
+    const auto material = f.pieces != 0 || needle.isNotEmpty() ? piecesWithMaterial (e.style) : 0u;
+    bool pieceMatches = false;
+    if (needle.isNotEmpty())
+        for (int i = 0; i < kNumPieces; ++i)
+            if ((material & (1u << i)) != 0 && contains (pieceName (static_cast<Piece> (i)))) pieceMatches = true;
     if (needle.isNotEmpty() && ! contains (e.style.name.empty() ? e.style.id : e.style.name) && ! contains (e.style.description)
-        && std::none_of (e.style.tags.begin(), e.style.tags.end(), contains))
+        && std::none_of (e.style.tags.begin(), e.style.tags.end(), contains) && ! pieceMatches)
         return false;
 
+    if (f.pieces != 0 && (material & f.pieces) == 0) return false;
+    if (! f.character.empty() && std::none_of (f.character.begin(), f.character.end(), [&] (const std::string& tag) { return hasTag (e.style, tag); }))
+        return false;
     return passesTags (e.style, f, skip);
 }
 
@@ -290,6 +300,9 @@ inline void dropMissingTags (StyleFilter& f, const Library& lib)
                                                            [&] (const LibraryEntry& e) { return hasTag (e.style, t); });
                                   }),
                   f.tags.end());
+    f.character.erase (std::remove_if (f.character.begin(), f.character.end(), [&] (const std::string& t)
+                                      { return std::none_of (lib.styles.begin(), lib.styles.end(), [&] (const LibraryEntry& e) { return hasTag (e.style, t); }); }),
+                       f.character.end());
 }
 
 } // namespace trado::style

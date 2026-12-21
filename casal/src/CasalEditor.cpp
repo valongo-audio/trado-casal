@@ -11,6 +11,7 @@
 #include "CasalTies.h"
 #include "CasalWindowSize.h"
 #include "CasalUserSave.h"
+#include "CasalExplore.h"
 
 #include <map>
 
@@ -3304,9 +3305,11 @@ void CasalEditor::openBrowser (BrowserKind kind)
     else if (kind == BrowserKind::Style)
     {
         options = { "Styles", "style", "Tags", false, false, {}, {}, {} };
+        options.explore = true;
         options.groupTitle = "Genre";
-        options.columns = { { "Role", 84 }, { "Energy", 76 }, { "Variants", 64 } };
-        options.facetOrder = { { "Role", { "chords", "arpeggio", "bass", "melody", "pad" } },
+        options.columns = { { "Type", 84 }, { "Energy", 76 }, { "Variants", 64 } };
+        options.facetOrder = { { "Type", { "Chords", "Strum", "Arpeggio", "Bass", "Melody", "Pad" } },
+                               { "Character", {} }, { "Role", { "chords", "arpeggio", "bass", "melody", "pad" } },
                                { "Energy", { "1 calm", "2 easy", "3 medium", "4 driving", "5 intense" } },
                                { "Variants", { "1 pattern", "several variants" } },
                                { "Voicing", {} }, { "Strum", {} }, { "Passing chord", {} } };
@@ -3323,15 +3326,26 @@ void CasalEditor::openBrowser (BrowserKind kind)
             d.paint = [lib, i] (juce::Graphics& g, juce::Rectangle<int> area)
             {
                 const auto& s = lib->styles.items[(size_t) i];
-                paintBrowserCard (g, area, s.numFigures() > 1 ? "THE FIRST VARIANT" : "THE PATTERN", cellOfFigure (s.variants.front(), lib->styles.names.name[(size_t) i]),
+                const auto& f = s.variants.front();
+                std::vector<std::pair<juce::String, juce::String>> facts;
+                for (int l = 0; l < kLanes; ++l)
+                    if (f.set[(size_t) l])
+                        facts.push_back ({ preset::kLaneKeys[l], juce::String (f.length[(size_t) l]) + (f.length[(size_t) l] == 1 ? " step" : " steps") });
+                facts.push_back ({ "voice", f.voice == VoiceChord ? "chord" : f.voice == VoiceMono ? "one note" : "as the part has it" });
+                const bool twoColumns = facts.size() > 6;
+                const auto factRows = twoColumns ? (facts.size() + 1) / 2 : facts.size();
+                auto factArea = area.removeFromBottom (juce::jmin (area.getHeight(), 20 + 22 * static_cast<int> (factRows)));
+                paintBrowserCard (g, area, s.numFigures() > 1 ? "THE FIRST VARIANT" : "THE PATTERN", cellOfFigure (f, lib->styles.names.name[(size_t) i]),
                                   trackRoleColour (roleOfKind (s.kind)));
-                if (! s.description.empty())
+                if (! s.description.empty() && area.getHeight() > 0)
                 {
                     g.setColour (trado::ui::palette().textDim);
                     g.setFont (juce::FontOptions (12.5f));
-                    g.drawFittedText (juce::String::fromUTF8 (s.description.c_str()), area.removeFromTop (70), juce::Justification::topLeft, 5, 1.0f);
+                    const int reserveVariants = s.numFigures() > 1 ? 50 : 0;
+                    auto description = area.removeFromTop (juce::jlimit (0, 70, area.getHeight() - reserveVariants));
+                    g.drawFittedText (juce::String::fromUTF8 (s.description.c_str()), description, juce::Justification::topLeft, 5, 1.0f);
                 }
-                if (s.numFigures() > 1)
+                if (s.numFigures() > 1 && area.getHeight() > 20)
                 {
                     juce::StringArray names;
                     for (int v = 0; v < s.numFigures(); ++v)
@@ -3339,16 +3353,18 @@ void CasalEditor::openBrowser (BrowserKind kind)
                     trado::ui::paintSectionTitle (g, area.removeFromTop (20), "THE SEED CHOOSES ONE OF");
                     g.setColour (trado::ui::palette().text);
                     g.setFont (juce::FontOptions (13.5f));
-                    g.drawFittedText (names.joinIntoString ("\n"), area.removeFromTop (juce::jmin (area.getHeight() / 2, 20 * names.size() + 6)), juce::Justification::topLeft, 10, 1.0f);
+                    g.drawFittedText (names.joinIntoString (", "), area.withTrimmedBottom (6), juce::Justification::topLeft, 2, 1.0f);
                 }
-                const auto& f = s.variants.front();
-                std::vector<std::pair<juce::String, juce::String>> facts;
-                for (int l = 0; l < kLanes; ++l)
-                    if (f.set[(size_t) l])
-                        facts.push_back ({ preset::kLaneKeys[l], juce::String (f.length[(size_t) l]) + " steps" });
-                facts.push_back ({ "voice", f.voice == VoiceChord ? "chord" : f.voice == VoiceMono ? "one note" : "as the part has it" });
-                trado::ui::paintSectionTitle (g, area.removeFromTop (20), s.numFigures() > 1 ? "LANES OF THE FIRST" : "LANES");
-                trado::ui::paintFacts (g, area, facts);
+                trado::ui::paintSectionTitle (g, factArea.removeFromTop (20), s.numFigures() > 1 ? "LANES OF THE FIRST" : "LANES");
+                if (twoColumns)
+                {
+                    auto left = factArea.removeFromLeft (factArea.getWidth() / 2);
+                    const auto split = facts.begin() + static_cast<std::ptrdiff_t> (factRows);
+                    trado::ui::paintFacts (g, left, { facts.begin(), split });
+                    trado::ui::paintFacts (g, factArea, { split, facts.end() });
+                }
+                else
+                    trado::ui::paintFacts (g, factArea, facts);
             };
             return d;
         };
@@ -4001,6 +4017,16 @@ std::vector<browser::Entry> CasalEditor::styleEntries() const
         const std::string role = s.kind >= 0 ? kFigureKinds[s.kind] : std::string(), energy = songfacets::energyLabel (s.energy);
         if (! role.empty())
             e.facets.push_back ({ "Role", { role } });
+        std::vector<std::string> types;
+        if (! role.empty())
+        {
+            auto type = role;
+            type[0] = static_cast<char> (std::toupper (static_cast<unsigned char> (type[0])));
+            types.push_back (type);
+        }
+        if (s.strum >= 0) types.push_back ("Strum");
+        e.facets.push_back ({ "Type", types });
+        e.facets.push_back ({ "Character", casal::explore::character (s) });
         if (! energy.empty())
             e.facets.push_back ({ "Energy", { energy } });
         e.facets.push_back ({ "Variants", { s.numFigures() == 1 ? "1 pattern" : "several variants" } });
@@ -4011,7 +4037,7 @@ std::vector<browser::Entry> CasalEditor::styleEntries() const
             e.facets.push_back ({ "Strum", { library->music.strums.name[(size_t) s.strum] } });
         if (s.passing >= 0 && s.passing < library->music.passing.size)
             e.facets.push_back ({ "Passing chord", { library->music.passing.name[(size_t) s.passing] } });
-        e.cells = { role, energy, std::to_string (s.numFigures()) };
+        e.cells = { types.empty() ? std::string() : types.size() == 1 ? types.front() : types.front() + " + Strum", energy, std::to_string (s.numFigures()) };
         e.origin = factory.indexOf (e.id) >= 0 ? browser::Origin::factory : table.names.category[(size_t) i] == "song" ? browser::Origin::song : browser::Origin::yours;
         out.push_back (std::move (e));
     }

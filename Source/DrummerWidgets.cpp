@@ -1072,86 +1072,144 @@ juce::String PieceCardsGrid::getTooltip()
 
 // --- LiveGroovePreview -------------------------------------------------------------------------------------------------------------
 
+bool LiveGroovePreview::compactRows (std::vector<Row>& rows)
+{
+    if (rows.size() <= 7)
+        return false;
+
+    int counts[3] {};
+    for (const auto& row : rows)
+        if (row.group > 0 && row.group <= 2)
+            ++counts[row.group];
+
+    std::vector<Row> compact;
+    int groupIndex[3] { -1, -1, -1 };
+    bool grouped = false;
+    for (auto& row : rows)
+    {
+        const int group = row.group;
+        if (group < 1 || group > 2 || counts[group] < 2)
+        {
+            compact.push_back (std::move (row));
+            continue;
+        }
+        if (groupIndex[group] < 0)
+        {
+            groupIndex[group] = static_cast<int> (compact.size());
+            row.label = group == 1 ? "Hat" : "Toms";
+            if (group == 2)
+                row.colour = juce::Colour (trado::iconColour (IconId::tomLow));
+            compact.push_back (std::move (row));
+        }
+        else
+        {
+            auto& target = compact[static_cast<std::size_t> (groupIndex[group])];
+            for (std::size_t s = 0; s < target.velocities.size(); ++s)
+            {
+                target.velocities[s] = std::max (target.velocities[s], row.velocities[s]);
+                target.accents[s] = target.accents[s] || row.accents[s];
+            }
+            target.locked = target.locked || row.locked;
+            if (target.playingStep < 0)
+                target.playingStep = row.playingStep;
+            grouped = true;
+        }
+    }
+    rows = std::move (compact);
+    return grouped;
+}
+
 void LiveGroovePreview::setPreview (int numSteps, std::vector<Row> rows)
 {
+    numSteps = juce::jlimit (1, kMaxSteps, numSteps);
     if (numSteps != steps || rows != previewRows)
     {
-        steps = juce::jlimit (1, kMaxSteps, numSteps);
+        steps = numSteps;
         previewRows = std::move (rows);
+        firstRow = juce::jlimit (0, std::max (0, static_cast<int> (previewRows.size()) - 1), firstRow);
         repaint();
     }
+}
+
+void LiveGroovePreview::mouseWheelMove (const juce::MouseEvent&, const juce::MouseWheelDetails& wheel)
+{
+    const int visible = std::max (1, (getHeight() - 15) / 13);
+    const int maxFirst = std::max (0, static_cast<int> (previewRows.size()) - visible);
+    firstRow = juce::jlimit (0, maxFirst, firstRow + (wheel.deltaY < 0 ? 1 : (wheel.deltaY > 0 ? -1 : 0)));
+    repaint();
 }
 
 void LiveGroovePreview::paint (juce::Graphics& g)
 {
     const auto r = getLocalBounds();
-
     if (previewRows.empty())
     {
         drawText (g, r, "No hits in this part yet — choose a style, drag the XY pad, or press Reroll",
-                  theme::textDim, 11.5f, juce::Justification::centred);
+                  theme::textDim, 11.5f, juce::Justification::centredLeft);
         return;
     }
 
-    // Every active voice is drawn (a hidden row would hide hits that do play): the rows shrink to fit the strip.
-    const int shown = static_cast<int> (previewRows.size());
-    const int gapY = shown > 5 ? 1 : (r.getHeight() < 70 ? 2 : 3);
-    const int rowH = std::max (5, std::min (18, (r.getHeight() - gapY * std::max (0, shown - 1)) / shown));
-    const float labelFont = rowH >= 12 ? 11.0f : (rowH >= 9 ? 9.0f : 7.5f);
-    const int labelW = 54;
-    const int gridX = r.getX() + labelW + 6;
-    const int gridW = std::max (40, r.getRight() - gridX);
-
-    // Beat grouping gaps so 16, 32, and 64 steps read clearly.
+    constexpr int labelW = 64, beatH = 15, rowPitch = 13, rowH = 12;
+    const int visible = std::max (1, (r.getHeight() - beatH) / rowPitch);
+    const int first = std::min (firstRow, std::max (0, static_cast<int> (previewRows.size()) - visible));
+    const int shown = std::min (visible, static_cast<int> (previewRows.size()) - first);
+    const float gridX = static_cast<float> (r.getX() + labelW);
     const int beats = std::max (1, (steps + 3) / 4);
     const float beatGap = steps > 32 ? 2.0f : 4.0f;
     const float stepGap = steps > 32 ? 1.0f : 2.0f;
-    const float totalGaps = (float) std::max (0, beats - 1) * beatGap + (float) std::max (0, steps - beats) * stepGap;
-    const float cellW = std::max (2.0f, ((float) gridW - totalGaps) / (float) steps);
+    const float totalGaps = static_cast<float> (beats - 1) * beatGap + static_cast<float> (steps - beats) * stepGap;
+    const float cellW = std::max (1.0f, std::min (28.0f, (static_cast<float> (r.getRight()) - gridX - totalGaps) / static_cast<float> (steps)));
+    auto stepX = [&] (int step) { return gridX + static_cast<float> (step) * cellW + static_cast<float> (step / 4) * beatGap
+                                     + static_cast<float> (step - step / 4) * stepGap; };
 
+    for (int beat = 0; beat < beats; ++beat)
+        drawText (g, juce::Rectangle<int> (static_cast<int> (stepX (beat * 4)), r.getY(), 24, beatH),
+                  juce::String (beat + 1), theme::textDim, 9.0f, juce::Justification::centredLeft);
+
+    int playhead = -1;
     for (int i = 0; i < shown; ++i)
     {
-        const auto& row = previewRows[static_cast<std::size_t> (i)];
-        const int y = r.getY() + i * (rowH + gapY);
-        const auto labelRect = juce::Rectangle<int> (r.getX(), y, labelW, rowH);
-        drawText (g, labelRect, row.label, row.colour, labelFont, juce::Justification::centredLeft, true);
-
-        float x = (float) gridX;
-
-        for (int s = 0; s < steps; ++s)
+        const auto& row = previewRows[static_cast<std::size_t> (first + i)];
+        const int y = r.getY() + beatH + i * rowPitch;
+        drawText (g, juce::Rectangle<int> (r.getX(), y, labelW - 5, rowH), row.label, row.colour, 10.0f,
+                  juce::Justification::centredLeft, true);
+        if (row.locked)
         {
-            const auto cell = juce::Rectangle<float> (x, (float) y + 1.0f, cellW, (float) rowH - 2.0f);
-            const std::uint8_t vel = row.velocities[static_cast<std::size_t> (s)];
-            const bool isPlaying = s == row.playingStep;
-
-            if (vel > 0)
+            g.setColour (theme::accent.withAlpha (0.65f));
+            g.fillEllipse (gridX - 7.0f, static_cast<float> (y) + (rowH - 4.0f) * 0.5f, 4.0f, 4.0f);
+        }
+        if (playhead < 0 && row.playingStep >= 0 && row.playingStep < steps)
+            playhead = row.playingStep;
+        for (int step = 0; step < steps; ++step)
+        {
+            const auto cell = juce::Rectangle<float> (stepX (step), static_cast<float> (y + 1), cellW, static_cast<float> (rowH - 2));
+            const auto velocity = row.velocities[static_cast<std::size_t> (step)];
+            g.setColour (velocity > 0 ? row.colour.withMultipliedAlpha (0.50f + 0.50f * velocity / 127.0f)
+                                      : theme::background.brighter (0.04f));
+            g.fillRoundedRectangle (cell, 2.0f);
+            if (step == row.playingStep)
             {
-                const float alpha = 0.50f + 0.50f * (float) vel / 127.0f;
-                g.setColour (row.colour.withMultipliedAlpha (alpha));
-                g.fillRoundedRectangle (cell, 2.5f);
-
-                if (row.accents[static_cast<std::size_t> (s)])
-                {
-                    g.setColour (juce::Colours::white.withAlpha (0.45f));
-                    g.drawRoundedRectangle (cell.reduced (0.5f), 2.5f, 1.0f);
-                }
+                g.setColour (theme::accent.withAlpha (0.14f));
+                g.fillRoundedRectangle (cell, 2.0f);
             }
-            else
+            if (velocity > 0 && row.accents[static_cast<std::size_t> (step)])
             {
-                g.setColour (theme::background.brighter (0.04f));
-                g.fillRoundedRectangle (cell, 2.5f);
+                g.setColour (juce::Colours::white.withAlpha (0.55f));
+                g.drawRoundedRectangle (cell.reduced (0.5f), 2.0f, 1.0f);
             }
-
-            if (isPlaying)
-            {
-                g.setColour (theme::accent);
-                g.drawRoundedRectangle (cell.reduced (0.5f), 2.5f, 1.5f);
-            }
-
-            const bool endOfBeat = (s + 1) % 4 == 0;
-            x += cellW + (endOfBeat ? beatGap : stepGap);
         }
     }
+    if (playhead >= 0)
+    {
+        g.setColour (theme::accent.withAlpha (0.65f));
+        const float x = stepX (playhead) + cellW * 0.5f;
+        g.drawVerticalLine (static_cast<int> (x), static_cast<float> (r.getY() + beatH),
+                            static_cast<float> (r.getY() + beatH + shown * rowPitch - 1));
+    }
+    if (static_cast<int> (previewRows.size()) > visible)
+        drawText (g, juce::Rectangle<int> (static_cast<int> (stepX (steps - 1) + cellW) - 36, r.getY(), 36, beatH),
+                  juce::String (first + 1) + "–" + juce::String (first + shown), theme::textDim, 9.0f,
+                  juce::Justification::centredRight);
 }
 
 } // namespace trado::drummerui

@@ -1,6 +1,7 @@
 #include "check.h"
 
 #include "BrowserFilter.h"
+#include "CasalExplore.h"
 
 namespace
 {
@@ -43,6 +44,30 @@ TEST (casal_browser_search_origin_and_fits_the_key)
     f = {};
     f.forPartOnly = true;
     CHECK (browser::apply (e, f) == std::vector<std::size_t> { 3 });
+}
+
+TEST (casal_browser_search_finds_facet_values)
+{
+    auto entries = sample();
+    entries[0].facets = { { "Type", { "Arpeggio" } }, { "Character", { "Warm" } } };
+    browser::Filter filter;
+    filter.search = "arpeggio WARM pop";
+    CHECK (browser::apply (entries, filter) == std::vector<std::size_t> { 0 });
+    filter.search = "arpeggio cold";
+    CHECK (browser::apply (entries, filter).empty());
+}
+
+TEST (casal_explore_character_aliases_and_triplet_rate)
+{
+    casal::Style style;
+    style.tags = { "fingerpicking", "warm", "other" };
+    style.rate = 4;
+    const auto tags = casal::explore::character (style);
+    const auto has = [&] (const char* tag) { return std::find (tags.begin(), tags.end(), tag) != tags.end(); };
+    CHECK (has ("Picked"));
+    CHECK (has ("Warm"));
+    CHECK (has ("Triplets"));
+    CHECK (! has ("Dark"));
 }
 
 TEST (casal_browser_tags_are_alternatives_inside_a_group_and_all_across_groups)

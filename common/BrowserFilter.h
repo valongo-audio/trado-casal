@@ -74,6 +74,9 @@ inline std::string searchable (const Entry& e)
     std::string s = e.name + " " + e.id + " " + e.group + " " + e.text;
     for (const auto& t : e.tags)
         s += " " + t;
+    for (const auto& facet : e.facets)
+        for (const auto& tag : facet.tags)
+            s += " " + tag;
     return lower (s);
 }
 

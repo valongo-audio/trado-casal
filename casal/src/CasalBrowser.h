@@ -6,6 +6,7 @@
 // Return (or "Apply") chooses the shown entry and closes the window; Esc closes it and changes nothing. Message thread only.
 #include "BrowserFilter.h"
 #include "WindowLayer.h"
+#include "ExploreFilters.h"
 
 #include <functional>
 #include <vector>
@@ -35,6 +36,7 @@ public:
         // As Trado's style window: choosing in the table (a click or up / down) is applied at once through `onPreview`; Done keeps it
         // (`onUse`), Cancel and Esc call `onClose` and the owner puts everything back.
         bool live = false;
+        bool explore = false;
     };
 
     /** The head of the detail column: the name and a line under it; `paintDetail` draws the rest in the room that is left. */
@@ -105,5 +107,6 @@ private:
     trado::ui::TagPane tagPane;
     juce::Viewport tagView;
     juce::TableListBox table { {}, this };
+    std::unique_ptr<trado::ui::ExploreFilters> explore;
 };
 } // namespace casal::ui
