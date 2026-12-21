@@ -16,7 +16,7 @@ POS_INDEX=0
 REQUIRE_UNIVERSAL=0
 REQUIRE_SIGNED=0
 DO_NOTARIZE=0
-PACKAGE_NAME="${TRADO_PKG_NAME:-Trado-Casal-macOS-beta14}"
+PACKAGE_NAME="${TRADO_PKG_NAME:-Trado-Casal-macOS-beta15}"
 PKG_VERSION="${TRADO_PKG_VERSION:-}"
 DISPLAY_VERSION="${TRADO_DISPLAY_VERSION:-}"
 DEFAULT_PAZO_WHEEL_URL="https://github.com/valongo-audio/pazo/releases/download/v1.0.0-beta.18/pazo-1.0.0b18-py3-none-any.whl"
@@ -42,7 +42,7 @@ Usage:
   bash tools/package-trado-macos-pkg.sh [BUILD_DIR] [BUILD_TYPE] [OUT_DIR] [options]
 
 Options:
-  --name <name>                 Output package basename without .pkg (default: Trado-Casal-macOS-beta14)
+  --name <name>                 Output package basename without .pkg (default: Trado-Casal-macOS-beta15)
   --pkg-version <x.y.z>         Numeric pkgbuild version (default: CMake project VERSION)
   --display-version <label>     Display version shown in Installer UI (default: derived from --name / --pkg-version)
   --pazo-wheel <path.whl>       Bundle a local Pazo .whl inside the optional Pazo component (or set PAZO_WHEEL)

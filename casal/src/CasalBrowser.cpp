@@ -85,6 +85,7 @@ Browser::Browser (Options o, std::vector<browser::Entry> e, std::function<Detail
         filter.sortColumn = keep;
         filter.forward = forward;
         search.setText ("", juce::dontSendNotification);
+        if (explore) explore->clearSearchText();
         syncChips();
         rebuild();
     };
@@ -114,6 +115,24 @@ Browser::Browser (Options o, std::vector<browser::Entry> e, std::function<Detail
     tagView.setScrollBarsShown (true, false);
     tagView.setScrollBarThickness (8);
     addAndMakeVisible (tagView);
+    if (options.explore)
+    {
+        const auto& p = pal::palette();
+        explore = std::make_unique<pal::ExploreFilters> (p.accent, p.panelRaised, p.text, p.textDim);
+        explore->onHeightChange = [this] { resized(); };
+        explore->onToggle = [this] (const std::string& value)
+        {
+            if (value.size() < 2 || value[1] != ':') return;
+            const auto tag = value.substr (2);
+            if (value[0] == 'g') browser::toggle (filter, true, tag);
+            else if (value[0] == 't') browser::toggleFacet (filter, "Type", tag);
+            else if (value[0] == 'c') browser::toggleFacet (filter, "Character", tag);
+            else return;
+            rebuild();
+        };
+        addAndMakeVisible (*explore);
+        addAndMakeVisible (explore->toggleButton());
+    }
 
     auto& header = table.getHeader();
     header.addColumn ("Name", colName, 230, 120, -1, juce::TableHeaderComponent::defaultFlags);
@@ -165,16 +184,25 @@ void Browser::rebuild()
     std::vector<trado::ui::TagPane::Item> items;
     tagIndex.clear();
     const auto column = browser::tagColumn (entries, filter, options.facetOrder);
+    std::vector<trado::ui::ExploreFilters::Group> exploreGroups = { { "Type", {} }, { "Genre", {} }, { "Character", {} } };
     std::string lastTitle = "\x01";
     for (const auto& t : column) // the column comes in blocks: Category, each extra group, Tags
     {
         const std::string title = t.isGroup ? options.groupTitle.toStdString() : t.facet.empty() ? "Tags" : t.facet;
-        if (title != lastTitle)
-            items.push_back ({ true, title, 0, false }), lastTitle = title;
         tagIndex.push_back ({ t.isGroup, t.facet, t.tag });
-        items.push_back ({ false, t.tag, t.count, t.ticked });
+        const int group = t.isGroup ? 1 : t.facet == "Type" ? 0 : t.facet == "Character" ? 2 : -1;
+        if (explore && group >= 0)
+            exploreGroups[static_cast<std::size_t> (group)].items.push_back ({ std::string (group == 1 ? "g:" : group == 0 ? "t:" : "c:") + t.tag,
+                                                                            t.tag, t.count, t.ticked });
+        else if (! explore || t.facet != "Role")
+        {
+            if (title != lastTitle)
+                items.push_back ({ true, title, 0, false }), lastTitle = title;
+            items.push_back ({ false, t.tag, t.count, t.ticked });
+        }
     }
     tagPane.setItems (std::move (items));
+    if (explore) explore->setGroups (std::move (exploreGroups));
     tagPane.setSize (tagView.getMaximumVisibleWidth(), tagPane.getContentHeight());
 
     setCount (juce::String ((int) rows.size()) + " / " + juce::String ((int) entries.size())); // how many pass the filters
@@ -269,6 +297,16 @@ bool Browser::layerKey (const juce::KeyPress& key)
 
 void Browser::layoutBody()
 {
+    if (explore)
+    {
+        explore->toggleButton().setBounds (getWidth() - 166, allChip.getY(), 146, allChip.getHeight());
+        auto whole = tagArea.getUnion (bodyArea).getUnion (detailArea);
+        const int h = juce::jmin (explore->preferredHeight (whole.getWidth()), juce::jmax (0, whole.getHeight() - 150));
+        explore->setBounds (whole.removeFromTop (h));
+        tagArea.removeFromTop (h + 6);
+        bodyArea.removeFromTop (h + 6);
+        detailArea.removeFromTop (h + 6);
+    }
     tagView.setBounds (tagArea);
     tagPane.setSize (tagView.getMaximumVisibleWidth(), tagPane.getContentHeight());
     table.setBounds (bodyArea);

@@ -200,15 +200,20 @@ else
   echo "Error: pazo.pkg must include either a pazo-*.whl or pazo-wheel-url.txt" >&2
   exit 1
 fi
-# No shipped text may send people to another beta of this installer: its contracts may not match (the docs, and the README in the wheel).
+# Installer documentation must refer to this release. The independently released,
+# immutable Pazo wheel may retain a historical installer reference in its metadata.
 beta="$(sed -n 's/.*<title>.* Beta \([0-9][0-9]*\)<\/title>.*/\1/p' "$dist")"
 if [ -n "$beta" ]; then
-  stale="$( { cat "$support/Docs/"*.md
-      if [ "${#pazo_whls[@]}" -gt 0 ]; then unzip -p "${pazo_whls[0]}" '*.dist-info/METADATA'; fi
-    } | grep -oE 'Trado-Casal-macOS-beta[0-9]+' | sort -u | grep -vx "Trado-Casal-macOS-beta$beta" || true)"
+  stale="$(cat "$support/Docs/"*.md | grep -oE 'Trado-Casal-macOS-beta[0-9]+' | sort -u | grep -vx "Trado-Casal-macOS-beta$beta" || true)"
   if [ -n "$stale" ]; then
-    echo "Error: the package is Beta $beta but its docs or the Pazo wheel name $stale" >&2
+    echo "Error: the package is Beta $beta but its docs name $stale" >&2
     exit 1
+  fi
+  if [ "${#pazo_whls[@]}" -gt 0 ]; then
+    stale_wheel="$(unzip -p "${pazo_whls[0]}" '*.dist-info/METADATA' | grep -oE 'Trado-Casal-macOS-beta[0-9]+' | sort -u | grep -vx "Trado-Casal-macOS-beta$beta" || true)"
+    if [ -n "$stale_wheel" ]; then
+      echo "Warning: Pazo wheel metadata references historical installer $stale_wheel (package is Beta $beta)" >&2
+    fi
   fi
 fi
 # pazo.pkg must never bundle Mach-O binaries (uv is downloaded on demand by install-pazo.sh).

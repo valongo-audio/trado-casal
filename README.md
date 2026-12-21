@@ -22,18 +22,18 @@ Both plug-ins ship in one Apple Developer ID signed and notarized macOS installe
 
 **From sparse verse to hard-hitting chorus in one XY gesture.** A free MIDI drum sequencer that plays your drum plug-ins.
 
-Program 32-part drum arrangements by hand, or start from 80 Drummer styles and move a pattern musically from a sparse, soft verse to a busy, hard-hitting chorus with one simple XY gesture. Trado sends real MIDI to Logic Drum Kit Designer, BFD, Groove Agent, or any drum instrument in your DAW.
+Program 32-part drum arrangements by hand, or start from 81 Drummer styles and move a pattern musically from a sparse, soft verse to a busy, hard-hitting chorus with one simple XY gesture. Trado sends real MIDI to Logic Drum Kit Designer, BFD, Groove Agent, or any drum instrument in your DAW.
 
 Trado emits MIDI only; it has no built-in sound engine. Your drum plug-in makes the sound.
 
 - **32 parts & Song Mode:** Arrange song blocks with per-part repeat counts, groove settings, and pattern rate.
 - **Per-step editing:** Set velocity, chance, note repeat, accent, flam, conditions, cell locks, and −63 to +63 ms offsets.
-- **80 styles & musical dynamics:** Pick a Drummer style or factory song, then pull the groove softer, harder, simpler, or busier in real time on the XY pad — keeping every velocity and kit shift musical. Drag any part or song into your DAW as `.mid`.
+- **81 styles & musical dynamics:** Pick a Drummer style or factory song, then pull the groove softer, harder, simpler, or busier in real time on the XY pad — keeping every velocity and kit shift musical. Drag any part or song into your DAW as `.mid`.
 - **Built-in & custom note maps:** Ready-to-play maps for Logic Drum Kit Designer, BFD, Groove Agent, MODO DRUM, MY DRUM CORE, Tekno, TR-808/909, and custom kits.
 
 ## Casal
 
-**One XY pad. 141 styles. Polyrhythms that play your synths.** Chords, arpeggios and bass that play any instrument.
+**One XY pad. 142 styles. Polyrhythms that play your synths.** Chords, arpeggios and bass that play any instrument.
 
 Chords and bass for the instruments you already own. Pick one of 105 progressions or play your own, choose a voicing and a strum, and let polyrhythmic lanes turn it into a living chord part, arpeggio or bass line. Casal sends real MIDI to any instrument plug-in in your DAW — a synth, sampler, piano or pad. Vital and Surge XT have ready-made profiles; nothing is limited to them. Your instrument makes the sound.
 
@@ -41,7 +41,7 @@ Casal emits MIDI only; it has no built-in sound engine. Your instrument makes th
 
 - **A chord row you can draw or play:** Pick from 105 progressions or click blocks to write your own. Capture chords from a MIDI keyboard, and Casal names whatever you hold.
 - **Polyrhythmic lanes:** Gate, two melodies, chance, ratchets, slides, tie, velocity, offsets and CC — each lane with its own length, so a short loop takes bars to repeat.
-- **141 styles & an XY pad:** Bass lines, chord comping, arpeggios, melodies and pads in 17 genres. Move the pad from simple to complex and soft to hard, then Reroll for another take. Drag any part into your DAW as `.mid`.
+- **142 styles & an XY pad:** Bass lines, chord comping, arpeggios, melodies and pads in 17 genres. Move the pad from simple to complex and soft to hard, then Reroll for another take. Drag any part into your DAW as `.mid`.
 - **Songs with several tracks:** 42 starter songs split chords, bass and lead across Casal instances that share the same chords and parts.
 
 ## The XY pad
@@ -55,7 +55,7 @@ Both plug-ins generate from a style and a position on the same two axes: left to
 
 ## Create with Pazo
 
-Develop an arrangement in conversation with Claude, Codex, LM Studio or your favorite AI app. Build drum parts, harmony and original synth presets for your open DAW template, then refine the session while you listen with protection for your manual edits. Pair Trado with [Reza](https://valongoaudio.com/reza/) for drum sound design. See [Pazo](https://valongoaudio.com/pazo/).
+Develop custom styles or full arrangements in conversation with Claude, Codex, LM Studio or your favorite AI app. Build drum parts, harmony and original synth presets for your open DAW template, then refine the session while you listen with protection for your manual edits. Pair Trado with [Reza](https://valongoaudio.com/reza/) for drum sound design. See [Pazo](https://valongoaudio.com/pazo/).
 
 ### DAW integrations (optional, alpha)
 

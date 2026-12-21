@@ -3,6 +3,7 @@
 #include "DrummerPanel.h"
 
 #include <algorithm>
+#include <cstdlib>
 
 namespace trado::drummerui
 {
@@ -153,6 +154,24 @@ StylePicker::StylePicker (const style::Library& lib, style::StyleFilter& f, cons
     tagView.setScrollBarsShown (true, false);
     tagView.setScrollBarThickness (8);
     addAndMakeVisible (tagView);
+    explore.onToggle = [this] (const std::string& key)
+    {
+        if (key.rfind ("p:", 0) == 0)
+        {
+            const int piece = std::atoi (key.c_str() + 2);
+            if (piece >= 0 && piece < style::kNumPieces) filter.pieces ^= (1u << piece);
+            filterChanged();
+            return;
+        }
+        if (key.rfind ("c:", 0) != 0) { toggleTag (key); return; }
+        const auto tag = key.substr (2);
+        const auto it = std::find (filter.character.begin(), filter.character.end(), tag);
+        if (it == filter.character.end()) filter.character.push_back (tag); else filter.character.erase (it);
+        filterChanged();
+    };
+    explore.onHeightChange = [this] { resized(); };
+    addAndMakeVisible (explore);
+    addAndMakeVisible (explore.toggleButton());
 
     auto& header = table.getHeader();
     header.addColumn ("Name", colName, 330, 140, -1, juce::TableHeaderComponent::defaultFlags);
@@ -253,9 +272,12 @@ void StylePicker::toggleTag (const std::string& tag)
 void StylePicker::clearAll()
 {
     filter.tags.clear();
+    filter.character.clear();
+    filter.pieces = 0;
     filter.search.clear();
     filter.sources = {};
     search.setText ({}, juce::dontSendNotification);
+    explore.clearSearchText();
     syncSourceButtons();
     filterChanged();
 }
@@ -285,6 +307,15 @@ void StylePicker::updateDetailButtons()
 void StylePicker::rebuildTags()
 {
     std::vector<TagPane::Item> items;
+    std::vector<trado::ui::ExploreFilters::Group> groups = { { "Type", {} }, { "Genre", {} }, { "Character", {} }, { "Tempo", {} } };
+    for (int piece = 0; piece < style::kNumPieces; ++piece)
+    {
+        auto candidate = filter;
+        candidate.pieces = 1u << piece;
+        int count = 0;
+        for (const auto& entry : library.styles) count += style::passes (entry, candidate) ? 1 : 0;
+        groups[0].items.push_back ({ "p:" + std::to_string (piece), PieceStrip::pieceLabel (piece), count, (filter.pieces & (1u << piece)) != 0 });
+    }
 
     for (int g = 0; g < style::kNumTagGroups; ++g)
     {
@@ -294,20 +325,44 @@ void StylePicker::rebuildTags()
         if (tags.empty())
             continue;
 
-        items.push_back ({ true, style::groupName (group), 0, false });
+        // Explore owns genre, tempo and character. Keep legacy selected tags
+        // in the sidebar so existing selections can still be removed.
+        const bool legacySelected = group != style::TagGroup::genre && group != style::TagGroup::tempo
+            && std::any_of (tags.begin(), tags.end(), [this] (const auto& t) { return style::hasTagIn (filter.tags, t); });
+        const bool showSidebar = legacySelected;
+        if (showSidebar)
+            items.push_back ({ true, style::groupName (group), 0, false });
 
         // The number is what the list would keep with this tag ticked too; a tag that would empty it is greyed out.
         for (const auto& t : tags)
-            items.push_back ({ false, t, style::countWithTag (library, filter, t), style::hasTagIn (filter.tags, t) });
+        {
+            const auto count = style::countWithTag (library, filter, t);
+            const auto selected = style::hasTagIn (filter.tags, t);
+            if (showSidebar)
+                items.push_back ({ false, t, count, selected });
+            const int target = group == style::TagGroup::tempo ? 3 : group == style::TagGroup::genre ? 1 : 2;
+            if (target == 2)
+            {
+                auto candidate = filter;
+                candidate.character = { t };
+                int characterCount = 0;
+                for (const auto& entry : library.styles) characterCount += style::passes (entry, candidate) ? 1 : 0;
+                groups[2].items.push_back ({ "c:" + t, t, characterCount, style::hasTagIn (filter.character, t) });
+            }
+            else if (target >= 0) groups[static_cast<std::size_t> (target)].items.push_back ({ t, t, count, selected });
+        }
     }
 
+    hasSidebar = ! items.empty();
     tagPane.setItems (std::move (items));
+    explore.setGroups (std::move (groups));
 }
 
 void StylePicker::rebuildRows()
 {
     rows = style::filtered (library, filter);
     rebuildTags();
+    resized();
     table.updateContent();
     int selectedRow = -1;
 
@@ -475,6 +530,7 @@ void StylePicker::resized()
     yoursButton.setBounds (sourceRow.removeFromLeft (80).reduced (0, 1));
     sourceRow.removeFromLeft (4);
     songButton.setBounds (sourceRow.removeFromLeft (80).reduced (0, 1));
+    explore.toggleButton().setBounds (sourceRow.removeFromRight (146).reduced (0, 1));
     r.removeFromTop (8);
 
     auto bottom = r.removeFromBottom (30);
@@ -485,11 +541,15 @@ void StylePicker::resized()
     bottom.removeFromLeft (12);
     writesArea = bottom;
 
-    const int tagWidth = 210, detailWidth = juce::jlimit (240, 340, r.getWidth() / 4);
+    explore.setBounds (r.removeFromTop (juce::jmin (explore.preferredHeight (r.getWidth()), juce::jmax (0, r.getHeight() - 150))));
+    r.removeFromTop (6);
+
+    const int tagWidth = hasSidebar ? 210 : 0, detailWidth = juce::jlimit (240, 340, r.getWidth() / 4);
     auto left = r.removeFromLeft (tagWidth);
+    tagView.setVisible (hasSidebar);
     tagView.setBounds (left);
     tagPane.setSize (tagView.getMaximumVisibleWidth(), tagPane.getContentHeight());
-    r.removeFromLeft (14);
+    if (hasSidebar) r.removeFromLeft (14);
     auto right = r.removeFromRight (detailWidth);
     r.removeFromRight (14);
     table.setBounds (r);
@@ -539,9 +599,57 @@ void StylePicker::paint (juce::Graphics& g)
     g.drawFittedText (nameOf (e->style), d.removeFromTop (44), juce::Justification::topLeft, 2, 1.0f);
     g.setColour (theme::textDim);
     g.setFont (juce::FontOptions (11.0f));
+    const bool outsideFilter = std::none_of (rows.begin(), rows.end(), [this] (std::size_t row) { return library.styles[row].style.id == shown; });
+    if (outsideFilter)
+    {
+        g.setColour (theme::accent);
+        g.drawText ("Current style" + dot + "outside filter", d.removeFromTop (18), juce::Justification::centredLeft, true);
+        g.setColour (theme::textDim);
+    }
     g.drawText (originName (*e) + dot + (e->fromSong ? juce::String ("travels with the song") : utf8 (e->fileName)) + dot + "schema " + juce::String (e->style.schema),
                 d.removeFromTop (18), juce::Justification::centredLeft, true);
     d.removeFromTop (10);
+
+    // This is a deterministic example at the style's starting XY, not the current part or its locked rows.
+    const auto source = e->style.id + "\n" + e->text;
+    if (! previewReady || previewSource != source)
+    {
+        previewSource = source;
+        previewPlan = drummer::generate (e->style, drummer::startControls (e->style), 0, style::kBarSteps);
+        previewReady = true;
+    }
+    if (d.getHeight() >= 160)
+    {
+        g.setColour (theme::textDim);
+        g.setFont (juce::FontOptions (11.0f, juce::Font::bold));
+        g.drawText ("EXAMPLE GROOVE - START XY", d.removeFromTop (19), juce::Justification::centredLeft);
+        auto grid = d.removeFromTop (juce::jlimit (35, 100, d.getHeight() - 125));
+        int visible = 0;
+        for (int role = 0; role < style::kNumRoles; ++role)
+            if (previewPlan.hits (static_cast<style::Role> (role)) > 0)
+                ++visible;
+        const int rowHeight = juce::jmax (4, juce::jmin (16, grid.getHeight() / juce::jmax (1, visible)));
+        for (int role = 0; role < style::kNumRoles && grid.getHeight() >= rowHeight; ++role)
+        {
+            const auto r = static_cast<style::Role> (role);
+            if (previewPlan.hits (r) == 0)
+                continue;
+            auto row = grid.removeFromTop (rowHeight);
+            g.setColour (theme::textDim);
+            g.setFont (juce::FontOptions (juce::jmin (11.0f, static_cast<float> (rowHeight))));
+            g.drawText (juce::String (style::roleName (r)).replaceCharacter ('_', ' ').toUpperCase(), row.removeFromLeft (76), juce::Justification::centredLeft, true);
+            const float width = static_cast<float> (row.getWidth()) / static_cast<float> (style::kBarSteps);
+            for (int step = 0; step < style::kBarSteps; ++step)
+            {
+                const auto& cell = previewPlan.at (r, step);
+                g.setColour (cell.on ? theme::accent.withMultipliedAlpha (0.5f + 0.5f * cell.velocity / 127.0f)
+                                     : theme::textDim.withAlpha (0.12f));
+                g.fillRoundedRectangle (static_cast<float> (row.getX()) + static_cast<float> (step) * width, static_cast<float> (row.getY()) + 1.0f,
+                                        juce::jmax (1.0f, width - 2.0f), static_cast<float> (rowHeight - 2), 2.0f);
+            }
+        }
+        d.removeFromTop (12);
+    }
 
     // The facts at the bottom, the description above them with the rest of the room.
     auto facts = d.removeFromBottom (5 * 22);

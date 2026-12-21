@@ -874,7 +874,7 @@ void DrummerPanel::updateLivePreview()
     const int playingSlot = processorRef.getPlayingPattern();
     const bool sameSlotPlaying = (playingSlot < 0 || playingSlot == slot);
 
-    std::vector<LiveGroovePreview::Row> rows, kickRows;
+    std::vector<LiveGroovePreview::Row> rows;
     int activeVoices = 0;
 
     for (int row = 0; row < numRows; ++row)
@@ -903,18 +903,20 @@ void DrummerPanel::updateLivePreview()
         item.locked = ((protectedMask >> row) & 1u) != 0;
         const int liveStep = sameSlotPlaying ? processorRef.getTrackStep (row) : -1;
         item.playingStep = snapshotPlayingStep >= 0 ? snapshotPlayingStep : liveStep;
-        const bool isKick = pattern.getRowIcon (row) == trado::IconId::kick;
-        (isKick ? kickRows : rows).push_back (std::move (item));
+        const int role = pattern.getRole (row);
+        if (role == static_cast<int> (style::Role::hat) || role == static_cast<int> (style::Role::hatOpen))
+            item.group = 1;
+        else if (role >= static_cast<int> (style::Role::tom1) && role <= static_cast<int> (style::Role::tom6))
+            item.group = 2;
+        rows.push_back (std::move (item));
     }
 
-    // As in most drum editors, the kick goes at the bottom (the lowest drum lowest on the screen).
-    for (auto& k : kickRows)
-        rows.push_back (std::move (k));
-
+    const bool grouped = LiveGroovePreview::compactRows (rows);
     livePreview.setPreview (numSteps, std::move (rows));
 
-    const auto nextTitle = "LIVE PATTERN PREVIEW (" + juce::String (activeVoices) + " ACTIVE "
-                         + (activeVoices == 1 ? "VOICE" : "VOICES") + " OF " + juce::String (numRows) + ")";
+    const auto nextTitle = "LIVE PATTERN PREVIEW  " + juce::String::charToString (0x00b7) + "  "
+                         + juce::String (activeVoices) + "/" + juce::String (numRows)
+                         + (activeVoices == 1 ? " VOICE" : " VOICES") + (grouped ? " (grouped)" : "");
     if (nextTitle != previewTitleText)
     {
         previewTitleText = nextTitle;
@@ -1429,6 +1431,9 @@ void DrummerPanel::paint (juce::Graphics& g)
             if (filter.sources.yours) what.add ("Yours");
             if (filter.sources.song) what.add ("Song");
             for (const auto& t : filter.tags) what.add (juce::String::fromUTF8 (t.c_str()));
+            for (const auto& t : filter.character) what.add (juce::String::fromUTF8 (t.c_str()));
+            for (int p = 0; p < style::kNumPieces; ++p)
+                if ((filter.pieces & (1u << p)) != 0) what.add (PieceStrip::pieceLabel (p));
             const auto needle = juce::String::fromUTF8 (filter.search.c_str()).trim();
             if (needle.isNotEmpty())
                 what.add (juce::String::charToString (0x201c) + needle + juce::String::charToString (0x201d));
@@ -1608,16 +1613,17 @@ void DrummerPanel::resized()
 
     area.removeFromTop (8);
 
-    // 2. Bottom Live Pattern Preview strip (compact: 104-122 px depending on available height).
-    const int previewHeight = area.getHeight() < 500 ? 104 : 118;
+    // The preview fits nine grouped rows and beat numbers, including at the minimum editor height.
+    const int previewHeight = 154;
     previewCard = area.removeFromBottom (previewHeight);
     {
         auto p = previewCard.reduced (12, 8);
-        auto top = p.removeFromTop (24);
-        editSequencerButton.setBounds (top.removeFromRight (208).reduced (0, 1));
-        top.removeFromRight (10);
-        previewHeaderArea = top;
-        p.removeFromTop (6);
+        auto side = p.removeFromRight (juce::jmin (300, p.getWidth() / 3));
+        auto info = side.withSizeKeepingCentre (side.getWidth(), 68);
+        previewHeaderArea = info.removeFromTop (32);
+        info.removeFromTop (8);
+        editSequencerButton.setBounds (info.removeFromTop (28).withWidth (juce::jmin (208, info.getWidth())));
+        p.removeFromRight (12);
         livePreview.setBounds (p);
     }
 

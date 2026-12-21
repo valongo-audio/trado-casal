@@ -99,6 +99,41 @@ TEST (stylefilter_tags_of_one_group_are_alternatives_and_groups_all_apply)
     CHECK (ids (lib, f) == (std::vector<std::string> { "md-rock-cali" }));
 }
 
+TEST (stylefilter_explore_character_tags_are_alternatives_across_legacy_groups)
+{
+    auto lib = sample();
+    lib.styles[0].style.tags = { "house", "swing" };
+    lib.styles[1].style.tags = { "house", "ride" };
+    lib.styles[2].style.tags = { "rock", "ride" };
+    StyleFilter filter;
+    filter.tags = { "house" };
+    filter.character = { "swing", "ride" };
+    CHECK (ids (lib, filter) == (std::vector<std::string> { "house", "md-rock-cali" }));
+    filter.character = { "ride" };
+    CHECK (ids (lib, filter) == (std::vector<std::string> { "md-rock-cali" }));
+    filter.character = { "missing" };
+    dropMissingTags (filter, lib);
+    CHECK (filter.character.empty());
+}
+
+TEST (stylefilter_explore_finds_styles_by_piece)
+{
+    auto lib = sample();
+    AnchorLevel kick, snare;
+    kick.pattern.push_back ({ "kick", "|x---------------|" });
+    snare.pattern.push_back ({ "snare", "|----x-----------|" });
+    lib.styles[0].style.anchor.push_back (kick);
+    lib.styles[1].style.anchor.push_back (snare);
+    StyleFilter filter;
+    filter.pieces = 1u << static_cast<int> (Piece::kick);
+    CHECK (ids (lib, filter) == (std::vector<std::string> { "house" }));
+    filter.pieces |= 1u << static_cast<int> (Piece::snare);
+    CHECK (ids (lib, filter) == (std::vector<std::string> { "house", "md-rock-cali" }));
+    filter = {};
+    filter.search = "snare";
+    CHECK (ids (lib, filter) == (std::vector<std::string> { "md-rock-cali" }));
+}
+
 TEST (stylefilter_counts_say_what_a_tag_would_give)
 {
     auto lib = sample();
