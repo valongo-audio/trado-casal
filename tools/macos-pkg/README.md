@@ -22,14 +22,14 @@ The installer art and pages live in `tools/macos-pkg/art/`: a light and a dark w
 make package-trado-pkg
 ```
 
-This builds `dist/Trado-Casal-macOS-beta12.pkg` and `dist/Trado-Casal-macOS-beta12.pkg.sha256` without Developer ID signatures.
+This builds `dist/Trado-Casal-macOS-beta13.pkg` and `dist/Trado-Casal-macOS-beta13.pkg.sha256` without Developer ID signatures.
 
 ### Adding Reza
 
 ```bash
 bash tools/package-trado-macos-pkg.sh build-universal Release dist \
   --reza-build ../drum-synth/build-universal \
-  --name Trado-Casal-macOS-beta12 --require-universal
+  --name Trado-Casal-macOS-beta13 --require-universal
 ```
 
 - `--reza-build <dir>` is Reza's build directory, the one that holds `Reza_artefacts/<BUILD_TYPE>/{VST3,AU}` (`make build-universal` in the Reza checkout; use that one for a release so `--require-universal` also checks Reza). Also `REZA_BUILD`.
@@ -78,9 +78,9 @@ From clean, committed Trado/Casal and Reza checkouts, supply a previously downlo
 CODESIGN_IDENTITY="Developer ID Application: Your Name (YOURTEAMID)" \
 INSTALLER_SIGN_IDENTITY="Developer ID Installer: Your Name (YOURTEAMID)" \
 NOTARY_KEYCHAIN_PROFILE="valongo-notary" \
-PAZO_WHEEL="/path/to/pazo-1.0.0b14-py3-none-any.whl" \
+PAZO_WHEEL="/path/to/pazo-1.0.0b17-py3-none-any.whl" \
 PAZO_WHEEL_SHA256="<sha256 from the release SHA256SUMS.txt>" \
-make release-pkg VERSION=1.0.0-beta.12
+make release-pkg VERSION=1.0.0-beta.13
 ```
 
 `REZA_ROOT` optionally selects the Reza checkout (default: `../drum-synth`). The command rejects uncommitted changes in either checkout, verifies the wheel, tests both projects, builds their Universal plug-ins and Reza's factory-kits tool, signs and notarizes the package, and runs `verify-macos-pkg.sh`. It prints both source commits, the package path and its SHA-256. The build targets install plug-ins in the current user's Library as part of compilation.

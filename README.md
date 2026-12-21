@@ -75,8 +75,8 @@ Credits: [REAPER MCP](https://github.com/TwelveTake-Studios/reaper-mcp) by Twelv
 
 ### 1. Download & install
 
-1. Download **`Trado-Casal-macOS-beta12.pkg`** from the [v1.0.0-beta.12 release](https://github.com/valongo-audio/trado-casal/releases/tag/v1.0.0-beta.12).
-2. Double-click **`Trado-Casal-macOS-beta12.pkg`** and follow the macOS Installer. It is **signed with an Apple Developer ID and notarized by Apple** (Universal `arm64` + `x86_64`, macOS 10.15+) and installs:
+1. Download **`Trado-Casal-macOS-beta13.pkg`** from the [v1.0.0-beta.13 release](https://github.com/valongo-audio/trado-casal/releases/tag/v1.0.0-beta.13).
+2. Double-click **`Trado-Casal-macOS-beta13.pkg`** and follow the macOS Installer. It is **signed with an Apple Developer ID and notarized by Apple** (Universal `arm64` + `x86_64`, macOS 10.15+) and installs:
    - **Trado** (`VST3`) → `/Library/Audio/Plug-Ins/VST3/Trado.vst3`
    - **Trado MIDI** (`AU MIDI FX`) → `/Library/Audio/Plug-Ins/Components/Trado MIDI.component`
    - **Casal** (`VST3`) → `/Library/Audio/Plug-Ins/VST3/Casal.vst3`
