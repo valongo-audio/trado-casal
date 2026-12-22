@@ -55,17 +55,11 @@ Both plug-ins generate from a style and a position on the same two axes: left to
 
 ## Create with Pazo
 
-Develop custom styles or full arrangements in conversation with Claude, Codex, LM Studio or your favorite AI app. Build drum parts, harmony and original synth presets for your open DAW template, then refine the session while you listen with protection for your manual edits. Pair Trado with [Reza](https://valongoaudio.com/reza/) for drum sound design. See [Pazo](https://valongoaudio.com/pazo/).
+Develop custom styles or full arrangements in conversation with Claude, Codex, LM Studio or your favorite AI app. Build drum parts, harmony and original synth presets for the tracks open in your DAW, then refine the session while you listen with protection for your manual edits. Pair Trado with [Reza](https://valongoaudio.com/reza/) for drum sound design. See [Pazo](https://valongoaudio.com/pazo/).
 
-### DAW integrations (optional, alpha)
+### Working with a DAW MCP server
 
-With Pazo, your AI app can also work with your DAW through an optional third-party DAW MCP. Follow the chosen project’s own installation and connection documentation. The assistant uses the connected server’s available tools while Pazo Link handles the sequencers and Reza. Try:
-
-- *“Build my template in REAPER with Trado and Reza, then write a 112 BPM indie pop verse and chorus.”*
-- *“List the FX parameters on the Bass track in REAPER, then close the filter a little for the verse.”*
-- *“Add a sidechain in REAPER so the bass ducks under the Trado kick.”*
-
-Credits: [REAPER MCP](https://github.com/TwelveTake-Studios/reaper-mcp) by TwelveTake Studios LLC, [AbletonMCP](https://github.com/ahujasid/ableton-mcp) by Siddharth Ahuja (`ahujasid`) and [wigai-full](https://github.com/glassdimly/wigai-full) by glassdimly (fork of fabb’s WigAI), all MIT. They are independent projects, not bundled with Pazo. [Setup and limits](https://valongoaudio.com/docs/pazo/#optional-third-party-daw-mcp-servers-alpha).
+If your DAW has an MCP server connected to your AI app, Pazo can use it to add the Trado and Casal tracks and route them into your instruments, then write into them over Link as usual. Pazo neither bundles nor depends on any DAW MCP server. See [how Pazo works with a DAW MCP server](https://valongoaudio.com/docs/pazo/#working-with-a-daw-mcp-server) and the [list of DAW MCP servers](https://valongoaudio.com/docs/daw-mcp-servers/).
 
 **100% offline, zero telemetry:** Valongo Audio plug-ins have no internet access built in and require no account, activation, or DRM. Pazo runs locally on your Mac with whichever AI assistant you choose.
 

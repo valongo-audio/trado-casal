@@ -171,6 +171,7 @@ private:
     void syncRecipeControls();
     void clearRecipe();
     void refreshLibrary();
+    void adoptLibrary (std::shared_ptr<const casal::Library> extended);
     void fillLibraryControls();
     void updateStyleButton(); // the style button shows the name of the style the (hidden) styleBox holds
     void paintCycle (juce::Graphics&);

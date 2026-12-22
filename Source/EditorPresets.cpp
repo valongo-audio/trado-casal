@@ -764,6 +764,38 @@ void TradoEditor::askLoadSong (const trado::songfile::SongFile& t, const juce::S
         return;
     }
 
+    const auto& current = processorRef.getDrummerState().song;
+
+    if (! current.name.empty() && ! current.factory) // a song of the user's with changes: it can be saved first, as in Casal (E84.1)
+    {
+        const auto currentName = juce::String::fromUTF8 (current.name.c_str());
+        auto* ask = new juce::AlertWindow ("Load song \"" + name + "\"",
+                                           "The song \"" + currentName + "\" has changes that are not saved. Loading \"" + name + "\" (" + juce::String (parts)
+                                               + " parts) replaces every part of the project, and it cannot be undone.",
+                                           juce::MessageBoxIconType::WarningIcon, this);
+        ask->addButton ("Save, then load", 1, juce::KeyPress (juce::KeyPress::returnKey));
+        ask->addButton ("Discard changes", 2);
+        ask->addButton ("Cancel", 0, juce::KeyPress (juce::KeyPress::escapeKey));
+        ask->enterModalState (true, juce::ModalCallbackFunction::create ([self, t, note, libraryIndex, currentName] (int result)
+        {
+            if (self == nullptr || result == 0)
+                return;
+
+            if (result == 1)
+            {
+                // Over its own file, keeping the metadata it has (as Save does); if that fails, nothing is loaded.
+                const auto* entry = self->currentSongEntry();
+                const auto meta = entry != nullptr ? trado::songfile::metaOf (entry->value) : trado::songfile::SongMeta();
+
+                if (! self->saveSongNamed (currentName, -1, entry != nullptr ? &meta : nullptr))
+                    return;
+            }
+
+            self->applyWholeSong (t, note, libraryIndex);
+        }), true);
+        return;
+    }
+
     auto* alert = createSongConfirmWindow (name, parts).release();
     alert->enterModalState (true, juce::ModalCallbackFunction::create ([self, t, note, libraryIndex] (int result)
     {

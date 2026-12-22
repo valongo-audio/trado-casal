@@ -307,4 +307,64 @@ inline std::shared_ptr<const Library> libraryAfterSave (const Library& current, 
     const auto lib = buildLibrary (juce::JSON::toString (data, true), &error);
     return lib != nullptr ? lib : fail (error);
 }
+
+/** `current` plus the entries of `table` ("styles" or "progressions") that are in the user's folder and not in it yet: files saved since the instance was
+    created, or since the project was. Null when there is nothing to add. An id the instance already has keeps its entry, so nothing that plays changes, and the
+    new ones go to the end of their table, so no index moves. A file that does not pass the check of the user data is left out. Message thread only. */
+inline std::shared_ptr<const Library> libraryWithNewFiles (const Library& current, const juce::File& dir, const juce::String& table)
+{
+    const bool styles = table == "styles";
+    if (! styles && table != "progressions")
+        return nullptr;
+    const int t = styles ? 5 : 4;
+    const auto tableDir = dir.getChildFile (userdata::folderOf (table));
+    if (! tableDir.isDirectory())
+        return nullptr;
+    auto files = tableDir.findChildFiles (juce::File::findFiles, true, userdata::filePattern (table));
+    std::sort (files.begin(), files.end(), [] (const juce::File& a, const juce::File& b) { return a.getFullPathName() < b.getFullPathName(); });
+
+    const Library* base = &current;
+    std::shared_ptr<const Library> grown; // `current` plus the blocks of the styles accepted so far
+    std::set<juce::String> seen;
+    juce::Array<juce::var> added;
+    for (const auto& file : files)
+    {
+        if (file.getSize() > userdata::kMaxFileBytes)
+            continue;
+        auto entry = juce::JSON::parse (file);
+        const auto id = entry.getProperty ("id", {}).toString();
+        const auto& names = styles ? current.styles.names : current.progressions.names;
+        if (entry.getDynamicObject() == nullptr || id.isEmpty() || seen.count (id) > 0 || names.indexOf (id.toStdString()) >= 0)
+            continue;
+        const auto parent = file.getParentDirectory();
+        entry.getDynamicObject()->setProperty ("category", parent == tableDir ? juce::String ("custom") : parent.getFileName());
+
+        std::shared_ptr<const Library> withBlocks;
+        if (juce::String why; styles && ! userdata::withBlocksOf (entry, *base, withBlocks, why))
+            continue;
+        if (userdata::checkEntry (t, entry, withBlocks != nullptr ? *withBlocks : *base).isNotEmpty())
+            continue;
+        if (withBlocks != nullptr)
+        {
+            grown = withBlocks;
+            base = grown.get();
+        }
+        seen.insert (id);
+        added.add (entry);
+    }
+    if (added.isEmpty())
+        return nullptr;
+
+    juce::var data (new juce::DynamicObject());
+    if (base->custom.isNotEmpty())
+        data = juce::JSON::parse (base->custom);
+    if (data.getDynamicObject() == nullptr)
+        return nullptr;
+    juce::Array<juce::var> list;
+    if (const auto* have = data.getProperty (juce::Identifier (table), {}).getArray())
+        list = *have;
+    list.addArray (added);
+    data.getDynamicObject()->setProperty (juce::Identifier (table), list);
+    return buildLibrary (juce::JSON::toString (data, true));
+}
 } // namespace casal::usersave

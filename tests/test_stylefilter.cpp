@@ -128,10 +128,12 @@ TEST (stylefilter_explore_finds_styles_by_piece)
     filter.pieces = 1u << static_cast<int> (Piece::kick);
     CHECK (ids (lib, filter) == (std::vector<std::string> { "house" }));
     filter.pieces |= 1u << static_cast<int> (Piece::snare);
-    CHECK (ids (lib, filter) == (std::vector<std::string> { "house", "md-rock-cali" }));
+    CHECK (ids (lib, filter).empty()); // ticked pieces are ANDed: no style has both
+    lib.styles[0].style.anchor.push_back (snare);
+    CHECK (ids (lib, filter) == (std::vector<std::string> { "house" }));
     filter = {};
     filter.search = "snare";
-    CHECK (ids (lib, filter) == (std::vector<std::string> { "md-rock-cali" }));
+    CHECK (ids (lib, filter) == (std::vector<std::string> { "house", "md-rock-cali" }));
 }
 
 TEST (stylefilter_counts_say_what_a_tag_would_give)

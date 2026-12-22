@@ -37,6 +37,13 @@ public:
         // (`onUse`), Cancel and Esc call `onClose` and the owner puts everything back.
         bool live = false;
         bool explore = false;
+        // The open filter panel of Songs, as Trado's Presets window: the groups in the order of the panel (the category takes the name of `groupTitle`,
+        // the other names are facets), the ones the closed bar shows and the one beside the filter search. Empty `exploreOrder` = the style window's own (Type, Genre, Character).
+        std::vector<juce::String> exploreOrder {};
+        std::vector<int> exploreCompact {};
+        int exploreInline = -1;
+        bool originChips = true;
+    juce::String searchBy; // non-empty: the placeholder says "... by <searchBy>" instead of the generic wording           // the All / Factory / Yours / Song chips; the Favorites chip is always there
     };
 
     /** The head of the detail column: the name and a line under it; `paintDetail` draws the rest in the room that is left. */

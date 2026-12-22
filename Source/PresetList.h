@@ -108,6 +108,7 @@ inline std::vector<Entry> filter (const std::vector<Entry>& all, const juce::Str
 enum class Group { genre, use, tempo, energy, feel, parts, source, lists };
 
 inline constexpr int kNumGroups = 8;
+inline constexpr const char* kFavoritesTag = "Favorites"; // the first tag of the Lists group (songlists::kFavorites)
 
 inline const char* groupName (Group g) noexcept
 {

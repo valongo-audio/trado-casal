@@ -65,30 +65,19 @@ public:
         if (expanded && preferredHeight() != oldHeight && onHeightChange) onHeightChange();
     }
 
+    /** Which groups the closed bar shows, in order (default Casal: 0 and 2). */
+    void setCompactGroups (std::vector<int> next) { compactGroups = std::move (next); resized(); }
+    /** The group shown beside the filter search in the open panel (default 3); every other group is a card. -1 = all cards. */
+    void setInlineGroup (int index) { inlineGroup = index; rebuildButtons(); resized(); }
     juce::TextButton& toggleButton() noexcept { return toggle; }
     void clearSearchText() { search.clear(); }
     int preferredHeight (int availableWidth = -1) const noexcept
     {
         if (! expanded) return 58;
         // Reserve scrollbar width when measuring: this also avoids a wrap/scrollbar feedback loop.
-        const int columns = juce::jmax (1, juce::jmin (3, static_cast<int> (groups.size())));
         const int width = availableWidth >= 0 ? availableWidth : getWidth();
-        const int columnWidth = juce::jmax (1, (width - 7) / columns);
-        const int usableWidth = juce::jmax (1, columnWidth - 24);
-        int maxHeight = 60;
-        for (int group = 0; group < columns; ++group)
-        {
-            int x = 0, y = 30;
-            for (const auto& b : buttons)
-            {
-                if (! b.full || b.group != group) continue;
-                const int width = juce::jmin (buttonWidth (*b.widget), usableWidth);
-                if (x + width > usableWidth && x > 0) { x = 0; y += 26; }
-                x += width + 4;
-            }
-            maxHeight = juce::jmax (maxHeight, y + 30);
-        }
-        return juce::jmin (232, 26 + 6 + maxHeight);
+        const int cardsHeight = const_cast<ExploreFilters*> (this)->layoutCards (juce::jmax (1, width - 7), false);
+        return juce::jmin (232, 26 + 6 + juce::jmax (60, cardsHeight));
     }
     void resized() override
     {
@@ -101,7 +90,7 @@ public:
         }
         else
         {
-            for (auto& b : buttons) if (b.full && b.group >= 3) b.widget->setVisible (false);
+            for (auto& b : buttons) if (b.full && b.group == inlineGroup) b.widget->setVisible (false);
             auto compact = bounds;
             layoutCompact (compact);
         }
@@ -114,12 +103,12 @@ public:
             auto searchRow = topRow.removeFromLeft (juce::jmin (320, topRow.getWidth())).reduced (1);
             clearSearch.setBounds (searchRow.removeFromRight (26));
             search.setBounds (searchRow);
-            if (groups.size() > 3)
+            if (inlineGroup >= 0 && inlineGroup < static_cast<int> (groups.size()))
             {
                 topRow.removeFromLeft (12);
-                titleAreas.push_back ({ topRow.removeFromLeft (50), groups[3].title.toUpperCase() });
+                titleAreas.push_back ({ topRow.removeFromLeft (50), groups[static_cast<std::size_t> (inlineGroup)].title.toUpperCase() });
                 for (auto& b : buttons)
-                    if (b.full && b.group == 3)
+                    if (b.full && b.group == inlineGroup)
                     {
                         const int w = buttonWidth (*b.widget);
                         const bool fits = topRow.getWidth() >= w;
@@ -185,7 +174,7 @@ private:
             juce::MessageManager::callAsync ([safe, key] { if (safe != nullptr && safe->onToggle) safe->onToggle (key); });
         };
         auto* raw = button.get();
-        if (full && group < 3) content.addAndMakeVisible (raw); else addAndMakeVisible (raw);
+        if (full && group != inlineGroup) content.addAndMakeVisible (raw); else addAndMakeVisible (raw);
         buttons.push_back ({ std::move (button), group, full });
     }
 
@@ -216,9 +205,9 @@ private:
         titleAreas.clear();
         for (auto& b : moreButtons) b.setVisible (false);
         for (auto& b : buttons) if (! b.full) b.widget->setVisible (false);
-        for (int group : { 0, 2 })
+        for (int group : compactGroups)
         {
-            if (group >= static_cast<int> (groups.size())) continue;
+            if (group >= static_cast<int> (groups.size()) || group >= static_cast<int> (moreButtons.size())) continue;
             auto row = area.removeFromTop (27);
             titleAreas.push_back ({ row.removeFromLeft (82), groups[static_cast<std::size_t> (group)].title.toUpperCase() });
             std::vector<Button*> items;
@@ -250,35 +239,46 @@ private:
         }
     }
 
+    /** The cards (every group but the inline one) in rows of up to three; returns the height they need. With `place` it also sets the buttons,
+        the titles and the card frames. */
+    int layoutCards (int width, bool place)
+    {
+        if (place) { content.titles.clear(); content.cards.clear(); content.dim = dim; content.surface = surface; }
+        std::vector<int> cards;
+        for (int group = 0; group < static_cast<int> (groups.size()); ++group)
+            if (group != inlineGroup) cards.push_back (group);
+        const int columns = juce::jmax (1, juce::jmin (3, static_cast<int> (cards.size())));
+        const int columnWidth = juce::jmax (1, width / columns);
+        int top = 0;
+        for (int start = 0; start < static_cast<int> (cards.size()); start += columns)
+        {
+            int rowHeight = 0;
+            for (int i = start; i < juce::jmin (start + columns, static_cast<int> (cards.size())); ++i)
+            {
+                const int column = i - start, group = cards[static_cast<std::size_t> (i)];
+                const int left = column * columnWidth + 12, right = (column + 1) * columnWidth - 12;
+                if (place) content.titles.push_back ({ { left, top + 5, right - left, 22 }, groups[static_cast<std::size_t> (group)].title.toUpperCase() });
+                int x = left, y = top + 30;
+                for (auto& b : buttons)
+                {
+                    if (! b.full || b.group != group) continue;
+                    const int w = juce::jmin (buttonWidth (*b.widget), juce::jmax (1, right - left));
+                    if (x + w > right && x > left) { x = left; y += 26; }
+                    if (place) b.widget->setBounds (x, y, w, 22);
+                    x += w + 4;
+                }
+                if (place) content.cards.push_back ({ left - 8, top, right - left + 16, y - top + 30 });
+                rowHeight = juce::jmax (rowHeight, y + 30 - top);
+            }
+            top += rowHeight + 8;
+        }
+        return juce::jmax (0, top - 8);
+    }
+
     void layoutExpanded (int width)
     {
-        content.titles.clear();
-        content.cards.clear();
-        content.dim = dim;
-        content.surface = surface;
-        const int columns = juce::jmin (3, static_cast<int> (groups.size()));
-        const int columnWidth = juce::jmax (1, width / juce::jmax (1, columns));
-        int maxHeight = 0;
-        for (int group = 0; group < juce::jmin (3, static_cast<int> (groups.size())); ++group)
-        {
-            const bool extra = group >= 3;
-            const int left = extra ? 12 : group * columnWidth + 12;
-            const int right = extra ? width - 12 : (group + 1) * columnWidth - 12;
-            const int top = extra ? maxHeight + 8 : 0;
-            content.titles.push_back ({ { left, top + 5, right - left, 22 }, groups[static_cast<std::size_t> (group)].title.toUpperCase() });
-            int x = left, y = top + 30;
-            for (auto& b : buttons)
-            {
-                if (! b.full || b.group != group) continue;
-                const int w = juce::jmin (buttonWidth (*b.widget), right - left);
-                if (x + w > right && x > left) { x = left; y += 26; }
-                b.widget->setBounds (x, y, w, 22);
-                x += w + 4;
-            }
-            content.cards.push_back ({ left - 8, top, right - left + 16, y - top + 30 });
-            maxHeight = juce::jmax (maxHeight, y + 30);
-        }
-        content.setSize (width, juce::jmax (viewport.getHeight(), maxHeight));
+        const int height = layoutCards (width, true);
+        content.setSize (width, juce::jmax (viewport.getHeight(), height));
         content.repaint();
     }
 
@@ -292,7 +292,9 @@ private:
     }
     juce::Colour accent, surface, text, dim;
     juce::TextButton toggle;
-    std::array<juce::TextButton, 3> moreButtons;
+    std::array<juce::TextButton, 8> moreButtons;
+    std::vector<int> compactGroups { 0, 2 };
+    int inlineGroup = 3; // the group shown in the row of the filter search (one that is short: Tempo); -1 = none
     juce::TextButton clearSearch;
     juce::TextEditor search;
     juce::Viewport viewport;

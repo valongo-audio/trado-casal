@@ -25,13 +25,15 @@ Browser::Browser (Options o, std::vector<browser::Entry> e, std::function<Detail
             onPoint (pointed);
         repaint();
     };
-    tagWidth = 210;
+    tagWidth = options.explore && ! options.exploreOrder.empty() ? 0 : 210;
     hasDetail = true;
 
     search.setText (juce::String::fromUTF8 (filter.search.c_str()), juce::dontSendNotification);
     const bool hasText = std::any_of (entries.begin(), entries.end(), [] (const browser::Entry& e) { return ! e.text.empty(); });
     search.setTextToShowWhenEmpty ("Search " + juce::String ((int) entries.size()) + " " + options.noun + (entries.size() == 1 ? "" : "s")
-                                       + " by name, " + options.groupTitle.toLowerCase() + (hasText ? ", tag or description" : " or tag"), pal::palette().textDim);
+                                       + " by " + (options.searchBy.isNotEmpty() ? options.searchBy
+                                                                                  : "name, " + options.groupTitle.toLowerCase() + (hasText ? ", tag or description" : " or tag")),
+                                   pal::palette().textDim);
     search.onTextChange = [this] { filter.search = search.getText().toStdString(); rebuild(); };
 
     closeButton.setTooltip ("Close the window and change nothing. Esc");
@@ -50,11 +52,12 @@ Browser::Browser (Options o, std::vector<browser::Entry> e, std::function<Detail
     addTop (closeButton, 78);
     addTop (useButton, 96, true);
 
-    for (auto* chip : { &allChip, &factoryChip, &yoursChip, &songChip })
-    {
-        addChip (*chip, 92);
-        chip->setRadioGroupId (0); // the origin chips combine; "All" is none lit
-    }
+    if (options.originChips)
+        for (auto* chip : { &allChip, &factoryChip, &yoursChip, &songChip })
+        {
+            addChip (*chip, 92);
+            chip->setRadioGroupId (0); // the origin chips combine; "All" is none lit
+        }
     allChip.onClick = [this] { filter.factory = filter.yours = filter.song = false; syncChips(); rebuild(); };
     factoryChip.onClick = [this] { filter.factory = factoryChip.getToggleState(); syncChips(); rebuild(); };
     yoursChip.onClick = [this] { filter.yours = yoursChip.getToggleState(); syncChips(); rebuild(); };
@@ -122,6 +125,18 @@ Browser::Browser (Options o, std::vector<browser::Entry> e, std::function<Detail
         explore->onHeightChange = [this] { resized(); };
         explore->onToggle = [this] (const std::string& value)
         {
+            if (! options.exploreOrder.empty()) // the groups of the panel by position: "<n>:<tag>"
+            {
+                const auto colon = value.find (':');
+                const int n = colon == std::string::npos ? -1 : std::atoi (value.c_str());
+                if (n < 0 || n >= (int) options.exploreOrder.size()) return;
+                const auto name = options.exploreOrder[(size_t) n];
+                const auto tag = value.substr (colon + 1);
+                if (name == options.groupTitle) browser::toggle (filter, true, tag);
+                else browser::toggleFacet (filter, name.toStdString(), tag);
+                rebuild();
+                return;
+            }
             if (value.size() < 2 || value[1] != ':') return;
             const auto tag = value.substr (2);
             if (value[0] == 'g') browser::toggle (filter, true, tag);
@@ -130,6 +145,11 @@ Browser::Browser (Options o, std::vector<browser::Entry> e, std::function<Detail
             else return;
             rebuild();
         };
+        if (! options.exploreOrder.empty())
+        {
+            explore->setCompactGroups (options.exploreCompact);
+            explore->setInlineGroup (options.exploreInline);
+        }
         addAndMakeVisible (*explore);
         addAndMakeVisible (explore->toggleButton());
     }
@@ -184,12 +204,27 @@ void Browser::rebuild()
     std::vector<trado::ui::TagPane::Item> items;
     tagIndex.clear();
     const auto column = browser::tagColumn (entries, filter, options.facetOrder);
+    const bool generic = explore && ! options.exploreOrder.empty();
     std::vector<trado::ui::ExploreFilters::Group> exploreGroups = { { "Type", {} }, { "Genre", {} }, { "Character", {} } };
+    if (generic)
+    {
+        exploreGroups.clear();
+        for (const auto& name : options.exploreOrder)
+            exploreGroups.push_back ({ name, {} });
+    }
     std::string lastTitle = "\x01";
     for (const auto& t : column) // the column comes in blocks: Category, each extra group, Tags
     {
         const std::string title = t.isGroup ? options.groupTitle.toStdString() : t.facet.empty() ? "Tags" : t.facet;
         tagIndex.push_back ({ t.isGroup, t.facet, t.tag });
+        if (generic) // a tag of a group the panel does not offer is not a filter of this window
+        {
+            const auto name = juce::String (t.isGroup ? options.groupTitle.toStdString() : t.facet);
+            const int at = (int) (std::find (options.exploreOrder.begin(), options.exploreOrder.end(), name) - options.exploreOrder.begin());
+            if (at >= (int) options.exploreOrder.size()) continue;
+            exploreGroups[(size_t) at].items.push_back ({ std::to_string (at) + ":" + t.tag, t.tag, t.count, t.ticked });
+            continue;
+        }
         const int group = t.isGroup ? 1 : t.facet == "Type" ? 0 : t.facet == "Character" ? 2 : -1;
         if (explore && group >= 0)
             exploreGroups[static_cast<std::size_t> (group)].items.push_back ({ std::string (group == 1 ? "g:" : group == 0 ? "t:" : "c:") + t.tag,
@@ -299,8 +334,9 @@ void Browser::layoutBody()
 {
     if (explore)
     {
-        explore->toggleButton().setBounds (getWidth() - 166, allChip.getY(), 146, allChip.getHeight());
-        auto whole = tagArea.getUnion (bodyArea).getUnion (detailArea);
+        auto& rowChip = options.originChips ? allChip : favChip;
+        explore->toggleButton().setBounds (getWidth() - 166, rowChip.getY(), 146, rowChip.getHeight());
+        auto whole = tagWidth > 0 ? tagArea.getUnion (bodyArea).getUnion (detailArea) : bodyArea.getUnion (detailArea);
         const int h = juce::jmin (explore->preferredHeight (whole.getWidth()), juce::jmax (0, whole.getHeight() - 150));
         explore->setBounds (whole.removeFromTop (h));
         tagArea.removeFromTop (h + 6);

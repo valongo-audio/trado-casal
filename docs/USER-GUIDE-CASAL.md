@@ -416,7 +416,7 @@ A **song** (`.casalsong`) has up to 32 parts shared by all tracks and up to 16 *
 
 ![The Presets window with factory songs and details of one song](img/casal-presets.png)
 
-Filter by **Genre**, **Use** (live, dance, background…), **Tempo**, **Energy** and **Parts**. Chips *All*, *Factory* and *Yours* separate your own songs. **Use** gives this instance one track of the song (the one named like the track it already played), and the other tracks wait in the track menu for other instances. The BPM is information only: Casal follows your host tempo.
+Search by name, genre, use or style, tick **Favorites** to see only the songs you starred, and filter by **Use** (live, dance, background…) and **Tempo**. **Explore filters** adds **Genre** and **Energy**, and **Clear all** empties the search and every filter. Choices in one group are alternatives; different groups combine. **Use** gives this instance one track of the song (the one named like the track it already played), and the other tracks wait in the track menu for other instances. The BPM is information only: Casal follows your host tempo.
 
 ### New song
 
@@ -471,7 +471,7 @@ The **.mid** handle exports the current part. Click for the export dialog or **d
 
 ### Your own data
 
-Progressions, styles, voicings, strums, passing chords and instrument profiles are plain JSON files. **File → Open folder → User data** opens `~/Library/Application Support/Valongo Audio/Casal/`; drop yours into `Styles/`, `Progressions/`, `Voicings/`, `Strums/`, `Passing/`, `Qualities/` or `Synths/`. Sub-folders become categories (`Styles/techno/`), except in `Synths/`. The factory styles are built into Casal; the installer also leaves a read-only copy in `/Library/Application Support/Valongo Audio/Casal/Styles/` to look at or copy from. If a file is rejected, **File → User data: N file(s) discarded…** tells you which one and why.
+Progressions, styles, voicings, strums, passing chords and instrument profiles are plain JSON files. **File → Open folder → User data** opens `~/Library/Application Support/Valongo Audio/Casal/`; drop yours into `Styles/`, `Progressions/`, `Voicings/`, `Strums/`, `Passing/`, `Qualities/` or `Synths/`. Sub-folders become categories (`Styles/techno/`), except in `Synths/`. New styles and progressions appear the next time you open their browser, also in instances already open; the other files are read by new instances. A style or progression the instance already has keeps its version, so your project does not change. The factory styles are built into Casal; the installer also leaves a read-only copy in `/Library/Application Support/Valongo Audio/Casal/Styles/` to look at or copy from. If a file is rejected, **File → User data: N file(s) discarded…** tells you which one and why.
 
 ## Sync, MIDI input and automation
 
@@ -582,30 +582,25 @@ Switch on **CC 1**, draw a slow rising line over 32 steps and choose the control
 Create a song with **File → New song** (chords, bass and lead), save it, and load it in three Casal instances: one per track. Edit the chords in one and Link updates the others.
 
 <span id="daw-integrations-optional-experimental"></span>
+<span id="daw-integrations-optional-alpha"></span>
 
-## DAW integrations (optional, alpha)
+## Working with a DAW MCP server
 
-With Pazo, your AI app can also work with your DAW through an optional third-party DAW MCP. Follow the chosen project’s own installation and connection documentation. The assistant uses the connected server’s available tools while Pazo Link handles the sequencers and Reza. Try:
-
-- *“Build my template in REAPER with Casal and Vital, then write chords and bass for a slow neo-soul verse.”*
-- *“List the FX parameters on the Bass track in REAPER, then close the filter a little for the verse.”*
-
-Credits: [REAPER MCP](https://github.com/TwelveTake-Studios/reaper-mcp) by TwelveTake Studios LLC, [AbletonMCP](https://github.com/ahujasid/ableton-mcp) by Siddharth Ahuja (`ahujasid`) and [wigai-full](https://github.com/glassdimly/wigai-full) by glassdimly (fork of fabb’s WigAI), all MIT. They are independent projects, not bundled with Pazo. [Setup and limits](https://valongoaudio.com/docs/pazo/#optional-third-party-daw-mcp-servers-alpha).
+If your DAW has an MCP server connected to your AI app, Pazo can use it to add the Casal tracks, insert your synth after each one and route it, then write into Casal over Link as usual. Pazo neither bundles nor depends on any DAW MCP server. See [how Pazo works with a DAW MCP server](https://valongoaudio.com/docs/pazo/#working-with-a-daw-mcp-server) and the [list of DAW MCP servers](https://valongoaudio.com/docs/daw-mcp-servers/).
 
 ## Pazo
 
 Connect your AI app (Claude, Codex, LM Studio…) to **Pazo**, our free local MCP server, and develop harmony, bass and melody in conversation. Pazo writes editable songs and styles that Casal plays through your chosen instrument.
 
-- **A whole track.** *"A 3-minute melodic techno track at 124 BPM for Bitwig: drums, rolling bass, stab chords, an arp and a wide pad."* Pazo plans the sections, writes the drums for Trado and every Casal track, designs a preset for each Vital or Surge XT track and builds a project you just open — or fills your own template live in Logic Pro, Ableton Live and more.
+- **A whole track.** *"A 3-minute melodic techno track at 124 BPM: drums, rolling bass, stab chords, an arp and a wide pad."* Pazo plans the sections, writes the drums for Trado and every Casal track, and designs a preset for each Vital or Surge XT track. Add the tracks you want in your DAW, and Pazo fills the open instances live.
 
 - **A Casal song from a brief.** *"A 4-part neo-soul song in D♭ major: open voicings, slow rake strums, passing chords into each turnaround, a counter-melody only in the last part."* Pazo writes the `.casalsong` with its progression, voicings, strums and styles, ready to open from **Presets**.
 - **A bass line for your drums.** With a Trado song in the same session, Pazo writes Casal parts with the same sections and bar counts, so the bass locks to the kick in the verse and walks in the chorus.
 - **Your own styles.** *"A 1990s trance arp style: 16th-note gates that get busier towards the top of the XY pad, octave jumps."* It appears in the style browser with its XY behaviour, and **Reroll** gives you new takes.
 - **Presets for Vital and Surge XT.** Casal plays any instrument you own; Pazo's preset design covers these two free synths. It designs original presets from scratch: from a description (*"a round, rubbery deep-house bass, short decay"*), from a reference WAV (it measures how close it gets without copying), or one per track of your Casal song. Every preset is built for Casal: **CC 1** adds intensity and **CC 74** opens the character or the space, so Casal's CC lanes move the sound with no MIDI Learn, and velocity does what the part needs. On macOS Pazo renders each preset offline and checks its level before handing it to you.
 - **Changes while you listen.** With **Link** lit in Casal (the default), ask for *"push the bass up an octave in the drop"* or *"make the chorus arp busier"*. Pazo edits the open instance at the next part boundary, never overwrites your manual tweaks, and you undo with **Cmd-Z**.
-- **MIDI files.** The whole song, each track and each part as `.mid`, written by Casal's own engine, so the notes match what you hear.
 
-Start with the [Pazo installation guide](https://valongoaudio.com/docs/pazo/#requirements-and-install) (`pazo setup --profile full`), try the [example prompts](https://valongoaudio.com/docs/pazo/#example-prompts), then see [Harmony and lines with Casal](https://valongoaudio.com/docs/pazo/#harmony-and-lines-with-casal) and [Vital and Surge XT presets](https://valongoaudio.com/docs/pazo/#vital-and-surge-xt-presets).
+Start with the [Pazo installation guide](https://valongoaudio.com/docs/pazo/#requirements-and-install) (`pazo setup`), try the [example prompts](https://valongoaudio.com/docs/pazo/#example-prompts), then see [Harmony and lines with Casal](https://valongoaudio.com/docs/pazo/#harmony-and-lines-with-casal) and [Vital and Surge XT presets](https://valongoaudio.com/docs/pazo/#vital-and-surge-xt-presets).
 
 ## Troubleshooting
 

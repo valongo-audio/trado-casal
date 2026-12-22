@@ -481,7 +481,6 @@ void GearPanel::paintBody (juce::Graphics& g)
 PresetPicker::PresetPicker (std::function<std::vector<Entry>()> listPresets) : trado::ui::WindowLayer ("Presets"), list (std::move (listPresets))
 {
     namespace pl = trado::presetlist;
-    tagWidth = 210;
     hasDetail = true;
 
     search.onTextChange = [this] { filter.search = search.getText(); rebuildRows(); };
@@ -490,6 +489,16 @@ PresetPicker::PresetPicker (std::function<std::vector<Entry>()> listPresets) : t
     closeButton.onClick = [this] { if (onClose) onClose(); };
     applyButton.setTooltip ("Load the selected song. Double-click or Return do the same");
     applyButton.onClick = [this] { apply (table.getSelectedRow()); };
+    clearButton.setTooltip ("Empty the search, untick every tag and the favourites, and show all the songs");
+    clearButton.onClick = [this]
+    {
+        filter.clearTags();
+        filter.search = {};
+        search.setText ({}, juce::dontSendNotification);
+        explore.clearSearchText();
+        rebuildRows();
+    };
+    addTop (clearButton, 92); // the same order as Casal's window: Clear all, Close, Apply
     addTop (closeButton, 78);
     addTop (applyButton, 96, true);
 
@@ -511,22 +520,31 @@ PresetPicker::PresetPicker (std::function<std::vector<Entry>()> listPresets) : t
     addBottom (saveFileButton, 100);
     setHint ("Double-click or Apply loads" + trado::ui::dot() + "Delete key removes");
 
-    tagPane.onToggle = [this] (const std::string& tag)
+    addChip (favoritesChip, 100);
+    favoritesChip.setRadioGroupId (0); // a chip that combines with the filters, as in Casal's windows
+    favoritesChip.setTooltip ("Only the songs you starred");
+    favoritesChip.onClick = [this] { filter.toggle (pl::Group::lists, pl::kFavoritesTag); rebuildRows(); };
+
+    explore.onToggle = [this] (const std::string& key)
     {
-        for (const auto& [group, name] : tagIndex) // a tag name belongs to one group (availableTags)
-            if (name == tag)
-            {
-                filter.toggle (group, tag);
-                break;
-            }
+        const auto colon = key.find (':');
+
+        if (colon == std::string::npos)
+            return;
+
+        const int group = std::atoi (key.c_str());
+        const auto tag = key.substr (colon + 1);
+
+        if (group >= 0 && group < static_cast<int> (kShownGroups.size()))
+            filter.toggle (kShownGroups[static_cast<std::size_t> (group)], tag);
 
         rebuildRows();
     };
-    tagView.setViewedComponent (&tagPane, false);
-    tagView.setScrollBarsShown (true, false);
-    tagView.setScrollBarThickness (8);
-    tagView.getVerticalScrollBar().setColour (juce::ScrollBar::thumbColourId, trado::theme::textDim.withMultipliedAlpha (0.6f));
-    addAndMakeVisible (tagView);
+    explore.setCompactGroups ({ 1, 3 }); // the closed bar: Use and Tempo; Genre, Energy and the lists are in the open panel
+    explore.setInlineGroup (3);
+    explore.onHeightChange = [this] { resized(); };
+    addAndMakeVisible (explore);
+    addAndMakeVisible (explore.toggleButton());
 
     auto& header = table.getHeader();
     header.addColumn ("", colFavorite, 28, 28, 28, juce::TableHeaderComponent::visible); // the star: not sortable
@@ -548,11 +566,27 @@ void PresetPicker::refresh()
 {
     all = list ? list() : std::vector<Entry>();
 
-    // A tag remembered from another session that no song has now would filter with nothing to untick: drop it.
+    // A tag remembered from another session that no song has now would filter with nothing to untick: drop it. So would a tag of a group this window
+    // no longer offers (Feel, Parts, Source: a view saved by an older build).
     for (int g = 0; g < trado::presetlist::kNumGroups; ++g)
     {
-        const auto offered = trado::presetlist::availableTags (all, static_cast<trado::presetlist::Group> (g));
+        const auto group = static_cast<trado::presetlist::Group> (g);
         auto& ticked = filter.ticked[static_cast<std::size_t> (g)];
+
+        if (std::find (kShownGroups.begin(), kShownGroups.end(), group) == kShownGroups.end())
+        {
+            ticked.clear();
+            continue;
+        }
+
+        if (group == trado::presetlist::Group::lists) // the window shows no lists: only the Favorites chip lives in this group
+        {
+            for (auto it = ticked.begin(); it != ticked.end();)
+                it = *it == trado::presetlist::kFavoritesTag ? std::next (it) : ticked.erase (it);
+            continue;
+        }
+
+        const auto offered = trado::presetlist::availableTags (all, group);
 
         for (auto it = ticked.begin(); it != ticked.end();)
             it = std::find (offered.begin(), offered.end(), *it) == offered.end() ? ticked.erase (it) : std::next (it);
@@ -565,28 +599,27 @@ void PresetPicker::refresh()
 void PresetPicker::rebuildTags()
 {
     namespace pl = trado::presetlist;
-    std::vector<trado::ui::TagPane::Item> items;
-    tagIndex.clear();
+    std::vector<trado::ui::ExploreFilters::Group> groups;
 
-    for (int g = 0; g < pl::kNumGroups; ++g)
+    for (std::size_t i = 0; i < kShownGroups.size(); ++i)
     {
-        const auto group = static_cast<pl::Group> (g);
-        const auto tags = pl::availableTags (all, group);
+        const auto group = kShownGroups[i];
 
-        if (tags.empty())
-            continue;
+        if (group == pl::Group::lists)
+            continue; // not offered as a card (the Favorites chip is the favourites)
 
-        items.push_back ({ true, pl::groupName (group), 0, false });
+        trado::ui::ExploreFilters::Group out { pl::groupName (group), {} };
 
-        for (const auto& tag : tags)
+        for (const auto& tag : pl::availableTags (all, group))
         {
-            tagIndex.emplace_back (group, tag);
-            items.push_back ({ false, tag, pl::countWith (all, filter, group, tag), filter.isTicked (group, tag) });
+            out.items.push_back ({ std::to_string (i) + ":" + tag, tag, pl::countWith (all, filter, group, tag), filter.isTicked (group, tag) });
         }
+
+        groups.push_back (std::move (out));
     }
 
-    tagPane.setItems (std::move (items));
-    tagPane.setSize (tagView.getMaximumVisibleWidth(), tagPane.getContentHeight());
+    favoritesChip.setToggleState (filter.isTicked (pl::Group::lists, pl::kFavoritesTag), juce::dontSendNotification);
+    explore.setGroups (std::move (groups));
 }
 
 void PresetPicker::setView (const trado::presetlist::View& view)
@@ -750,8 +783,12 @@ bool PresetPicker::layerKey (const juce::KeyPress& key)
 
 void PresetPicker::layoutBody()
 {
-    tagView.setBounds (tagArea);
-    tagPane.setSize (tagView.getMaximumVisibleWidth(), tagPane.getContentHeight());
+    explore.toggleButton().setBounds (getWidth() - 166, favoritesChip.getY(), 146, favoritesChip.getHeight());
+    auto whole = bodyArea.getUnion (detailArea);
+    const int h = juce::jmin (explore.preferredHeight (whole.getWidth()), juce::jmax (0, whole.getHeight() - 150));
+    explore.setBounds (whole.removeFromTop (h));
+    bodyArea.removeFromTop (h + 6);
+    detailArea.removeFromTop (h + 6);
     table.setBounds (bodyArea);
 
     if (scrollToSelected && table.getHeight() > 0 && table.getSelectedRow() >= 0)

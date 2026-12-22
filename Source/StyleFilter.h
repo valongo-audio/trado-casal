@@ -81,7 +81,7 @@ struct StyleFilter
     std::string search;            // UTF-8; matched without case against the name, the description and the tags
     std::vector<std::string> tags; // per group a style must have one of the ticked ones, and that for every group with a ticked tag
     std::vector<std::string> character; // Explore: alternatives across the character tags
-    std::uint32_t pieces = 0;           // Explore: styles with any selected piece
+    std::uint32_t pieces = 0;           // Explore: styles with every selected piece
     SortKey sortKey = SortKey::name;
     bool ascending = true;
 
@@ -143,7 +143,7 @@ inline bool passes (const LibraryEntry& e, const StyleFilter& f, const TagGroup*
         && std::none_of (e.style.tags.begin(), e.style.tags.end(), contains) && ! pieceMatches)
         return false;
 
-    if (f.pieces != 0 && (material & f.pieces) == 0) return false;
+    if (f.pieces != 0 && (material & f.pieces) != f.pieces) return false; // every ticked piece (AND)
     if (! f.character.empty() && std::none_of (f.character.begin(), f.character.end(), [&] (const std::string& tag) { return hasTag (e.style, tag); }))
         return false;
     return passesTags (e.style, f, skip);
