@@ -6,7 +6,8 @@
 // writes inside and no table has is added with it. Every file is checked on its own, against the factory tables and
 // the files accepted before it: a file that does not pass is **discarded with its reason** and the rest load (a preset, in contrast, is rejected
 // whole). The accepted files become the `custom` text of the library (the same form as a preset's `data`, C26), so the instance's state keeps
-// them and the indices stay stable even if the folder changes later. Read when an instance is created (message thread; I/O and allocation).
+// them and the indices stay stable even if the folder changes later. Read when an instance is created (message thread; I/O and allocation);
+// the editor's style and progression browsers append the files that are new when they open (`usersave::libraryWithNewFiles`).
 #include "CasalBlockSig.h"
 #include "CasalBlocks.h"
 #include "CasalLibrary.h"

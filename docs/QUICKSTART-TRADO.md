@@ -4,7 +4,7 @@ Get your first beat playing in about three minutes once Trado is installed. You'
 
 ## 1. Connect Trado to your drum instrument
 
-Double-click **`Trado-Casal-macOS-beta15.pkg`** to install the signed and notarized Universal (`arm64` + `x86_64`) VST3 plug-in, AU MIDI FX plug-in, and Pazo local helpers into `/Library/Audio/Plug-Ins/` and `/Library/Application Support/Valongo Audio/`. Untick **Pazo — AI assistant** if you only want the plug-ins. Restart your DAW (and rescan plug-ins if needed). A manual install from source puts `Trado.vst3` in `~/Library/Audio/Plug-Ins/VST3` or `Trado MIDI.component` in `~/Library/Audio/Plug-Ins/Components` for Logic Pro and UA LUNA.
+Double-click **`Trado-Casal-macOS-beta16.pkg`** to install the signed and notarized Universal (`arm64` + `x86_64`) VST3 plug-in, AU MIDI FX plug-in, and Pazo local helpers into `/Library/Audio/Plug-Ins/` and `/Library/Application Support/Valongo Audio/`. Untick **Pazo — AI assistant** if you only want the plug-ins. Restart your DAW (and rescan plug-ins if needed). A manual install from source puts `Trado.vst3` in `~/Library/Audio/Plug-Ins/VST3` or `Trado MIDI.component` in `~/Library/Audio/Plug-Ins/Components` for Logic Pro and UA LUNA.
 
 ### Logic Pro
 
@@ -65,7 +65,7 @@ Drag **Part** or **Song** from the **.mid** control in Trado's top bar onto your
 Trado is a complete, independent sequencer on its own. Pair it with [Pazo](https://valongoaudio.com/pazo/) — its local AI MCP server and CLI — to generate multi-part `.tradosong` arrangements, author custom Drummer styles, and iterate live inside your open DAW:
 
 1. Install Trado with the macOS `.pkg` installer (which installs the VST3, AU MIDI FX, and local Pazo bridge automatically).
-2. Install Pazo and run `pazo setup --profile trado`, then verify with `pazo --profile trado doctor`.
+2. Install Pazo and run `pazo setup`, then verify with `pazo doctor`.
 3. Enable **Settings → SONG → Pazo Link** in Trado for live DAW editing, or load generated songs with **≡ (File) → Import song from file...** / **Import song from clipboard**.
 
 [Trado user guide](https://valongoaudio.com/docs/trado/) · [Pazo user guide](https://valongoaudio.com/docs/pazo/) · [Reza user guide](https://valongoaudio.com/docs/reza/)

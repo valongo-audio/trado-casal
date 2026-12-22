@@ -169,6 +169,7 @@ StylePicker::StylePicker (const style::Library& lib, style::StyleFilter& f, cons
         if (it == filter.character.end()) filter.character.push_back (tag); else filter.character.erase (it);
         filterChanged();
     };
+    explore.setCompactGroups ({ 1, 3 }); // closed bar: Genre and Tempo; the nine pieces discriminate little
     explore.onHeightChange = [this] { resized(); };
     addAndMakeVisible (explore);
     addAndMakeVisible (explore.toggleButton());
@@ -307,11 +308,11 @@ void StylePicker::updateDetailButtons()
 void StylePicker::rebuildTags()
 {
     std::vector<TagPane::Item> items;
-    std::vector<trado::ui::ExploreFilters::Group> groups = { { "Type", {} }, { "Genre", {} }, { "Character", {} }, { "Tempo", {} } };
+    std::vector<trado::ui::ExploreFilters::Group> groups = { { "Pieces", {} }, { "Genre", {} }, { "Character", {} }, { "Tempo", {} } };
     for (int piece = 0; piece < style::kNumPieces; ++piece)
     {
         auto candidate = filter;
-        candidate.pieces = 1u << piece;
+        candidate.pieces |= 1u << piece; // what the list would keep with this piece ticked too
         int count = 0;
         for (const auto& entry : library.styles) count += style::passes (entry, candidate) ? 1 : 0;
         groups[0].items.push_back ({ "p:" + std::to_string (piece), PieceStrip::pieceLabel (piece), count, (filter.pieces & (1u << piece)) != 0 });

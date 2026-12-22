@@ -326,3 +326,56 @@ TEST (casal_usersave_a_style_in_a_style_file_or_a_json_file_is_found_and_replace
     CHECK (fresh.status == Status::saved && ! fresh.replaced && fresh.file.getFileName() == "user-fresh.json");
     CHECK (casal::userdata::load (t.dir).accepted == 3);
 }
+
+TEST (casal_usersave_files_saved_since_the_instance_was_created_are_added_when_a_browser_opens)
+{
+    TempDir t;
+    const auto genre = t.dir.getChildFile ("Styles").getChildFile ("techno");
+    genre.createDirectory();
+    const auto write = [&genre] (const juce::String& file, const juce::var& entry) { genre.getChildFile (file).replaceWithText (juce::JSON::toString (entry, false)); };
+    const auto style = [] (const juce::String& id, const juce::String& name) { return casal::usersave::styleEntry (stylePart(), id, name, 1); };
+
+    write ("old.style", style ("user-old", "Old"));
+    const auto start = casal::usersave::libraryOf (t.dir);
+    const int oldAt = start->styles.names.indexOf ("user-old");
+    CHECK (oldAt >= 0);
+    CHECK (casal::usersave::libraryWithNewFiles (*start, t.dir, "styles") == nullptr); // nothing new, nothing built
+
+    // New files: one plain, one that brings its own voicing, one broken, one with a factory id, and a change to a style the instance has.
+    write ("new.style", style ("user-new", "New"));
+    auto carrying = style ("user-carrying", "Carrying");
+    carrying.getDynamicObject()->setProperty ("voicing", juce::JSON::parse (R"({"name":"Wide","indices":[-2,1,3]})"));
+    write ("broken.style", juce::JSON::parse (R"({"id":"user-broken","name":"Broken"})"));
+    const auto factoryId = juce::String (casal::factoryStyles().names.id[0]);
+    write ("factory.style", style (factoryId, "Not the factory one"));
+    write ("old.style", style ("user-old", "Old, changed"));
+    write ("carrying.style", carrying);
+
+    const auto grown = casal::usersave::libraryWithNewFiles (*start, t.dir, "styles");
+    CHECK (grown != nullptr);
+    if (grown == nullptr)
+        return;
+    const auto& names = grown->styles.names;
+    CHECK (grown->styles.size() == start->styles.size() + 2);
+    CHECK (names.indexOf ("user-new") >= start->styles.size() && names.indexOf ("user-carrying") >= start->styles.size());
+    CHECK (names.category[(size_t) names.indexOf ("user-new")] == "techno");
+    CHECK (names.indexOf ("user-broken") < 0);
+    CHECK (names.indexOf ("user-old") == oldAt && names.name[(size_t) oldAt] == "Old"); // what the instance has keeps its version
+    for (int i = 0; i < start->styles.size(); ++i)
+        CHECK (names.id[(size_t) i] == start->styles.names.id[(size_t) i] && names.name[(size_t) i] == start->styles.names.name[(size_t) i]);
+    CHECK (grown->music.voicings.size >= start->music.voicings.size); // the voicing it brings goes to the end of its table
+    for (int i = 0; i < start->music.voicings.size; ++i)
+        CHECK (grown->music.voicings.id[(size_t) i] == start->music.voicings.id[(size_t) i]);
+    CHECK (grown->styles.items[(size_t) names.indexOf ("user-carrying")].voicing >= 0);
+    CHECK (casal::usersave::libraryWithNewFiles (*grown, t.dir, "styles") == nullptr); // opening it again adds nothing
+
+    // Progressions too; other tables and a missing folder give nothing.
+    const auto entry = casal::usersave::progressionEntry (chordPart(), start->qualities, "user-loop", "Loop");
+    CHECK (casal::usersave::libraryWithNewFiles (*start, t.dir, "progressions") == nullptr);
+    CHECK (casal::usersave::saveEntry (t.dir, "progressions", entry, false).status == Status::saved);
+    const auto withLoop = casal::usersave::libraryWithNewFiles (*grown, t.dir, "progressions");
+    CHECK (withLoop != nullptr && withLoop->progressions.names.indexOf ("user-loop") == start->progressions.size());
+    CHECK (withLoop != nullptr && withLoop->styles.size() == grown->styles.size());
+    CHECK (casal::usersave::libraryWithNewFiles (*start, t.dir, "voicings") == nullptr);
+    CHECK (casal::usersave::libraryWithNewFiles (*start, t.dir.getChildFile ("absent"), "styles") == nullptr);
+}

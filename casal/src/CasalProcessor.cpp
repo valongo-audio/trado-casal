@@ -87,7 +87,7 @@ CasalProcessor::CasalProcessor()
     bank.slot (0).load (casal::Pattern::newSongSnapshot());
     syncPadToRecipe();
     // The embedded tables plus the user's data folder, parsed now (allocates), so the audio thread only reads them. A state loaded later
-    // brings its own library (with those entries inside), so the folder only shapes a new instance.
+    // brings its own library (with those entries inside), so after this the folder only adds: opening the style or progression browser appends the files that are new.
     auto user = casal::userdata::load (casal::userdata::defaultDirectory());
     userDiscards = std::move (user.discarded);
     const auto lib = user.custom.isEmpty() ? nullptr : casal::buildLibrary (user.custom);

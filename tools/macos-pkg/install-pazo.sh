@@ -8,7 +8,6 @@ RETRY_CMD="bash \"/Library/Application Support/Valongo Audio/pazo/install-pazo.s
 
 FROM_PKG=0
 WHEEL_OVERRIDE="${PAZO_WHEEL_SOURCE:-}"
-PROFILE=""
 DRY_RUN=0
 
 usage() {
@@ -18,7 +17,6 @@ Usage:
 
 Options:
   --wheel <path-or-url>   Install Pazo from a specific local .whl path or https:// URL
-  --profile <profile>     Pass --profile <full|trado|suite> to `pazo setup`
   --dry-run               Preview `pazo setup` without modifying client configs
   --from-pkg              Internal flag used by the macOS .pkg postinstall
   -h, --help              Show this help message
@@ -34,11 +32,6 @@ while [ "$#" -gt 0 ]; do
     --wheel)
       [ "$#" -ge 2 ] || { echo "Error: --wheel requires an argument" >&2; exit 1; }
       WHEEL_OVERRIDE="$2"
-      shift 2
-      ;;
-    --profile)
-      [ "$#" -ge 2 ] || { echo "Error: --profile requires an argument" >&2; exit 1; }
-      PROFILE="$2"
       shift 2
       ;;
     --dry-run)
@@ -222,9 +215,6 @@ if [ -z "$PAZO_BIN" ]; then
 fi
 
 SETUP_ARGS=(setup)
-if [ -n "$PROFILE" ]; then
-  SETUP_ARGS+=(--profile "$PROFILE")
-fi
 if [ "$DRY_RUN" -eq 1 ]; then
   SETUP_ARGS+=(--dry-run)
 fi

@@ -132,7 +132,7 @@ This walkthrough loads one of the 32 factory songs so you can hear Song Mode, Dr
 4. **Inspect the generated steps.** Switch back to **Sequencer** and click the small triangle on the **CH** track strip to open its **Velocity** sub-row. Drummer does not write flat velocities — every hit is an ordinary editable cell with musical dynamics.
 5. **Edit by hand and lock a guide.** Toggle an extra **BD** step on the grid. A small black dot appears in the bottom-right corner (**cell lock**), protecting that hit from Drummer and Generate. To keep the whole kick, switch to **Drummer** and lock the **Kick** card: Drummer plays around it instead of overwriting it.
 6. **Add micro-timing feel.** Click **Tracks** in the grid bar and drag **SD → Offset** up to **+12 ms** for a laid-back snare. Double-click any Tracks value to reset it.
-7. **Save as your own song.** Open **File (≡) → Save song as…**, give it a name and tags (genre, use, energy, BPM, feel), and save. It now appears under **Presets → Source: Yours**.
+7. **Save as your own song.** Open **File (≡) → Save song as…**, give it a name and tags (genre, use, energy, BPM, feel), and save. It now appears in **Presets** with `Yours` in the Source column.
 8. **Turn on Song Mode or drag MIDI out.** Open the gear icon (**Settings**) and switch **SONG → Loop | Song** to **Song** to hear all nine parts play end-to-end automatically. When you are ready to print to your DAW timeline, drag **Part** or **Song** from the top bar's export control directly onto your drum track.
 
 ## Interface
@@ -334,14 +334,14 @@ Switch the top bar to **Drummer** and choose a style. Drummer writes ordinary, f
 
 *Drummer view: pick a style, drag the XY pad from Simple/Soft to Complex/Hard, shape each kit piece on its card, choose Fills, or click Reroll.*
 
-- **Style** opens the style browser with **81 built-in factory styles** plus your own (`Yours`) and any styles embedded in the active song (`Song`). Filter by search text, genre, tempo, feel, or source. The detail panel shows an example groove generated at the style's starting XY position; the actual part can differ with its seed, pad position and locks. Clicking a style writes it immediately for instant auditioning; **Done** commits it as one undoable edit, while **Cancel** or **Esc** restores what you had. The **◀ ▶** arrows step through the filtered list.
-- **Explore filters** replaces the quick Type and Character chips with searchable Type, Genre, Character and Tempo lists while keeping results in view; the button counts active filters; **+N more** opens the same panel. Type finds styles with material for a drum piece. Multiple choices in one group are alternatives, and different groups combine. The sidebar appears only when a legacy selected tag needs to be removed.
+- **Style** opens the style browser with **81 built-in factory styles** plus your own (`Yours`) and any styles embedded in the active song (`Song`). Filter by search text, **Genre**, **Tempo**, **Character**, or the drum pieces a style uses. The detail panel shows an example groove generated at the style's starting XY position; the actual part can differ with its seed, pad position and locks. Clicking a style writes it immediately for instant auditioning; **Done** commits it as one undoable edit, while **Cancel** or **Esc** restores what you had. The **◀ ▶** arrows step through the filtered list.
+- **Explore filters** opens a panel with searchable **Genre**, **Character**, **Pieces** and **Tempo** lists while keeping the results in view; the button counts active filters, and **+N more** in the compact bar opens the same panel. **Pieces** finds styles that have material for *every* drum piece you tick (Kick and Snare together returns only styles with both). Multiple choices in the other groups are alternatives, and different groups combine. The sidebar appears only when a legacy selected tag needs to be removed.
 - **XY pad**: drag horizontally from **Simple** to **Complex** and vertically from **Soft** to **Hard**. Styles can shift instrumentation as well as velocity (for example, moving from closed hats to ride and crash near the top).
 - **Kit pieces**: each card has an **ON / OFF** switch, a part lock, its own **dice** and a **Way** slider. Click a card to turn that piece on or off; hover it to see highlighted zones on the XY pad where the piece has material.
 - **Fills**: choose **None**, **Beat**, **Half**, or **Bar** to add a turnaround fill at the end of 32- or 64-step parts.
 - **Reroll (dice)**: searches for another take using the same style, pad position, and pieces, preferring changes in hit positions. If no different figure is found, it may change only dynamics or timing, or report that it found no variation. Locked tracks stay untouched.
 
-- **Your own styles** are `.style` or `.json` files in `~/Library/Application Support/Valongo Audio/Trado/Styles/` (**File (≡) → Open folder → Styles**), in sub-folders if you like. Press **Reload** in the style browser after adding one. The factory styles are built into Trado; the installer also leaves a read-only copy in `/Library/Application Support/Valongo Audio/Trado/Styles/` to look at or copy from.
+- **Your own styles** are `.style` or `.json` files in `~/Library/Application Support/Valongo Audio/Trado/Styles/` (**File (≡) → Open folder → Styles**), in sub-folders if you like. The style browser reads the folder each time you open it; press **Reload** if you add one while it is open. The factory styles are built into Trado; the installer also leaves a read-only copy in `/Library/Application Support/Valongo Audio/Trado/Styles/` to look at or copy from.
 - The saved recipe retains the internal seed used to reproduce a generated variation.
 - **Way** nudges each piece simpler or richer independently, and its individual **dice** button rerolls just that piece while keeping the rest of the kit in place. The slider changes the figure at its notches. Unavailable controls are dimmed; hover over them for the reason. A piece can still have no alternate figure at the current position even when its dice is enabled.
 - **Groove · this part**: adjust **Swing**, **Humanize**, **Steps** and **Rate** directly, or open **Groove…** for the full panel. **Apply style groove** copies the style's recommended swing and timing/velocity humanization into the part.
@@ -416,10 +416,11 @@ Click **Presets** in the top bar to browse the **32 factory songs** alongside yo
 
 ![Trado Presets browser with left filter sidebar, sortable song table, and right-hand part breakdown](img/trado-presets.png)
 
-*Presets browser: filter by Genre, Use, Tempo, Energy, Feel, Parts, Lists, or Source; click a row to inspect its parts before clicking Apply.*
+*Presets browser: search, tick **Favorites**, or filter by Use and Tempo; open **Explore filters** for Genre and Energy. Click a row to inspect its parts before clicking Apply.*
 
 - Click a song once to read its description, BPM, styles, and part list without touching your current project. **Double-click** or click **Apply** to load it. (Loading a multi-part song replaces the part bank and is not undoable — save first if needed.)
-- Star rows to mark **Favorites**, or right-click to organize songs into custom **Lists** (`Favorites` and your lists appear in the left filter sidebar).
+- Star rows to mark **Favorites** and show them with the **Favorites** chip, or right-click a row to add it to a custom **List**. **Clear all** empties the search and every filter.
+- If your current song has unsaved changes and you load a multi-part song, Trado asks: **Save, then load**, **Discard changes**, or **Cancel**. Factory and unnamed songs have no file of their own to save to, so those only ask **Load** or **Cancel**.
 - **Single-part library:** use **File (≡) → Save part as song…** (or **Save part as song** in Presets) to store a favorite groove or fill as a 1-part `.tradosong`. When you load a 1-part song into a project that has steps, Trado offers **Replace part N** (loads into the selected part only and **is undoable** with `Cmd+Z`) or **Whole song**.
 
 ### Way 4: Generate a custom song with Pazo
@@ -543,15 +544,11 @@ Trado exposes **37 automatable parameters** to your DAW:
 | **MorningDAW** | Expose **Drummer Complexity** / **Drummer Intensity** on the track's automation lane. | — |
 
 <span id="daw-integrations-optional-experimental"></span>
+<span id="daw-integrations-optional-alpha"></span>
 
-## DAW integrations (optional, alpha)
+## Working with a DAW MCP server
 
-With Pazo, your AI app can also work with your DAW through an optional third-party DAW MCP. Follow the chosen project’s own installation and connection documentation. The assistant uses the connected server’s available tools while Pazo Link handles the sequencers and Reza. Try:
-
-- *“Build my template in REAPER with Trado and Reza, then write a 112 BPM indie pop verse and chorus.”*
-- *“Add a sidechain in REAPER so the bass ducks under the Trado kick.”*
-
-Credits: [REAPER MCP](https://github.com/TwelveTake-Studios/reaper-mcp) by TwelveTake Studios LLC, [AbletonMCP](https://github.com/ahujasid/ableton-mcp) by Siddharth Ahuja (`ahujasid`) and [wigai-full](https://github.com/glassdimly/wigai-full) by glassdimly (fork of fabb’s WigAI), all MIT. They are independent projects, not bundled with Pazo. [Setup and limits](https://valongoaudio.com/docs/pazo/#optional-third-party-daw-mcp-servers-alpha).
+If your DAW has an MCP server connected to your AI app, Pazo can use it to add the Trado track, place Trado in front of your drum instrument and route it, then write into Trado over Link as usual. Pazo neither bundles nor depends on any DAW MCP server. See [how Pazo works with a DAW MCP server](https://valongoaudio.com/docs/pazo/#working-with-a-daw-mcp-server) and the [list of DAW MCP servers](https://valongoaudio.com/docs/daw-mcp-servers/).
 
 ## Pazo
 
@@ -560,11 +557,10 @@ Connect your own AI app (Claude, Codex, LM Studio and others) to **Pazo**, the f
 - **A full drum song.** *"Write a 118 BPM indie song in Song Mode: 4-bar intro on hat and rim, tight verses, a snare build into an open-hat chorus, a half-time bridge and a 1-bar tom fill."* Pazo writes a validated `.tradosong` you open with **File (≡) → Import song from file…**.
 - **A feel you can keep playing.** Describe an era or a drummer's pocket and get a custom Drummer `.style` that still moves on the XY pad and with Reroll.
 - **Your kit, mapped.** Share a screenshot of your Drum Rack or Battery pads and Pazo stages a verified note map under **Your note maps**.
-- **The rest of the band.** Chords, bass, arps and melodies in Casal that follow your drums part by part, original Vital and Surge XT presets to play them, and a project for Bitwig Studio, REAPER or MorningDAW — or your own template filled live in Logic Pro, Ableton Live and more.
+- **The rest of the band.** Chords, bass, arps and melodies in Casal that follow your drums part by part, and original Vital and Surge XT presets to play them. Add the tracks you want in your DAW, and Pazo fills the open Trado, Casal and Reza instances live.
 - **Changes while you listen.** With **Settings → SONG → Pazo Link** on, ask for ghost notes in part 2 or a fill before the chorus while your DAW keeps playing. Your hand edits are never overwritten, and **Cmd-Z** undoes.
-- **MIDI files.** The whole song, each track and each part as `.mid`, written by Trado's own engine.
 
-To get started, follow the [Pazo installation guide](https://valongoaudio.com/docs/pazo/#requirements-and-install) (`pazo setup --profile full`) and try the [example prompts](https://valongoaudio.com/docs/pazo/#example-prompts). Live editing in detail: [Pazo User Guide — Live DAW editing with Pazo Link](https://valongoaudio.com/docs/pazo/#live-daw-editing-with-pazo-link).
+To get started, follow the [Pazo installation guide](https://valongoaudio.com/docs/pazo/#requirements-and-install) (`pazo setup`) and try the [example prompts](https://valongoaudio.com/docs/pazo/#example-prompts). Live editing in detail: [Pazo User Guide — Live DAW editing with Pazo Link](https://valongoaudio.com/docs/pazo/#live-daw-editing-with-pazo-link).
 
 ## Recipes
 

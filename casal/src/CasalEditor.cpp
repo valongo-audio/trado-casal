@@ -3088,7 +3088,7 @@ std::vector<browser::Entry> CasalEditor::songEntries()
             e.text += " " + n;
         for (const auto& n : s.trackNames)
             e.text += " " + n;
-        const std::string tempo = songfacets::tempoBand (s.bpm), energy = songfacets::energyLabel (s.energy), band = songfacets::partsBand (parts);
+        const std::string tempo = songfacets::tempoBand (s.bpm), energy = songfacets::energyLabel (s.energy);
         e.text += " " + s.use;
         if (! s.use.empty())
             e.facets.push_back ({ "Use", { s.use } });
@@ -3096,8 +3096,6 @@ std::vector<browser::Entry> CasalEditor::songEntries()
             e.facets.push_back ({ "Tempo", { tempo } });
         if (! energy.empty())
             e.facets.push_back ({ "Energy", { energy } });
-        if (! band.empty())
-            e.facets.push_back ({ "Parts", { band } });
         e.cells = { s.use, s.bpm > 0 ? std::to_string (s.bpm) : std::string(), energy, parts > 0 ? std::to_string (parts) : std::string() };
         entries.push_back (std::move (e));
     }
@@ -3178,6 +3176,10 @@ void CasalEditor::openBrowser (BrowserKind kind)
     }
     lastBrowserKind = (int) kind;
 
+    // Styles and progressions saved to the user's folder since this instance was created (by Pazo, another instance or by hand) are listed too.
+    if (kind == BrowserKind::Style || kind == BrowserKind::Progression)
+        adoptLibrary (usersave::libraryWithNewFiles (*casalProcessor.getLibrary(), userdata::defaultDirectory(), kind == BrowserKind::Style ? "styles" : "progressions"));
+
     const auto snap = pattern().snapshot();
     const auto keyText = juce::String (tonicName (snap.root, snap.mode)) + " " + scaleDef (snap.mode).name;
     casal::ui::Browser::Options options;
@@ -3243,11 +3245,19 @@ void CasalEditor::openBrowser (BrowserKind kind)
         options.groupTitle = "Genre";
         options.columns = { { "Use", 84 }, { "BPM", 48 }, { "Energy", 76 }, { "Parts", 52 } };
         options.facetOrder = { { "Use", {} }, { "Tempo", { "Slow", "Mid", "Fast", "Very fast" } },
-                               { "Energy", { "1 calm", "2 easy", "3 medium", "4 driving", "5 intense" } },
-                               { "Parts", { "1 part", "2 to 4 parts", "5 to 8 parts", "9 or more parts" } } };
+                               { "Energy", { "1 calm", "2 easy", "3 medium", "4 driving", "5 intense" } } };
+        // The same open panel as Trado's Presets window: Genre, Use and Energy as cards, Tempo beside the filter search; the closed bar shows Use and Tempo.
+        options.explore = true;
+        options.exploreOrder = { "Genre", "Use", "Energy", "Tempo" };
+        options.exploreCompact = { 1, 3 };
+        options.exploreInline = 3;
+        options.originChips = false; options.searchBy = "name, genre, use or style";
         entries = songEntries();
         currentStyle = loadedSongIndex(); // the window opens on the loaded song
         filter = &songFilter;
+        songFilter.facets.erase ("Parts");                                   // a view saved by an older build: Parts, the song tags and the origin chips are not filters here any more
+        songFilter.tags.clear();
+        songFilter.factory = songFilter.yours = songFilter.song = false;
         detail = [this, joinText] (int i) -> casal::ui::Browser::Detail
         {
             const auto& s = songItems[(size_t) i];
@@ -3995,6 +4005,17 @@ void CasalEditor::refreshLibrary()
     fillLibraryControls();
     refreshControls();
     chordLane->repaint();
+}
+
+// A library that only adds entries at the end of its tables: the parts and what plays stay as they are. Null = nothing to do.
+void CasalEditor::adoptLibrary (std::shared_ptr<const Library> extended)
+{
+    if (extended == nullptr)
+        return;
+    casalProcessor.setLibrary (std::move (extended));
+    refreshLibrary();
+    updateProgressionButton();
+    updateStyleButton();
 }
 
 std::vector<browser::Entry> CasalEditor::styleEntries() const
@@ -4985,13 +5006,7 @@ void CasalEditor::saveUserEntry (const juce::String& table, const juce::var& ent
 
     juce::String why;
     const auto extended = usersave::libraryAfterSave (*casalProcessor.getLibrary(), table, saved, &why);
-    if (extended != nullptr)
-    {
-        casalProcessor.setLibrary (extended);
-        refreshLibrary();
-        updateProgressionButton();
-        updateStyleButton();
-    }
+    adoptLibrary (extended);
     juce::AlertWindow::showMessageBoxAsync (juce::MessageBoxIconType::InfoIcon, title,
                                             "Saved to " + saved.file.getFullPathName() + "\n\n"
                                                 + (extended != nullptr ? juce::String ("It is already in the browser of this instance.")

@@ -73,7 +73,7 @@ body:
     attributes:
       label: Sanitized local log or support bundle (optional)
       description: |
-        If relevant, open your local log folder from Trado (`File → Open folder → Logs`, i.e. `~/Library/Application Support/Valongo Audio/Trado/Logs/`) or create a sanitized support bundle with `pazo diagnostics --profile trado`.
+        If relevant, open your local log folder from Trado (`File → Open folder → Logs`, i.e. `~/Library/Application Support/Valongo Audio/Trado/Logs/`) or create a sanitized support bundle with `pazo diagnostics`.
         **Please review the contents before attaching** to make sure you are comfortable sharing them.
       placeholder: "Paste relevant lines from trado.log or drag-and-drop your reviewed support bundle ZIP here."
     validations:

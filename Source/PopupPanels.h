@@ -5,6 +5,7 @@
 
 #include "PluginProcessor.h"
 #include "PresetList.h"
+#include "ExploreFilters.h"
 #include "Theme.h"
 #include "WindowLayer.h"
 
@@ -211,11 +212,14 @@ private:
     bool scrollToSelected = false; // once, when the table has a size
     bool selecting = false; // the table is being pointed at a song by the code, not by the user
 
-    std::vector<std::pair<trado::presetlist::Group, std::string>> tagIndex; // which group each tag of the pane belongs to
-    trado::ui::TagPane tagPane;
-    juce::Viewport tagView;
+    /** The filter groups the window offers, in the order of the panel: Genre, Use, Energy (cards), Tempo (beside the filter search), Lists (a card, only when
+        the user made lists). Feel, Parts and Source are not filters of this window (the search box still finds a feel word). */
+    static constexpr std::array<trado::presetlist::Group, 5> kShownGroups { trado::presetlist::Group::genre, trado::presetlist::Group::use, trado::presetlist::Group::energy,
+                                                                          trado::presetlist::Group::tempo, trado::presetlist::Group::lists };
+    trado::ui::ExploreFilters explore { trado::theme::accent, trado::theme::panelRaised, trado::theme::text, trado::theme::textDim };
+    juce::TextButton favoritesChip { "Favorites" };
     juce::TableListBox table { {}, this };
-    juce::TextButton closeButton { "Close" }, applyButton { "Apply" };
+    juce::TextButton clearButton { "Clear all" }, closeButton { "Close" }, applyButton { "Apply" };
     juce::TextButton saveSongButton { "Save song" }, savePartButton { "Save part as song" }, deleteButton { "Delete" };
     juce::TextButton loadFileButton { "Load file..." }, saveFileButton { "Save file..." };
     std::vector<Entry> all, rows;

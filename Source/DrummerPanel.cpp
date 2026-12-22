@@ -1062,6 +1062,7 @@ void DrummerPanel::openStylePicker()
         return;
 
     finishGesture();
+    reloadLibrary(); // a style saved to the user's folder since the last time (by Pazo, another instance or by hand) is listed without pressing Reload
     styleSaved = state();
     grooveSaved = drummer::stylegroove::current (processorRef.getPattern());
     beginGesture();
