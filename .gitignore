@@ -24,4 +24,5 @@ casal/tests/local/
 build-universal/
 build-local-universal/
 dist/
+dist-symbols/
 dist-local/

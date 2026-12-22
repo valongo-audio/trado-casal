@@ -70,6 +70,43 @@ TEST (casal_explore_character_aliases_and_triplet_rate)
     CHECK (! has ("Dark"));
 }
 
+// The Character vocabulary is closed (E71.3d, docs/DATA-AUTHORING.md): what a style shows under Character is always one of the labels of the table,
+// and no factory style is left without any, because it would not be found under Character.
+TEST (casal_explore_character_vocabulary_is_closed_and_covers_the_factory_styles)
+{
+    const auto vocabulary = casal::explore::characterVocabulary();
+    CHECK (vocabulary.size() == 24);
+    for (std::size_t i = 0; i < vocabulary.size(); ++i)
+        for (std::size_t j = i + 1; j < vocabulary.size(); ++j)
+            CHECK (vocabulary[i] != vocabulary[j]);
+    for (const auto& pair : casal::explore::characterAliases())
+    {
+        std::istringstream words (pair.second);
+        std::vector<std::string> seen;
+        std::string word;
+        while (words >> word)
+        {
+            CHECK (std::find (seen.begin(), seen.end(), word) == seen.end()); // a word twice in one label
+            seen.push_back (word);
+        }
+        CHECK (! seen.empty());
+    }
+    const auto& styles = casal::factoryStyles();
+    for (int i = 0; i < styles.size(); ++i)
+    {
+        const auto labels = casal::explore::character (styles.items[(size_t) i]);
+        if (labels.empty())
+            std::fprintf (stderr, "style %s has no Character label: add one of its tags to the table of aliases\n", styles.names.id[(size_t) i].c_str());
+        CHECK (! labels.empty());
+        for (std::size_t a = 0; a < labels.size(); ++a)
+        {
+            CHECK (std::find (vocabulary.begin(), vocabulary.end(), labels[a]) != vocabulary.end());
+            for (std::size_t b = a + 1; b < labels.size(); ++b)
+                CHECK (labels[a] != labels[b]);
+        }
+    }
+}
+
 TEST (casal_browser_tags_are_alternatives_inside_a_group_and_all_across_groups)
 {
     const auto e = sample();

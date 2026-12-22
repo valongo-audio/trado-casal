@@ -44,6 +44,19 @@ jobs:
       - name: Build Universal plugins and Pazo helpers
         run: make build-universal
 
+      - name: Archive dSYM bundles for the Universal build
+        run: bash tools/archive-dsyms.sh build-universal dist-symbols Trado-Casal-macOS-ci
+
+      - name: Upload dSYM bundles
+        uses: actions/upload-artifact@v4
+        with:
+          name: Trado-Casal-macOS-ci-dSYM
+          path: |
+            dist-symbols/Trado-Casal-macOS-ci.dSYM.zip
+            dist-symbols/Trado-Casal-macOS-ci.dSYM.zip.sha256
+          retention-days: 90
+          if-no-files-found: error
+
       - name: Build Reza Universal and its factory kits tool
         run: |
           make -C reza-ci build-universal

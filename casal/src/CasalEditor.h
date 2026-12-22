@@ -381,9 +381,9 @@ private:
     trado::ui::StyleButton styleBrowse;               // the style button and its arrows, as Trado's Drummer has them
     trado::ui::StepArrowButton stylePrev { false }, styleNext { true };
     juce::Rectangle<int> styleSummaryBox;             // the line under the style button: genre, variants, energy
-    bool styleVisit = false;                          // the style browser is open and writes live: Done keeps it, anything else puts the part back
-    casal::PartState styleVisitBefore;                // the part as it was when the visit began
-    int styleVisitSlot = 0;
+    bool liveVisit = false;                          // a live browser (Styles, Progressions, the selector lists) is open and writes at once: Done keeps it, anything else puts the part back
+    casal::PartState liveVisitBefore;                // the part as it was when the visit began
+    int liveVisitSlot = 0;
     std::unique_ptr<trado::ui::WindowLayer> layer;      // the browser window over the editor, if open
     browser::Filter &progressionFilter, &styleFilter, &songFilter; // what each browser was left with (the processor's, C94)
     int lastBrowserKind = -1;
