@@ -3001,13 +3001,13 @@ void CasalEditor::closeLayer()
     if (layer == nullptr)
         return;
     absorbReceivedHarmony(); // Cancel in the style browser keeps what came meanwhile
-    if (styleVisit) // the style browser went away without Done (Cancel, Esc, another window): the part is put back as it was
+    if (liveVisit) // a live browser went away without Done (Cancel, Esc, another window): the part is put back as it was
     {
-        styleVisit = false;
-        if (bank.getActive() == styleVisitSlot)
+        liveVisit = false;
+        if (bank.getActive() == liveVisitSlot)
         {
-            pattern().load (styleVisitBefore.snap);
-            bank.setRecipe (styleVisitSlot, styleVisitBefore.recipe);
+            pattern().load (liveVisitBefore.snap);
+            bank.setRecipe (liveVisitSlot, liveVisitBefore.recipe);
             onActivePatternChanged();
         }
     }
@@ -3381,16 +3381,16 @@ void CasalEditor::openBrowser (BrowserKind kind)
         // C58, as Trado's style window: choosing in the table writes the style at once; Done keeps it, Cancel or Esc put the part back, and the
         // whole visit is one Undo (the history waits while the window is open).
         options.live = true;
-        styleVisit = true;
-        styleVisitSlot = bank.getActive();
-        styleVisitBefore = PartState { pattern().snapshot(), bank.recipe (styleVisitSlot) };
+        liveVisit = true;
+        liveVisitSlot = bank.getActive();
+        liveVisitBefore = PartState { pattern().snapshot(), bank.recipe (liveVisitSlot) };
         use = [this] (int i)
         {
             if (styleBox.getSelectedId() != i + 1)
                 styleBox.setSelectedId (i + 1, juce::sendNotificationSync);
-            styleVisit = false;
+            liveVisit = false;
         };
-        const auto& visitRecipe = bank.recipe (styleVisitSlot);
+        const auto& visitRecipe = bank.recipe (liveVisitSlot);
         currentStyle = visitRecipe.has() ? library->styles.names.indexOf (visitRecipe.style) : -1;
     }
     else
@@ -3615,6 +3615,24 @@ void CasalEditor::openBrowser (BrowserKind kind)
         };
     }
 
+    // E71.2 (C131): every list that writes a property of the part works as Styles does. A click or up / down write the choice at once, Done keeps it,
+    // Cancel or Esc put the part back, and the whole visit is one Undo (the history waits while the window is open). Songs keep Apply: loading one
+    // replaces everything.
+    std::function<void (int)> liveApply; // the choice written while the window is open (Styles go through the style box instead)
+    if (kind != BrowserKind::Song && kind != BrowserKind::Style)
+    {
+        options.live = true;
+        liveVisit = true;
+        liveVisitSlot = bank.getActive();
+        liveVisitBefore = PartState { pattern().snapshot(), bank.recipe (liveVisitSlot) };
+        liveApply = use;
+        use = [this, apply = use] (int i)
+        {
+            apply (i);
+            liveVisit = false; // kept
+        };
+    }
+
     // The favourites (a star on an entry): kept in a file of their own, by kind and id.
     const char* const kindName = kind == BrowserKind::Progression ? "progression" : kind == BrowserKind::Style ? "style" : kind == BrowserKind::Song ? "song"
                                 : casal::fieldlist::kFieldNames[(int) kind - (int) BrowserKind::Key];
@@ -3650,7 +3668,7 @@ void CasalEditor::openBrowser (BrowserKind kind)
             browserWindow->onPoint (shown); // the row it opens on: no wait
     }
     if (options.live)
-        browserWindow->onPreview = [this] (int i) { styleBox.setSelectedId (i + 1, juce::sendNotificationSync); };
+        browserWindow->onPreview = liveApply ? liveApply : [this] (int i) { styleBox.setSelectedId (i + 1, juce::sendNotificationSync); };
     browserWindow->onClose = [this] { closeLayer(); };
     browserWindow->onFilterChange = [this, filter] (const browser::Filter& f)
     {
@@ -3693,7 +3711,7 @@ void CasalEditor::settleUndo()
         return;
     }
     absorbReceivedHarmony(); // before looking for edits
-    if (styleVisit) // the style browser writes live: the whole visit becomes one edit when it is kept (and none when it is cancelled)
+    if (liveVisit) // a live browser writes: the whole visit becomes one edit when it is kept (and none when it is cancelled)
         return;
     const bool down = juce::ModifierKeys::currentModifiers.isAnyMouseButtonDown();
     for (int i = 0; i < kPatterns; ++i)
@@ -4251,7 +4269,7 @@ void CasalEditor::refreshControls()
 // "its" part back into the new one, and a Song info not saved yet must not be written into it.
 void CasalEditor::takeInLoadedSong()
 {
-    styleVisit = false;
+    liveVisit = false;
     closeLayer();
     pendingInfo.reset();
     resetUndo();
@@ -4273,8 +4291,8 @@ void CasalEditor::absorbReceivedHarmony()
         {
             const auto take = [&] (PartState& s) { link::writeFields (s.snap, now[(size_t) i], fields); };
             undoHistory.rewrite (i, take);
-            if (styleVisit && i == styleVisitSlot)
-                take (styleVisitBefore);
+            if (liveVisit && i == liveVisitSlot)
+                take (liveVisitBefore);
         }
     refreshLibrary(); // a chord quality may have come with them
     onActivePatternChanged();

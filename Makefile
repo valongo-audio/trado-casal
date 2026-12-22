@@ -25,8 +25,10 @@ build:
 # COPY_PLUGIN_AFTER_BUILD installs the plugins; helpers are installed into Valongo Audio/bin by atomic rename.
 UNI_DIR := build-universal
 BUILD_TYPE := Release
+# -g keeps the debug map so tools/archive-dsyms.sh can make dSYMs (M1-33.4); it does not change the generated code.
+DEBUG_INFO_FLAGS := -DCMAKE_C_FLAGS=-g -DCMAKE_CXX_FLAGS=-g -DCMAKE_OBJC_FLAGS=-g -DCMAKE_OBJCXX_FLAGS=-g
 build-universal:
-	cmake -S . -B $(UNI_DIR) -G Ninja -DCMAKE_BUILD_TYPE=$(BUILD_TYPE) "-DCMAKE_OSX_ARCHITECTURES=x86_64;arm64"
+	cmake -S . -B $(UNI_DIR) -G Ninja -DCMAKE_BUILD_TYPE=$(BUILD_TYPE) "-DCMAKE_OSX_ARCHITECTURES=x86_64;arm64" $(DEBUG_INFO_FLAGS)
 	cmake --build $(UNI_DIR) --target Trado_All TradoMIDI_All Casal_All CasalMIDI_All pazo_link pazo_midi
 	@for b in $(UNI_DIR)/*_artefacts/$(BUILD_TYPE)/*/*/Contents/MacOS/* \
 		$(UNI_DIR)/casal/*_artefacts/$(BUILD_TYPE)/*/*/Contents/MacOS/* \
