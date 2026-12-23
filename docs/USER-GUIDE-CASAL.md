@@ -390,7 +390,7 @@ Everything is deterministic: the same seed and pad position always give the same
 
 ### Arpeggio styles
 
-An arpeggio style writes one chord note per step (Voice: *Arpeggio*, Pitch A on *Chord*), so the same figure follows every chord of the row. Search **Role → arpeggio** to hear them back to back. Families include the classics (up, down, pendulum, converge), classical and piano (*Alberti bass*, *Prelude arpeggio*, *Waltz arpeggio*), guitar picking (*Travis picking*, *Banjo roll*, *Flamenco arpeggio*), rock and metal (*Dotted delay arpeggio*, *Sweep arpeggio*), electronic (*Trance pluck*, *Octave-hop arpeggio*, *Gliding arpeggio*), cinematic (*Music box*, *Harp glissando*) and polyrhythmic ones (*Three over four*, *Berlin school sequence*).
+An arpeggio style plays one chord note per step (**Voice → Play as → Arpeggio**), so the same figure follows every chord of the row. In the style browser, filter **Type → Arpeggio** to hear them back to back. Casal ships 36, among them: piano (*Alberti piano*), hip-hop and R&B (*Hip-hop piano loop*, *Trap triplet bells*, *R&B triplet keys*), guitar picking (*Travis picking*, *Banjo roll*, *Fingerstyle arpeggio*, *Folk waltz picking*, *Latin pop guitar*), rock and metal (*Dotted-eighth arpeggio*, *Clean sixteenths*, *Metal sweep arpeggio*), electronic (*Trance pluck arpeggio*, *Rolling trance arpeggio*, *Octave arpeggio*, *Techno pulse arpeggio*), cinematic (*Cinematic ostinato*, *Cinematic tremolo*) and polyrhythmic ones, whose figure slides against the bar (*Three over four arpeggio*, *Berlin school sequence*, *Minimal phase arpeggio*).
 
 ## Songs and parts
 
