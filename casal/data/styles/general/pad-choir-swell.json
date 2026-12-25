@@ -1,7 +1,7 @@
 {
  "id": "pad-choir-swell",
  "name": "Choir swell pad",
- "rate": "1/4",
+ "rate": "1/8",
  "kind": "pad",
  "energy": 2,
  "tags": [
@@ -10,7 +10,7 @@
   "swell",
   "epic"
  ],
- "description": "A wide chord that grows over two bars like a choir or a string section: velocity climbs and the notes enter with the cinematic roll. For a build or a chorus lift.",
+ "description": "A wide chord that grows like a choir or a string section, the notes entering with the cinematic roll. X adds a push at the end, Y from 60 turns it into a suspension that resolves on the next chord. The swell is on CC lane 1: set it to CC 1 or 11.",
  "variants": [
   {
    "name": "Two-bar build",
@@ -18,8 +18,16 @@
    "pitchA": "chord",
    "lanes": {
     "gate": {
-     "length": 8,
+     "length": 16,
      "steps": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
       1,
       1,
       1,
@@ -37,24 +45,40 @@
       100,
       100,
       100,
-      100
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      35
      ]
     },
     "velocity": {
-     "length": 8,
+     "length": 16,
      "steps": [
-      44,
-      50,
-      58,
-      66,
-      74,
-      82,
-      90,
-      98
+      46,
+      46,
+      46,
+      46,
+      46,
+      46,
+      46,
+      46,
+      46,
+      46,
+      46,
+      46,
+      46,
+      46,
+      46,
+      80
      ]
     },
     "length": {
-     "length": 8,
+     "length": 16,
      "steps": [
       100,
       100,
@@ -63,11 +87,19 @@
       100,
       100,
       100,
-      100
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      90
      ]
     },
     "hold": {
-     "length": 8,
+     "length": 16,
      "steps": [
       1,
       1,
@@ -76,7 +108,36 @@
       1,
       1,
       1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
       0
+     ]
+    },
+    "cc1": {
+     "length": 16,
+     "steps": [
+      30,
+      36,
+      42,
+      48,
+      54,
+      60,
+      66,
+      72,
+      78,
+      84,
+      90,
+      96,
+      102,
+      108,
+      114,
+      120
      ]
     }
    }
@@ -87,8 +148,12 @@
    "pitchA": "chord",
    "lanes": {
     "gate": {
-     "length": 4,
+     "length": 8,
      "steps": [
+      1,
+      1,
+      1,
+      1,
       1,
       1,
       1,
@@ -98,34 +163,63 @@
       100,
       100,
       100,
-      100
+      100,
+      100,
+      100,
+      100,
+      40
      ]
     },
     "velocity": {
-     "length": 4,
+     "length": 8,
      "steps": [
-      56,
-      66,
-      78,
-      90
+      54,
+      54,
+      54,
+      54,
+      54,
+      54,
+      54,
+      80
      ]
     },
     "length": {
-     "length": 4,
+     "length": 8,
      "steps": [
       100,
       100,
       100,
-      100
+      100,
+      100,
+      100,
+      100,
+      90
      ]
     },
     "hold": {
-     "length": 4,
+     "length": 8,
      "steps": [
       1,
       1,
       1,
+      1,
+      1,
+      1,
+      0,
       0
+     ]
+    },
+    "cc1": {
+     "length": 8,
+     "steps": [
+      40,
+      51,
+      62,
+      73,
+      85,
+      96,
+      107,
+      118
      ]
     }
    }
@@ -136,8 +230,16 @@
    "pitchA": "chord",
    "lanes": {
     "gate": {
-     "length": 8,
+     "length": 16,
      "steps": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
       1,
       1,
       1,
@@ -155,24 +257,40 @@
       100,
       100,
       100,
-      100
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      35
      ]
     },
     "velocity": {
-     "length": 8,
+     "length": 16,
      "steps": [
-      48,
-      64,
-      86,
-      96,
-      96,
-      74,
-      56,
-      44
+      52,
+      52,
+      52,
+      52,
+      52,
+      52,
+      52,
+      52,
+      52,
+      52,
+      52,
+      52,
+      52,
+      52,
+      52,
+      60
      ]
     },
     "length": {
-     "length": 8,
+     "length": 16,
      "steps": [
       100,
       100,
@@ -181,11 +299,19 @@
       100,
       100,
       100,
-      100
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      90
      ]
     },
     "hold": {
-     "length": 8,
+     "length": 16,
      "steps": [
       1,
       1,
@@ -194,7 +320,36 @@
       1,
       1,
       1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
       0
+     ]
+    },
+    "cc1": {
+     "length": 16,
+     "steps": [
+      36,
+      48,
+      60,
+      72,
+      84,
+      96,
+      108,
+      120,
+      120,
+      108,
+      96,
+      84,
+      72,
+      60,
+      48,
+      36
      ]
     }
    }
@@ -234,6 +389,14 @@
    12
   ]
  },
+ "passing": {
+  "name": "Suspension before the chord",
+  "steps": 1,
+  "semitones": 0,
+  "quality": "sus4",
+  "chance": 100
+ },
+ "passingFrom": 60,
  "voiceLeading": true,
  "suggested": {
   "humanize_velocity": 3,

@@ -320,3 +320,146 @@ TEST (casal_factory_content_only_the_finest_grid_of_a_part_swings)
     }
 }
 
+
+// The factory styles are where a user meets what Casal can do (C148): every lane, every way of walking a lane, a lane rate,
+// the B melody and the passing chord have at least one style that uses them. The three CC lanes count as one.
+TEST (casal_factory_content_every_lane_has_a_style_that_shows_it)
+{
+    const auto& styles = casal::factoryStyles();
+    std::array<bool, casal::kLanes> lane {};
+    std::array<bool, casal::kNumDirections> direction {};
+    bool rate = false, passing = false;
+    for (const auto& st : styles.items)
+    {
+        passing = passing || st.passing >= 0;
+        for (const auto& f : st.variants)
+            for (int l = 0; l < casal::kLanes; ++l)
+                if (f.set[(size_t) l])
+                {
+                    lane[casal::isCcLane (l) ? (size_t) casal::Cc1 : (size_t) l] = true;
+                    direction[(size_t) f.direction[(size_t) l]] = true;
+                    rate = rate || f.rateShift[(size_t) l] != 0;
+                }
+    }
+    for (int l = 0; l <= casal::Cc1; ++l)
+    {
+        if (! lane[(size_t) l])
+            std::fprintf (stderr, "no factory style uses the %s lane\n", casal::preset::kLaneKeys[l]);
+        CHECK (lane[(size_t) l]);
+    }
+    for (int d = 0; d < casal::kNumDirections; ++d)
+    {
+        if (! direction[(size_t) d])
+            std::fprintf (stderr, "no factory style walks a lane %s\n", casal::preset::kDirections[d]);
+        CHECK (direction[(size_t) d]);
+    }
+    CHECK (rate);
+    CHECK (passing);
+}
+
+// The styles reworked so the pad and Reroll matter (C148, C149); the list grows as the rest of the catalogue is reworked. In every
+// variant X changes how many notes play, Y changes how hard, and at Y 100 the accents still stand out from the other notes.
+TEST (casal_factory_content_the_reworked_styles_answer_x_and_y_in_every_variant)
+{
+    const auto& styles = casal::factoryStyles();
+    const char* const ids[] = { "acid-line", "latin-tresillo-bass", "ambient-slow-arp", "trance-rolling-arp", "cinema-piano-motif",
+                                "funk-horn-stabs", "rnb-keys-comping", "lofi-vinyl-pad",
+                                // C149: the twenty where X changed nothing
+                                "ambient-sub-bass", "ambient-texture-pad", "cinema-brass-hits", "cinema-ostinato", "cinema-strings-sustain",
+                                "cinema-tremolo", "country-banjo-roll", "synth-pad-swell", "folk-waltz-picking", "pad-choir-swell",
+                                "pad-drone-fifth", "pad-slow-strings", "pad-warm-sustain", "hiphop-piano-loop", "lofi-guitar-arp",
+                                "pop-string-pad", "reggae-organ-bubble", "rnb-warm-pad", "soul-organ-sustain", "techno-rumble-pad" };
+    for (const auto* id : ids)
+    {
+        const int index = styles.names.indexOf (id);
+        CHECK (index >= 0);
+        if (index < 0)
+            continue;
+        const auto& style = styles.items[(size_t) index];
+        for (int v = 0; v < style.numFigures(); ++v)
+        {
+            uint32_t seed = 0;
+            while (casal::pickStyleFigure (style, seed) != v)
+                ++seed;
+            const auto at = [&] (int x, int y) { return casal::generate (casal::Pattern::emptySnapshot(), style, sources, seed, x, y); };
+            const auto hits = [] (const casal::Snapshot& s)
+            {
+                int n = 0;
+                for (int i = 0; i < s.length[casal::Gate]; ++i)
+                    n += s.steps[casal::Gate][(size_t) i] != 0;
+                return n;
+            };
+            const auto velocities = [] (const casal::Snapshot& s)
+            {
+                std::vector<int> out;
+                for (int i = 0; i < s.length[casal::Gate]; ++i)
+                    if (s.steps[casal::Gate][(size_t) i] != 0)
+                        out.push_back (s.steps[casal::Velocity][(size_t) (i % std::max (1, s.length[casal::Velocity]))]);
+                return out;
+            };
+            const auto soft = velocities (at (100, 0)), hard = velocities (at (100, 100));
+            const bool xMoves = hits (at (0, 50)) < hits (at (100, 50));
+            const bool yMoves = *std::max_element (soft.begin(), soft.end()) < *std::max_element (hard.begin(), hard.end());
+            const bool accents = *std::min_element (hard.begin(), hard.end()) < *std::max_element (hard.begin(), hard.end());
+            if (! xMoves || ! yMoves || ! accents)
+                std::fprintf (stderr, "style %s variant %d: X moves %d, Y moves %d, accents at Y 100 %d\n", id, v + 1, xMoves, yMoves, accents);
+            CHECK (xMoves && yMoves && accents);
+        }
+    }
+}
+
+// A Hold ties a step to the next one only when that one sounds (CasalEngine.h): a hold before a silent step does nothing and the long
+// note it was written for plays as one step. Every factory hold has a step to tie into.
+TEST (casal_factory_content_every_hold_ties_into_a_step_that_sounds)
+{
+    const auto& styles = casal::factoryStyles();
+    for (int index = 0; index < styles.size(); ++index)
+    {
+        const auto& style = styles.items[(size_t) index];
+        for (int v = 0; v < style.numFigures(); ++v)
+        {
+            const auto& f = style.variants[(size_t) v];
+            if (! f.set[casal::Hold] || ! f.set[casal::Gate] || f.length[casal::Hold] != f.length[casal::Gate])
+                continue;
+            const int n = f.length[casal::Gate];
+            for (int i = 0; i < n; ++i)
+            {
+                const bool dead = f.steps[casal::Gate][(size_t) i] != 0 && f.steps[casal::Hold][(size_t) i] != 0
+                               && f.steps[casal::Gate][(size_t) ((i + 1) % n)] == 0;
+                if (dead)
+                    std::fprintf (stderr, "style %s variant %d: the hold on step %d ties into a silent step\n", styles.names.id[(size_t) index].c_str(), v + 1, i + 1);
+                CHECK (! dead);
+            }
+        }
+    }
+}
+
+// A tie is one note only when its cells agree on the pitch: a Pitch, Octave or Transpose that changes inside a tie sounds as a new attack
+// (CasalTies.h). Checked on what the generator writes at X 100, with lanes of other lengths walked as the engine walks them.
+TEST (casal_factory_content_every_tie_is_one_note)
+{
+    const auto& styles = casal::factoryStyles();
+    for (int index = 0; index < styles.size(); ++index)
+    {
+        const auto& style = styles.items[(size_t) index];
+        for (int v = 0; v < style.numFigures(); ++v)
+        {
+            uint32_t seed = 0;
+            while (casal::pickStyleFigure (style, seed) != v)
+                ++seed;
+            const auto s = casal::generate (casal::Pattern::emptySnapshot(), style, sources, seed, 100, 0);
+            for (int lane : { (int) casal::PitchA, (int) casal::PitchB, (int) casal::Octave, (int) casal::Transpose })
+            {
+                if (! s.laneOn[(size_t) lane])
+                    continue;
+                const auto sets = casal::tieSets (s, lane, false);
+                bool split = false;
+                for (int i = 0; i < s.length[(size_t) lane]; ++i)
+                    split = split || s.steps[(size_t) lane][(size_t) i] != s.steps[(size_t) lane][(size_t) sets[(size_t) i]];
+                if (split)
+                    std::fprintf (stderr, "style %s variant %d: the %s lane changes inside a tie\n", styles.names.id[(size_t) index].c_str(), v + 1, casal::preset::kLaneKeys[lane]);
+                CHECK (! split);
+            }
+        }
+    }
+}

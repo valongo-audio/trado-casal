@@ -36,7 +36,7 @@
   ],
   "dynamics": {
     "y_scale": [
-      0.78,
+      0.7,
       1.0
     ],
     "default": {
@@ -407,7 +407,32 @@
       "pattern": {
         "kick": "|X--- ---- X--- --x-|",
         "snare": "|---- X--- ---- X---|"
-      }
+      },
+      "weight": 1.5
+    },
+    {
+      "id": "backbeat-push",
+      "x": [
+        0.0,
+        0.3
+      ],
+      "pattern": {
+        "kick": "|X--- --x- X--- ----|",
+        "snare": "|---- X--- ---- X---|"
+      },
+      "weight": 1
+    },
+    {
+      "id": "backbeat-pairs",
+      "x": [
+        0.0,
+        0.3
+      ],
+      "pattern": {
+        "kick": "|X--- ---- X-x- ----|",
+        "snare": "|---- X--- ---- X---|"
+      },
+      "weight": 1
     },
     {
       "id": "driving",
@@ -418,7 +443,20 @@
       "pattern": {
         "kick": "|X--- --x- X-x- ---x|",
         "snare": "|---- X--- ---- X---|"
-      }
+      },
+      "weight": 1.5
+    },
+    {
+      "id": "driving-even",
+      "x": [
+        0.3,
+        0.6
+      ],
+      "pattern": {
+        "kick": "|X--- --x- X--- --x-|",
+        "snare": "|---- X--- ---- X---|"
+      },
+      "weight": 1
     },
     {
       "id": "four-on-the-snare",
@@ -429,7 +467,20 @@
       "pattern": {
         "kick": "|X--- --xg X-x- --xg|",
         "snare": "|x--- X--- x--- X---|"
-      }
+      },
+      "weight": 1.5
+    },
+    {
+      "id": "four-on-the-snare-even",
+      "x": [
+        0.6,
+        1.0
+      ],
+      "pattern": {
+        "kick": "|X--- --x- X--- --x-|",
+        "snare": "|x--- X--- x--- X---|"
+      },
+      "weight": 1
     }
   ],
   "roles": {
@@ -443,7 +494,32 @@
           0,
           0.6
         ],
-        "pattern": "|x-x- X-x- x-x- X-x-|"
+        "pattern": "|x-x- X-x- x-x- X-x-|",
+        "weight": 1.5
+      },
+      {
+        "x": [
+          0,
+          1
+        ],
+        "y": [
+          0,
+          0.6
+        ],
+        "pattern": "|x-xx X-x- x-xx X-x-|",
+        "weight": 1
+      },
+      {
+        "x": [
+          0,
+          1
+        ],
+        "y": [
+          0,
+          0.6
+        ],
+        "pattern": "|X-x- X-x- X-x- X-x-|",
+        "weight": 1
       },
       {
         "x": [
@@ -454,7 +530,20 @@
           0.6,
           1
         ],
-        "pattern": "|x-xx X-xx x-xx X-xx|"
+        "pattern": "|x-xx X-xx x-xx X-xx|",
+        "weight": 1.5
+      },
+      {
+        "x": [
+          0,
+          1
+        ],
+        "y": [
+          0.6,
+          1
+        ],
+        "pattern": "|xxxx X-xx xxxx X-xx|",
+        "weight": 1
       }
     ],
     "clap": [
@@ -581,7 +670,21 @@
           "steps": 16,
           "rotation": 3
         },
-        "hit": "ghost"
+        "hit": "ghost",
+        "weight": 1.5
+      },
+      {
+        "x": [
+          0.3,
+          1
+        ],
+        "euclid": {
+          "hits": 5,
+          "steps": 16,
+          "rotation": 1
+        },
+        "hit": "ghost",
+        "weight": 1
       }
     ]
   },

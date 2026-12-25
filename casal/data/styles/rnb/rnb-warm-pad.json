@@ -1,7 +1,7 @@
 {
  "id": "rnb-warm-pad",
  "name": "R&B warm pad",
- "rate": "1/4",
+ "rate": "1/8",
  "kind": "pad",
  "energy": 2,
  "tags": [
@@ -11,7 +11,7 @@
   "ninths",
   "smooth"
  ],
- "description": "A smooth pad on the ninth voicing: it holds the harmony under the keys and the vocal.",
+ "description": "A smooth pad on the ninth voicing that holds the harmony under the keys and the vocal. X adds a push before the next chord; from Y 60 it is sometimes the backdoor dominant (bVII7), and Reroll chooses where.",
  "variants": [
   {
    "name": "Bar chords",
@@ -19,8 +19,12 @@
    "pitchA": "chord",
    "lanes": {
     "gate": {
-     "length": 4,
+     "length": 8,
      "steps": [
+      1,
+      1,
+      1,
+      1,
       1,
       1,
       1,
@@ -30,33 +34,49 @@
       100,
       100,
       100,
-      100
+      100,
+      100,
+      100,
+      100,
+      40
      ]
     },
     "velocity": {
-     "length": 4,
+     "length": 8,
      "steps": [
       66,
       66,
       66,
-      66
+      66,
+      66,
+      66,
+      66,
+      56
      ]
     },
     "length": {
-     "length": 4,
+     "length": 8,
      "steps": [
       100,
       100,
       100,
-      100
+      100,
+      100,
+      100,
+      100,
+      90
      ]
     },
     "hold": {
-     "length": 4,
+     "length": 8,
      "steps": [
       1,
       1,
       1,
+      1,
+      1,
+      1,
+      0,
       0
      ]
     }
@@ -68,8 +88,12 @@
    "pitchA": "chord",
    "lanes": {
     "gate": {
-     "length": 4,
+     "length": 8,
      "steps": [
+      1,
+      1,
+      1,
+      1,
       1,
       1,
       1,
@@ -79,34 +103,63 @@
       100,
       100,
       100,
-      100
+      100,
+      100,
+      100,
+      100,
+      40
      ]
     },
     "velocity": {
-     "length": 4,
+     "length": 8,
      "steps": [
       56,
-      64,
-      72,
-      80
+      56,
+      56,
+      56,
+      56,
+      56,
+      56,
+      78
      ]
     },
     "length": {
-     "length": 4,
+     "length": 8,
      "steps": [
       100,
       100,
       100,
-      100
+      100,
+      100,
+      100,
+      100,
+      90
      ]
     },
     "hold": {
-     "length": 4,
+     "length": 8,
      "steps": [
       1,
       1,
       1,
+      1,
+      1,
+      1,
+      0,
       0
+     ]
+    },
+    "cc1": {
+     "length": 8,
+     "steps": [
+      44,
+      53,
+      63,
+      72,
+      82,
+      91,
+      101,
+      110
      ]
     }
    }
@@ -117,8 +170,16 @@
    "pitchA": "chord",
    "lanes": {
     "gate": {
-     "length": 8,
+     "length": 16,
      "steps": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
       1,
       1,
       1,
@@ -136,11 +197,19 @@
       100,
       100,
       100,
-      100
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      35
      ]
     },
     "velocity": {
-     "length": 8,
+     "length": 16,
      "steps": [
       62,
       62,
@@ -149,11 +218,19 @@
       62,
       62,
       62,
-      62
+      62,
+      62,
+      62,
+      62,
+      62,
+      62,
+      62,
+      62,
+      54
      ]
     },
     "length": {
-     "length": 8,
+     "length": 16,
      "steps": [
       100,
       100,
@@ -162,11 +239,19 @@
       100,
       100,
       100,
-      100
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      90
      ]
     },
     "hold": {
-     "length": 8,
+     "length": 16,
      "steps": [
       1,
       1,
@@ -175,6 +260,14 @@
       1,
       1,
       1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
       0
      ]
     }
@@ -214,6 +307,14 @@
    18
   ]
  },
+ "passing": {
+  "name": "Backdoor dominant (bVII7)",
+  "steps": 2,
+  "semitones": -2,
+  "quality": "7",
+  "chance": 60
+ },
+ "passingFrom": 60,
  "voiceLeading": true,
  "suggested": {
   "swing": 54,

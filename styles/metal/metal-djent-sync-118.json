@@ -35,7 +35,7 @@
   ],
   "dynamics": {
     "y_scale": [
-      0.82,
+      0.7,
       1.0
     ],
     "default": {
@@ -336,7 +336,20 @@
       "pattern": {
         "kick": "|X--- --x- ---- x---|X--- --x- --x- ----|",
         "snare": "|---- ---- X--- ----|---- ---- X--- ----|"
-      }
+      },
+      "weight": 1.5
+    },
+    {
+      "id": "open-late",
+      "x": [
+        0.0,
+        0.25
+      ],
+      "pattern": {
+        "kick": "|X--- ---x --x- ----|X--- --x- ---x --x-|",
+        "snare": "|---- ---- X--- ----|---- ---- X--- ----|"
+      },
+      "weight": 1
     },
     {
       "id": "shift",
@@ -347,7 +360,20 @@
       "pattern": {
         "kick": "|X-x- --x- --x- x---|X--x --x- -x-- x-x-|",
         "snare": "|---- ---- X--- ----|---- ---- X--- --g-|"
-      }
+      },
+      "weight": 1.5
+    },
+    {
+      "id": "shift-threes",
+      "x": [
+        0.25,
+        0.55
+      ],
+      "pattern": {
+        "kick": "|X--x --x- -x-- x-x-|X-x- -x-- x-x- -x--|",
+        "snare": "|---- ---- X--- ----|---- ---- X--- --g-|"
+      },
+      "weight": 1
     },
     {
       "id": "stutter",
@@ -358,7 +384,20 @@
       "pattern": {
         "kick": "|X-xx --xg -x-x x-xg|X-x- xx-x --xx -xg-|",
         "snare": "|---- ---g X--- ----|---- ---- X--g ----|"
-      }
+      },
+      "weight": 1.5
+    },
+    {
+      "id": "stutter-turned",
+      "x": [
+        0.55,
+        0.8
+      ],
+      "pattern": {
+        "kick": "|X-x- xx-x --xx -x-x|X-xx --xg -x-x x-x-|",
+        "snare": "|---- ---g X--- ----|---- ---- X--g ----|"
+      },
+      "weight": 1
     },
     {
       "id": "avalanche",
@@ -369,7 +408,20 @@
       "pattern": {
         "kick": "|Xxxg xxgx xxg- xxxx|X-xx -xxg xxx- xgxx|",
         "snare": "|---- ---g X--- --g-|g--- ---g X--- g-gX|"
-      }
+      },
+      "weight": 1.5
+    },
+    {
+      "id": "avalanche-shifted",
+      "x": [
+        0.8,
+        1.0
+      ],
+      "pattern": {
+        "kick": "|Xxgx xgxx gxx- xxxx|X-xx xgxx -xxx xgx-|",
+        "snare": "|---- ---g X--- --g-|g--- ---g X--- g-gX|"
+      },
+      "weight": 1
     }
   ],
   "roles": {
@@ -383,7 +435,32 @@
           0,
           0.5
         ],
-        "pattern": "|X-x- X-x- X-x- X-x-|"
+        "pattern": "|X-x- X-x- X-x- X-x-|",
+        "weight": 1.5
+      },
+      {
+        "x": [
+          0,
+          1
+        ],
+        "y": [
+          0,
+          0.5
+        ],
+        "pattern": "|X--- X--- X--- X---|",
+        "weight": 1
+      },
+      {
+        "x": [
+          0,
+          1
+        ],
+        "y": [
+          0,
+          0.5
+        ],
+        "pattern": "|X-x- x-X- x-x- X-x-|",
+        "weight": 1
       }
     ],
     "hat_open": [
@@ -401,7 +478,25 @@
           "steps": 16,
           "rotation": 3
         },
-        "hit": "normal"
+        "hit": "normal",
+        "weight": 1.5
+      },
+      {
+        "x": [
+          0,
+          0.6
+        ],
+        "y": [
+          0.5,
+          0.75
+        ],
+        "euclid": {
+          "hits": 7,
+          "steps": 16,
+          "rotation": 6
+        },
+        "hit": "normal",
+        "weight": 1
       },
       {
         "x": [
@@ -417,7 +512,25 @@
           "steps": 16,
           "rotation": 1
         },
-        "hit": "normal"
+        "hit": "normal",
+        "weight": 1.5
+      },
+      {
+        "x": [
+          0.6,
+          1
+        ],
+        "y": [
+          0.5,
+          0.75
+        ],
+        "euclid": {
+          "hits": 9,
+          "steps": 16,
+          "rotation": 4
+        },
+        "hit": "normal",
+        "weight": 1
       }
     ],
     "ride": [
@@ -430,7 +543,20 @@
           0.75,
           1
         ],
-        "pattern": "|X--- X--- X--- X---|"
+        "pattern": "|X--- X--- X--- X---|",
+        "weight": 1.5
+      },
+      {
+        "x": [
+          0,
+          1
+        ],
+        "y": [
+          0.75,
+          1
+        ],
+        "pattern": "|X--X --X- -X-- X---|",
+        "weight": 1
       }
     ],
     "crash": [

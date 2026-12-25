@@ -470,8 +470,8 @@ TEST (rowroles_the_factory_songs_on_the_reza_kit_lose_only_the_hits_that_coincid
         }
     }
 
-    CHECK (songs == 32 && toms == 725 && others > 0 && clapLayers == 226 && clapLayersWithClap == 217);
-    CHECK (metIn[0] == 0 && metIn[1] == 0 && metIn[2] == 0); // zero tom-pair coincidences across the 31 clean factory songs
+    CHECK (songs == 34 && toms == 843 && others > 0 && clapLayers == 259 && clapLayersWithClap == 250);
+    CHECK (metIn[0] == 0 && metIn[1] == 0 && metIn[2] == 0); // zero tom-pair coincidences across the 33 clean factory songs
 }
 
 TEST (rowroles_changing_to_the_reza_kit_from_general_midi_merges_the_toms_into_three_rows_and_back)

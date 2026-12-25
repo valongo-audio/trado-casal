@@ -113,11 +113,12 @@
  "tracks": [
   {
    "name": "Chords",
+   "ownHarmony": true,
    "styles": [
     {
      "id": "synth-pad-swell",
      "name": "Synth pad swell",
-     "rate": "1/4",
+     "rate": "1/8",
      "kind": "pad",
      "energy": 1,
      "tags": [
@@ -126,15 +127,20 @@
       "swell",
       "sustain"
      ],
-     "description": "Long synth chords that swell and release: whole notes with a velocity ramp, or half notes breathing in turn. For an intro or a break.",
+     "description": "Long synth chords that swell and release. X adds re-struck pushes, Y plays harder and from 65 turns the last push into the chord above. The swell variants also write the curve on CC lane 1: give it a controller (filter, CC 1, CC 11) to hear it.",
      "variants": [
       {
        "name": "Whole, swell",
+       "voice": "chord",
        "pitchA": "chord",
        "lanes": {
         "gate": {
-         "length": 4,
+         "length": 8,
          "steps": [
+          1,
+          1,
+          1,
+          1,
           1,
           1,
           1,
@@ -144,43 +150,79 @@
           100,
           100,
           100,
-          100
+          100,
+          100,
+          100,
+          100,
+          40
          ]
         },
         "velocity": {
-         "length": 4,
+         "length": 8,
          "steps": [
           56,
-          66,
-          76,
-          86
+          56,
+          56,
+          56,
+          56,
+          56,
+          56,
+          78
          ]
         },
         "length": {
-         "length": 1,
+         "length": 8,
          "steps": [
-          100
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          90
          ]
         },
         "hold": {
-         "length": 4,
+         "length": 8,
          "steps": [
           1,
           1,
           1,
+          1,
+          1,
+          1,
+          0,
           0
          ]
+        },
+        "cc1": {
+         "length": 8,
+         "steps": [
+          40,
+          51,
+          62,
+          73,
+          85,
+          96,
+          107,
+          118
+         ]
         }
-       },
-       "voice": "chord"
+       }
       },
       {
        "name": "Whole, fade",
+       "voice": "chord",
        "pitchA": "chord",
        "lanes": {
         "gate": {
-         "length": 4,
+         "length": 8,
          "steps": [
+          1,
+          1,
+          1,
+          1,
           1,
           1,
           1,
@@ -190,43 +232,79 @@
           100,
           100,
           100,
-          100
+          100,
+          100,
+          100,
+          100,
+          40
          ]
         },
         "velocity": {
-         "length": 4,
+         "length": 8,
          "steps": [
-          86,
-          76,
-          66,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
           56
          ]
         },
         "length": {
-         "length": 1,
+         "length": 8,
          "steps": [
-          100
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          90
          ]
         },
         "hold": {
-         "length": 4,
+         "length": 8,
          "steps": [
           1,
           1,
           1,
+          1,
+          1,
+          1,
+          0,
           0
          ]
+        },
+        "cc1": {
+         "length": 8,
+         "steps": [
+          118,
+          107,
+          96,
+          85,
+          73,
+          62,
+          51,
+          40
+         ]
         }
-       },
-       "voice": "chord"
+       }
       },
       {
        "name": "Halves, breathing",
+       "voice": "chord",
        "pitchA": "chord",
        "lanes": {
         "gate": {
-         "length": 4,
+         "length": 8,
          "steps": [
+          1,
+          1,
+          1,
+          1,
           1,
           1,
           1,
@@ -236,35 +314,53 @@
           100,
           100,
           100,
-          100
+          50,
+          100,
+          100,
+          100,
+          35
          ]
         },
         "velocity": {
-         "length": 4,
+         "length": 8,
          "steps": [
-          84,
+          80,
+          80,
+          80,
           60,
-          74,
-          60
+          72,
+          72,
+          72,
+          58
          ]
         },
         "length": {
-         "length": 1,
+         "length": 8,
          "steps": [
-          100
+          100,
+          100,
+          100,
+          90,
+          100,
+          100,
+          100,
+          90
          ]
         },
         "hold": {
-         "length": 4,
+         "length": 8,
          "steps": [
           1,
+          1,
+          0,
           0,
           1,
+          1,
+          0,
           0
          ]
         }
-       },
-       "voice": "chord"
+       }
       }
      ],
      "voicing": {
@@ -300,6 +396,14 @@
        0
       ]
      },
+     "passing": {
+      "name": "Diatonic from above",
+      "steps": 1,
+      "degrees": 1,
+      "quality": "auto",
+      "chance": 100
+     },
+     "passingFrom": 65,
      "voiceLeading": true,
      "suggested": {
       "humanize_velocity": 4,
@@ -319,6 +423,26 @@
       "y": 28
      },
      "humanizeVelocity": 4,
+     "chord": {
+      "harmonize": "diatonic",
+      "shape": "maj",
+      "stepsPerChord": 8,
+      "cells": [
+       {
+        "degree": 0
+       },
+       {
+        "degree": 5
+       },
+       {
+        "degree": 6
+       },
+       {
+        "degree": 4,
+        "quality": "min"
+       }
+      ]
+     },
      "voice": {
       "registerLow": 58,
       "registerHigh": 74
@@ -332,6 +456,25 @@
       "y": 40
      },
      "humanizeVelocity": 4,
+     "chord": {
+      "harmonize": "diatonic",
+      "shape": "maj",
+      "stepsPerChord": 8,
+      "cells": [
+       {
+        "degree": 0
+       },
+       {
+        "degree": 5
+       },
+       {
+        "degree": 2
+       },
+       {
+        "degree": 6
+       }
+      ]
+     },
      "voice": {
       "registerLow": 58,
       "registerHigh": 74
@@ -345,6 +488,26 @@
       "y": 65
      },
      "humanizeVelocity": 4,
+     "chord": {
+      "harmonize": "diatonic",
+      "shape": "maj",
+      "stepsPerChord": 8,
+      "cells": [
+       {
+        "degree": 0
+       },
+       {
+        "degree": 5
+       },
+       {
+        "degree": 6
+       },
+       {
+        "degree": 4,
+        "quality": "min"
+       }
+      ]
+     },
      "voice": {
       "registerLow": 58,
       "registerHigh": 74
@@ -358,6 +521,25 @@
       "y": 45
      },
      "humanizeVelocity": 4,
+     "chord": {
+      "harmonize": "diatonic",
+      "shape": "maj",
+      "stepsPerChord": 16,
+      "cells": [
+       {
+        "degree": 0
+       },
+       {
+        "degree": 6
+       },
+       {
+        "degree": 5
+       },
+       {
+        "degree": 6
+       }
+      ]
+     },
      "voice": {
       "registerLow": 58,
       "registerHigh": 74

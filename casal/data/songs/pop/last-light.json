@@ -1348,7 +1348,7 @@
     {
      "id": "pop-string-pad",
      "name": "Pop string pad",
-     "rate": "1/4",
+     "rate": "1/8",
      "kind": "pad",
      "energy": 1,
      "tags": [
@@ -1357,15 +1357,20 @@
       "sustain",
       "soft"
      ],
-     "description": "Whole-note string chords that swell under a chorus: the harp-like strum spreads them over a few tenths of a second.",
+     "description": "String chords that swell under a chorus, spread by a harp-like strum. X adds pushes on the off-beat eighths, Y from 60 turns the last one into a sus2 before the chord. Soft swell writes its curve on CC lane 1 (CC 1 or 11 for strings).",
      "variants": [
       {
        "name": "Whole notes",
+       "voice": "chord",
        "pitchA": "chord",
        "lanes": {
         "gate": {
-         "length": 4,
+         "length": 8,
          "steps": [
+          1,
+          1,
+          1,
+          1,
           1,
           1,
           1,
@@ -1375,40 +1380,66 @@
           100,
           100,
           100,
-          100
+          100,
+          100,
+          100,
+          100,
+          40
          ]
         },
         "velocity": {
-         "length": 1,
+         "length": 8,
          "steps": [
-          78
+          76,
+          76,
+          76,
+          76,
+          76,
+          76,
+          76,
+          62
          ]
         },
         "length": {
-         "length": 1,
+         "length": 8,
          "steps": [
-          100
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          90
          ]
         },
         "hold": {
-         "length": 4,
+         "length": 8,
          "steps": [
           1,
           1,
           1,
+          1,
+          1,
+          1,
+          0,
           0
          ]
         }
-       },
-       "voice": "chord"
+       }
       },
       {
        "name": "Half notes",
+       "voice": "chord",
        "pitchA": "chord",
        "lanes": {
         "gate": {
-         "length": 4,
+         "length": 8,
          "steps": [
+          1,
+          1,
+          1,
+          1,
           1,
           1,
           1,
@@ -1418,43 +1449,66 @@
           100,
           100,
           100,
-          100
+          50,
+          100,
+          100,
+          100,
+          35
          ]
         },
         "velocity": {
-         "length": 4,
+         "length": 8,
          "steps": [
           80,
+          80,
+          80,
           60,
+          74,
+          74,
           74,
           60
          ]
         },
         "length": {
-         "length": 1,
+         "length": 8,
          "steps": [
-          100
+          100,
+          100,
+          100,
+          90,
+          100,
+          100,
+          100,
+          90
          ]
         },
         "hold": {
-         "length": 4,
+         "length": 8,
          "steps": [
           1,
+          1,
+          0,
           0,
           1,
+          1,
+          0,
           0
          ]
         }
-       },
-       "voice": "chord"
+       }
       },
       {
        "name": "Whole, soft swell",
+       "voice": "chord",
        "pitchA": "chord",
        "lanes": {
         "gate": {
-         "length": 4,
+         "length": 8,
          "steps": [
+          1,
+          1,
+          1,
+          1,
           1,
           1,
           1,
@@ -1464,35 +1518,66 @@
           100,
           100,
           100,
-          100
+          100,
+          100,
+          100,
+          100,
+          40
          ]
         },
         "velocity": {
-         "length": 4,
+         "length": 8,
          "steps": [
           62,
-          70,
-          78,
-          84
+          62,
+          62,
+          62,
+          62,
+          62,
+          62,
+          80
          ]
         },
         "length": {
-         "length": 1,
+         "length": 8,
          "steps": [
-          100
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          90
          ]
         },
         "hold": {
-         "length": 4,
+         "length": 8,
          "steps": [
           1,
           1,
           1,
+          1,
+          1,
+          1,
+          0,
           0
          ]
+        },
+        "cc1": {
+         "length": 8,
+         "steps": [
+          48,
+          57,
+          66,
+          75,
+          85,
+          94,
+          103,
+          112
+         ]
         }
-       },
-       "voice": "chord"
+       }
       }
      ],
      "voicing": {
@@ -1528,6 +1613,14 @@
        0
       ]
      },
+     "passing": {
+      "name": "Sus2 before the chord",
+      "steps": 1,
+      "semitones": 0,
+      "quality": "sus2",
+      "chance": 100
+     },
+     "passingFrom": 60,
      "voiceLeading": true,
      "suggested": {
       "humanize_velocity": 6,
@@ -1547,23 +1640,10 @@
       "y": 25
      },
      "humanizeVelocity": 6,
-     "voice": {
-      "registerLow": 60,
-      "registerHigh": 76
-     },
-     "lanes": {
-      "transpose": {
-       "length": 1,
-       "on": true,
-       "steps": [
-        36
-       ]
-      }
-     },
      "chord": {
       "harmonize": "diatonic",
       "shape": "maj",
-      "stepsPerChord": 8,
+      "stepsPerChord": 16,
       "cells": [
        {
         "degree": 0
@@ -1578,6 +1658,19 @@
         "degree": 3
        }
       ]
+     },
+     "voice": {
+      "registerLow": 60,
+      "registerHigh": 76
+     },
+     "lanes": {
+      "transpose": {
+       "length": 1,
+       "on": true,
+       "steps": [
+        36
+       ]
+      }
      }
     },
     {
@@ -1588,23 +1681,10 @@
       "y": 60
      },
      "humanizeVelocity": 6,
-     "voice": {
-      "registerLow": 60,
-      "registerHigh": 76
-     },
-     "lanes": {
-      "transpose": {
-       "length": 1,
-       "on": true,
-       "steps": [
-        36
-       ]
-      }
-     },
      "chord": {
       "harmonize": "diatonic",
       "shape": "maj",
-      "stepsPerChord": 4,
+      "stepsPerChord": 8,
       "cells": [
        {
         "degree": 3
@@ -1619,6 +1699,19 @@
         "degree": 5
        }
       ]
+     },
+     "voice": {
+      "registerLow": 60,
+      "registerHigh": 76
+     },
+     "lanes": {
+      "transpose": {
+       "length": 1,
+       "on": true,
+       "steps": [
+        36
+       ]
+      }
      }
     },
     {
@@ -1629,23 +1722,10 @@
       "y": 70
      },
      "humanizeVelocity": 6,
-     "voice": {
-      "registerLow": 60,
-      "registerHigh": 76
-     },
-     "lanes": {
-      "transpose": {
-       "length": 1,
-       "on": true,
-       "steps": [
-        36
-       ]
-      }
-     },
      "chord": {
       "harmonize": "diatonic",
       "shape": "maj",
-      "stepsPerChord": 4,
+      "stepsPerChord": 8,
       "cells": [
        {
         "degree": 5
@@ -1660,16 +1740,7 @@
         "degree": 4
        }
       ]
-     }
-    },
-    {
-     "recipe": {
-      "style": "pop-string-pad",
-      "seed": 1,
-      "x": 80,
-      "y": 78
      },
-     "humanizeVelocity": 6,
      "voice": {
       "registerLow": 60,
       "registerHigh": 76
@@ -1682,11 +1753,20 @@
         36
        ]
       }
+     }
+    },
+    {
+     "recipe": {
+      "style": "pop-string-pad",
+      "seed": 1,
+      "x": 80,
+      "y": 78
      },
+     "humanizeVelocity": 6,
      "chord": {
       "harmonize": "diatonic",
       "shape": "maj",
-      "stepsPerChord": 4,
+      "stepsPerChord": 8,
       "cells": [
        {
         "degree": 3
@@ -1701,6 +1781,19 @@
         "degree": 5
        }
       ]
+     },
+     "voice": {
+      "registerLow": 60,
+      "registerHigh": 76
+     },
+     "lanes": {
+      "transpose": {
+       "length": 1,
+       "on": true,
+       "steps": [
+        36
+       ]
+      }
      }
     }
    ],

@@ -16,7 +16,7 @@ jobs:
     runs-on: macos-15
     timeout-minutes: 90
     env:
-      REZA_COMMIT: 853f05695178b2907482f8f4f861f7df68257694
+      REZA_COMMIT: 32fc804a8b9a55bb19a926a239858326d94c3bc9
     defaults:
       run:
         shell: bash

@@ -188,7 +188,7 @@ TEST (songlib_every_factory_song_applies_to_a_new_instance)
     }
 }
 
-// --- The factory songs themselves: 30 clean original songs across all 20 genres ----------------------------------------------
+// --- The factory songs themselves: 34 clean original songs across all 20 genres ----------------------------------------------
 
 TEST (songlib_the_factory_songs_are_the_thirty_clean_genre_songs)
 {
@@ -209,6 +209,7 @@ TEST (songlib_the_factory_songs_are_the_thirty_clean_genre_songs)
         { "House · Terrace Lift (126)", "house" },
         { "House · Warm Club (124)", "house" },
         { "Jazz · Quiet Trio (112)", "jazz" },
+        { "Latin · Bell Over Four (108)", "latin" },
         { "Latin · Calle de Noche (96)", "latin" },
         { "Lo-Fi · Rainy Window (76)", "hip-hop" },
         { "Metal · Chug & Djent (136)", "metal" },
@@ -226,6 +227,7 @@ TEST (songlib_the_factory_songs_are_the_thirty_clean_genre_songs)
         { "Rock · Slow Burn (76)", "rock" },
         { "Soul · Motown Stomp (108)", "soul" },
         { "Synth-Pop · Neon Horizon (115)", "electro" },
+        { "Techno · Phase Room (132)", "techno" },
         { "Techno · Warehouse 909 (132)", "techno" } };
     CHECK (lib.songs.size() == expected.size());
 
@@ -247,7 +249,7 @@ TEST (songlib_the_factory_songs_are_the_thirty_clean_genre_songs)
 
 TEST (songlib_factory_songs_have_no_duplicated_manual_transitions)
 {
-    // zero duplicated manual transition patterns across the 30 factory songs.
+    // zero duplicated manual transition patterns across the 34 factory songs.
     std::set<std::string> seen;
     int manualParts = 0;
 
@@ -342,7 +344,7 @@ TEST (songlib_every_part_of_every_factory_song_sounds_and_is_not_saturated_on_th
 
 TEST (songlib_reza_kit_leaves_nothing_unmapped_in_every_factory_song)
 {
-    // The 16-row Reza kit: since D136 every instrument of the 30 factory songs has a row (the clap layers fold into the Clap row).
+    // The 16-row Reza kit: since D136 every instrument of the 34 factory songs has a row (the clap layers fold into the Clap row).
     const auto* reza = [] () -> const notemap::Factory*
     {
         for (const auto& map : notemap::factoryMaps())

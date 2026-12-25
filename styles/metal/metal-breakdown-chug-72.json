@@ -36,7 +36,7 @@
   ],
   "dynamics": {
     "y_scale": [
-      0.82,
+      0.7,
       1.0
     ],
     "default": {
@@ -345,7 +345,20 @@
       "pattern": {
         "kick": "|X--- ---x X--- --x-|X--- ---x X--- ----|",
         "snare": "|---- ---- X--- ----|---- ---- X--- ----|"
-      }
+      },
+      "weight": 1.5
+    },
+    {
+      "id": "hit-drag",
+      "x": [
+        0.0,
+        0.25
+      ],
+      "pattern": {
+        "kick": "|X--- ---- X--- -xx-|X--- ---x X--- ----|",
+        "snare": "|---- ---- X--- ----|---- ---- X--- ----|"
+      },
+      "weight": 1
     },
     {
       "id": "chug",
@@ -356,7 +369,20 @@
       "pattern": {
         "kick": "|X--x ---x X--- -x--|X--x ---x -x-x X---|",
         "snare": "|---- ---- X--- ----|---- ---- X--- ---X|"
-      }
+      },
+      "weight": 1.5
+    },
+    {
+      "id": "chug-turned",
+      "x": [
+        0.25,
+        0.55
+      ],
+      "pattern": {
+        "kick": "|X-xx ---- X--x --x-|X--x -x-- ---x X---|",
+        "snare": "|---- ---- X--- ----|---- ---- X--- ---X|"
+      },
+      "weight": 1
     },
     {
       "id": "stutter",
@@ -367,7 +393,20 @@
       "pattern": {
         "kick": "|X-xx ---x X-xx -x--|X-xx -xxx X--x xx-x|",
         "snare": "|---- ---- X--- ----|---- ---- X--- ----|"
-      }
+      },
+      "weight": 1.5
+    },
+    {
+      "id": "stutter-pairs",
+      "x": [
+        0.55,
+        0.8
+      ],
+      "pattern": {
+        "kick": "|X--x x--x X--x x--x|X-xx -xxx X-xx -xxx|",
+        "snare": "|---- ---- X--- ----|---- ---- X--- ----|"
+      },
+      "weight": 1
     },
     {
       "id": "avalanche",
@@ -378,7 +417,20 @@
       "pattern": {
         "kick": "|X-xx xxxx X-xx xxxx|Xxxx -xxx X-xx xxxx|",
         "snare": "|---- ---- X--- ----|---- ---- X--- --gX|"
-      }
+      },
+      "weight": 1.5
+    },
+    {
+      "id": "avalanche-rolling",
+      "x": [
+        0.8,
+        1.0
+      ],
+      "pattern": {
+        "kick": "|X-xx -xxx X-xx -xxx|Xxxx xxxx X-xx -xxx|",
+        "snare": "|---- ---- X--- ----|---- ---- X--- --gX|"
+      },
+      "weight": 1
     }
   ],
   "roles": {
@@ -392,7 +444,32 @@
           0,
           0.6
         ],
-        "pattern": "|X--- X--- X--- X---|"
+        "pattern": "|X--- X--- X--- X---|",
+        "weight": 1.5
+      },
+      {
+        "x": [
+          0,
+          1
+        ],
+        "y": [
+          0,
+          0.6
+        ],
+        "pattern": "|X--- ---- X--- ----|",
+        "weight": 1
+      },
+      {
+        "x": [
+          0,
+          1
+        ],
+        "y": [
+          0,
+          0.6
+        ],
+        "pattern": "|X-x- X-x- X-x- X-x-|",
+        "weight": 1
       }
     ],
     "ride": [
@@ -405,7 +482,20 @@
           0.6,
           1
         ],
-        "pattern": "|X--- ---- X--- ----|"
+        "pattern": "|X--- ---- X--- ----|",
+        "weight": 1.5
+      },
+      {
+        "x": [
+          0,
+          1
+        ],
+        "y": [
+          0.6,
+          1
+        ],
+        "pattern": "|X--- X--- X--- X---|",
+        "weight": 1
       }
     ],
     "crash": [

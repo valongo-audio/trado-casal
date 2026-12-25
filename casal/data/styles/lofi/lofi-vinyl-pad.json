@@ -1,7 +1,7 @@
 {
  "id": "lofi-vinyl-pad",
  "name": "Lo-fi pad",
- "rate": "1/4",
+ "rate": "1/8",
  "kind": "pad",
  "energy": 1,
  "tags": [
@@ -11,7 +11,7 @@
   "soft",
   "vinyl"
  ],
- "description": "A warm pad with the notes spread by the lazy strum: it lifts under the Rhodes without drawing attention.",
+ "description": "A warm pad spread by a lazy strum that sits under the Rhodes without drawing attention. X adds a soft push on the last eighth, Y turns that push into the chord from below, and Worn tape bends slowly like an old cassette (made for a bend range of 2).",
  "variants": [
   {
    "name": "Bar chords",
@@ -19,8 +19,12 @@
    "pitchA": "chord",
    "lanes": {
     "gate": {
-     "length": 4,
+     "length": 8,
      "steps": [
+      1,
+      1,
+      1,
+      1,
       1,
       1,
       1,
@@ -30,33 +34,49 @@
       100,
       100,
       100,
-      100
+      100,
+      100,
+      100,
+      100,
+      40
      ]
     },
     "velocity": {
-     "length": 4,
+     "length": 8,
      "steps": [
-      64,
-      64,
-      64,
-      64
+      70,
+      70,
+      70,
+      70,
+      70,
+      70,
+      70,
+      56
      ]
     },
     "length": {
-     "length": 4,
+     "length": 8,
      "steps": [
       100,
       100,
       100,
-      100
+      100,
+      100,
+      100,
+      100,
+      90
      ]
     },
     "hold": {
-     "length": 4,
+     "length": 8,
      "steps": [
       1,
       1,
       1,
+      1,
+      1,
+      1,
+      0,
       0
      ]
     }
@@ -68,8 +88,12 @@
    "pitchA": "chord",
    "lanes": {
     "gate": {
-     "length": 4,
+     "length": 8,
      "steps": [
+      1,
+      1,
+      1,
+      1,
       1,
       1,
       1,
@@ -79,40 +103,56 @@
       100,
       100,
       100,
-      100
+      100,
+      60,
+      60,
+      60,
+      35
      ]
     },
     "velocity": {
-     "length": 4,
+     "length": 8,
      "steps": [
-      66,
-      52,
-      62,
+      72,
+      72,
+      72,
+      72,
+      60,
+      60,
+      60,
       52
      ]
     },
     "length": {
-     "length": 4,
+     "length": 8,
      "steps": [
       100,
       100,
       100,
-      100
+      100,
+      100,
+      100,
+      100,
+      90
      ]
     },
     "hold": {
-     "length": 4,
+     "length": 8,
      "steps": [
+      1,
+      1,
       1,
       0,
       1,
+      1,
+      0,
       0
      ]
     }
    }
   },
   {
-   "name": "Two bars",
+   "name": "Worn tape",
    "voice": "chord",
    "pitchA": "chord",
    "lanes": {
@@ -136,20 +176,20 @@
       100,
       100,
       100,
-      100
+      40
      ]
     },
     "velocity": {
      "length": 8,
      "steps": [
-      60,
-      60,
-      60,
-      60,
-      60,
-      60,
-      60,
-      60
+      68,
+      68,
+      68,
+      68,
+      62,
+      62,
+      62,
+      54
      ]
     },
     "length": {
@@ -162,7 +202,7 @@
       100,
       100,
       100,
-      100
+      90
      ]
     },
     "hold": {
@@ -171,11 +211,32 @@
       1,
       1,
       1,
+      0,
       1,
       1,
-      1,
-      1,
+      0,
       0
+     ]
+    },
+    "bend": {
+     "length": 16,
+     "steps": [
+      63,
+      64,
+      65,
+      65,
+      64,
+      63,
+      62,
+      61,
+      61,
+      62,
+      63,
+      64,
+      64,
+      63,
+      62,
+      62
      ]
     }
    }
@@ -213,6 +274,14 @@
    2
   ]
  },
+ "passing": {
+  "name": "Diatonic from below",
+  "steps": 1,
+  "degrees": -1,
+  "quality": "auto",
+  "chance": 100
+ },
+ "passingFrom": 55,
  "voiceLeading": true,
  "suggested": {
   "swing": 58,

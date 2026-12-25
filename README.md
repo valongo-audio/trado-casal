@@ -69,8 +69,8 @@ If your DAW has an MCP server connected to your AI app, Pazo can use it to add t
 
 ### 1. Download & install
 
-1. Download **`Trado-Casal-macOS-beta14.pkg`** from the [v1.0.0-beta.14 release](https://github.com/valongo-audio/trado-casal/releases/tag/v1.0.0-beta.14).
-2. Double-click **`Trado-Casal-macOS-beta14.pkg`** and follow the macOS Installer. It is **signed with an Apple Developer ID and notarized by Apple** (Universal `arm64` + `x86_64`, macOS 10.15+) and installs:
+1. Download **`Trado-Casal-macOS-beta19.pkg`** from the [v1.0.0-beta.19 release](https://github.com/valongo-audio/trado-casal/releases/tag/v1.0.0-beta.19).
+2. Double-click **`Trado-Casal-macOS-beta19.pkg`** and follow the macOS Installer. It is **signed with an Apple Developer ID and notarized by Apple** (Universal `arm64` + `x86_64`, macOS 10.15+) and installs:
    - **Trado** (`VST3`) → `/Library/Audio/Plug-Ins/VST3/Trado.vst3`
    - **Trado MIDI** (`AU MIDI FX`) → `/Library/Audio/Plug-Ins/Components/Trado MIDI.component`
    - **Casal** (`VST3`) → `/Library/Audio/Plug-Ins/VST3/Casal.vst3`

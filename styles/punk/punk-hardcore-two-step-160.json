@@ -36,7 +36,7 @@
   ],
   "dynamics": {
     "y_scale": [
-      0.8,
+      0.7,
       1.0
     ],
     "default": {
@@ -359,7 +359,32 @@
       "pattern": {
         "kick": "|X--- ---- X--- ----|",
         "snare": "|--X- ---- --X- ----|"
-      }
+      },
+      "weight": 1.5
+    },
+    {
+      "id": "two-step-pickup",
+      "x": [
+        0.0,
+        0.35
+      ],
+      "pattern": {
+        "kick": "|X--- ---- X--- --x-|",
+        "snare": "|--X- ---- --X- ----|"
+      },
+      "weight": 1
+    },
+    {
+      "id": "two-step-push",
+      "x": [
+        0.0,
+        0.35
+      ],
+      "pattern": {
+        "kick": "|X--- --x- X--- ----|",
+        "snare": "|--X- ---- --X- ----|"
+      },
+      "weight": 1
     },
     {
       "id": "pit",
@@ -370,7 +395,20 @@
       "pattern": {
         "kick": "|X--- --x- X--- --x-|X--- --x- X--- -xx-|",
         "snare": "|--X- ---- --X- ----|--X- ---- --X- --xX|"
-      }
+      },
+      "weight": 1.5
+    },
+    {
+      "id": "pit-stomp",
+      "x": [
+        0.35,
+        0.7
+      ],
+      "pattern": {
+        "kick": "|X--- --x- X--x ----|X--- --x- X--- x-x-|",
+        "snare": "|--X- ---- --X- ----|--X- ---- --X- --xX|"
+      },
+      "weight": 1
     },
     {
       "id": "mosh",
@@ -381,7 +419,20 @@
       "pattern": {
         "kick": "|X-x- --x- X-x- --xx|X--x --xg X-x- xxg-|",
         "snare": "|--X- --g- --X- --g-|--X- ---- --X- g-gX|"
-      }
+      },
+      "weight": 1.5
+    },
+    {
+      "id": "mosh-turned",
+      "x": [
+        0.7,
+        1.0
+      ],
+      "pattern": {
+        "kick": "|X--x --x- X--x --xx|X-x- --xg X--x x-g-|",
+        "snare": "|--X- --g- --X- --g-|--X- ---- --X- g-gX|"
+      },
+      "weight": 1
     }
   ],
   "roles": {
@@ -395,7 +446,32 @@
           0,
           0.6
         ],
-        "pattern": "|X-x- X-x- X-x- X-x-|"
+        "pattern": "|X-x- X-x- X-x- X-x-|",
+        "weight": 1.5
+      },
+      {
+        "x": [
+          0,
+          1
+        ],
+        "y": [
+          0,
+          0.6
+        ],
+        "pattern": "|X--- X--- X--- X---|",
+        "weight": 1
+      },
+      {
+        "x": [
+          0,
+          1
+        ],
+        "y": [
+          0,
+          0.6
+        ],
+        "pattern": "|X-X- X-X- X-X- X-X-|",
+        "weight": 1
       }
     ],
     "ride": [
@@ -408,7 +484,20 @@
           0.6,
           1
         ],
-        "pattern": "|X--- X--- X--- X---|"
+        "pattern": "|X--- X--- X--- X---|",
+        "weight": 1.5
+      },
+      {
+        "x": [
+          0,
+          1
+        ],
+        "y": [
+          0.6,
+          1
+        ],
+        "pattern": "|X-x- X-x- X-x- X-x-|",
+        "weight": 1
       }
     ],
     "crash": [

@@ -11,7 +11,7 @@
   "roll",
   "sixteenths"
  ],
- "description": "A bluegrass roll: eight sixteenths in a repeating three-three-two grouping over the chord notes. Bright and fast, it fills the bar without any space.",
+ "description": "A bluegrass roll over the chord notes in a three-three-two grouping. At X 0 only the accents of the grouping play; X fills the roll up to all sixteen notes, and Y plays it harder and turns some weak notes into neighbours.",
  "variants": [
   {
    "name": "Forward roll",
@@ -40,21 +40,21 @@
      ],
      "weights": [
       100,
+      60,
+      40,
       100,
+      60,
+      40,
       100,
+      40,
       100,
+      60,
+      40,
       100,
+      60,
+      40,
       100,
-      100,
-      100,
-      100,
-      100,
-      100,
-      100,
-      100,
-      100,
-      100,
-      100
+      40
      ]
     },
     "pitchA": {
@@ -81,22 +81,22 @@
     "velocity": {
      "length": 16,
      "steps": [
-      96,
-      80,
       84,
-      90,
-      78,
-      82,
-      90,
-      76,
-      96,
-      80,
+      70,
+      74,
+      79,
+      68,
+      72,
+      79,
+      66,
       84,
-      90,
-      78,
-      82,
-      90,
-      76
+      70,
+      74,
+      79,
+      68,
+      72,
+      79,
+      66
      ]
     },
     "length": {
@@ -155,21 +155,21 @@
      ],
      "weights": [
       100,
+      60,
+      40,
       100,
+      60,
+      40,
       100,
+      40,
       100,
+      60,
+      40,
       100,
+      60,
+      40,
       100,
-      100,
-      100,
-      100,
-      100,
-      100,
-      100,
-      100,
-      100,
-      100,
-      100
+      40
      ]
     },
     "pitchA": {
@@ -196,22 +196,22 @@
     "velocity": {
      "length": 16,
      "steps": [
-      96,
-      80,
       84,
-      90,
-      78,
-      82,
-      90,
-      76,
-      96,
-      80,
+      70,
+      74,
+      79,
+      68,
+      72,
+      79,
+      66,
       84,
-      90,
-      78,
-      82,
-      90,
-      76
+      70,
+      74,
+      79,
+      68,
+      72,
+      79,
+      66
      ]
     },
     "length": {
@@ -270,21 +270,21 @@
      ],
      "weights": [
       100,
+      40,
+      75,
+      55,
       100,
+      40,
+      75,
+      55,
       100,
+      40,
+      75,
+      55,
       100,
-      100,
-      100,
-      100,
-      100,
-      100,
-      100,
-      100,
-      100,
-      100,
-      100,
-      100,
-      100
+      40,
+      75,
+      55
      ]
     },
     "pitchA": {
@@ -311,22 +311,22 @@
     "velocity": {
      "length": 16,
      "steps": [
-      96,
-      78,
       84,
-      90,
-      96,
-      78,
+      68,
+      74,
+      79,
       84,
-      90,
-      96,
-      78,
+      68,
+      74,
+      79,
       84,
-      90,
-      96,
-      78,
+      68,
+      74,
+      79,
       84,
-      90
+      68,
+      74,
+      79
      ]
     },
     "length": {

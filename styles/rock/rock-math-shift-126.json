@@ -35,7 +35,7 @@
   ],
   "dynamics": {
     "y_scale": [
-      0.75,
+      0.68,
       1.0
     ],
     "default": {
@@ -364,7 +364,20 @@
       "pattern": {
         "kick": "|X--x --x- -x-- x---|X--x --x- -x-- ----|",
         "snare": "|---- X--- ---- X---|---- X--- ---- ---X|"
-      }
+      },
+      "weight": 1.5
+    },
+    {
+      "id": "three-three-two",
+      "x": [
+        0.0,
+        0.35
+      ],
+      "pattern": {
+        "kick": "|X--x --x- -x-x ----|X--x --x- -x-x --x-|",
+        "snare": "|---- X--- ---- X---|---- X--- ---- ---X|"
+      },
+      "weight": 1
     },
     {
       "id": "fours-and-threes",
@@ -375,7 +388,20 @@
       "pattern": {
         "kick": "|X--x --x- -x-- x--x|X--x --x- -x-x ----|",
         "snare": "|---- X--- ---g X---|---- X--- --g- --gX|"
-      }
+      },
+      "weight": 1.5
+    },
+    {
+      "id": "fours-turned",
+      "x": [
+        0.35,
+        0.7
+      ],
+      "pattern": {
+        "kick": "|X--x --x- -x-- x-x-|X-x- -x-- x--x --x-|",
+        "snare": "|---- X--- ---g X---|---- X--- --g- --gX|"
+      },
+      "weight": 1
     },
     {
       "id": "bending",
@@ -386,7 +412,20 @@
       "pattern": {
         "kick": "|X-gx --x- gx-g x--x|X--x g-x- -xgx g-g-|",
         "snare": "|---g X--- --g- X-g-|g--- X--- g-g- --gX|"
-      }
+      },
+      "weight": 1.5
+    },
+    {
+      "id": "bending-late",
+      "x": [
+        0.7,
+        1.0
+      ],
+      "pattern": {
+        "kick": "|X-gx --x- gx-g x-x-|X--x g-x- -x-x g-gx|",
+        "snare": "|---g X--- --g- X-g-|g--- X--- g-g- --gX|"
+      },
+      "weight": 1
     }
   ],
   "roles": {
@@ -400,7 +439,32 @@
           0,
           0.55
         ],
-        "pattern": "|X-x- X-x- X-x- X-x-|"
+        "pattern": "|X-x- X-x- X-x- X-x-|",
+        "weight": 1.5
+      },
+      {
+        "x": [
+          0,
+          1
+        ],
+        "y": [
+          0,
+          0.55
+        ],
+        "pattern": "|X-x- x-X- x-x- X-x-|",
+        "weight": 1
+      },
+      {
+        "x": [
+          0,
+          1
+        ],
+        "y": [
+          0,
+          0.55
+        ],
+        "pattern": "|X-xx X-xx X-xx X-xx|",
+        "weight": 1
       }
     ],
     "hat_open": [
@@ -418,7 +482,25 @@
           "steps": 16,
           "rotation": 2
         },
-        "hit": "normal"
+        "hit": "normal",
+        "weight": 1.5
+      },
+      {
+        "x": [
+          0,
+          1
+        ],
+        "y": [
+          0.55,
+          0.8
+        ],
+        "euclid": {
+          "hits": 5,
+          "steps": 16,
+          "rotation": 6
+        },
+        "hit": "normal",
+        "weight": 1
       }
     ],
     "ride": [
@@ -436,7 +518,25 @@
           "steps": 16,
           "rotation": 1
         },
-        "hit": "accent"
+        "hit": "accent",
+        "weight": 1.5
+      },
+      {
+        "x": [
+          0,
+          1
+        ],
+        "y": [
+          0.8,
+          1
+        ],
+        "euclid": {
+          "hits": 7,
+          "steps": 16,
+          "rotation": 4
+        },
+        "hit": "accent",
+        "weight": 1
       }
     ],
     "crash": [
@@ -556,6 +656,18 @@
         "pattern": {
           "kick": "|X--x --X-|",
           "snare": "|---- X-xX|"
+        }
+      },
+      {
+        "id": "half-toms",
+        "x": [
+          0.4,
+          1
+        ],
+        "pattern": {
+          "kick": "|o--- --o-|",
+          "tom1": "|-o-o ----|",
+          "tom5": "|---- o--O|"
         }
       }
     ],

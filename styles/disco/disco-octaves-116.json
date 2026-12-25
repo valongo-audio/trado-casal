@@ -3,7 +3,7 @@
   "type": "style",
   "id": "disco-octaves-116",
   "name": "Disco · Octaves (116)",
-  "description": "Warm Philly-style boogie disco with a slightly laid-back feel: steady four-on-the-floor kick drives octave grooves while snare and layered claps sit relaxed behind the beat. Complexity adds sixteenth hat bounce and double-kick pickups; intensity moves to shimmering ride and crashes. 110-120 BPM.",
+  "description": "Warm Philly-style boogie disco with a slightly laid-back feel: steady four-on-the-floor kick drives octave grooves while snare and layered claps sit relaxed behind the beat. Complexity adds sixteenth hat bounce, double-kick pickups, an accented conga and a two-tom answer at the end of each phrase; intensity moves to shimmering ride and crashes and plays every hit harder. 110-120 BPM.",
   "tags": ["disco", "mid", "four-on-the-floor", "laid-back", "layers"],
 
   "start": {"x": 0.38, "y": 0.5, "pieces": ["kick", "snare", "clap", "hihat", "ride", "toms", "perc"]},
@@ -28,7 +28,7 @@
   "choke": [["hat", "hat_open"]],
 
   "dynamics": {
-    "y_scale": [0.74, 1.0],
+    "y_scale": [0.64, 1.0],
     "default": {"accent": [100, 120], "normal": [76, 96], "ghost": [26, 44]},
     "roles": {
       "kick":       {"accent": [106, 124], "normal": [88, 104], "ghost": [62, 78]},
@@ -42,34 +42,122 @@
       "hat_open":   {"accent": [90, 108],  "normal": [74, 92]},
       "ride":       {"accent": [86, 104],  "normal": [64, 82]},
       "crash":      {"accent": [100, 118], "normal": [86, 102]},
-      "tom2":       {"accent": [92, 110],  "normal": [72, 90]},
-      "tom4":       {"accent": [96, 114],  "normal": [76, 94]},
+      "tom2":       {"accent": [108, 127], "normal": [62, 80]},
+      "tom4":       {"accent": [110, 127], "normal": [64, 82]},
       "shaker":     {"accent": [60, 76],   "normal": [46, 62],  "ghost": [26, 40]},
-      "perc":       {"accent": [68, 86],   "normal": [52, 70],  "ghost": [32, 46]}
+      "perc":       {"accent": [100, 120], "normal": [58, 76],  "ghost": [26, 40]}
     }
   },
 
   "anchor": [
-    { "id": "octave-base", "x": [0, 0.3],
+    {
+      "id": "octave-base",
+      "x": [
+        0,
+        0.3
+      ],
       "pattern": {
-        "kick":  "|O--- O--- O--- O---|",
+        "kick": "|O--- O--- O--- O---|",
         "snare": "|---- O--- ---- O---|"
-      } },
-    { "id": "philly-sway", "x": [0.3, 0.6],
+      },
+      "weight": 1.5
+    },
+    {
+      "id": "octave-base-pickup",
+      "x": [
+        0,
+        0.3
+      ],
       "pattern": {
-        "kick":  "|O--- O--- O--- O---|O--- O--- O--o O---|",
+        "kick": "|O--- O--- O--- O--o|",
+        "snare": "|---- O--- ---- O---|"
+      },
+      "weight": 1
+    },
+    {
+      "id": "octave-base-skip",
+      "x": [
+        0,
+        0.3
+      ],
+      "pattern": {
+        "kick": "|O--- O--o O--- O---|",
+        "snare": "|---- O--- ---- O---|"
+      },
+      "weight": 1
+    },
+    {
+      "id": "philly-sway",
+      "x": [
+        0.3,
+        0.6
+      ],
+      "pattern": {
+        "kick": "|O--- O--- O--- O---|O--- O--- O--o O---|",
         "snare": "|---- O--g ---- O---|---g O--- ---- O--g|"
-      } },
-    { "id": "string-lift", "x": [0.6, 0.84],
+      },
+      "weight": 1.5
+    },
+    {
+      "id": "philly-turned",
+      "x": [
+        0.3,
+        0.6
+      ],
       "pattern": {
-        "kick":  "|O--- O--g O--- O--o|O--- O--g O--o O---|",
+        "kick": "|O--- O--o O--- O---|O--- O--- O--o O--o|",
+        "snare": "|---- O--g ---- O---|---g O--- ---- O--g|"
+      },
+      "weight": 1
+    },
+    {
+      "id": "string-lift",
+      "x": [
+        0.6,
+        0.84
+      ],
+      "pattern": {
+        "kick": "|O--- O--g O--- O--o|O--- O--g O--o O---|",
         "snare": "|---g O--g -g-g O--g|---g O--g ---g O-g-|"
-      } },
-    { "id": "rooftop-jam", "x": [0.84, 1],
+      },
+      "weight": 1.5
+    },
+    {
+      "id": "string-lift-turned",
+      "x": [
+        0.6,
+        0.84
+      ],
       "pattern": {
-        "kick":  "|O--o O--- O--o O--o|O--o O--- O-oo O---|",
+        "kick": "|O--- O--- O--g O--o|O--- O--o O--o O---|",
+        "snare": "|---g O--g -g-g O--g|---g O--g ---g O-g-|"
+      },
+      "weight": 1
+    },
+    {
+      "id": "rooftop-jam",
+      "x": [
+        0.84,
+        1
+      ],
+      "pattern": {
+        "kick": "|O--o O--- O--o O--o|O--o O--- O-oo O---|",
         "snare": "|---g O--g -g-g O--g|---g O--g -g-g O-o-|"
-      } }
+      },
+      "weight": 1.5
+    },
+    {
+      "id": "rooftop-turned",
+      "x": [
+        0.84,
+        1
+      ],
+      "pattern": {
+        "kick": "|O--o O--o O--- O--o|O--o O--- O-oo O-o-|",
+        "snare": "|---g O--g -g-g O--g|---g O--g -g-g O-o-|"
+      },
+      "weight": 1
+    }
   ],
 
   "roles": {
@@ -96,29 +184,40 @@
       {"x": [0.45, 1], "pattern": "|xgxg xgxg xgxg xgxg|"}
     ],
     "perc": [
-      {"x": [0.3, 1], "euclid": {"hits": 5, "steps": 16, "rotation": 6}, "hit": "ghost"}
+      {"x": [0.3, 1], "pattern": "|--g- --o- --g- --O-|", "weight": 1.5},
+      {"x": [0.3, 1], "pattern": "|--o- --g- --o- --O-|", "weight": 1}
     ],
     "hat": [
-      {"x": [0, 0.3],  "y": [0, 0.42],    "pattern": "|X-x- X-x- X-x- X-x-|"},
-      {"x": [0.3, 1],  "y": [0, 0.42],    "pattern": "|Xgxg Xgxg Xgxg Xgxg|"},
-      {"x": [0, 0.6],  "y": [0.42, 0.68], "pattern": "|X-x- X--- X-x- X---|"},
-      {"x": [0.6, 1],  "y": [0.42, 0.68], "pattern": "|Xg-g Xg-g Xg-g Xg-g|"}
+      {"x": [0, 0.3], "y": [0, 0.42], "pattern": "|X-x- X-x- X-x- X-x-|", "weight": 1.5},
+      {"x": [0, 0.3], "y": [0, 0.42], "pattern": "|X-xx X-x- X-xx X-x-|", "weight": 1},
+      {"x": [0.3, 1], "y": [0, 0.42], "pattern": "|Xgxg Xgxg Xgxg Xgxg|", "weight": 1.5},
+      {"x": [0.3, 1], "y": [0, 0.42], "pattern": "|X-xg Xgx- X-xg Xgxg|", "weight": 1},
+      {"x": [0, 0.6], "y": [0.42, 0.68], "pattern": "|X-x- X--- X-x- X---|", "weight": 1.5},
+      {"x": [0, 0.6], "y": [0.42, 0.68], "pattern": "|X-xx X--- X-xx X---|", "weight": 1},
+      {"x": [0.6, 1], "y": [0.42, 0.68], "pattern": "|Xg-g Xg-g Xg-g Xg-g|", "weight": 1.5},
+      {"x": [0.6, 1], "y": [0.42, 0.68], "pattern": "|X--g X--g X--g X--x|", "weight": 1}
     ],
     "hat_open": [
       {"x": [0, 0.6], "y": [0.42, 0.68], "pattern": "|---- --X- ---- --X-|"},
       {"x": [0.6, 1], "y": [0.42, 0.68], "pattern": "|--X- --X- --X- --X-|"}
     ],
     "ride": [
-      {"x": [0, 0.4],  "y": [0.68, 1], "pattern": "|X-x- X-x- X-x- X-x-|"},
-      {"x": [0.4, 0.8], "y": [0.68, 1], "pattern": "|X-xg X-x- X-xg X-x-|"},
-      {"x": [0.8, 1],  "y": [0.68, 1], "pattern": "|X-xX X-xg X-xX X-xg|"}
+      {"x": [0, 0.4], "y": [0.68, 1], "pattern": "|X-x- X-x- X-x- X-x-|", "weight": 1.5},
+      {"x": [0, 0.4], "y": [0.68, 1], "pattern": "|X-xx X-x- X-xx X-x-|", "weight": 1},
+      {"x": [0.4, 0.8], "y": [0.68, 1], "pattern": "|X-xg X-x- X-xg X-x-|", "weight": 1.5},
+      {"x": [0.4, 0.8], "y": [0.68, 1], "pattern": "|X-x- X-xg X-x- X-xg|", "weight": 1},
+      {"x": [0.8, 1], "y": [0.68, 1], "pattern": "|X-xX X-xg X-xX X-xg|", "weight": 1.5},
+      {"x": [0.8, 1], "y": [0.68, 1], "pattern": "|X-xg X-xX X-xg X-xX|", "weight": 1}
     ],
     "crash": [
       {"x": [0, 0.6], "y": [0.8, 1], "pattern": "|X--- ---- ---- ----|---- ---- ---- ----|"},
       {"x": [0.6, 1], "y": [0.8, 1], "pattern": "|X--- ---- ---- ----|---- ---- ---- --X-|"}
     ],
+    "tom2": [
+      {"x": [0.6, 1], "pattern": "|---- ---- ---- --o-|---- ---- ---- ----|"}
+    ],
     "tom4": [
-      {"x": [0.55, 1], "pattern": "|---- ---- ---- ----|---- ---- ---- -oo-|"}
+      {"x": [0.35, 1], "pattern": "|---- ---- ---- ----|---- ---- ---- -oO-|"}
     ]
   },
 

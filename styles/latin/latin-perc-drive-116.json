@@ -3,7 +3,7 @@
   "type": "style",
   "id": "latin-perc-drive-116",
   "name": "Latin · Perc Drive (116)",
-  "description": "Energetic songo and timba kit groove with a crisp pushed feel: cascading hats, bell ride and shaker lean slightly ahead over syncopated tumbao kicks and displaced snare accents. Complexity builds dense drumset percussion interplay; intensity moves to singing ride and timbale tom fills. 108-128 BPM.",
+  "description": "Energetic songo and timba kit groove with a crisp pushed feel: cascading hats, bell ride and shaker lean slightly ahead over syncopated tumbao kicks and displaced snare accents. Complexity builds a conga tumbao whose open tones are accented and a two-bar tom answer; intensity brings the bell, singing ride and timbale tom fills, and every hit plays harder. 108-128 BPM.",
   "tags": ["latin", "mid", "pushed", "layers"],
 
   "start": {"x": 0.45, "y": 0.55, "pieces": ["kick", "snare", "rim", "hihat", "ride", "crash", "toms", "perc"]},
@@ -26,7 +26,7 @@
   "choke": [["hat", "hat_open"]],
 
   "dynamics": {
-    "y_scale": [0.74, 1.0],
+    "y_scale": [0.62, 1.0],
     "default": {"accent": [100, 120], "normal": [76, 96], "ghost": [26, 44]},
     "roles": {
       "kick":      {"accent": [106, 124], "normal": [86, 102], "ghost": [60, 76]},
@@ -38,25 +38,64 @@
       "hat_open":  {"accent": [90, 108],  "normal": [74, 90]},
       "ride":      {"accent": [92, 112],  "normal": [70, 88]},
       "crash":     {"accent": [102, 120], "normal": [88, 104]},
-      "tom1":      {"accent": [94, 112],  "normal": [74, 92]},
-      "tom3":      {"accent": [96, 114],  "normal": [76, 94]},
-      "tom5":      {"accent": [100, 118], "normal": [80, 98]},
+      "tom1":      {"accent": [108, 127], "normal": [66, 84],  "ghost": [24, 38]},
+      "tom3":      {"accent": [108, 127], "normal": [66, 84],  "ghost": [24, 38]},
+      "tom5":      {"accent": [110, 127], "normal": [68, 86],  "ghost": [26, 40]},
       "shaker":    {"accent": [62, 78],   "normal": [48, 64],  "ghost": [28, 42]},
-      "perc":      {"accent": [74, 94],   "normal": [56, 76],  "ghost": [34, 50]}
+      "perc":      {"accent": [104, 124], "normal": [64, 82],  "ghost": [22, 36]},
+      "cowbell":   {"accent": [100, 122], "normal": [58, 76],  "ghost": [28, 42]}
     }
   },
 
   "anchor": [
-    { "id": "songo-base", "x": [0, 0.28],
+    {
+      "id": "songo-base",
+      "x": [
+        0,
+        0.28
+      ],
       "pattern": {
-        "kick":  "|---o --O- ---o --O-|",
+        "kick": "|---o --O- ---o --O-|",
         "snare": "|---- O--- --g- -O--|"
-      } },
-    { "id": "timba-step", "x": [0.28, 0.58],
+      },
+      "weight": 1.5
+    },
+    {
+      "id": "songo-base-turned",
+      "x": [
+        0,
+        0.28
+      ],
       "pattern": {
-        "kick":  "|O--o --O- ---o --O-|---o --O- --O- --o-|",
+        "kick": "|---o --O- -o-- --O-|",
+        "snare": "|---- O--- --g- -O--|"
+      },
+      "weight": 1
+    },
+    {
+      "id": "timba-step",
+      "x": [
+        0.28,
+        0.58
+      ],
+      "pattern": {
+        "kick": "|O--o --O- ---o --O-|---o --O- --O- --o-|",
         "snare": "|---g O--g --g- -O--|--g- O--g ---g O---|"
-      } },
+      },
+      "weight": 1.5
+    },
+    {
+      "id": "timba-step-turned",
+      "x": [
+        0.28,
+        0.58
+      ],
+      "pattern": {
+        "kick": "|O--- --O- -o-o --O-|---o --O- -o-- --O-|",
+        "snare": "|---g O--g --g- -O--|--g- O--g ---g O---|"
+      },
+      "weight": 1
+    },
     { "id": "salsa-kit", "x": [0.58, 0.82],
       "pattern": {
         "kick":  "|O--o --O- -o-o --O-|O--o --O- --O- -o--|",
@@ -79,19 +118,28 @@
       {"x": [0.58, 1], "y": [0.25, 1], "pattern": "|---g --g- ---g --g-|"}
     ],
     "rim": [
-      {"x": [0, 0.5],  "pattern": "|O--O --O- ---- ----|---- O--- --O- ----|"},
-      {"x": [0.5, 1],  "pattern": "|O--O --O- --o- ----|---- O--o --O- ---o|"}
+      {"x": [0, 0.5], "pattern": "|O--O --O- ---- ----|---- O--- --O- ----|", "weight": 1.5},
+      {"x": [0, 0.5], "pattern": "|---- O--- --O- ----|O--O --O- ---- ----|", "weight": 1},
+      {"x": [0.5, 1], "pattern": "|O--O --O- --o- ----|---- O--o --O- ---o|", "weight": 1.5},
+      {"x": [0.5, 1], "pattern": "|---- O--o --O- ---o|O--O --O- --o- ----|", "weight": 1}
     ],
     "shaker": [
       {"x": [0, 0.45], "pattern": "|x-x- x-x- x-x- x-x-|"},
       {"x": [0.45, 1], "pattern": "|xgxg xgxg xgxg xgxg|"}
     ],
     "perc": [
-      {"x": [0.2, 1], "euclid": {"hits": 7, "steps": 16, "rotation": 2}, "hit": "ghost"}
+      {"x": [0.2, 0.5], "pattern": "|---- o--- ---- --OO|"},
+      {"x": [0.5, 1],   "pattern": "|g-g- o-gg g-g- o-OO|g-g- o-gg g-o- -gOO|"}
+    ],
+    "cowbell": [
+      {"x": [0.4, 1], "y": [0.4, 1], "pattern": "|O--o O-o- O--o o-o-|", "weight": 1.5},
+      {"x": [0.4, 1], "y": [0.4, 1], "pattern": "|O-o- O-oo O-o- O-oo|", "weight": 1}
     ],
     "hat": [
-      {"x": [0, 0.3],  "y": [0, 0.42],    "pattern": "|X-x- X-x- X-x- X-x-|"},
-      {"x": [0.3, 1],  "y": [0, 0.42],    "pattern": "|X-xX --x- X-xX --x-|"},
+      {"x": [0, 0.3], "y": [0, 0.42], "pattern": "|X-x- X-x- X-x- X-x-|", "weight": 1.5},
+      {"x": [0, 0.3], "y": [0, 0.42], "pattern": "|X-xx X-x- X-xx X-x-|", "weight": 1},
+      {"x": [0.3, 1], "y": [0, 0.42], "pattern": "|X-xX --x- X-xX --x-|", "weight": 1.5},
+      {"x": [0.3, 1], "y": [0, 0.42], "pattern": "|X-x- X-xX X-x- X-xX|", "weight": 1},
       {"x": [0, 0.58], "y": [0.42, 0.58], "pattern": "|X-x- X-x- X-x- X---|"},
       {"x": [0.58, 1], "y": [0.42, 0.58], "pattern": "|X-x- X--- X-x- X---|"}
     ],
@@ -100,7 +148,8 @@
       {"x": [0.58, 1], "y": [0.42, 0.58], "pattern": "|---- --X- ---- --X-|"}
     ],
     "ride": [
-      {"x": [0, 0.4],  "y": [0.58, 1], "pattern": "|X--X --X- X--X --X-|"},
+      {"x": [0, 0.4], "y": [0.58, 1], "pattern": "|X--X --X- X--X --X-|", "weight": 1.5},
+      {"x": [0, 0.4], "y": [0.58, 1], "pattern": "|X--X -xX- X--X --X-|", "weight": 1},
       {"x": [0.4, 0.8], "y": [0.58, 1], "pattern": "|X-xX --X- X-xX --X-|"},
       {"x": [0.8, 1],  "y": [0.58, 1], "pattern": "|X-xX -xX- X-xX -xX-|"}
     ],
@@ -109,10 +158,13 @@
       {"x": [0.6, 1], "y": [0.78, 1], "pattern": "|X--- ---- ---- ----|---- ---- X--- ----|"}
     ],
     "tom1": [
-      {"x": [0.55, 1], "pattern": "|---- ---- ---- ----|---- --o- ---- ----|"}
+      {"x": [0.45, 1], "pattern": "|---- ---- ---- ----|---- O--- ---- ----|"}
+    ],
+    "tom3": [
+      {"x": [0.45, 1], "pattern": "|---- ---- ---- ----|---- --g- O--- ----|"}
     ],
     "tom5": [
-      {"x": [0.55, 1], "pattern": "|---- ---- ---- ----|---- ---- ---- --o-|"}
+      {"x": [0.45, 1], "pattern": "|---- ---- ---- ----|---- ---- --o- -O--|"}
     ]
   },
 

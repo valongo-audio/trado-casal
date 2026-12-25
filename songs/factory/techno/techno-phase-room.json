@@ -1,0 +1,1852 @@
+{
+  "schema": 1,
+  "type": "song",
+  "name": "Techno \u00b7 Phase Room (132)",
+  "description": "Around 132 bpm, built on per-track lengths: the conga loops every 12 steps, the cowbell every 10 and the rim every 7 (rotated by 3), so they drift against the four-on-the-floor and only line up again after many bars; the shaker runs at 1/32 in ping-pong for a swelling shimmer. Phase intro, euclid groove, bell phase, 909 drive, breakdown, two peaks and outro.",
+  "use": "dance",
+  "energy": 4,
+  "bpm": 132,
+  "tags": ["techno", "polymeter"],
+  "styles": [
+    {
+      "schema": 1,
+      "type": "style",
+      "id": "techno-poly-euclid-132",
+      "name": "Techno · Poly Euclid (132)",
+      "description": "Four on the floor with the top layers in uneven cycles: a hat in elevens, a ride in sevens, a rim ghost in threes and, as X rises, toms in fives and sevens that drift against the bar. A conga in threes and, from mid X, a bell in fives climb from ghost to accent, so the same hit changes colour as it repeats. Harder Y brings the open hat and plays every hit harder. Machine tight.",
+      "tags": [
+        "techno",
+        "fast",
+        "four-on-the-floor",
+        "layers"
+      ],
+      "start": {
+        "x": 0.35,
+        "y": 0.45,
+        "pieces": [
+          "kick",
+          "clap",
+          "hihat",
+          "ride",
+          "toms",
+          "perc"
+        ]
+      },
+      "suggested": {
+        "swing": 50,
+        "humanize_velocity": 3,
+        "humanize_timing_ms": 1
+      },
+      "choke": [
+        [
+          "hat",
+          "hat_open"
+        ]
+      ],
+      "dynamics": {
+        "y_scale": [
+          0.66,
+          1.0
+        ],
+        "default": {
+          "accent": [
+            104,
+            124
+          ],
+          "normal": [
+            86,
+            104
+          ],
+          "ghost": [
+            28,
+            44
+          ]
+        },
+        "roles": {
+          "kick": {
+            "accent": [
+              112,
+              127
+            ],
+            "normal": [
+              100,
+              116
+            ],
+            "ghost": [
+              86,
+              102
+            ]
+          },
+          "snare": {
+            "accent": [
+              110,
+              127
+            ],
+            "normal": [
+              92,
+              108
+            ],
+            "ghost": [
+              24,
+              40
+            ]
+          },
+          "hat": {
+            "accent": [
+              84,
+              100
+            ],
+            "normal": [
+              66,
+              84
+            ],
+            "ghost": [
+              30,
+              46
+            ]
+          },
+          "hat_open": {
+            "accent": [
+              92,
+              108
+            ],
+            "normal": [
+              80,
+              96
+            ],
+            "ghost": [
+              30,
+              46
+            ]
+          },
+          "clap": {
+            "accent": [
+              104,
+              122
+            ],
+            "normal": [
+              88,
+              104
+            ],
+            "ghost": [
+              40,
+              60
+            ]
+          },
+          "rim": {
+            "accent": [
+              90,
+              108
+            ],
+            "normal": [
+              74,
+              92
+            ],
+            "ghost": [
+              30,
+              46
+            ]
+          },
+          "ride": {
+            "accent": [
+              90,
+              106
+            ],
+            "normal": [
+              74,
+              90
+            ],
+            "ghost": [
+              30,
+              46
+            ]
+          },
+          "crash": {
+            "accent": [
+              104,
+              126
+            ],
+            "normal": [
+              92,
+              106
+            ],
+            "ghost": [
+              60,
+              80
+            ]
+          },
+          "tom1": {
+            "accent": [
+              100,
+              122
+            ],
+            "normal": [
+              84,
+              102
+            ],
+            "ghost": [
+              40,
+              60
+            ]
+          },
+          "tom2": {
+            "accent": [
+              100,
+              122
+            ],
+            "normal": [
+              84,
+              102
+            ],
+            "ghost": [
+              40,
+              60
+            ]
+          },
+          "tom3": {
+            "accent": [
+              100,
+              122
+            ],
+            "normal": [
+              84,
+              102
+            ],
+            "ghost": [
+              40,
+              60
+            ]
+          },
+          "tom4": {
+            "accent": [
+              100,
+              122
+            ],
+            "normal": [
+              84,
+              102
+            ],
+            "ghost": [
+              40,
+              60
+            ]
+          },
+          "tom5": {
+            "accent": [
+              100,
+              122
+            ],
+            "normal": [
+              84,
+              102
+            ],
+            "ghost": [
+              40,
+              60
+            ]
+          },
+          "tom6": {
+            "accent": [
+              100,
+              122
+            ],
+            "normal": [
+              84,
+              102
+            ],
+            "ghost": [
+              40,
+              60
+            ]
+          },
+          "kick_sub": {
+            "accent": [
+              98,
+              118
+            ],
+            "normal": [
+              86,
+              104
+            ],
+            "ghost": [
+              60,
+              76
+            ]
+          },
+          "clap_click": {
+            "accent": [
+              74,
+              92
+            ],
+            "normal": [
+              62,
+              80
+            ],
+            "ghost": [
+              36,
+              52
+            ]
+          },
+          "shaker": {
+            "accent": [
+              64,
+              80
+            ],
+            "normal": [
+              50,
+              64
+            ],
+            "ghost": [
+              30,
+              44
+            ]
+          },
+          "perc": {
+            "accent": [
+              106,
+              126
+            ],
+            "normal": [
+              64,
+              82
+            ],
+            "ghost": [
+              24,
+              38
+            ]
+          },
+          "cowbell": {
+            "accent": [
+              110,
+              127
+            ],
+            "normal": [
+              66,
+              84
+            ],
+            "ghost": [
+              24,
+              38
+            ]
+          }
+        }
+      },
+      "feel": {
+        "roles": {
+          "kick": {
+            "accent": 0,
+            "normal": 0,
+            "ghost": 0
+          },
+          "clap": {
+            "accent": 0,
+            "normal": 0,
+            "ghost": 0
+          },
+          "hat": {
+            "accent": 0,
+            "normal": 0,
+            "ghost": 0
+          },
+          "ride": {
+            "accent": 0,
+            "normal": 0,
+            "ghost": 0
+          },
+          "rim": {
+            "accent": 0,
+            "normal": 0,
+            "ghost": 0
+          },
+          "tom1": {
+            "accent": 0,
+            "normal": 0,
+            "ghost": 0
+          },
+          "tom2": {
+            "accent": 0,
+            "normal": 0,
+            "ghost": 0
+          },
+          "tom3": {
+            "accent": 0,
+            "normal": 0,
+            "ghost": 0
+          },
+          "tom4": {
+            "accent": 0,
+            "normal": 0,
+            "ghost": 0
+          },
+          "tom5": {
+            "accent": 0,
+            "normal": 0,
+            "ghost": 0
+          },
+          "tom6": {
+            "accent": 0,
+            "normal": 0,
+            "ghost": 0
+          },
+          "hat_open": {
+            "accent": 0,
+            "normal": 0,
+            "ghost": 0
+          }
+        }
+      },
+      "repeat": {
+        "roles": {}
+      },
+      "flam": {
+        "roles": {}
+      },
+      "chance": {
+        "default": {
+          "ghost": 92
+        }
+      },
+      "anchor": [
+        {
+          "id": "four",
+          "x": [
+            0.0,
+            0.35
+          ],
+          "pattern": {
+            "kick": "|X--- X--- X--- X---|",
+            "clap": "|---- X--- ---- X---|"
+          },
+          "weight": 1.5
+        },
+        {
+          "id": "four-pickup",
+          "x": [
+            0.0,
+            0.35
+          ],
+          "pattern": {
+            "kick": "|X--- X--- X--- X--x|",
+            "clap": "|---- X--- ---- X---|"
+          },
+          "weight": 1
+        },
+        {
+          "id": "four-plus",
+          "x": [
+            0.35,
+            0.7
+          ],
+          "pattern": {
+            "kick": "|X--- X--- X--- X--g|",
+            "clap": "|---- X--- ---- X---|"
+          },
+          "weight": 1.5
+        },
+        {
+          "id": "four-plus-skip",
+          "x": [
+            0.35,
+            0.7
+          ],
+          "pattern": {
+            "kick": "|X--- X--g X--- X---|",
+            "clap": "|---- X--- ---- X---|"
+          },
+          "weight": 1
+        },
+        {
+          "id": "four-rolling",
+          "x": [
+            0.7,
+            1.0
+          ],
+          "pattern": {
+            "kick": "|X--- X--g X--- X-gg|",
+            "clap": "|---- X--- ---g X---|"
+          }
+        }
+      ],
+      "roles": {
+        "hat": [
+          {
+            "x": [
+              0,
+              1
+            ],
+            "y": [
+              0,
+              0.5
+            ],
+            "euclid": {
+              "hits": 11,
+              "steps": 16,
+              "rotation": 2
+            },
+            "hit": "normal",
+            "weight": 1.5
+          },
+          {
+            "x": [
+              0,
+              1
+            ],
+            "y": [
+              0,
+              0.5
+            ],
+            "euclid": {
+              "hits": 11,
+              "steps": 16,
+              "rotation": 5
+            },
+            "hit": "normal",
+            "weight": 1
+          }
+        ],
+        "hat_open": [
+          {
+            "x": [
+              0,
+              1
+            ],
+            "y": [
+              0.5,
+              1
+            ],
+            "pattern": "|---- --x- ---- --x-|"
+          }
+        ],
+        "ride": [
+          {
+            "x": [
+              0.35,
+              1
+            ],
+            "y": [
+              0.5,
+              1
+            ],
+            "euclid": {
+              "hits": 7,
+              "steps": 16,
+              "rotation": 1
+            },
+            "hit": "normal",
+            "weight": 1.5
+          },
+          {
+            "x": [
+              0.35,
+              1
+            ],
+            "y": [
+              0.5,
+              1
+            ],
+            "euclid": {
+              "hits": 7,
+              "steps": 16,
+              "rotation": 4
+            },
+            "hit": "normal",
+            "weight": 1
+          }
+        ],
+        "rim": [
+          {
+            "x": [
+              0.35,
+              1
+            ],
+            "y": [
+              0,
+              1
+            ],
+            "euclid": {
+              "hits": 3,
+              "steps": 16,
+              "rotation": 5
+            },
+            "hit": "ghost",
+            "weight": 1.5
+          },
+          {
+            "x": [
+              0.35,
+              1
+            ],
+            "y": [
+              0,
+              1
+            ],
+            "euclid": {
+              "hits": 3,
+              "steps": 16,
+              "rotation": 8
+            },
+            "hit": "ghost",
+            "weight": 1
+          }
+        ],
+        "tom4": [
+          {
+            "x": [
+              0.6,
+              1
+            ],
+            "y": [
+              0.5,
+              1
+            ],
+            "euclid": {
+              "hits": 5,
+              "steps": 16,
+              "rotation": 3
+            },
+            "hit": "normal",
+            "weight": 1.5
+          },
+          {
+            "x": [
+              0.6,
+              1
+            ],
+            "y": [
+              0.5,
+              1
+            ],
+            "euclid": {
+              "hits": 5,
+              "steps": 16,
+              "rotation": 9
+            },
+            "hit": "normal",
+            "weight": 1
+          }
+        ],
+        "tom2": [
+          {
+            "x": [
+              0.8,
+              1
+            ],
+            "y": [
+              0.6,
+              1
+            ],
+            "euclid": {
+              "hits": 7,
+              "steps": 16,
+              "rotation": 6
+            },
+            "hit": "ghost"
+          }
+        ],
+        "kick_sub": [
+          {
+            "x": [
+              0.0,
+              0.35
+            ],
+            "pattern": "|X--- X--- X--- X---|"
+          },
+          {
+            "x": [
+              0.35,
+              0.7
+            ],
+            "pattern": "|X--- X--- X--- X---|"
+          },
+          {
+            "x": [
+              0.7,
+              1.0
+            ],
+            "pattern": "|X--- X--- X--- X---|"
+          }
+        ],
+        "clap_click": [
+          {
+            "x": [
+              0.0,
+              0.35
+            ],
+            "pattern": "|---- x--- ---- x---|"
+          },
+          {
+            "x": [
+              0.35,
+              0.7
+            ],
+            "pattern": "|---- x--- ---- x---|"
+          },
+          {
+            "x": [
+              0.7,
+              1.0
+            ],
+            "pattern": "|---- x--- ---g x---|"
+          }
+        ],
+        "shaker": [
+          {
+            "x": [
+              0,
+              0.5
+            ],
+            "pattern": "|x-x- x-x- x-x- x-x-|"
+          },
+          {
+            "x": [
+              0.5,
+              1
+            ],
+            "pattern": "|xgxg xgxg xgxg xgxg|"
+          }
+        ],
+        "perc": [
+          {
+            "x": [
+              0.3,
+              1
+            ],
+            "pattern": "|g--o --O- -g-- o--O|"
+          }
+        ],
+        "cowbell": [
+          {
+            "x": [
+              0.45,
+              1
+            ],
+            "y": [
+              0.35,
+              1
+            ],
+            "pattern": "|-g-- --o- ---O ----|g--- -o-- --O- ---g|"
+          }
+        ]
+      },
+      "fills": {
+        "beat": [
+          {
+            "id": "clap-beat",
+            "x": [
+              0,
+              1
+            ],
+            "pattern": {
+              "clap": "|XxXX|",
+              "kick": "|X---|"
+            }
+          },
+          {
+            "id": "tom-beat",
+            "x": [
+              0.4,
+              1
+            ],
+            "weight": 1.6,
+            "pattern": {
+              "kick": "|X---|",
+              "tom4": "|-x-X|"
+            }
+          }
+        ],
+        "half": [
+          {
+            "id": "half-roll",
+            "x": [
+              0,
+              1
+            ],
+            "pattern": {
+              "clap": "|---- XxXX|",
+              "kick": "|X--- X---|"
+            }
+          },
+          {
+            "id": "half-toms",
+            "x": [
+              0.4,
+              1
+            ],
+            "weight": 1.6,
+            "pattern": {
+              "kick": "|X--- X---|",
+              "tom2": "|--x- ----|",
+              "tom4": "|---- x-xX|"
+            }
+          }
+        ],
+        "bar": [
+          {
+            "id": "bar-roll",
+            "x": [
+              0,
+              1
+            ],
+            "pattern": {
+              "kick": "|X--- X--- X--- X---|",
+              "clap": "|---- ---- XxXx XXXX|"
+            }
+          },
+          {
+            "id": "bar-toms",
+            "x": [
+              0.4,
+              1
+            ],
+            "weight": 1.6,
+            "pattern": {
+              "kick": "|X--- X--- X--- X---|",
+              "tom2": "|---- --Xx ---- ----|",
+              "tom4": "|---- ---- --Xx ----|",
+              "tom6": "|---- ---- ---- XXXX|"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "schema": 1,
+      "type": "style",
+      "id": "techno-909",
+      "name": "Techno 909",
+      "description": "Rolling peak-time techno: relentless kick, clap on 2 and 4, a closed hat that ticks every sixteenth with the offbeat accented; complexity layers ghost hats, a rim ostinato and tom ghosts; intensity swaps the offbeat for an open hat and then adds the crash",
+      "tags": [
+        "techno",
+        "electronic",
+        "fast",
+        "four-on-the-floor",
+        "layers"
+      ],
+      "start": {
+        "x": 0.3,
+        "y": 0.5,
+        "pieces": [
+          "kick",
+          "clap",
+          "hihat",
+          "perc"
+        ]
+      },
+      "suggested": {
+        "swing": 50,
+        "humanize_velocity": 2,
+        "humanize_timing_ms": 1
+      },
+      "choke": [
+        [
+          "hat",
+          "hat_open"
+        ]
+      ],
+      "dynamics": {
+        "y_scale": [
+          0.68,
+          1.0
+        ],
+        "default": {
+          "accent": [
+            108,
+            120
+          ],
+          "normal": [
+            94,
+            106
+          ],
+          "ghost": [
+            64,
+            78
+          ]
+        },
+        "roles": {
+          "kick": {
+            "accent": [
+              120,
+              127
+            ],
+            "normal": [
+              108,
+              116
+            ],
+            "ghost": [
+              84,
+              96
+            ]
+          },
+          "clap": {
+            "accent": [
+              108,
+              118
+            ],
+            "normal": [
+              98,
+              106
+            ],
+            "ghost": [
+              70,
+              82
+            ]
+          },
+          "snare": {
+            "accent": [
+              104,
+              116
+            ],
+            "normal": [
+              84,
+              94
+            ],
+            "ghost": [
+              60,
+              74
+            ]
+          },
+          "rim": {
+            "accent": [
+              96,
+              106
+            ],
+            "normal": [
+              84,
+              94
+            ],
+            "ghost": [
+              60,
+              72
+            ]
+          },
+          "hat": {
+            "accent": [
+              90,
+              100
+            ],
+            "normal": [
+              78,
+              88
+            ],
+            "ghost": [
+              54,
+              66
+            ]
+          },
+          "hat_open": {
+            "accent": [
+              86,
+              96
+            ],
+            "normal": [
+              76,
+              84
+            ]
+          },
+          "ride": {
+            "accent": [
+              86,
+              96
+            ],
+            "normal": [
+              76,
+              84
+            ]
+          },
+          "crash": {
+            "accent": [
+              100,
+              112
+            ],
+            "normal": [
+              92,
+              100
+            ]
+          },
+          "tom2": {
+            "accent": [
+              100,
+              112
+            ],
+            "normal": [
+              90,
+              100
+            ],
+            "ghost": [
+              66,
+              78
+            ]
+          },
+          "tom3": {
+            "accent": [
+              100,
+              112
+            ],
+            "normal": [
+              90,
+              100
+            ],
+            "ghost": [
+              66,
+              78
+            ]
+          },
+          "tom4": {
+            "accent": [
+              100,
+              112
+            ],
+            "normal": [
+              90,
+              100
+            ],
+            "ghost": [
+              66,
+              78
+            ]
+          },
+          "tom5": {
+            "accent": [
+              102,
+              114
+            ],
+            "normal": [
+              92,
+              102
+            ],
+            "ghost": [
+              68,
+              80
+            ]
+          },
+          "tom6": {
+            "accent": [
+              102,
+              114
+            ],
+            "normal": [
+              92,
+              102
+            ],
+            "ghost": [
+              68,
+              80
+            ]
+          },
+          "kick_sub": {
+            "accent": [
+              98,
+              118
+            ],
+            "normal": [
+              86,
+              104
+            ],
+            "ghost": [
+              60,
+              76
+            ]
+          },
+          "clap_click": {
+            "accent": [
+              74,
+              92
+            ],
+            "normal": [
+              62,
+              80
+            ],
+            "ghost": [
+              36,
+              52
+            ]
+          },
+          "shaker": {
+            "accent": [
+              64,
+              80
+            ],
+            "normal": [
+              50,
+              64
+            ],
+            "ghost": [
+              30,
+              44
+            ]
+          },
+          "perc": {
+            "accent": [
+              70,
+              92
+            ],
+            "normal": [
+              54,
+              76
+            ],
+            "ghost": [
+              34,
+              50
+            ]
+          }
+        }
+      },
+      "anchor": [
+        {
+          "id": "drive",
+          "x": [
+            0,
+            0.35
+          ],
+          "pattern": {
+            "kick": "|X--- X--- X--- X---|",
+            "clap": "|---- X--- ---- X---|"
+          },
+          "weight": 1.5
+        },
+        {
+          "id": "drive-pickup",
+          "x": [
+            0,
+            0.35
+          ],
+          "pattern": {
+            "kick": "|X--- X--- X--- X--x|",
+            "clap": "|---- X--- ---- X---|"
+          },
+          "weight": 1
+        },
+        {
+          "id": "drive-skip",
+          "x": [
+            0,
+            0.35
+          ],
+          "pattern": {
+            "kick": "|X--- X--x X--- X---|",
+            "clap": "|---- X--- ---- X---|"
+          },
+          "weight": 1
+        },
+        {
+          "id": "push",
+          "x": [
+            0.35,
+            0.7
+          ],
+          "pattern": {
+            "kick": "|X--- X--- X--- X-g-|",
+            "clap": "|---- X--- ---g X---|"
+          },
+          "weight": 1.5
+        },
+        {
+          "id": "push-skip",
+          "x": [
+            0.35,
+            0.7
+          ],
+          "pattern": {
+            "kick": "|X--- X--x X--- X-g-|",
+            "clap": "|---- X--- ---g X---|"
+          },
+          "weight": 1
+        },
+        {
+          "id": "peak",
+          "x": [
+            0.7,
+            1
+          ],
+          "pattern": {
+            "kick": "|X--- X--- X-g- X-g-|X--- X--- X-g- X-gg|",
+            "clap": "|---- X--- ---- X---|---- X--- ---g X---|"
+          },
+          "weight": 1.5
+        },
+        {
+          "id": "peak-turned",
+          "x": [
+            0.7,
+            1
+          ],
+          "pattern": {
+            "kick": "|X--- X--x X-g- X---|X--- X--- X-gx X-gg|",
+            "clap": "|---- X--- ---- X---|---- X--- ---g X---|"
+          },
+          "weight": 1
+        }
+      ],
+      "roles": {
+        "hat": [
+          {
+            "x": [
+              0,
+              0.35
+            ],
+            "y": [
+              0,
+              0.6
+            ],
+            "pattern": "|x-Xg x-Xg x-Xg x-Xg|",
+            "weight": 1.5
+          },
+          {
+            "x": [
+              0,
+              0.35
+            ],
+            "y": [
+              0,
+              0.6
+            ],
+            "pattern": "|x-X- x-X- x-X- x-Xx|",
+            "weight": 1
+          },
+          {
+            "x": [
+              0,
+              0.35
+            ],
+            "y": [
+              0,
+              0.6
+            ],
+            "pattern": "|xxXg x-Xg xxXg x-Xg|",
+            "weight": 1
+          },
+          {
+            "x": [
+              0.35,
+              0.7
+            ],
+            "y": [
+              0,
+              0.6
+            ],
+            "pattern": "|xgXg xgXg xgXg xgXg|",
+            "weight": 1.5
+          },
+          {
+            "x": [
+              0.35,
+              0.7
+            ],
+            "y": [
+              0,
+              0.6
+            ],
+            "pattern": "|x-Xx xgXg x-Xx xgXg|",
+            "weight": 1
+          },
+          {
+            "x": [
+              0.7,
+              1
+            ],
+            "y": [
+              0,
+              0.6
+            ],
+            "pattern": "|xgXx xgXg xgXx xgXg|",
+            "weight": 1.5
+          },
+          {
+            "x": [
+              0.7,
+              1
+            ],
+            "y": [
+              0,
+              0.6
+            ],
+            "pattern": "|xgXx xgXx xgXx xxXx|",
+            "weight": 1
+          },
+          {
+            "x": [
+              0,
+              0.35
+            ],
+            "y": [
+              0.6,
+              1
+            ],
+            "pattern": "|x--g x--g x--g x--g|",
+            "weight": 1.5
+          },
+          {
+            "x": [
+              0,
+              0.35
+            ],
+            "y": [
+              0.6,
+              1
+            ],
+            "pattern": "|x--x x--g x--x x--g|",
+            "weight": 1
+          },
+          {
+            "x": [
+              0.35,
+              0.7
+            ],
+            "y": [
+              0.6,
+              1
+            ],
+            "pattern": "|xg-g xg-g xg-g xg-g|",
+            "weight": 1.5
+          },
+          {
+            "x": [
+              0.35,
+              0.7
+            ],
+            "y": [
+              0.6,
+              1
+            ],
+            "pattern": "|x--g xg-g x--g xg-x|",
+            "weight": 1
+          },
+          {
+            "x": [
+              0.7,
+              1
+            ],
+            "y": [
+              0.6,
+              1
+            ],
+            "pattern": "|xg-x xg-g xg-x xg-g|",
+            "weight": 1.5
+          },
+          {
+            "x": [
+              0.7,
+              1
+            ],
+            "y": [
+              0.6,
+              1
+            ],
+            "pattern": "|xg-x xg-x xg-x xg-g|",
+            "weight": 1
+          }
+        ],
+        "hat_open": [
+          {
+            "x": [
+              0,
+              1
+            ],
+            "y": [
+              0.6,
+              1
+            ],
+            "pattern": "|--X- --X- --X- --X-|"
+          }
+        ],
+        "rim": [
+          {
+            "x": [
+              0.4,
+              1
+            ],
+            "euclid": {
+              "hits": 5,
+              "steps": 16,
+              "rotation": 2
+            },
+            "hit": "normal",
+            "weight": 1.5
+          },
+          {
+            "x": [
+              0.4,
+              1
+            ],
+            "euclid": {
+              "hits": 5,
+              "steps": 16,
+              "rotation": 5
+            },
+            "hit": "normal",
+            "weight": 1
+          }
+        ],
+        "tom3": [
+          {
+            "x": [
+              0.5,
+              1
+            ],
+            "euclid": {
+              "hits": 3,
+              "steps": 16,
+              "rotation": 9
+            },
+            "hit": "ghost",
+            "weight": 1.5
+          },
+          {
+            "x": [
+              0.5,
+              1
+            ],
+            "euclid": {
+              "hits": 3,
+              "steps": 16,
+              "rotation": 12
+            },
+            "hit": "ghost",
+            "weight": 1
+          }
+        ],
+        "tom5": [
+          {
+            "x": [
+              0.7,
+              1
+            ],
+            "euclid": {
+              "hits": 2,
+              "steps": 16,
+              "rotation": 7
+            },
+            "hit": "ghost"
+          }
+        ],
+        "crash": [
+          {
+            "x": [
+              0.7,
+              1
+            ],
+            "y": [
+              0.9,
+              1
+            ],
+            "pattern": "|X--- ---- ---- ----|"
+          }
+        ],
+        "kick_sub": [
+          {
+            "x": [
+              0,
+              0.35
+            ],
+            "pattern": "|X--- X--- X--- X---|"
+          },
+          {
+            "x": [
+              0.35,
+              0.7
+            ],
+            "pattern": "|X--- X--- X--- X---|"
+          },
+          {
+            "x": [
+              0.7,
+              1
+            ],
+            "pattern": "|X--- X--- X--- X---|X--- X--- X--- X---|"
+          }
+        ],
+        "clap_click": [
+          {
+            "x": [
+              0,
+              0.35
+            ],
+            "pattern": "|---- x--- ---- x---|"
+          },
+          {
+            "x": [
+              0.35,
+              0.7
+            ],
+            "pattern": "|---- x--- ---g x---|"
+          },
+          {
+            "x": [
+              0.7,
+              1
+            ],
+            "pattern": "|---- x--- ---- x---|---- x--- ---g x---|"
+          }
+        ],
+        "shaker": [
+          {
+            "x": [
+              0,
+              0.5
+            ],
+            "pattern": "|x-x- x-x- x-x- x-x-|"
+          },
+          {
+            "x": [
+              0.5,
+              1
+            ],
+            "pattern": "|xgxg xgxg xgxg xgxg|"
+          }
+        ],
+        "perc": [
+          {
+            "x": [
+              0.3,
+              1
+            ],
+            "euclid": {
+              "hits": 5,
+              "steps": 16,
+              "rotation": 4
+            },
+            "hit": "ghost",
+            "weight": 1.5
+          },
+          {
+            "x": [
+              0.3,
+              1
+            ],
+            "euclid": {
+              "hits": 5,
+              "steps": 16,
+              "rotation": 7
+            },
+            "hit": "ghost",
+            "weight": 1
+          }
+        ]
+      },
+      "fills": {
+        "beat": [
+          {
+            "id": "clap-roll-beat",
+            "x": [
+              0,
+              1
+            ],
+            "pattern": {
+              "kick": "|X---|",
+              "clap": "|x-xX|"
+            }
+          },
+          {
+            "id": "clap-drop-beat",
+            "x": [
+              0.3,
+              1
+            ],
+            "pattern": {
+              "clap": "|X-xX|",
+              "hat_open": "|--X-|"
+            }
+          },
+          {
+            "id": "toms-beat",
+            "x": [
+              0.7,
+              1
+            ],
+            "pattern": {
+              "kick": "|X---|",
+              "clap": "|X---|",
+              "tom3": "|-x--|",
+              "tom5": "|--xX|"
+            }
+          }
+        ],
+        "half": [
+          {
+            "id": "break-half",
+            "x": [
+              0,
+              1
+            ],
+            "pattern": {
+              "clap": "|---- X---|",
+              "hat_open": "|--X- --X-|"
+            }
+          },
+          {
+            "id": "clap-build-half",
+            "x": [
+              0.3,
+              1
+            ],
+            "pattern": {
+              "kick": "|X--- X---|",
+              "clap": "|x-x- xxxX|",
+              "hat": "|-x-- ----|"
+            }
+          },
+          {
+            "id": "toms-half",
+            "x": [
+              0.6,
+              1
+            ],
+            "pattern": {
+              "kick": "|X--- X---|",
+              "clap": "|---- X---|",
+              "tom2": "|--x- ----|",
+              "tom4": "|---- -x--|",
+              "tom6": "|---- ---X|"
+            }
+          }
+        ],
+        "bar": [
+          {
+            "id": "break-bar",
+            "x": [
+              0,
+              1
+            ],
+            "pattern": {
+              "clap": "|---- X--- ---- X---|",
+              "hat_open": "|--X- --X- --X- --X-|"
+            }
+          },
+          {
+            "id": "clap-build-bar",
+            "x": [
+              0.3,
+              1
+            ],
+            "pattern": {
+              "kick": "|X--- X--- X--- X---|",
+              "clap": "|x--- x--- x-x- xxxX|",
+              "hat_open": "|--x- --x- ---- ----|"
+            }
+          },
+          {
+            "id": "kick-roll-bar",
+            "x": [
+              0.6,
+              1
+            ],
+            "pattern": {
+              "kick": "|X--- X--- X-x- XxxX|",
+              "clap": "|---- X--- ---- X---|",
+              "hat_open": "|--x- ---- ---- ----|"
+            }
+          },
+          {
+            "id": "toms-bar",
+            "x": [
+              0.6,
+              1
+            ],
+            "pattern": {
+              "kick": "|X--- X--- X--- X---|",
+              "clap": "|---- X--- ---- X---|",
+              "tom2": "|--x- --x- ---- ----|",
+              "tom4": "|---- ---- --x- x---|",
+              "tom6": "|---- ---- ---- --xX|",
+              "hat_open": "|--x- ---- ---- ----|"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "instruments": [
+    { "instrument": "rim", "rot": 3, "tracklen": 7 },
+    { "instrument": "shaker", "rate": "1/32", "dir": 2, "tracklen": 8 },
+    { "instrument": "perc", "tracklen": 12 },
+    { "instrument": "cowbell", "tracklen": 10 }
+  ],
+  "parts": [
+    {
+      "name": "Phase Intro",
+      "length": 32,
+      "rows": [
+        { "instrument": "kick", "steps": "1000100010001000100010001000100000000000000000000000000000000000", "vel": "110 100 100 100 110 100 100 100 110 100 100 100 110 100 100 100 110 100 100 100 110 100 100 100 110 100 100 100 110 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "chance": "100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "rep": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1", "acc": "0000000000000000000000000000000000000000000000000000000000000000", "flam": "0000000000000000000000000000000000000000000000000000000000000000", "cond": "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" },
+        { "instrument": "rim", "steps": "1010100000000000000000000000000000000000000000000000000000000000", "vel": "96 100 62 100 78 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "chance": "100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "rep": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1", "acc": "0000000000000000000000000000000000000000000000000000000000000000", "flam": "0000000000000000000000000000000000000000000000000000000000000000", "cond": "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" },
+        { "instrument": "hat", "steps": "0010001000100010001000100010001000000000000000000000000000000000", "vel": "100 100 58 100 100 100 58 100 100 100 58 100 100 100 58 100 100 100 58 100 100 100 58 100 100 100 58 100 100 100 58 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "chance": "100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "rep": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1", "acc": "0000000000000000000000000000000000000000000000000000000000000000", "flam": "0000000000000000000000000000000000000000000000000000000000000000", "cond": "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" },
+        { "instrument": "perc", "steps": "1001010010100000000000000000000000000000000000000000000000000000", "vel": "112 100 100 78 100 92 100 100 118 100 74 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "chance": "100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "rep": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1", "acc": "1000000010000000000000000000000000000000000000000000000000000000", "flam": "0000000000000000000000000000000000000000000000000000000000000000", "cond": "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" }
+      ],
+      "groove": {
+        "humanize_velocity": 4,
+        "humanize_timing_ms": 2
+      }
+    },
+    {
+      "name": "Euclid Groove",
+      "length": 64,
+      "recipe": {
+        "style": "techno-poly-euclid-132",
+        "x": 0.5,
+        "y": 0.5,
+        "pieces": ["kick", "clap", "hihat", "ride", "toms"],
+        "seed": 1321,
+        "fill": "beat"
+      },
+      "rows": [
+        { "instrument": "kick", "steps": "1000100110001000100010011000100010001001100010001000100110001000", "vel": "103 100 100 100 105 100 100 73 103 100 100 100 102 100 100 100 103 100 100 100 105 100 100 73 103 100 100 100 102 100 100 100 103 100 100 100 105 100 100 73 103 100 100 100 102 100 100 100 103 100 100 100 105 100 100 73 103 100 100 100 102 100 100 100", "chance": "100 100 100 100 100 100 100 92 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 92 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 92 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 92 100 100 100 100 100 100 100 100", "rep": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1", "acc": "0000000000000000000000000000000000000000000000000000000000000000", "flam": "0000000000000000000000000000000000000000000000000000000000000000", "cond": "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" },
+        { "instrument": "clap", "steps": "0000100000001000000010000000100000001000000010000000100000000000", "vel": "100 100 100 100 101 100 100 100 100 100 100 100 95 100 100 100 100 100 100 100 101 100 100 100 100 100 100 100 95 100 100 100 100 100 100 100 101 100 100 100 100 100 100 100 95 100 100 100 100 100 100 100 101 100 100 100 100 100 100 100 100 100 100 100", "chance": "100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "rep": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1", "acc": "0000000000000000000000000000000000000000000000000000000000000000", "flam": "0000000000000000000000000000000000000000000000000000000000000000", "cond": "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" },
+        { "instrument": "hat_open", "steps": "0000001000000010000000100000001000000010000000100000001000000000", "vel": "100 100 100 100 100 100 70 100 100 100 100 100 100 100 70 100 100 100 100 100 100 100 70 100 100 100 100 100 100 100 70 100 100 100 100 100 100 100 70 100 100 100 100 100 100 100 70 100 100 100 100 100 100 100 70 100 100 100 100 100 100 100 100 100", "chance": "100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "rep": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1", "acc": "0000000000000000000000000000000000000000000000000000000000000000", "flam": "0000000000000000000000000000000000000000000000000000000000000000", "cond": "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" },
+        { "instrument": "ride", "steps": "0000100000000100000010000000010000001000000001000000100000000000", "vel": "100 100 100 100 72 100 100 100 100 100 100 100 100 61 100 100 100 100 100 100 72 100 100 100 100 100 100 100 100 61 100 100 100 100 100 100 72 100 100 100 100 100 100 100 100 61 100 100 100 100 100 100 72 100 100 100 100 100 100 100 100 100 100 100", "chance": "100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "rep": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1", "acc": "0000000000000000000000000000000000000000000000000000000000000000", "flam": "0000000000000000000000000000000000000000000000000000000000000000", "cond": "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" },
+        { "instrument": "tom4", "steps": "0000000000000000000000000000000000000000000000000000000000000101", "vel": "100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 75 100 86", "chance": "100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "rep": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1", "acc": "0000000000000000000000000000000000000000000000000000000000000000", "flam": "0000000000000000000000000000000000000000000000000000000000000000", "cond": "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" },
+        { "instrument": "kick_sub", "steps": "1000100010001000100010001000100010001000100010001000100010000000", "vel": "96 100 100 100 93 100 100 100 96 100 100 100 93 100 100 100 96 100 100 100 93 100 100 100 96 100 100 100 93 100 100 100 96 100 100 100 93 100 100 100 96 100 100 100 93 100 100 100 96 100 100 100 93 100 100 100 96 100 100 100 100 100 100 100", "chance": "100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "rep": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1", "acc": "0000000000000000000000000000000000000000000000000000000000000000", "flam": "0000000000000000000000000000000000000000000000000000000000000000", "cond": "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" },
+        { "instrument": "clap_click", "steps": "0000100000001000000010000000100000001000000010000000100000000000", "vel": "100 100 100 100 60 100 100 100 100 100 100 100 60 100 100 100 100 100 100 100 60 100 100 100 100 100 100 100 60 100 100 100 100 100 100 100 60 100 100 100 100 100 100 100 60 100 100 100 100 100 100 100 60 100 100 100 100 100 100 100 100 100 100 100", "chance": "100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "rep": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1", "acc": "0000000000000000000000000000000000000000000000000000000000000000", "flam": "0000000000000000000000000000000000000000000000000000000000000000", "cond": "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" },
+        { "instrument": "perc", "steps": "1001010010100000000000000000000000000000000000000000000000000000", "vel": "112 100 100 78 100 92 100 100 118 100 74 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "chance": "100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "rep": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1", "acc": "1000000010000000000000000000000000000000000000000000000000000000", "flam": "0000000000000000000000000000000000000000000000000000000000000000", "cond": "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" }
+      ],
+      "locks": ["rim", "shaker", "perc", "cowbell"],
+      "groove": {
+        "humanize_velocity": 4,
+        "humanize_timing_ms": 2
+      }
+    },
+    {
+      "name": "Bell Phase",
+      "length": 32,
+      "rows": [
+        { "instrument": "kick", "steps": "1000100010001000100010001000100000000000000000000000000000000000", "vel": "114 100 100 100 114 100 100 100 114 100 100 100 114 100 100 100 114 100 100 100 114 100 100 100 114 100 100 100 114 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "chance": "100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "rep": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1", "acc": "0000000000000000000000000000000000000000000000000000000000000000", "flam": "0000000000000000000000000000000000000000000000000000000000000000", "cond": "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" },
+        { "instrument": "rim", "steps": "1010100000000000000000000000000000000000000000000000000000000000", "vel": "96 100 62 100 78 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "chance": "100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "rep": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1", "acc": "0000000000000000000000000000000000000000000000000000000000000000", "flam": "0000000000000000000000000000000000000000000000000000000000000000", "cond": "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" },
+        { "instrument": "clap", "steps": "0000100000001000000010000000101000000000000000000000000000000000", "vel": "100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "chance": "100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "rep": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1", "acc": "0000000000000000000000000000000000000000000000000000000000000000", "flam": "0000000000000000000000000000000000000000000000000000000000000000", "cond": "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" },
+        { "instrument": "hat_open", "steps": "0010001000100010001000100010001000000000000000000000000000000000", "vel": "100 100 84 100 100 100 84 100 100 100 84 100 100 100 84 100 100 100 84 100 100 100 84 100 100 100 84 100 100 100 84 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "chance": "100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "rep": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1", "acc": "0000000000000000000000000000000000000000000000000000000000000000", "flam": "0000000000000000000000000000000000000000000000000000000000000000", "cond": "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" },
+        { "instrument": "kick_sub", "steps": "1000000000000000100000000000000000000000000000000000000000000000", "vel": "96 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 96 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "chance": "100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "rep": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1", "acc": "0000000000000000000000000000000000000000000000000000000000000000", "flam": "0000000000000000000000000000000000000000000000000000000000000000", "cond": "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" },
+        { "instrument": "perc", "steps": "1001010010100000000000000000000000000000000000000000000000000000", "vel": "112 100 100 78 100 92 100 100 118 100 74 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "chance": "100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "rep": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1", "acc": "1000000010000000000000000000000000000000000000000000000000000000", "flam": "0000000000000000000000000000000000000000000000000000000000000000", "cond": "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" },
+        { "instrument": "cowbell", "steps": "1001001000000000000000000000000000000000000000000000000000000000", "vel": "116 100 100 70 100 100 88 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "chance": "100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "rep": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1", "acc": "1000000000000000000000000000000000000000000000000000000000000000", "flam": "0000000000000000000000000000000000000000000000000000000000000000", "cond": "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" }
+      ],
+      "groove": {
+        "humanize_velocity": 4,
+        "humanize_timing_ms": 2
+      }
+    },
+    {
+      "name": "909 Drive",
+      "length": 64,
+      "recipe": {
+        "style": "techno-909",
+        "x": 0.62,
+        "y": 0.72,
+        "pieces": ["kick", "clap", "hihat", "crash", "toms"],
+        "seed": 1322,
+        "fill": "half"
+      },
+      "rows": [
+        { "instrument": "kick", "steps": "1000100110001010100010011000101010001001100010101000100110001000", "vel": "113 100 100 100 115 100 100 101 115 100 100 100 116 100 85 100 113 100 100 100 115 100 100 101 115 100 100 100 116 100 85 100 113 100 100 100 115 100 100 101 115 100 100 100 116 100 85 100 113 100 100 100 115 100 100 101 115 100 100 100 116 100 100 100", "chance": "100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "rep": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1", "acc": "0000000000000000000000000000000000000000000000000000000000000000", "flam": "0000000000000000000000000000000000000000000000000000000000000000", "cond": "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" },
+        { "instrument": "rim", "steps": "1010100000000000000000000000000000000000000000000000000000000000", "vel": "96 100 62 100 78 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "chance": "100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "rep": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1", "acc": "0000000000000000000000000000000000000000000000000000000000000000", "flam": "0000000000000000000000000000000000000000000000000000000000000000", "cond": "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" },
+        { "instrument": "clap", "steps": "0000100000011000000010000001100000001000000110000000100000001000", "vel": "100 100 100 100 104 100 100 100 100 100 100 66 104 100 100 100 100 100 100 100 104 100 100 100 100 100 100 66 104 100 100 100 100 100 100 100 104 100 100 100 100 100 100 66 104 100 100 100 100 100 100 100 104 100 100 100 100 100 100 100 104 100 100 100", "chance": "100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "rep": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1", "acc": "0000000000000000000000000000000000000000000000000000000000000000", "flam": "0000000000000000000000000000000000000000000000000000000000000000", "cond": "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" },
+        { "instrument": "hat", "steps": "1001110110011101100111011001110110011101100111011001110100000000", "vel": "78 100 100 54 80 54 100 53 77 100 100 50 78 51 100 72 78 100 100 54 80 54 100 53 77 100 100 50 78 51 100 72 78 100 100 54 80 54 100 53 77 100 100 50 78 51 100 72 78 100 100 54 80 54 100 53 100 100 100 100 100 100 100 100", "chance": "100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "rep": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1", "acc": "0000000000000000000000000000000000000000000000000000000000000000", "flam": "0000000000000000000000000000000000000000000000000000000000000000", "cond": "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" },
+        { "instrument": "hat_open", "steps": "0010001000100010001000100010001000100010001000100010001000000000", "vel": "100 100 82 100 100 100 81 100 100 100 85 100 100 100 84 100 100 100 82 100 100 100 81 100 100 100 85 100 100 100 84 100 100 100 82 100 100 100 81 100 100 100 85 100 100 100 84 100 100 100 82 100 100 100 81 100 100 100 100 100 100 100 100 100", "chance": "100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "rep": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1", "acc": "0000000000000000000000000000000000000000000000000000000000000000", "flam": "0000000000000000000000000000000000000000000000000000000000000000", "cond": "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" },
+        { "instrument": "tom2", "steps": "0000000000000000000000000000000000000000000000000000000000100000", "vel": "100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 89 100 100 100 100 100", "chance": "100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "rep": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1", "acc": "0000000000000000000000000000000000000000000000000000000000000000", "flam": "0000000000000000000000000000000000000000000000000000000000000000", "cond": "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" },
+        { "instrument": "tom3", "steps": "0000000000000010000000000000001000000000000000100000000000000000", "vel": "100 100 100 100 100 100 100 100 100 100 100 100 100 100 67 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 67 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 67 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "chance": "100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "rep": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1", "acc": "0000000000000000000000000000000000000000000000000000000000000000", "flam": "0000000000000000000000000000000000000000000000000000000000000000", "cond": "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" },
+        { "instrument": "tom4", "steps": "0000000000000000000000000000000000000000000000000000000000000100", "vel": "100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 83 100 100", "chance": "100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "rep": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1", "acc": "0000000000000000000000000000000000000000000000000000000000000000", "flam": "0000000000000000000000000000000000000000000000000000000000000000", "cond": "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" },
+        { "instrument": "tom6", "steps": "0000000000000000000000000000000000000000000000000000000000000001", "vel": "100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 94", "chance": "100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "rep": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1", "acc": "0000000000000000000000000000000000000000000000000000000000000000", "flam": "0000000000000000000000000000000000000000000000000000000000000000", "cond": "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" },
+        { "instrument": "kick_sub", "steps": "1000100010001000100010001000100010001000100010001000100000000000", "vel": "101 100 100 100 105 100 100 100 107 100 100 100 102 100 100 100 101 100 100 100 105 100 100 100 107 100 100 100 102 100 100 100 101 100 100 100 105 100 100 100 107 100 100 100 102 100 100 100 101 100 100 100 105 100 100 100 100 100 100 100 100 100 100 100", "chance": "100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "rep": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1", "acc": "0000000000000000000000000000000000000000000000000000000000000000", "flam": "0000000000000000000000000000000000000000000000000000000000000000", "cond": "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" },
+        { "instrument": "clap_click", "steps": "0000100000011000000010000001100000001000000110000000100000000000", "vel": "100 100 100 100 66 100 100 100 100 100 100 39 63 100 100 100 100 100 100 100 66 100 100 100 100 100 100 39 63 100 100 100 100 100 100 100 66 100 100 100 100 100 100 39 63 100 100 100 100 100 100 100 66 100 100 100 100 100 100 100 100 100 100 100", "chance": "100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "rep": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1", "acc": "0000000000000000000000000000000000000000000000000000000000000000", "flam": "0000000000000000000000000000000000000000000000000000000000000000", "cond": "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" },
+        { "instrument": "perc", "steps": "1001010010100000000000000000000000000000000000000000000000000000", "vel": "112 100 100 78 100 92 100 100 118 100 74 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "chance": "100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "rep": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1", "acc": "1000000010000000000000000000000000000000000000000000000000000000", "flam": "0000000000000000000000000000000000000000000000000000000000000000", "cond": "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" }
+      ],
+      "locks": ["rim", "shaker", "perc", "cowbell"],
+      "groove": {
+        "humanize_velocity": 4,
+        "humanize_timing_ms": 2
+      }
+    },
+    {
+      "name": "Breakdown",
+      "length": 32,
+      "rows": [
+        { "instrument": "rim", "steps": "1010100000000000000000000000000000000000000000000000000000000000", "vel": "96 100 62 100 78 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "chance": "100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "rep": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1", "acc": "0000000000000000000000000000000000000000000000000000000000000000", "flam": "0000000000000000000000000000000000000000000000000000000000000000", "cond": "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" },
+        { "instrument": "ride", "steps": "1000100010001000100010001000100000000000000000000000000000000000", "vel": "50 100 100 100 50 100 100 100 50 100 100 100 50 100 100 100 60 100 100 100 60 100 100 100 70 100 100 100 70 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "chance": "100 0 0 0 100 0 0 0 100 0 0 0 100 0 0 0 100 0 0 0 100 0 0 0 100 0 0 0 100 0 0 0 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "rep": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1", "acc": "0000000000000000000000000000000000000000000000000000000000000000", "flam": "0000000000000000000000000000000000000000000000000000000000000000", "cond": "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" },
+        { "instrument": "tom2", "steps": "0000000000000000000000000000101000000000000000000000000000000000", "vel": "100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 88 100 104 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "chance": "100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "rep": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1", "acc": "0000000000000000000000000000000000000000000000000000000000000000", "flam": "0000000000000000000000000000000000000000000000000000000000000000", "cond": "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" },
+        { "instrument": "tom4", "steps": "0000000000000000000000000000010100000000000000000000000000000000", "vel": "100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 96 100 118 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "chance": "100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "rep": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1", "acc": "0000000000000000000000000000000000000000000000000000000000000000", "flam": "0000000000000000000000000000000000000000000000000000000000000000", "cond": "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" },
+        { "instrument": "shaker", "steps": "1111111100000000000000000000000000000000000000000000000000000000", "vel": "34 42 52 62 74 86 98 110 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "chance": "100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "rep": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1", "acc": "0000000000000000000000000000000000000000000000000000000000000000", "flam": "0000000000000000000000000000000000000000000000000000000000000000", "cond": "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" },
+        { "instrument": "perc", "steps": "1001010010100000000000000000000000000000000000000000000000000000", "vel": "95 100 100 66 100 78 100 100 100 100 62 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "chance": "100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "rep": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1", "acc": "0000000000000000000000000000000000000000000000000000000000000000", "flam": "0000000000000000000000000000000000000000000000000000000000000000", "cond": "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" },
+        { "instrument": "cowbell", "steps": "1001001000000000000000000000000000000000000000000000000000000000", "vel": "92 100 100 56 100 100 70 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "chance": "100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "rep": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1", "acc": "0000000000000000000000000000000000000000000000000000000000000000", "flam": "0000000000000000000000000000000000000000000000000000000000000000", "cond": "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" }
+      ],
+      "groove": {
+        "humanize_velocity": 4,
+        "humanize_timing_ms": 2
+      }
+    },
+    {
+      "name": "Peak",
+      "length": 64,
+      "recipe": {
+        "style": "techno-poly-euclid-132",
+        "x": 0.9,
+        "y": 0.92,
+        "pieces": ["kick", "clap", "hihat", "ride", "toms"],
+        "seed": 1323,
+        "fill": "bar"
+      },
+      "rows": [
+        { "instrument": "kick", "steps": "1000100110001011100010011000101110001001100010111000100010001000", "vel": "118 100 100 100 123 100 100 88 118 100 100 100 119 100 90 90 118 100 100 100 123 100 100 88 118 100 100 100 119 100 90 90 118 100 100 100 123 100 100 88 118 100 100 100 119 100 90 90 118 100 100 100 123 100 100 100 118 100 100 100 119 100 100 100", "chance": "100 100 100 100 100 100 100 92 100 100 100 100 100 100 92 92 100 100 100 100 100 100 100 92 100 100 100 100 100 100 92 92 100 100 100 100 100 100 100 92 100 100 100 100 100 100 92 92 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "rep": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1", "acc": "0000000000000000000000000000000000000000000000000000000000000000", "flam": "0000000000000000000000000000000000000000000000000000000000000000", "cond": "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" },
+        { "instrument": "rim", "steps": "1010100000000000000000000000000000000000000000000000000000000000", "vel": "96 100 62 100 78 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "chance": "100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "rep": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1", "acc": "0000000000000000000000000000000000000000000000000000000000000000", "flam": "0000000000000000000000000000000000000000000000000000000000000000", "cond": "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" },
+        { "instrument": "clap", "steps": "0000100000011000000010000001100000001000000110000000000000000000", "vel": "100 100 100 100 114 100 100 100 100 100 100 43 116 100 100 100 100 100 100 100 114 100 100 100 100 100 100 43 116 100 100 100 100 100 100 100 114 100 100 100 100 100 100 43 116 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "chance": "100 100 100 100 100 100 100 100 100 100 100 92 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 92 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 92 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "rep": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1", "acc": "0000000000000000000000000000000000000000000000000000000000000000", "flam": "0000000000000000000000000000000000000000000000000000000000000000", "cond": "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" },
+        { "instrument": "hat_open", "steps": "0000001000000010000000100000001000000010000000100000000000000000", "vel": "100 100 100 100 100 100 87 100 100 100 100 100 100 100 81 100 100 100 100 100 100 100 87 100 100 100 100 100 100 100 81 100 100 100 100 100 100 100 87 100 100 100 100 100 100 100 81 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "chance": "100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "rep": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1", "acc": "0000000000000000000000000000000000000000000000000000000000000000", "flam": "0000000000000000000000000000000000000000000000000000000000000000", "cond": "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" },
+        { "instrument": "ride", "steps": "1010100101010010101010010101001010101001010100100000000000000000", "vel": "84 100 81 100 88 100 100 79 100 77 100 75 100 100 80 100 84 100 81 100 88 100 100 79 100 77 100 75 100 100 80 100 84 100 81 100 88 100 100 79 100 77 100 75 100 100 80 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "chance": "100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "rep": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1", "acc": "0000000000000000000000000000000000000000000000000000000000000000", "flam": "0000000000000000000000000000000000000000000000000000000000000000", "cond": "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" },
+        { "instrument": "tom2", "steps": "0000001001000100000000100100010000000010010001000000001100000000", "vel": "100 100 100 100 100 100 53 100 100 40 100 100 100 45 100 100 100 100 100 100 100 100 53 100 100 40 100 100 100 45 100 100 100 100 100 100 100 100 53 100 100 40 100 100 100 45 100 100 100 100 100 100 100 100 113 89 100 100 100 100 100 100 100 100", "chance": "100 100 100 100 100 100 92 100 100 92 100 100 100 92 100 100 100 100 100 100 100 100 92 100 100 92 100 100 100 92 100 100 100 100 100 100 100 100 92 100 100 92 100 100 100 92 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "rep": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1", "acc": "0000000000000000000000000000000000000000000000000000000000000000", "flam": "0000000000000000000000000000000000000000000000000000000000000000", "cond": "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" },
+        { "instrument": "tom4", "steps": "0010000001001001001000000100100100100000010010010000000000110000", "vel": "100 100 88 100 100 100 100 100 100 86 100 100 94 100 100 87 100 100 88 100 100 100 100 100 100 86 100 100 94 100 100 87 100 100 88 100 100 100 100 100 100 86 100 100 94 100 100 87 100 100 100 100 100 100 100 100 100 100 113 87 100 100 100 100", "chance": "100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "rep": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1", "acc": "0000000000000000000000000000000000000000000000000000000000000000", "flam": "0000000000000000000000000000000000000000000000000000000000000000", "cond": "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" },
+        { "instrument": "tom6", "steps": "0000000000000000000000000000000000000000000000000000000000001111", "vel": "100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 119 104 111 101", "chance": "100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "rep": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1", "acc": "0000000000000000000000000000000000000000000000000000000000000000", "flam": "0000000000000000000000000000000000000000000000000000000000000000", "cond": "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" },
+        { "instrument": "kick_sub", "steps": "1000100010001000100010001000100010001000100010000000000000000000", "vel": "114 100 100 100 110 100 100 100 113 100 100 100 111 100 100 100 114 100 100 100 110 100 100 100 113 100 100 100 111 100 100 100 114 100 100 100 110 100 100 100 113 100 100 100 111 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "chance": "100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "rep": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1", "acc": "0000000000000000000000000000000000000000000000000000000000000000", "flam": "0000000000000000000000000000000000000000000000000000000000000000", "cond": "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" },
+        { "instrument": "clap_click", "steps": "0000100000011000000010000001100000001000000110000000000000000000", "vel": "100 100 100 100 70 100 100 100 100 100 100 42 71 100 100 100 100 100 100 100 70 100 100 100 100 100 100 42 71 100 100 100 100 100 100 100 70 100 100 100 100 100 100 42 71 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "chance": "100 100 100 100 100 100 100 100 100 100 100 92 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 92 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 92 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "rep": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1", "acc": "0000000000000000000000000000000000000000000000000000000000000000", "flam": "0000000000000000000000000000000000000000000000000000000000000000", "cond": "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" },
+        { "instrument": "shaker", "steps": "1111111100000000000000000000000000000000000000000000000000000000", "vel": "34 42 52 62 74 86 98 110 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "chance": "100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "rep": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1", "acc": "0000000000000000000000000000000000000000000000000000000000000000", "flam": "0000000000000000000000000000000000000000000000000000000000000000", "cond": "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" },
+        { "instrument": "perc", "steps": "1001010010100000000000000000000000000000000000000000000000000000", "vel": "118 100 100 84 100 98 100 100 124 100 80 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "chance": "100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "rep": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1", "acc": "1000000010000000000000000000000000000000000000000000000000000000", "flam": "0000000000000000000000000000000000000000000000000000000000000000", "cond": "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" },
+        { "instrument": "cowbell", "steps": "1001001000000000000000000000000000000000000000000000000000000000", "vel": "116 100 100 70 100 100 88 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "chance": "100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "rep": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1", "acc": "1000000000000000000000000000000000000000000000000000000000000000", "flam": "0000000000000000000000000000000000000000000000000000000000000000", "cond": "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" }
+      ],
+      "locks": ["rim", "shaker", "perc", "cowbell"],
+      "groove": {
+        "humanize_velocity": 4,
+        "humanize_timing_ms": 2
+      }
+    },
+    {
+      "name": "Peak II",
+      "length": 64,
+      "recipe": {
+        "style": "techno-909",
+        "x": 0.86,
+        "y": 0.9,
+        "pieces": ["kick", "clap", "hihat", "crash", "toms"],
+        "seed": 1324,
+        "fill": "bar"
+      },
+      "rows": [
+        { "instrument": "kick", "steps": "1000100110001000100010001001101110001001100010001000100010001000", "vel": "121 100 100 100 122 100 100 107 121 100 100 100 121 100 100 100 121 100 100 100 122 100 100 100 121 100 100 105 121 100 89 83 121 100 100 100 122 100 100 107 121 100 100 100 121 100 100 100 121 100 100 100 122 100 100 100 121 100 100 100 121 100 100 100", "chance": "100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "rep": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1", "acc": "0000000000000000000000000000000000000000000000000000000000000000", "flam": "0000000000000000000000000000000000000000000000000000000000000000", "cond": "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" },
+        { "instrument": "rim", "steps": "1010100000000000000000000000000000000000000000000000000000000000", "vel": "96 100 62 100 78 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "chance": "100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "rep": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1", "acc": "0000000000000000000000000000000000000000000000000000000000000000", "flam": "0000000000000000000000000000000000000000000000000000000000000000", "cond": "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" },
+        { "instrument": "clap", "steps": "0000100000001000000010000001100000001000000010000000100000001000", "vel": "100 100 100 100 113 100 100 100 100 100 100 100 114 100 100 100 100 100 100 100 113 100 100 100 100 100 100 72 114 100 100 100 100 100 100 100 113 100 100 100 100 100 100 100 114 100 100 100 100 100 100 100 113 100 100 100 100 100 100 100 114 100 100 100", "chance": "100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "rep": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1", "acc": "0000000000000000000000000000000000000000000000000000000000000000", "flam": "0000000000000000000000000000000000000000000000000000000000000000", "cond": "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" },
+        { "instrument": "hat", "steps": "1101110111011101110111011101110111011101110111010000000000000000", "vel": "84 55 100 76 81 53 100 80 85 53 100 77 83 57 100 57 84 55 100 76 81 53 100 80 85 53 100 77 83 57 100 57 84 55 100 76 81 53 100 80 85 53 100 77 83 57 100 57 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "chance": "100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "rep": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1", "acc": "0000000000000000000000000000000000000000000000000000000000000000", "flam": "0000000000000000000000000000000000000000000000000000000000000000", "cond": "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" },
+        { "instrument": "hat_open", "steps": "0010001000100010001000100010001000100010001000100010000000000000", "vel": "100 100 85 100 100 100 88 100 100 100 86 100 100 100 87 100 100 100 85 100 100 100 88 100 100 100 86 100 100 100 87 100 100 100 85 100 100 100 88 100 100 100 86 100 100 100 87 100 100 100 77 100 100 100 100 100 100 100 100 100 100 100 100 100", "chance": "100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "rep": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1", "acc": "0000000000000000000000000000000000000000000000000000000000000000", "flam": "0000000000000000000000000000000000000000000000000000000000000000", "cond": "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" },
+        { "instrument": "crash", "steps": "1000000000000000100000000000000010000000000000000000000000000000", "vel": "103 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 103 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 103 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "chance": "100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "rep": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1", "acc": "0000000000000000000000000000000000000000000000000000000000000000", "flam": "0000000000000000000000000000000000000000000000000000000000000000", "cond": "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" },
+        { "instrument": "tom2", "steps": "0000000000000000000000000000000000000000000000000010001000000000", "vel": "100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 90 100 100 100 89 100 100 100 100 100 100 100 100 100", "chance": "100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "rep": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1", "acc": "0000000000000000000000000000000000000000000000000000000000000000", "flam": "0000000000000000000000000000000000000000000000000000000000000000", "cond": "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" },
+        { "instrument": "tom3", "steps": "0001000000000010000100000000001000010000000000100000000000000000", "vel": "100 100 100 68 100 100 100 100 100 100 100 100 100 100 72 100 100 100 100 68 100 100 100 100 100 100 100 100 100 100 72 100 100 100 100 68 100 100 100 100 100 100 100 100 100 100 72 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "chance": "100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "rep": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1", "acc": "0000000000000000000000000000000000000000000000000000000000000000", "flam": "0000000000000000000000000000000000000000000000000000000000000000", "cond": "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" },
+        { "instrument": "tom4", "steps": "0000000000000000000000000000000000000000000000000000000000101000", "vel": "100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 90 100 93 100 100 100", "chance": "100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "rep": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1", "acc": "0000000000000000000000000000000000000000000000000000000000000000", "flam": "0000000000000000000000000000000000000000000000000000000000000000", "cond": "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" },
+        { "instrument": "tom5", "steps": "0000000100000001000000010000000100000001000000010000000000000000", "vel": "100 100 100 100 100 100 100 71 100 100 100 100 100 100 100 70 100 100 100 100 100 100 100 71 100 100 100 100 100 100 100 70 100 100 100 100 100 100 100 71 100 100 100 100 100 100 100 70 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "chance": "100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "rep": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1", "acc": "0000000000000000000000000000000000000000000000000000000000000000", "flam": "0000000000000000000000000000000000000000000000000000000000000000", "cond": "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" },
+        { "instrument": "tom6", "steps": "0000000000000000000000000000000000000000000000000000000000000011", "vel": "100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 96 100", "chance": "100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "rep": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1", "acc": "0000000000000000000000000000000000000000000000000000000000000000", "flam": "0000000000000000000000000000000000000000000000000000000000000000", "cond": "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" },
+        { "instrument": "kick_sub", "steps": "1000100010001000100010001000100010001000100010000000000000000000", "vel": "112 100 100 100 112 100 100 100 112 100 100 100 112 100 100 100 112 100 100 100 112 100 100 100 112 100 100 100 112 100 100 100 112 100 100 100 112 100 100 100 112 100 100 100 112 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "chance": "100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "rep": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1", "acc": "0000000000000000000000000000000000000000000000000000000000000000", "flam": "0000000000000000000000000000000000000000000000000000000000000000", "cond": "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" },
+        { "instrument": "clap_click", "steps": "0000100000001000000010000001100000001000000010000000000000000000", "vel": "100 100 100 100 68 100 100 100 100 100 100 100 69 100 100 100 100 100 100 100 68 100 100 100 100 100 100 42 69 100 100 100 100 100 100 100 68 100 100 100 100 100 100 100 69 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "chance": "100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "rep": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1", "acc": "0000000000000000000000000000000000000000000000000000000000000000", "flam": "0000000000000000000000000000000000000000000000000000000000000000", "cond": "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" },
+        { "instrument": "perc", "steps": "1001010010100000000000000000000000000000000000000000000000000000", "vel": "118 100 100 84 100 98 100 100 124 100 80 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "chance": "100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "rep": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1", "acc": "1000000010000000000000000000000000000000000000000000000000000000", "flam": "0000000000000000000000000000000000000000000000000000000000000000", "cond": "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" },
+        { "instrument": "cowbell", "steps": "1001001000000000000000000000000000000000000000000000000000000000", "vel": "116 100 100 70 100 100 88 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "chance": "100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "rep": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1", "acc": "1000000000000000000000000000000000000000000000000000000000000000", "flam": "0000000000000000000000000000000000000000000000000000000000000000", "cond": "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" }
+      ],
+      "locks": ["rim", "shaker", "perc", "cowbell"],
+      "groove": {
+        "humanize_velocity": 4,
+        "humanize_timing_ms": 2
+      }
+    },
+    {
+      "name": "Phase Outro",
+      "length": 32,
+      "rows": [
+        { "instrument": "kick", "steps": "1000100010001000100010001000100000000000000000000000000000000000", "vel": "104 100 100 100 104 100 100 100 104 100 100 100 104 100 100 100 88 100 100 100 88 100 100 100 88 100 100 100 88 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "chance": "100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "rep": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1", "acc": "0000000000000000000000000000000000000000000000000000000000000000", "flam": "0000000000000000000000000000000000000000000000000000000000000000", "cond": "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" },
+        { "instrument": "rim", "steps": "1010100000000000000000000000000000000000000000000000000000000000", "vel": "76 100 49 100 62 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "chance": "100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "rep": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1", "acc": "0000000000000000000000000000000000000000000000000000000000000000", "flam": "0000000000000000000000000000000000000000000000000000000000000000", "cond": "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" },
+        { "instrument": "perc", "steps": "1001010010100000000000000000000000000000000000000000000000000000", "vel": "89 100 100 62 100 73 100 100 94 100 59 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "chance": "100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "rep": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1", "acc": "0000000000000000000000000000000000000000000000000000000000000000", "flam": "0000000000000000000000000000000000000000000000000000000000000000", "cond": "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" },
+        { "instrument": "cowbell", "steps": "1001001000000000000000000000000000000000000000000000000000000000", "vel": "81 100 100 49 100 100 61 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "chance": "100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100", "rep": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1", "acc": "0000000000000000000000000000000000000000000000000000000000000000", "flam": "0000000000000000000000000000000000000000000000000000000000000000", "cond": "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" }
+      ],
+      "groove": {
+        "humanize_velocity": 4,
+        "humanize_timing_ms": 2
+      }
+    }
+  ]
+}
