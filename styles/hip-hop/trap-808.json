@@ -33,7 +33,7 @@
   ],
   "dynamics": {
     "y_scale": [
-      0.75,
+      0.66,
       1.0
     ],
     "default": {
@@ -318,7 +318,34 @@
         "kick": "|X--- ---- --X- ----|",
         "snare": "|---- ---- X--- ----|",
         "clap": "|---- ---- X--- ----|"
-      }
+      },
+      "weight": 1.5
+    },
+    {
+      "id": "sparse-pickup",
+      "x": [
+        0,
+        0.35
+      ],
+      "pattern": {
+        "kick": "|X--- ---- --X- --x-|",
+        "snare": "|---- ---- X--- ----|",
+        "clap": "|---- ---- X--- ----|"
+      },
+      "weight": 1
+    },
+    {
+      "id": "sparse-drag",
+      "x": [
+        0,
+        0.35
+      ],
+      "pattern": {
+        "kick": "|X--- ---x --X- ----|",
+        "snare": "|---- ---- X--- ----|",
+        "clap": "|---- ---- X--- ----|"
+      },
+      "weight": 1
     },
     {
       "id": "bounce",
@@ -330,7 +357,34 @@
         "kick": "|X--- --X- --X- ----|",
         "snare": "|---- ---- X--- ----|",
         "clap": "|---- ---- X--- ----|"
-      }
+      },
+      "weight": 1.5
+    },
+    {
+      "id": "bounce-late",
+      "x": [
+        0.35,
+        0.7
+      ],
+      "pattern": {
+        "kick": "|X--- --X- --X- -x--|",
+        "snare": "|---- ---- X--- ----|",
+        "clap": "|---- ---- X--- ----|"
+      },
+      "weight": 1
+    },
+    {
+      "id": "bounce-double",
+      "x": [
+        0.35,
+        0.7
+      ],
+      "pattern": {
+        "kick": "|X-x- --X- --X- ----|",
+        "snare": "|---- ---- X--- ----|",
+        "clap": "|---- ---- X--- ----|"
+      },
+      "weight": 1
     },
     {
       "id": "loaded",
@@ -342,7 +396,21 @@
         "kick": "|X--- --X- --X- ----|X--X ---- --X- -X--|",
         "snare": "|---- ---- X--- ----|---- ---- X--- --g-|",
         "clap": "|---- ---- X--- ----|---- ---- X--- ----|"
-      }
+      },
+      "weight": 1.5
+    },
+    {
+      "id": "loaded-rolling",
+      "x": [
+        0.7,
+        1
+      ],
+      "pattern": {
+        "kick": "|X--- --X- --Xx ----|X--X ---- --X- -Xx-|",
+        "snare": "|---- ---- X--- ----|---- ---- X--- --g-|",
+        "clap": "|---- ---- X--- ----|---- ---- X--- ----|"
+      },
+      "weight": 1
     }
   ],
   "roles": {
@@ -352,21 +420,72 @@
           0,
           0.35
         ],
-        "pattern": "|x-x- x-x- x-x- x-x-|"
+        "pattern": "|x-x- x-x- x-x- x-x-|",
+        "weight": 1.5
+      },
+      {
+        "x": [
+          0,
+          0.35
+        ],
+        "pattern": "|x-x- x-x- x-x- xxx-|",
+        "weight": 1
+      },
+      {
+        "x": [
+          0,
+          0.35
+        ],
+        "pattern": "|x-x- x-xx x-x- x-x-|",
+        "weight": 1
       },
       {
         "x": [
           0.35,
           0.7
         ],
-        "pattern": "|x-xx x-x- x-xx x-x-|"
+        "pattern": "|x-xx x-x- x-xx x-x-|",
+        "weight": 1.5
+      },
+      {
+        "x": [
+          0.35,
+          0.7
+        ],
+        "pattern": "|x-x- xxx- x-x- xxx-|",
+        "weight": 1
+      },
+      {
+        "x": [
+          0.35,
+          0.7
+        ],
+        "pattern": "|xxxx x-x- x-xx xxx-|",
+        "weight": 1
       },
       {
         "x": [
           0.7,
           1
         ],
-        "pattern": "|xgxx xgxx xgxx xgx-|"
+        "pattern": "|xgxx xgxx xgxx xgx-|",
+        "weight": 1.5
+      },
+      {
+        "x": [
+          0.7,
+          1
+        ],
+        "pattern": "|x-xx xxxx x-xx xxx-|",
+        "weight": 1
+      },
+      {
+        "x": [
+          0.7,
+          1
+        ],
+        "pattern": "|xgxg xxxx xgxg xxx-|",
+        "weight": 1
       }
     ],
     "hat_open": [
@@ -393,7 +512,21 @@
           "steps": 16,
           "rotation": 4
         },
-        "hit": "ghost"
+        "hit": "ghost",
+        "weight": 1.5
+      },
+      {
+        "x": [
+          0.5,
+          1
+        ],
+        "euclid": {
+          "hits": 5,
+          "steps": 16,
+          "rotation": 2
+        },
+        "hit": "ghost",
+        "weight": 1
       }
     ],
     "crash": [

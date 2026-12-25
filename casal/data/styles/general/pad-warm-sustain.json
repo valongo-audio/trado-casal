@@ -1,7 +1,7 @@
 {
  "id": "pad-warm-sustain",
  "name": "Warm sustain pad",
- "rate": "1/4",
+ "rate": "1/8",
  "kind": "pad",
  "energy": 1,
  "tags": [
@@ -10,7 +10,7 @@
   "warm",
   "soft"
  ],
- "description": "Whole-bar chords tied across the beats, soft and slow: the bed under a verse. Three variants change how often the chord is struck again.",
+ "description": "Soft chords tied across the beats: the bed under a verse. X adds pushes on the off-beat eighths before the chord is struck again, Y plays harder and from 55 turns the last push into the chord below.",
  "variants": [
   {
    "name": "Every bar",
@@ -18,8 +18,12 @@
    "pitchA": "chord",
    "lanes": {
     "gate": {
-     "length": 4,
+     "length": 8,
      "steps": [
+      1,
+      1,
+      1,
+      1,
       1,
       1,
       1,
@@ -29,33 +33,49 @@
       100,
       100,
       100,
-      100
+      100,
+      100,
+      100,
+      100,
+      40
      ]
     },
     "velocity": {
-     "length": 4,
+     "length": 8,
      "steps": [
       70,
       70,
       70,
-      70
+      70,
+      70,
+      70,
+      70,
+      58
      ]
     },
     "length": {
-     "length": 4,
+     "length": 8,
      "steps": [
       100,
       100,
       100,
-      100
+      100,
+      100,
+      100,
+      100,
+      90
      ]
     },
     "hold": {
-     "length": 4,
+     "length": 8,
      "steps": [
       1,
       1,
       1,
+      1,
+      1,
+      1,
+      0,
       0
      ]
     }
@@ -67,8 +87,16 @@
    "pitchA": "chord",
    "lanes": {
     "gate": {
-     "length": 8,
+     "length": 16,
      "steps": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
       1,
       1,
       1,
@@ -86,11 +114,19 @@
       100,
       100,
       100,
-      100
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      35
      ]
     },
     "velocity": {
-     "length": 8,
+     "length": 16,
      "steps": [
       66,
       66,
@@ -99,11 +135,19 @@
       66,
       66,
       66,
-      66
+      66,
+      66,
+      66,
+      66,
+      66,
+      66,
+      66,
+      66,
+      56
      ]
     },
     "length": {
-     "length": 8,
+     "length": 16,
      "steps": [
       100,
       100,
@@ -112,11 +156,19 @@
       100,
       100,
       100,
-      100
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      90
      ]
     },
     "hold": {
-     "length": 8,
+     "length": 16,
      "steps": [
       1,
       1,
@@ -125,6 +177,14 @@
       1,
       1,
       1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
       0
      ]
     }
@@ -136,8 +196,12 @@
    "pitchA": "chord",
    "lanes": {
     "gate": {
-     "length": 4,
+     "length": 8,
      "steps": [
+      1,
+      1,
+      1,
+      1,
       1,
       1,
       1,
@@ -147,33 +211,49 @@
       100,
       100,
       100,
-      100
+      50,
+      100,
+      100,
+      100,
+      35
      ]
     },
     "velocity": {
-     "length": 4,
+     "length": 8,
      "steps": [
       72,
+      72,
+      72,
       58,
-      70,
-      58
+      68,
+      68,
+      68,
+      56
      ]
     },
     "length": {
-     "length": 4,
+     "length": 8,
      "steps": [
       100,
       100,
       100,
-      100
+      90,
+      100,
+      100,
+      100,
+      90
      ]
     },
     "hold": {
-     "length": 4,
+     "length": 8,
      "steps": [
       1,
+      1,
+      0,
       0,
       1,
+      1,
+      0,
       0
      ]
     }
@@ -212,6 +292,14 @@
    0
   ]
  },
+ "passing": {
+  "name": "Diatonic from below",
+  "steps": 1,
+  "degrees": -1,
+  "quality": "auto",
+  "chance": 100
+ },
+ "passingFrom": 55,
  "voiceLeading": true,
  "suggested": {
   "humanize_velocity": 4,

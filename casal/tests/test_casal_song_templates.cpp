@@ -108,6 +108,37 @@ TEST (casal_song_templates_tracks_that_share_the_chords_share_the_rate)
     }
 }
 
+// A track that keeps its own harmony at another rate writes its chord steps in its own steps: every cell must be scaled with the rate, or
+// the track changes chord at other beats than the rest (C149 found three parts where only the steps per chord were).
+TEST (casal_song_templates_every_track_of_a_part_changes_chord_on_the_same_beats)
+{
+    for (const auto& t : casal::factorySongTemplates())
+    {
+        const auto song = casal::readSongFile (t.text);
+        CHECK (song.has_value());
+        if (! song)
+            continue;
+        for (int i = 0; i < casal::kPatterns; ++i)
+        {
+            if (song->partNames[(size_t) i].empty())
+                continue;
+            std::vector<double> first;
+            for (size_t k = 0; k < song->tracks.size(); ++k)
+            {
+                const auto& p = casal::instanceBank (*song, (int) k).patterns[(size_t) i];
+                std::vector<double> beats;
+                for (int c = 0; c < p.chordLength; ++c)
+                    beats.push_back ((p.chordSteps[(size_t) c] > 0 ? p.chordSteps[(size_t) c] : p.stepsPerChord) / casal::stepsPerBeat (p.rate));
+                if (k == 0)
+                    first = beats;
+                if (beats != first)
+                    std::fprintf (stderr, "song %s part %d: track %s changes chord on other beats\n", t.id.c_str(), i + 1, song->tracks[k].name.c_str());
+                CHECK (beats == first);
+            }
+        }
+    }
+}
+
 TEST (casal_song_templates_carry_the_style_they_use_inside)
 {
     // A template does not depend on the factory table: a pattern that names a style by a recipe finds it in the `styles` of its own track.

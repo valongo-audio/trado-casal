@@ -47,21 +47,90 @@
   },
 
   "anchor": [
-    { "id": "slow-burn", "x": [0, 0.35],
+    {
+      "id": "slow-burn",
+      "x": [
+        0,
+        0.35
+      ],
       "pattern": {
-        "kick":  "|O--- ---- O--- ----|",
+        "kick": "|O--- ---- O--- ----|",
         "snare": "|---- O--- ---- O---|"
-      } },
-    { "id": "cry", "x": [0.35, 0.7],
+      },
+      "weight": 1.5
+    },
+    {
+      "id": "slow-burn-pickup",
+      "x": [
+        0,
+        0.35
+      ],
       "pattern": {
-        "kick":  "|O--- ---g O--g ----|O--- ---g O--- --o-|",
+        "kick": "|O--- ---- O--g ----|",
+        "snare": "|---- O--- ---- O---|"
+      },
+      "weight": 1
+    },
+    {
+      "id": "slow-burn-push",
+      "x": [
+        0,
+        0.35
+      ],
+      "pattern": {
+        "kick": "|O--- ---g O--- ----|",
+        "snare": "|---- O--- ---- O---|"
+      },
+      "weight": 1
+    },
+    {
+      "id": "cry",
+      "x": [
+        0.35,
+        0.7
+      ],
+      "pattern": {
+        "kick": "|O--- ---g O--g ----|O--- ---g O--- --o-|",
         "snare": "|---g O--g ---g O---|---g O--g -g-g O--g|"
-      } },
-    { "id": "storm", "x": [0.7, 1],
+      },
+      "weight": 1.5
+    },
+    {
+      "id": "cry-turned",
+      "x": [
+        0.35,
+        0.7
+      ],
       "pattern": {
-        "kick":  "|O--o ---g O--o --g-|O--o --g- O--o -oo-|",
+        "kick": "|O--- ---- O--- --g-|O--g ---- O--g --o-|",
+        "snare": "|---g O--g ---g O---|---g O--g -g-g O--g|"
+      },
+      "weight": 1
+    },
+    {
+      "id": "storm",
+      "x": [
+        0.7,
+        1
+      ],
+      "pattern": {
+        "kick": "|O--o ---g O--o --g-|O--o --g- O--o -oo-|",
         "snare": "|---g O--g -g-g O--g|---g O--g -gg- O-g-|"
-      } }
+      },
+      "weight": 1.5
+    },
+    {
+      "id": "storm-turned",
+      "x": [
+        0.7,
+        1
+      ],
+      "pattern": {
+        "kick": "|O--- --o- O--o ---g|O--o ---g O--o -oo-|",
+        "snare": "|---g O--g -g-g O--g|---g O--g -gg- O-g-|"
+      },
+      "weight": 1
+    }
   ],
 
   "roles": {
@@ -74,21 +143,29 @@
       {"x": [0.35, 1], "y": [0.25, 1], "pattern": "|---g ---- ---g ----|---g ---- ---g ----|"}
     ],
     "perc": [
-      {"x": [0.35, 1], "euclid": {"hits": 3, "steps": 16, "rotation": 5}, "hit": "ghost"}
+      {"x": [0.35, 1], "euclid": {"hits": 3, "steps": 16, "rotation": 5}, "hit": "ghost", "weight": 1.5},
+      {"x": [0.35, 1], "euclid": {"hits": 3, "steps": 16, "rotation": 9}, "hit": "ghost", "weight": 1}
     ],
     "hat": [
-      {"x": [0, 0.35], "y": [0, 0.42],    "pattern": "|X--x X--x X--x X--x|"},
-      {"x": [0.35, 1], "y": [0, 0.42],    "pattern": "|X-gx X-gx X-gx X-gx|"},
-      {"x": [0, 0.35], "y": [0.42, 0.56], "pattern": "|X--x X--x X--x X---|"},
-      {"x": [0.35, 1], "y": [0.42, 0.56], "pattern": "|X-gx X-gx X-gx X-g-|"}
+      {"x": [0, 0.35], "y": [0, 0.42], "pattern": "|X--x X--x X--x X--x|", "weight": 1.5},
+      {"x": [0, 0.35], "y": [0, 0.42], "pattern": "|X--x X-gx X--x X--x|", "weight": 1},
+      {"x": [0.35, 1], "y": [0, 0.42], "pattern": "|X-gx X-gx X-gx X-gx|", "weight": 1.5},
+      {"x": [0.35, 1], "y": [0, 0.42], "pattern": "|X-gx X--x X-gx X-gx|", "weight": 1},
+      {"x": [0, 0.35], "y": [0.42, 0.56], "pattern": "|X--x X--x X--x X---|", "weight": 1.5},
+      {"x": [0, 0.35], "y": [0.42, 0.56], "pattern": "|X--x X-gx X--x X---|", "weight": 1},
+      {"x": [0.35, 1], "y": [0.42, 0.56], "pattern": "|X-gx X-gx X-gx X-g-|", "weight": 1.5},
+      {"x": [0.35, 1], "y": [0.42, 0.56], "pattern": "|X--x X-gx X--x X-g-|", "weight": 1}
     ],
     "hat_open": [
       {"x": [0, 1], "y": [0.42, 0.56], "pattern": "|---- ---- ---- ---x|"}
     ],
     "ride": [
-      {"x": [0, 0.35], "y": [0.56, 1], "pattern": "|X--x X--x X--x X--x|"},
-      {"x": [0.35, 0.7], "y": [0.56, 1], "pattern": "|X-gx X-gx X-gx X-gx|"},
-      {"x": [0.7, 1],  "y": [0.56, 1], "pattern": "|X-gx X-gx X-gx X-gX|"}
+      {"x": [0, 0.35], "y": [0.56, 1], "pattern": "|X--x X--x X--x X--x|", "weight": 1.5},
+      {"x": [0, 0.35], "y": [0.56, 1], "pattern": "|X--x X-gx X--x X--x|", "weight": 1},
+      {"x": [0.35, 0.7], "y": [0.56, 1], "pattern": "|X-gx X-gx X-gx X-gx|", "weight": 1.5},
+      {"x": [0.35, 0.7], "y": [0.56, 1], "pattern": "|X-gx X--x X-gx X--x|", "weight": 1},
+      {"x": [0.7, 1], "y": [0.56, 1], "pattern": "|X-gx X-gx X-gx X-gX|", "weight": 1.5},
+      {"x": [0.7, 1], "y": [0.56, 1], "pattern": "|X-gX X-gx X-gX X-gx|", "weight": 1}
     ],
     "crash": [
       {"x": [0, 1], "y": [0.78, 1], "pattern": "|X--- ---- ---- ----|---- ---- ---- ----|"}

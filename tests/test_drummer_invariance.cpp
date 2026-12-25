@@ -15,7 +15,7 @@ using namespace trado;
 namespace
 {
 constexpr int kOriginalRoles = 14;
-constexpr std::uint64_t kFactoryPlansHash = 0xe846238e939e6886ull; // updated after E58.1 Lote 4 (+7 reinforcement styles: edm, house, hip-hop, pop, rock)
+constexpr std::uint64_t kFactoryPlansHash = 0x0ade87d22dbaafbdull; // updated after D166 (dice alternatives in 80 factory styles and a lower Y floor)
 
 void mix (std::uint64_t& h, std::uint64_t v) noexcept
 {

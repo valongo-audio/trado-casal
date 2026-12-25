@@ -9,9 +9,10 @@
   "arpeggio",
   "slow",
   "evolving",
-  "shimmer"
+  "shimmer",
+  "polyrhythm"
  ],
- "description": "An arpeggio so slow and with so few notes that it reads as a texture. The pattern is nine steps against the sixteen of the bar, so the notes never fall in the same place twice.",
+ "description": "An arpeggio so slow and sparse it reads as a texture. Its cycles of nine, seven and eleven steps run against the bar, one picks its notes at random (the same each time it plays, new on every Reroll) and one falls. X adds notes, Y brings them forward.",
  "variants": [
   {
    "name": "Nine against sixteen",
@@ -27,19 +28,19 @@
       0,
       1,
       0,
-      0,
+      1,
       1,
       0
      ],
      "weights": [
       100,
       0,
-      100,
+      60,
       0,
       100,
       0,
-      0,
-      100,
+      30,
+      45,
       0
      ]
     },
@@ -52,7 +53,7 @@
       0,
       4,
       0,
-      0,
+      3,
       2,
       0
      ]
@@ -60,15 +61,15 @@
     "velocity": {
      "length": 9,
      "steps": [
-      70,
-      64,
+      76,
+      60,
       62,
-      64,
-      66,
-      64,
-      64,
-      58,
-      64
+      60,
+      70,
+      60,
+      48,
+      56,
+      60
      ]
     },
     "length": {
@@ -80,7 +81,7 @@
       80,
       100,
       80,
-      80,
+      90,
       100,
       80
      ]
@@ -90,11 +91,25 @@
      "steps": [
       3
      ]
+    },
+    "chance": {
+     "length": 9,
+     "steps": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      60,
+      80,
+      100
+     ]
     }
    }
   },
   {
-   "name": "Seven",
+   "name": "Wandering seven",
    "voice": "mono",
    "pitchA": "chord",
    "lanes": {
@@ -105,42 +120,41 @@
       0,
       1,
       0,
-      0,
+      1,
       1,
       0
      ],
      "weights": [
       100,
       0,
-      100,
+      55,
       0,
-      0,
       100,
+      30,
       0
      ]
     },
     "pitchA": {
-     "length": 7,
+     "length": 5,
      "steps": [
-      2,
-      0,
-      4,
-      0,
       0,
       1,
-      0
-     ]
+      2,
+      3,
+      4
+     ],
+     "direction": "random"
     },
     "velocity": {
      "length": 7,
      "steps": [
-      68,
-      64,
+      72,
       60,
-      64,
-      64,
       58,
-      64
+      60,
+      66,
+      46,
+      60
      ]
     },
     "length": {
@@ -150,15 +164,31 @@
       80,
       100,
       80,
-      80,
       100,
+      90,
       80
      ]
     },
     "octave": {
-     "length": 1,
+     "length": 4,
      "steps": [
-      3
+      3,
+      3,
+      3,
+      4
+     ],
+     "rate": "/2"
+    },
+    "chance": {
+     "length": 7,
+     "steps": [
+      100,
+      100,
+      90,
+      100,
+      100,
+      60,
+      100
      ]
     }
    }
@@ -176,7 +206,7 @@
       0,
       1,
       0,
-      0,
+      1,
       1,
       0,
       0,
@@ -189,44 +219,38 @@
       0,
       100,
       0,
+      35,
+      60,
       0,
-      100,
       0,
-      0,
-      100,
+      50,
       0
      ]
     },
     "pitchA": {
-     "length": 11,
+     "length": 4,
      "steps": [
       0,
-      0,
-      0,
       2,
-      0,
-      0,
-      4,
-      0,
-      0,
       3,
-      0
-     ]
+      4
+     ],
+     "direction": "reverse"
     },
     "velocity": {
      "length": 11,
      "steps": [
-      70,
+      74,
+      60,
+      60,
       64,
-      64,
-      62,
-      64,
-      64,
-      64,
-      64,
-      64,
-      56,
-      64
+      60,
+      46,
+      66,
+      60,
+      60,
+      54,
+      60
      ]
     },
     "length": {
@@ -237,7 +261,7 @@
       80,
       100,
       80,
-      80,
+      90,
       100,
       80,
       80,
@@ -249,6 +273,22 @@
      "length": 1,
      "steps": [
       3
+     ]
+    },
+    "chance": {
+     "length": 11,
+     "steps": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      65,
+      100,
+      100,
+      100,
+      100,
+      100
      ]
     }
    }

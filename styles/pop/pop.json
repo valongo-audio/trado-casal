@@ -11,7 +11,7 @@
   "choke": [["hat", "hat_open"]],
 
   "dynamics": {
-    "y_scale": [0.75, 1.0],
+    "y_scale": [0.66, 1.0],
     "default": {"accent": [100, 120], "normal": [76, 96], "ghost": [24, 42]},
     "roles": {
       "kick_sub": {"accent": [98, 118], "normal": [86, 104], "ghost": [60, 76]},
@@ -27,21 +27,90 @@
   },
 
   "anchor": [
-    { "id": "plain", "x": [0, 0.4],
+    {
+      "id": "plain",
+      "x": [
+        0,
+        0.4
+      ],
       "pattern": {
         "kick": "|X--- ---- X-g- ----|",
         "snare": "|---- X--- ---- X---|"
-      } },
-    { "id": "pushed", "x": [0.4, 0.75],
+      },
+      "weight": 1.5
+    },
+    {
+      "id": "plain-push",
+      "x": [
+        0,
+        0.4
+      ],
+      "pattern": {
+        "kick": "|X--- ---- X-x- --g-|",
+        "snare": "|---- X--- ---- X---|"
+      },
+      "weight": 1
+    },
+    {
+      "id": "plain-early",
+      "x": [
+        0,
+        0.4
+      ],
+      "pattern": {
+        "kick": "|X--- --g- X--- ----|",
+        "snare": "|---- X--- ---- X---|"
+      },
+      "weight": 1
+    },
+    {
+      "id": "pushed",
+      "x": [
+        0.4,
+        0.75
+      ],
       "pattern": {
         "kick": "|X--- --x- X-x- --g-|X--- --x- X-x- g-x-|",
         "snare": "|---- X--- ---- X---|---- X--- ---g X--g|"
-      } },
-    { "id": "busy", "x": [0.75, 1],
+      },
+      "weight": 1.5
+    },
+    {
+      "id": "pushed-even",
+      "x": [
+        0.4,
+        0.75
+      ],
+      "pattern": {
+        "kick": "|X--- --x- X--- --x-|X--- --x- X-x- --x-|",
+        "snare": "|---- X--- ---- X---|---- X--- ---g X--g|"
+      },
+      "weight": 1
+    },
+    {
+      "id": "busy",
+      "x": [
+        0.75,
+        1
+      ],
       "pattern": {
         "kick": "|X--x --x- X-x- -gx-|X--x --x- X-x- gx--|",
         "snare": "|---- X--g ---g X--g|---- X--g ---g X-gg|"
-      } }
+      },
+      "weight": 1.5
+    },
+    {
+      "id": "busy-turned",
+      "x": [
+        0.75,
+        1
+      ],
+      "pattern": {
+        "kick": "|X--x --x- X--x --x-|X--x --x- X-x- -xx-|",
+        "snare": "|---- X--g ---g X--g|---- X--g ---g X-gg|"
+      },
+      "weight": 1
+    }
   ],
 
   "roles": {
@@ -49,13 +118,19 @@
     "snare_alt": [{"x": [0, 0.4], "y": [0.3, 1], "pattern": "|---g ---- ---g ----|"}, {"x": [0.4, 0.75], "y": [0.3, 1], "pattern": "|---g ---- ---g ----|---g ---- ---- ----|"}],
     "shaker": [{"x": [0, 0.5], "pattern": "|x-x- x-x- x-x- x-x-|"}, {"x": [0.5, 1], "pattern": "|xgxg xgxg xgxg xgxg|"}],
     "hat": [
-      {"x": [0, 0.5], "y": [0, 0.6], "pattern": "|X-x- X-x- X-x- X-x-|"},
-      {"x": [0, 0.5], "y": [0.6, 0.7], "pattern": "|X-x- X-x- X-x- X---|"},
-      {"x": [0.5, 1], "y": [0, 0.6], "pattern": "|Xxxx Xxxx Xxxx Xxxx|Xxxx Xxxx Xxxx Xxxx|"},
-      {"x": [0.5, 1], "y": [0.6, 0.7], "pattern": "|Xxxx Xxxx Xxxx Xx-x|Xxxx Xxxx Xxxx Xx-x|"}
+      {"x": [0, 0.5], "y": [0, 0.6], "pattern": "|X-x- X-x- X-x- X-x-|", "weight": 1.5},
+      {"x": [0, 0.5], "y": [0, 0.6], "pattern": "|x-X- x-X- x-X- x-X-|", "weight": 1},
+      {"x": [0, 0.5], "y": [0, 0.6], "pattern": "|X-xx X-x- X-xx X-x-|", "weight": 1},
+      {"x": [0, 0.5], "y": [0.6, 0.7], "pattern": "|X-x- X-x- X-x- X---|", "weight": 1.5},
+      {"x": [0, 0.5], "y": [0.6, 0.7], "pattern": "|X-xx X-x- X-xx X---|", "weight": 1},
+      {"x": [0.5, 1], "y": [0, 0.6], "pattern": "|Xxxx Xxxx Xxxx Xxxx|Xxxx Xxxx Xxxx Xxxx|", "weight": 1.5},
+      {"x": [0.5, 1], "y": [0, 0.6], "pattern": "|X-xx X-xx X-xx X-xx|", "weight": 1},
+      {"x": [0.5, 1], "y": [0.6, 0.7], "pattern": "|Xxxx Xxxx Xxxx Xx-x|Xxxx Xxxx Xxxx Xx-x|", "weight": 1.5},
+      {"x": [0.5, 1], "y": [0.6, 0.7], "pattern": "|X-xx X-xx X-xx X--x|", "weight": 1}
     ],
     "ride": [
-      {"x": [0, 1], "y": [0.7, 1], "pattern": "|X-x- X-x- X-x- X-x-|"}
+      {"x": [0, 1], "y": [0.7, 1], "pattern": "|X-x- X-x- X-x- X-x-|", "weight": 1.5},
+      {"x": [0, 1], "y": [0.7, 1], "pattern": "|X-xx X-x- X-xx X-x-|", "weight": 1}
     ],
     "hat_open": [
       {"x": [0, 1], "y": [0.6, 0.7], "pattern": "|---- ---- ---- --x-|"}

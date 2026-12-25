@@ -1,7 +1,7 @@
 {
  "id": "pad-slow-strings",
  "name": "Slow strings pad",
- "rate": "1/4",
+ "rate": "1/8",
  "kind": "pad",
  "energy": 2,
  "tags": [
@@ -10,7 +10,7 @@
   "swell",
   "legato"
  ],
- "description": "String-like chords that swell into the next bar. The bloom strum brings the notes in one after another, quietest first.",
+ "description": "String-like chords that swell into the next bar, the bloom strum bringing the notes in quietest first. X re-bows the chord on the last eighth, Y from 60 makes that the chord above. The swell is on CC lane 1: set it to CC 1 or 11 for strings.",
  "variants": [
   {
    "name": "Swell in",
@@ -18,8 +18,12 @@
    "pitchA": "chord",
    "lanes": {
     "gate": {
-     "length": 4,
+     "length": 8,
      "steps": [
+      1,
+      1,
+      1,
+      1,
       1,
       1,
       1,
@@ -29,34 +33,63 @@
       100,
       100,
       100,
-      100
+      100,
+      100,
+      100,
+      100,
+      40
      ]
     },
     "velocity": {
-     "length": 4,
+     "length": 8,
      "steps": [
       54,
-      62,
-      72,
-      82
+      54,
+      54,
+      54,
+      54,
+      54,
+      54,
+      76
      ]
     },
     "length": {
-     "length": 4,
+     "length": 8,
      "steps": [
       100,
       100,
       100,
-      100
+      100,
+      100,
+      100,
+      100,
+      90
      ]
     },
     "hold": {
-     "length": 4,
+     "length": 8,
      "steps": [
       1,
       1,
       1,
+      1,
+      1,
+      1,
+      0,
       0
+     ]
+    },
+    "cc1": {
+     "length": 8,
+     "steps": [
+      40,
+      50,
+      61,
+      71,
+      81,
+      91,
+      102,
+      112
      ]
     }
    }
@@ -67,8 +100,12 @@
    "pitchA": "chord",
    "lanes": {
     "gate": {
-     "length": 4,
+     "length": 8,
      "steps": [
+      1,
+      1,
+      1,
+      1,
       1,
       1,
       1,
@@ -78,34 +115,63 @@
       100,
       100,
       100,
-      100
+      100,
+      100,
+      100,
+      100,
+      40
      ]
     },
     "velocity": {
-     "length": 4,
+     "length": 8,
      "steps": [
-      84,
-      72,
-      62,
-      54
+      80,
+      80,
+      80,
+      80,
+      80,
+      80,
+      80,
+      56
      ]
     },
     "length": {
-     "length": 4,
+     "length": 8,
      "steps": [
       100,
       100,
       100,
-      100
+      100,
+      100,
+      100,
+      100,
+      90
      ]
     },
     "hold": {
-     "length": 4,
+     "length": 8,
      "steps": [
       1,
       1,
       1,
+      1,
+      1,
+      1,
+      0,
       0
+     ]
+    },
+    "cc1": {
+     "length": 8,
+     "steps": [
+      112,
+      102,
+      91,
+      81,
+      71,
+      61,
+      50,
+      40
      ]
     }
    }
@@ -116,8 +182,16 @@
    "pitchA": "chord",
    "lanes": {
     "gate": {
-     "length": 8,
+     "length": 16,
      "steps": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
       1,
       1,
       1,
@@ -135,24 +209,40 @@
       100,
       100,
       100,
-      100
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      35
      ]
     },
     "velocity": {
-     "length": 8,
+     "length": 16,
      "steps": [
       52,
-      58,
-      66,
-      74,
-      82,
-      74,
-      64,
-      54
+      52,
+      52,
+      52,
+      52,
+      52,
+      52,
+      52,
+      52,
+      52,
+      52,
+      52,
+      52,
+      52,
+      52,
+      62
      ]
     },
     "length": {
-     "length": 8,
+     "length": 16,
      "steps": [
       100,
       100,
@@ -161,11 +251,19 @@
       100,
       100,
       100,
-      100
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      90
      ]
     },
     "hold": {
-     "length": 8,
+     "length": 16,
      "steps": [
       1,
       1,
@@ -174,7 +272,36 @@
       1,
       1,
       1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
       0
+     ]
+    },
+    "cc1": {
+     "length": 16,
+     "steps": [
+      40,
+      50,
+      61,
+      71,
+      81,
+      91,
+      102,
+      112,
+      112,
+      102,
+      91,
+      81,
+      71,
+      61,
+      50,
+      40
      ]
     }
    }
@@ -213,6 +340,14 @@
    18
   ]
  },
+ "passing": {
+  "name": "Diatonic from above",
+  "steps": 1,
+  "degrees": 1,
+  "quality": "auto",
+  "chance": 100
+ },
+ "passingFrom": 60,
  "voiceLeading": true,
  "suggested": {
   "humanize_velocity": 4,

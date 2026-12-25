@@ -9,9 +9,10 @@
   "keys",
   "comping",
   "syncopated",
-  "sevenths"
+  "sevenths",
+  "laid-back"
  ],
- "description": "Syncopated seventh and ninth chords played with space, the way an R&B keyboard player leaves room for the bass. The rootless voicing leaves the root to the bass.",
+ "description": "Syncopated seventh and ninth chords played with space and a little behind the beat, the way an R&B keyboard player leaves room for the bass. The rootless voicing leaves the root to the bass; from Y 60 the chord before a change becomes its tritone substitute.",
  "variants": [
   {
    "name": "Syncopated",
@@ -36,7 +37,7 @@
       0,
       1,
       0,
-      0
+      1
      ],
      "weights": [
       100,
@@ -54,28 +55,28 @@
       0,
       60,
       0,
-      0
+      45
      ]
     },
     "velocity": {
      "length": 16,
      "steps": [
-      88,
+      92,
+      60,
+      60,
+      74,
+      60,
+      60,
+      84,
+      60,
       60,
       60,
       76,
       60,
       60,
-      82,
+      66,
       60,
-      60,
-      60,
-      78,
-      60,
-      60,
-      72,
-      60,
-      60
+      70
      ]
     },
     "length": {
@@ -94,9 +95,51 @@
       55,
       60,
       60,
+      50,
       60,
-      60,
-      60
+      45
+     ]
+    },
+    "offset": {
+     "length": 16,
+     "steps": [
+      63,
+      63,
+      63,
+      71,
+      63,
+      63,
+      63,
+      63,
+      63,
+      63,
+      73,
+      63,
+      63,
+      71,
+      63,
+      69
+     ]
+    },
+    "chance": {
+     "length": 16,
+     "steps": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      75,
+      100,
+      80
      ]
     }
    }
@@ -121,7 +164,7 @@
       0,
       1,
       0,
-      0,
+      1,
       0,
       0,
       1
@@ -139,7 +182,7 @@
       0,
       70,
       0,
-      0,
+      35,
       0,
       0,
       90
@@ -148,7 +191,7 @@
     "velocity": {
      "length": 16,
      "steps": [
-      90,
+      92,
       60,
       60,
       60,
@@ -160,10 +203,10 @@
       60,
       76,
       60,
+      58,
       60,
       60,
-      60,
-      84
+      86
      ]
     },
     "length": {
@@ -181,10 +224,52 @@
       60,
       60,
       60,
-      60,
+      40,
       60,
       60,
       60
+     ]
+    },
+    "offset": {
+     "length": 16,
+     "steps": [
+      63,
+      63,
+      63,
+      63,
+      63,
+      63,
+      70,
+      63,
+      63,
+      63,
+      72,
+      63,
+      70,
+      63,
+      63,
+      59
+     ]
+    },
+    "chance": {
+     "length": 16,
+     "steps": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      70,
+      100,
+      100,
+      100
      ]
     }
    }
@@ -204,7 +289,7 @@
       0,
       1,
       0,
-      0,
+      1,
       1,
       0,
       1,
@@ -212,67 +297,73 @@
       0,
       1,
       0,
-      0
+      1
      ],
      "weights": [
       100,
       0,
-      80,
+      60,
       0,
       0,
       80,
       0,
-      0,
+      30,
       100,
       0,
-      80,
+      60,
       0,
       0,
       80,
       0,
-      0
+      40
      ]
     },
     "velocity": {
      "length": 16,
      "steps": [
-      92,
+      96,
       60,
-      80,
-      60,
-      60,
-      84,
+      74,
       60,
       60,
-      90,
+      86,
       60,
-      80,
+      62,
+      94,
+      60,
+      74,
       60,
       60,
-      84,
+      86,
       60,
-      60
+      72
      ]
     },
     "length": {
+     "length": 1,
+     "steps": [
+      60
+     ]
+    },
+    "offset": {
      "length": 16,
      "steps": [
-      60,
-      60,
-      60,
-      60,
-      60,
-      60,
-      60,
-      60,
-      60,
-      60,
-      60,
-      60,
-      60,
-      60,
-      60,
-      60
+      63,
+      63,
+      68,
+      63,
+      63,
+      66,
+      63,
+      70,
+      63,
+      63,
+      68,
+      63,
+      63,
+      66,
+      63,
+      63
      ]
     }
    }
@@ -311,6 +402,14 @@
    6
   ]
  },
+ "passing": {
+  "name": "Tritone substitution",
+  "steps": 1,
+  "semitones": 1,
+  "quality": "7",
+  "chance": 100
+ },
+ "passingFrom": 60,
  "voiceLeading": true,
  "suggested": {
   "swing": 56,

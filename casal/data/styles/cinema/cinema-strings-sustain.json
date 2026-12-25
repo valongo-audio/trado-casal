@@ -1,7 +1,7 @@
 {
  "id": "cinema-strings-sustain",
  "name": "Cinematic strings",
- "rate": "1/4",
+ "rate": "1/8",
  "kind": "pad",
  "energy": 2,
  "tags": [
@@ -11,7 +11,7 @@
   "legato",
   "score"
  ],
- "description": "A wide string section holding the chord, with the cinematic roll bringing the notes in from the bottom. For an emotional scene.",
+ "description": "A wide string section holding the chord, the cinematic roll bringing the notes in from the bottom. X re-bows on the off-beat eighths, Y from 60 colours the last one with the minor iv. The swell is on CC lane 1: CC 1 or 11 in orchestral libraries.",
  "variants": [
   {
    "name": "Long bar",
@@ -19,8 +19,12 @@
    "pitchA": "chord",
    "lanes": {
     "gate": {
-     "length": 4,
+     "length": 8,
      "steps": [
+      1,
+      1,
+      1,
+      1,
       1,
       1,
       1,
@@ -30,34 +34,63 @@
       100,
       100,
       100,
-      100
+      100,
+      100,
+      100,
+      100,
+      40
      ]
     },
     "velocity": {
-     "length": 4,
+     "length": 8,
      "steps": [
       58,
-      64,
-      70,
-      76
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      70
      ]
     },
     "length": {
-     "length": 4,
+     "length": 8,
      "steps": [
       100,
       100,
       100,
-      100
+      100,
+      100,
+      100,
+      100,
+      90
      ]
     },
     "hold": {
-     "length": 4,
+     "length": 8,
      "steps": [
       1,
       1,
       1,
+      1,
+      1,
+      1,
+      0,
       0
+     ]
+    },
+    "cc1": {
+     "length": 8,
+     "steps": [
+      44,
+      54,
+      65,
+      75,
+      85,
+      95,
+      106,
+      116
      ]
     }
    }
@@ -68,8 +101,16 @@
    "pitchA": "chord",
    "lanes": {
     "gate": {
-     "length": 8,
+     "length": 16,
      "steps": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
       1,
       1,
       1,
@@ -87,24 +128,40 @@
       100,
       100,
       100,
-      100
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      35
      ]
     },
     "velocity": {
-     "length": 8,
+     "length": 16,
      "steps": [
-      48,
-      56,
-      64,
-      72,
-      80,
-      72,
-      62,
-      52
+      50,
+      50,
+      50,
+      50,
+      50,
+      50,
+      50,
+      50,
+      50,
+      50,
+      50,
+      50,
+      50,
+      50,
+      50,
+      58
      ]
     },
     "length": {
-     "length": 8,
+     "length": 16,
      "steps": [
       100,
       100,
@@ -113,11 +170,19 @@
       100,
       100,
       100,
-      100
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      90
      ]
     },
     "hold": {
-     "length": 8,
+     "length": 16,
      "steps": [
       1,
       1,
@@ -126,7 +191,36 @@
       1,
       1,
       1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
       0
+     ]
+    },
+    "cc1": {
+     "length": 16,
+     "steps": [
+      40,
+      51,
+      62,
+      73,
+      85,
+      96,
+      107,
+      118,
+      118,
+      107,
+      96,
+      85,
+      73,
+      62,
+      51,
+      40
      ]
     }
    }
@@ -137,8 +231,12 @@
    "pitchA": "chord",
    "lanes": {
     "gate": {
-     "length": 4,
+     "length": 8,
      "steps": [
+      1,
+      1,
+      1,
+      1,
       1,
       1,
       1,
@@ -148,33 +246,49 @@
       100,
       100,
       100,
-      100
+      50,
+      100,
+      100,
+      100,
+      35
      ]
     },
     "velocity": {
-     "length": 4,
+     "length": 8,
      "steps": [
-      78,
-      60,
-      72,
-      60
+      76,
+      76,
+      76,
+      58,
+      70,
+      70,
+      70,
+      58
      ]
     },
     "length": {
-     "length": 4,
+     "length": 8,
      "steps": [
       100,
       100,
       100,
-      100
+      90,
+      100,
+      100,
+      100,
+      90
      ]
     },
     "hold": {
-     "length": 4,
+     "length": 8,
      "steps": [
       1,
+      1,
+      0,
       0,
       1,
+      1,
+      0,
       0
      ]
     }
@@ -215,6 +329,14 @@
    12
   ]
  },
+ "passing": {
+  "name": "Minor iv before the chord",
+  "steps": 2,
+  "semitones": 5,
+  "quality": "min",
+  "chance": 100
+ },
+ "passingFrom": 60,
  "voiceLeading": true,
  "suggested": {
   "humanize_velocity": 4,

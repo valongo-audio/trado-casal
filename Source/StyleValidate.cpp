@@ -424,8 +424,15 @@ struct Validator
                 report.error (Code::missingBackbeat, path + ".pattern", "anchor level has no snare, clap, or rim hits");
         }
 
-        if (static_cast<int> (style.anchor.size()) > kMaxAnchorLevels)
-            report.warning (Code::tooManyLevels, "anchor", std::to_string (style.anchor.size()) + " anchor levels: more than " + std::to_string (kMaxAnchorLevels) + " causes the groove to jump when dragging the pad");
+        // Alternatives (the same x.min) are one step of the pad: only distinct X ranges make the groove jump.
+        std::vector<double> steps;
+
+        for (const auto& level : style.anchor)
+            if (std::none_of (steps.begin(), steps.end(), [&level] (double m) { return std::abs (m - level.x.min) < 1.0e-9; }))
+                steps.push_back (level.x.min);
+
+        if (static_cast<int> (steps.size()) > kMaxAnchorLevels)
+            report.warning (Code::tooManyLevels, "anchor", std::to_string (steps.size()) + " anchor steps: more than " + std::to_string (kMaxAnchorLevels) + " causes the groove to jump when dragging the pad");
 
         checkCoverage();
     }

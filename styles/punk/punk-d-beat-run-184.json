@@ -34,7 +34,7 @@
   ],
   "dynamics": {
     "y_scale": [
-      0.8,
+      0.7,
       1.0
     ],
     "default": {
@@ -349,7 +349,20 @@
       "pattern": {
         "kick": "|X-x- --x- X-x- --x-|",
         "snare": "|---- X--- ---- X---|"
-      }
+      },
+      "weight": 1.5
+    },
+    {
+      "id": "d-beat-turn",
+      "x": [
+        0.0,
+        0.3
+      ],
+      "pattern": {
+        "kick": "|X-x- --x- X-x- -xx-|",
+        "snare": "|---- X--- ---- X---|"
+      },
+      "weight": 1
     },
     {
       "id": "d-beat-push",
@@ -360,7 +373,20 @@
       "pattern": {
         "kick": "|X-x- X-x- X-x- X-xx|X-x- --xx X-x- X-xx|",
         "snare": "|---- X--- ---- X---|---- X--- ---- X-xX|"
-      }
+      },
+      "weight": 1.5
+    },
+    {
+      "id": "d-beat-roll",
+      "x": [
+        0.3,
+        0.65
+      ],
+      "pattern": {
+        "kick": "|X-x- X-xx X-x- X-x-|X-xx --x- X-x- X-xx|",
+        "snare": "|---- X--- ---- X---|---- X--- ---- X-xX|"
+      },
+      "weight": 1
     },
     {
       "id": "crust-run",
@@ -371,7 +397,20 @@
       "pattern": {
         "kick": "|Xxxx --xx Xxxx --xx|Xxxx X-xx Xxxx xxxx|",
         "snare": "|---- X--- ---- X---|---- X--- --g- X-XX|"
-      }
+      },
+      "weight": 1.5
+    },
+    {
+      "id": "crust-stampede",
+      "x": [
+        0.65,
+        1.0
+      ],
+      "pattern": {
+        "kick": "|Xxxx X-xx Xxxx X-xx|Xxxx X-xx Xxxx --xx|",
+        "snare": "|---- X--- ---- X---|---- X--- --g- X-XX|"
+      },
+      "weight": 1
     }
   ],
   "roles": {
@@ -385,7 +424,32 @@
           0,
           0.7
         ],
-        "pattern": "|X-x- x-x- X-x- x-x-|"
+        "pattern": "|X-x- x-x- X-x- x-x-|",
+        "weight": 1.5
+      },
+      {
+        "x": [
+          0,
+          1
+        ],
+        "y": [
+          0,
+          0.7
+        ],
+        "pattern": "|X-X- X-X- X-X- X-X-|",
+        "weight": 1
+      },
+      {
+        "x": [
+          0,
+          1
+        ],
+        "y": [
+          0,
+          0.7
+        ],
+        "pattern": "|X--- X--- X--- X---|",
+        "weight": 1
       }
     ],
     "ride": [
@@ -398,7 +462,20 @@
           0.7,
           1
         ],
-        "pattern": "|X-X- X-X- X-X- X-X-|"
+        "pattern": "|X-X- X-X- X-X- X-X-|",
+        "weight": 1.5
+      },
+      {
+        "x": [
+          0,
+          1
+        ],
+        "y": [
+          0.7,
+          1
+        ],
+        "pattern": "|X-x- X-x- X-x- X-x-|",
+        "weight": 1
       }
     ],
     "crash": [
@@ -489,6 +566,18 @@
         "pattern": {
           "kick": "|X---|",
           "snare": "|XxXX|"
+        }
+      },
+      {
+        "id": "tom-beat",
+        "x": [
+          0.4,
+          1
+        ],
+        "pattern": {
+          "kick": "|X---|",
+          "tom3": "|-X--|",
+          "tom5": "|--XX|"
         }
       }
     ],

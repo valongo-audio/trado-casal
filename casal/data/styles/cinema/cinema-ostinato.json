@@ -11,7 +11,7 @@
   "driving",
   "action"
  ],
- "description": "A repeating eighth-note figure over the chord notes: the engine under an action cue. The first note of each group is the root.",
+ "description": "A repeating figure over the chord notes: the engine under an action cue. X goes from quarters to driving eighths, Y plays harder and bends the weak notes to neighbours, and Gallop adds the da-da-dum of two sixteenths (Ratchet).",
  "variants": [
   {
    "name": "Rising eighths",
@@ -32,13 +32,13 @@
      ],
      "weights": [
       100,
+      55,
+      80,
+      40,
       100,
-      100,
-      100,
-      100,
-      100,
-      100,
-      100
+      55,
+      80,
+      40
      ]
     },
     "pitchA": {
@@ -57,14 +57,14 @@
     "velocity": {
      "length": 8,
      "steps": [
-      98,
-      80,
-      86,
-      92,
-      86,
-      80,
-      88,
-      78
+      83,
+      68,
+      73,
+      78,
+      73,
+      68,
+      75,
+      66
      ]
     },
     "length": {
@@ -107,13 +107,13 @@
      ],
      "weights": [
       100,
+      55,
+      80,
+      40,
       100,
-      100,
-      100,
-      100,
-      100,
-      100,
-      100
+      55,
+      80,
+      40
      ]
     },
     "pitchA": {
@@ -132,14 +132,14 @@
     "velocity": {
      "length": 8,
      "steps": [
-      100,
-      82,
-      90,
-      82,
-      96,
-      82,
-      90,
-      86
+      84,
+      69,
+      76,
+      69,
+      81,
+      69,
+      76,
+      72
      ]
     },
     "length": {
@@ -190,21 +190,21 @@
      ],
      "weights": [
       100,
+      55,
+      80,
+      40,
       100,
+      55,
+      80,
+      40,
       100,
+      55,
+      80,
+      40,
       100,
-      100,
-      100,
-      100,
-      100,
-      100,
-      100,
-      100,
-      100,
-      100,
-      100,
-      100,
-      100
+      55,
+      80,
+      40
      ]
     },
     "pitchA": {
@@ -231,22 +231,22 @@
     "velocity": {
      "length": 16,
      "steps": [
-      98,
+      83,
+      70,
+      75,
+      70,
+      78,
+      70,
+      75,
+      70,
       82,
-      88,
-      82,
-      92,
-      82,
-      88,
-      82,
-      96,
-      82,
-      86,
-      82,
-      90,
-      82,
-      88,
-      86
+      70,
+      73,
+      70,
+      76,
+      70,
+      75,
+      73
      ]
     },
     "length": {
@@ -265,6 +265,94 @@
       60,
       60,
       60,
+      60,
+      60,
+      60
+     ]
+    },
+    "octave": {
+     "length": 1,
+     "steps": [
+      3
+     ]
+    }
+   }
+  },
+  {
+   "name": "Gallop",
+   "voice": "mono",
+   "pitchA": "chord",
+   "lanes": {
+    "gate": {
+     "length": 8,
+     "steps": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "weights": [
+      100,
+      45,
+      85,
+      45,
+      100,
+      45,
+      85,
+      45
+     ]
+    },
+    "pitchA": {
+     "length": 8,
+     "steps": [
+      0,
+      0,
+      0,
+      0,
+      2,
+      2,
+      1,
+      1
+     ]
+    },
+    "ratchet": {
+     "length": 8,
+     "steps": [
+      1,
+      2,
+      1,
+      2,
+      1,
+      2,
+      1,
+      2
+     ]
+    },
+    "velocity": {
+     "length": 8,
+     "steps": [
+      84,
+      62,
+      74,
+      62,
+      80,
+      62,
+      74,
+      62
+     ]
+    },
+    "length": {
+     "length": 8,
+     "steps": [
+      70,
+      60,
+      60,
+      60,
+      70,
       60,
       60,
       60

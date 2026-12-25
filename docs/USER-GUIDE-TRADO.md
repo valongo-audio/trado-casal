@@ -45,7 +45,7 @@ Trado makes no sound of its own — it is the hands, and your drum instrument is
 | **Step** | One grid cell. At the default `1/16` Rate, each step is a sixteenth note: 4 steps = 1 quarter-note beat, 16 steps = one 4/4 bar. |
 | **Part** | One section of your arrangement (Intro, Verse, Chorus, Fill, Outro…), up to 32 parts. Only one part plays at a time. Each part stores its own steps, length, Rate, Groove, bar count, and optional Drummer recipe. |
 | **Piece (role)** | The drum role assigned to a row (`kick`, `snare`, `hat`, `hat_open`, `tom1`–`tom6`, `ride`, `crash`…). Drummer writes to rows with matching roles, and `.tradosong` files remap cleanly across kits using roles. |
-| **Style & Recipe** | A **style** is a drummer vocabulary (80 built in, plus your own). A **recipe** saves a part's chosen style, XY pad position, seed, enabled pieces, Ways, and Fills. |
+| **Style & Recipe** | A **style** is a drummer vocabulary (81 built in, plus your own). A **recipe** saves a part's chosen style, XY pad position, seed, enabled pieces, Ways, and Fills. |
 | **Song (`.tradosong`)** | Trado's portable preset format: 1 to 32 parts plus their steps, Groove, Rate, recipes, embedded styles, and musical track settings. |
 | **Offset** | Micro-timing shift in milliseconds (`−63` to `+63 ms`). Negative pushes a hit earlier; positive lays it back behind the beat. |
 
@@ -124,7 +124,7 @@ If you have never used Trado before, build one bar by hand first so every contro
 
 ### Guided tour: ten minutes with a factory song
 
-This walkthrough loads one of the 32 factory songs so you can hear Song Mode, Drummer, locks, feel, and MIDI export working together.
+This walkthrough loads one of the 34 factory songs so you can hear Song Mode, Drummer, locks, feel, and MIDI export working together.
 
 1. **Load a factory song.** Click **Presets** in the top bar. In the left sidebar filter by **Genre → rock** and select **Rock · Live Band (120)**. A single click previews its description and nine parts (*Count-In, Verse, Pre-Chorus, Stop Pickup, Chorus, Tom Break, Solo, Final Chorus, Half-Time Outro*) without replacing your session. Double-click or click **Apply**, then set your DAW tempo to **120 BPM** (songs do not override host tempo).
 2. **Step through the arrangement.** Press Play in your DAW. In the **Song bar**, click **Verse**, then **Chorus**, then **Final Chorus** (or use `Cmd+Up` / `Cmd+Down`). The white outline and `▶` show the playing part; a dashed `next` badge shows the queued part waiting for the next bar line. Notice the subtitle inside each block: **Sequencer** parts are hand-programmed steps (*Count-In, Stop Pickup, Tom Break, Half-Time Outro*), while **Drummer** parts show their style name (*Verse, Pre-Chorus, Chorus, Solo, Final Chorus*).
@@ -381,7 +381,7 @@ Open **File (≡) → New song** to build a multi-part arrangement with the wiza
 *The New song wizard: choose Genre & Feel, pick a Structure with per-part intensity and fills, and select your Kit note map.*
 
 1. **Genre and tempo:** pick one of 20 genres and set the feel (**Straight**, **Swing**, or **Shuffle**). Tempo always follows your DAW host.
-2. **Structure:** choose **Verse / Chorus** (7 parts), **Loop A / B** (2 parts), or **Build and drop** (6 parts), tweak the **Intensity per part** bars if desired, and keep **Fill at the end of each part, a transition before each Chorus** checked for automatic turnarounds. (Click **Start from a factory song…** to browse the 32 factory songs instead, or **Start empty** for a single blank part.)
+2. **Structure:** choose **Verse / Chorus** (7 parts), **Loop A / B** (2 parts), or **Build and drop** (6 parts), tweak the **Intensity per part** bars if desired, and keep **Fill at the end of each part, a transition before each Chorus** checked for automatic turnarounds. (Click **Start from a factory song…** to browse the 34 factory songs instead, or **Start empty** for a single blank part.)
 3. **Kit:** confirm your note map and click **Create song**. Using Casal too? Tick **Also make the Casal song (same parts)** and pick a key: Trado writes a matching `.casalsong` with the same parts, order and bar counts, so chords and bass line up with your drums.
 
 Trado creates all parts in the Song bar ready to play. Open **Settings → SONG → Loop | Song → Song** to hear the arrangement play through automatically.
@@ -412,7 +412,7 @@ Click any family cell to return to the grid on that part, click a Style cell to 
 
 ### Way 3: Start from a factory song or single-part library
 
-Click **Presets** in the top bar to browse the **32 factory songs** alongside your own saved songs:
+Click **Presets** in the top bar to browse the **34 factory songs** alongside your own saved songs:
 
 ![Trado Presets browser with left filter sidebar, sortable song table, and right-hand part breakdown](img/trado-presets.png)
 

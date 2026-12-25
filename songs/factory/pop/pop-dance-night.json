@@ -9,1090 +9,363 @@
   "tags": ["pop", "layers"],
   "styles": [
     {
-  "schema": 1,
-  "type": "style",
-  "id": "pop-electro-section-lift-105",
-  "name": "Pop · Electronic section lift (105 bpm)",
-  "description": "A compact electronic-pop pulse grows from a restrained verse to a bright chorus; X adds syncopated kick and busier hats while Y raises the clap and cymbal layers.",
-  "tags": [
-    "pop",
-    "mid",
-    "electronic",
-    "layers"
-  ],
-  "start": {
-    "x": 0.28,
-    "y": 0.5,
-    "pieces": [
-      "kick",
-      "clap",
-      "hihat",
-      "ride",
-      "crash",
-      "toms"
-    ]
-  },
-  "suggested": {
-    "swing": 50,
-    "humanize_velocity": 5,
-    "humanize_timing_ms": 2
-  },
-  "choke": [
-    [
-      "hat",
-      "hat_open"
-    ]
-  ],
-  "dynamics": {
-    "y_scale": [
-      0.78,
-      1.0
-    ],
-    "default": {
-      "accent": [
-        100,
-        120
-      ],
-      "normal": [
-        72,
-        100
-      ],
-      "ghost": [
-        32,
-        55
-      ]
-    },
-    "roles": {
-      "kick_sub": {
-        "accent": [
-          98,
-          118
-        ],
-        "normal": [
-          86,
-          104
-        ],
-        "ghost": [
-          60,
-          76
-        ]
-      },
-      "snare_alt": {
-        "accent": [
-          90,
-          108
-        ],
-        "normal": [
-          60,
-          78
-        ],
-        "ghost": [
-          30,
-          44
-        ]
-      },
-      "shaker": {
-        "accent": [
-          64,
-          80
-        ],
-        "normal": [
-          50,
-          64
-        ],
-        "ghost": [
-          30,
-          44
-        ]
-      },
-      "kick": {
-        "accent": [
-          98,
-          112
-        ],
-        "normal": [
-          71,
-          98
-        ],
-        "ghost": [
-          46,
-          71
-        ]
-      },
-      "clap": {
-        "accent": [
-          96,
-          112
-        ],
-        "normal": [
-          84,
-          96
-        ],
-        "ghost": [
-          60,
-          84
-        ]
-      },
-      "hat": {
-        "accent": [
-          91,
-          110
-        ],
-        "normal": [
-          44,
-          91
-        ],
-        "ghost": [
-          25,
-          44
-        ]
-      },
-      "hat_open": {
-        "accent": [
-          100,
-          115
-        ],
-        "normal": [
-          85,
-          100
-        ]
-      },
-      "ride": {
-        "accent": [
-          90,
-          108
-        ],
-        "normal": [
-          78,
-          90
-        ]
-      },
-      "crash": {
-        "accent": [
-          100,
-          120
-        ],
-        "normal": [
-          83,
-          100
-        ]
-      },
-      "tom3": {
-        "accent": [
-          100,
-          118
-        ],
-        "normal": [
-          47,
-          100
-        ],
-        "ghost": [
-          30,
-          47
-        ]
-      }
-    }
-  },
-  "anchor": [
-    {
-      "id": "verse",
-      "x": [
-        0,
-        0.5
-      ],
-      "pattern": {
-        "kick": "|O--- ---- O--- ----|O--- --o- ---- ----|",
-        "clap": "|---- O--- ---- O---|---- O--- ---- O---|"
-      }
-    },
-    {
-      "id": "chorus",
-      "x": [
-        0.5,
-        1
-      ],
-      "pattern": {
-        "kick": "|O--- --o- O--- --o-|O--o ---- O--- --o-|",
-        "clap": "|---- O--- ---- O---|---- O-o- ---- O---|"
-      }
-    }
-  ],
-  "roles": {
-    "kick_sub": [
-      {
-        "x": [
-          0,
-          0.5
-        ],
-        "pattern": "|X--- ---- X--- ----|X--- ---- ---- ----|"
-      },
-      {
-        "x": [
-          0.5,
-          1
-        ],
-        "pattern": "|X--- ---- X--- ----|X--- ---- X--- ----|"
-      }
-    ],
-    "snare_alt": [
-      {
-        "x": [
-          0,
-          0.5
-        ],
-        "y": [
-          0.3,
-          1
-        ],
-        "pattern": "|---g ---- ---g ----|---g ---- ---g ----|"
-      },
-      {
-        "x": [
-          0.5,
-          1
-        ],
-        "y": [
-          0.3,
-          1
-        ],
-        "pattern": "|---g ---- ---g ----|---- -g-- ---g ----|"
-      }
-    ],
-    "shaker": [
-      {
-        "x": [
-          0,
-          0.5
-        ],
-        "pattern": "|x-x- x-x- x-x- x-x-|"
-      },
-      {
-        "x": [
-          0.5,
-          1
-        ],
-        "pattern": "|xgxg xgxg xgxg xgxg|"
-      }
-    ],
-    "hat": [
-      {
-        "x": [
-          0,
-          0.55
-        ],
-        "y": [
-          0,
-          0.65
-        ],
-        "pattern": "|X--- X--- X--- X---|"
-      },
-      {
-        "x": [
-          0.55,
-          1
-        ],
-        "y": [
-          0,
-          0.65
-        ],
-        "pattern": "|X-x- Xxxx X-x- Xxxx|"
-      }
-    ],
-    "hat_open": [
-      {
-        "x": [
-          0,
-          1
-        ],
-        "y": [
-          0.65,
-          0.85
-        ],
-        "pattern": "|--x- ---- --x- ----|"
-      }
-    ],
-    "ride": [
-      {
-        "x": [
-          0,
-          1
-        ],
-        "y": [
-          0.65,
-          1
-        ],
-        "pattern": "|X-x- X-x- X-x- X-x-|"
-      }
-    ],
-    "crash": [
-      {
-        "x": [
-          0,
-          1
-        ],
-        "y": [
-          0.88,
-          1
-        ],
-        "pattern": "|X--- ---- ---- ----|"
-      }
-    ]
-  },
-  "fills": {
-    "beat": [
-      {
-        "id": "clap-pickup",
-        "x": [
-          0,
-          1
-        ],
-        "pattern": {
-          "clap": "|o-oO|"
+      "schema": 1,
+      "type": "style",
+      "id": "pop-electro-section-lift-105",
+      "name": "Pop · Electronic section lift (105 bpm)",
+      "description": "A compact electronic-pop pulse grows from a restrained verse to a bright chorus; X adds syncopated kick and busier hats while Y raises the clap and cymbal layers.",
+      "tags": ["pop", "mid", "electronic", "layers"],
+      "start": {"x": 0.28, "y": 0.5, "pieces": ["kick", "clap", "hihat", "ride", "crash", "toms"]},
+      "suggested": {"swing": 50, "humanize_velocity": 5, "humanize_timing_ms": 2},
+      "choke": [["hat", "hat_open"]],
+      "dynamics": {
+        "y_scale": [0.66, 1.0],
+        "default": {"accent": [100, 120], "normal": [72, 100], "ghost": [32, 55]},
+        "roles": {
+          "kick_sub": {"accent": [98, 118], "normal": [86, 104], "ghost": [60, 76]},
+          "snare_alt": {"accent": [90, 108], "normal": [60, 78], "ghost": [30, 44]},
+          "shaker": {"accent": [64, 80], "normal": [50, 64], "ghost": [30, 44]},
+          "kick": {"accent": [98, 112], "normal": [71, 98], "ghost": [46, 71]},
+          "clap": {"accent": [96, 112], "normal": [84, 96], "ghost": [60, 84]},
+          "hat": {"accent": [91, 110], "normal": [44, 91], "ghost": [25, 44]},
+          "hat_open": {"accent": [100, 115], "normal": [85, 100]},
+          "ride": {"accent": [90, 108], "normal": [78, 90]},
+          "crash": {"accent": [100, 120], "normal": [83, 100]},
+          "tom3": {"accent": [100, 118], "normal": [47, 100], "ghost": [30, 47]}
         }
-      }
-    ],
-    "half": [
-      {
-        "id": "clap-tom-answer",
-        "x": [
-          0.3,
-          1
-        ],
-        "pattern": {
-          "clap": "|o-oo o-oO|",
-          "tom3": "|---- --o-|"
+      },
+      "anchor": [
+        {
+          "id": "verse",
+          "x": [
+            0,
+            0.5
+          ],
+          "pattern": {
+            "kick": "|O--- ---- O--- ----|O--- --o- ---- ----|",
+            "clap": "|---- O--- ---- O---|---- O--- ---- O---|"
+          },
+          "weight": 1.5
+        },
+        {
+          "id": "verse-push",
+          "x": [
+            0,
+            0.5
+          ],
+          "pattern": {
+            "kick": "|O--- ---- O-o- ----|O--- ---- --o- ----|",
+            "clap": "|---- O--- ---- O---|---- O--- ---- O---|"
+          },
+          "weight": 1
+        },
+        {
+          "id": "verse-late",
+          "x": [
+            0,
+            0.5
+          ],
+          "pattern": {
+            "kick": "|O--- --o- O--- ----|O--- ---- ---- --o-|",
+            "clap": "|---- O--- ---- O---|---- O--- ---- O---|"
+          },
+          "weight": 1
+        },
+        {
+          "id": "chorus",
+          "x": [
+            0.5,
+            1
+          ],
+          "pattern": {
+            "kick": "|O--- --o- O--- --o-|O--o ---- O--- --o-|",
+            "clap": "|---- O--- ---- O---|---- O-o- ---- O---|"
+          },
+          "weight": 1.5
+        },
+        {
+          "id": "chorus-turned",
+          "x": [
+            0.5,
+            1
+          ],
+          "pattern": {
+            "kick": "|O--- --o- O--o ----|O--- --o- O--- -o--|",
+            "clap": "|---- O--- ---- O---|---- O-o- ---- O---|"
+          },
+          "weight": 1
         }
-      }
-    ],
-    "bar": [
-      {
-        "id": "clap-to-toms",
-        "x": [
-          0.55,
-          1
+      ],
+      "roles": {
+        "kick_sub": [{"x": [0, 0.5], "pattern": "|X--- ---- X--- ----|X--- ---- ---- ----|"}, {"x": [0.5, 1], "pattern": "|X--- ---- X--- ----|X--- ---- X--- ----|"}],
+        "snare_alt": [{"x": [0, 0.5], "y": [0.3, 1], "pattern": "|---g ---- ---g ----|---g ---- ---g ----|"}, {"x": [0.5, 1], "y": [0.3, 1], "pattern": "|---g ---- ---g ----|---- -g-- ---g ----|"}],
+        "shaker": [{"x": [0, 0.5], "pattern": "|x-x- x-x- x-x- x-x-|"}, {"x": [0.5, 1], "pattern": "|xgxg xgxg xgxg xgxg|"}],
+        "hat": [
+          {"x": [0, 0.55], "y": [0, 0.65], "pattern": "|X--- X--- X--- X---|", "weight": 1.5},
+          {"x": [0, 0.55], "y": [0, 0.65], "pattern": "|X--x X--- X--x X---|", "weight": 1},
+          {"x": [0, 0.55], "y": [0, 0.65], "pattern": "|X-x- X--- X-x- X---|", "weight": 1},
+          {"x": [0.55, 1], "y": [0, 0.65], "pattern": "|X-x- Xxxx X-x- Xxxx|", "weight": 1.5},
+          {"x": [0.55, 1], "y": [0, 0.65], "pattern": "|X-xx X-x- X-xx X-x-|", "weight": 1},
+          {"x": [0.55, 1], "y": [0, 0.65], "pattern": "|Xxxx X-x- Xxxx X-x-|", "weight": 1}
         ],
-        "pattern": {
+        "hat_open": [{"x": [0, 1], "y": [0.65, 0.85], "pattern": "|--x- ---- --x- ----|", "weight": 1.5}, {"x": [0, 1], "y": [0.65, 0.85], "pattern": "|---- --x- ---- --x-|", "weight": 1}],
+        "ride": [{"x": [0, 1], "y": [0.65, 1], "pattern": "|X-x- X-x- X-x- X-x-|", "weight": 1.5}, {"x": [0, 1], "y": [0.65, 1], "pattern": "|X-xx X-x- X-xx X-x-|", "weight": 1}],
+        "crash": [{"x": [0, 1], "y": [0.88, 1], "pattern": "|X--- ---- ---- ----|"}]
+      },
+      "fills": {
+        "beat": [{"id": "clap-pickup", "x": [0, 1], "pattern": {"clap": "|o-oO|"}}],
+        "half": [{"id": "clap-tom-answer", "x": [0.3, 1], "pattern": {"clap": "|o-oo o-oO|", "tom3": "|---- --o-|"}}],
+        "bar": [{"id": "clap-to-toms", "x": [0.55, 1], "pattern": {
           "clap": "|o--o o-oo o-oo o-oO|",
           "tom1": "|---- ---- o--- ----|",
           "tom3": "|---- ---- ---- o---|",
           "tom5": "|---- ---- ---- --o-|"
+        }}]
+      }
+    },
+    {
+      "schema": 1,
+      "type": "style",
+      "id": "pop-dance-drive-120",
+      "name": "Pop · Dance Drive (120)",
+      "description": "Bright modern dance-pop with a clean pushed feel: crisp hats and shaker lean slightly ahead of a tight four-on-the-floor kick while snare and stacked claps snap cleanly on 2 and 4. Complexity adds syncopated pop pickups and percussion; intensity lifts to open hats, ride and crash. 114-126 BPM.",
+      "tags": ["pop", "fast", "four-on-the-floor", "pushed", "layers"],
+    
+      "start": {"x": 0.4, "y": 0.55, "pieces": ["kick", "snare", "clap", "hihat", "ride", "crash", "toms", "perc"]},
+      "suggested": {"swing": 51, "humanize_velocity": 5, "humanize_timing_ms": 2},
+    
+      "feel": {
+        "roles": {
+          "kick":       {"accent": 0,  "normal": 0},
+          "kick_sub":   {"accent": 0,  "normal": 0},
+          "snare":      {"accent": 0,  "normal": 0,  "ghost": 2},
+          "snare_alt":  {"accent": 0,  "normal": 0,  "ghost": 2},
+          "clap":       {"accent": 0,  "normal": 0},
+          "clap_room":  {"accent": 3,  "normal": 3},
+          "clap_click": {"accent": -2, "normal": -2},
+          "hat":        {"accent": -2, "normal": -2, "ghost": -1},
+          "hat_open":   {"accent": -2, "normal": -2, "ghost": -1},
+          "ride":       {"accent": -1, "normal": -1},
+          "shaker":     {"accent": -2, "normal": -1, "ghost": 0}
         }
-      }
-    ]
-  }
-},
-    {
-  "schema": 1,
-  "type": "style",
-  "id": "pop-dance-drive-120",
-  "name": "Pop · Dance Drive (120)",
-  "description": "Bright modern dance-pop with a clean pushed feel: crisp hats and shaker lean slightly ahead of a tight four-on-the-floor kick while snare and stacked claps snap cleanly on 2 and 4. Complexity adds syncopated pop pickups and percussion; intensity lifts to open hats, ride and crash. 114-126 BPM.",
-  "tags": [
-    "pop",
-    "fast",
-    "four-on-the-floor",
-    "pushed",
-    "layers"
-  ],
-  "start": {
-    "x": 0.4,
-    "y": 0.55,
-    "pieces": [
-      "kick",
-      "snare",
-      "clap",
-      "hihat",
-      "ride",
-      "crash",
-      "toms",
-      "perc"
-    ]
-  },
-  "suggested": {
-    "swing": 51,
-    "humanize_velocity": 5,
-    "humanize_timing_ms": 2
-  },
-  "feel": {
-    "roles": {
-      "kick": {
-        "accent": 0,
-        "normal": 0
       },
-      "kick_sub": {
-        "accent": 0,
-        "normal": 0
+      "chance": {"default": {"ghost": 84}},
+      "choke": [["hat", "hat_open"]],
+    
+      "dynamics": {
+        "y_scale": [0.68, 1.0],
+        "default": {"accent": [102, 122], "normal": [78, 98], "ghost": [28, 46]},
+        "roles": {
+          "kick":       {"accent": [110, 126], "normal": [92, 108], "ghost": [64, 80]},
+          "kick_sub":   {"accent": [102, 120], "normal": [88, 104], "ghost": [60, 76]},
+          "snare":      {"accent": [108, 125], "normal": [84, 102], "ghost": [26, 42]},
+          "snare_alt":  {"accent": [88, 106],  "normal": [60, 78],  "ghost": [28, 44]},
+          "clap":       {"accent": [102, 120], "normal": [84, 100]},
+          "clap_room":  {"accent": [88, 106],  "normal": [74, 92]},
+          "clap_click": {"accent": [78, 94],   "normal": [64, 80]},
+          "hat":        {"accent": [82, 98],   "normal": [60, 76],  "ghost": [34, 48]},
+          "hat_open":   {"accent": [92, 110],  "normal": [76, 94]},
+          "ride":       {"accent": [88, 106],  "normal": [66, 84]},
+          "crash":      {"accent": [104, 122], "normal": [90, 106]},
+          "tom1":       {"accent": [92, 110],  "normal": [72, 90]},
+          "tom3":       {"accent": [96, 114],  "normal": [76, 94]},
+          "tom5":       {"accent": [100, 118], "normal": [80, 98]},
+          "shaker":     {"accent": [62, 78],   "normal": [48, 64],  "ghost": [28, 42]},
+          "perc":       {"accent": [70, 90],   "normal": [54, 74],  "ghost": [32, 48]}
+        }
       },
-      "snare": {
-        "accent": 0,
-        "normal": 0,
-        "ghost": 2
-      },
-      "snare_alt": {
-        "accent": 0,
-        "normal": 0,
-        "ghost": 2
-      },
-      "clap": {
-        "accent": 0,
-        "normal": 0
-      },
-      "clap_room": {
-        "accent": 3,
-        "normal": 3
-      },
-      "clap_click": {
-        "accent": -2,
-        "normal": -2
-      },
-      "hat": {
-        "accent": -2,
-        "normal": -2,
-        "ghost": -1
-      },
-      "hat_open": {
-        "accent": -2,
-        "normal": -2,
-        "ghost": -1
-      },
-      "ride": {
-        "accent": -1,
-        "normal": -1
-      },
-      "shaker": {
-        "accent": -2,
-        "normal": -1,
-        "ghost": 0
-      }
-    }
-  },
-  "chance": {
-    "default": {
-      "ghost": 84
-    }
-  },
-  "choke": [
-    [
-      "hat",
-      "hat_open"
-    ]
-  ],
-  "dynamics": {
-    "y_scale": [
-      0.76,
-      1.0
-    ],
-    "default": {
-      "accent": [
-        102,
-        122
-      ],
-      "normal": [
-        78,
-        98
-      ],
-      "ghost": [
-        28,
-        46
-      ]
-    },
-    "roles": {
-      "kick": {
-        "accent": [
-          110,
-          126
-        ],
-        "normal": [
-          92,
-          108
-        ],
-        "ghost": [
-          64,
-          80
-        ]
-      },
-      "kick_sub": {
-        "accent": [
-          102,
-          120
-        ],
-        "normal": [
-          88,
-          104
-        ],
-        "ghost": [
-          60,
-          76
-        ]
-      },
-      "snare": {
-        "accent": [
-          108,
-          125
-        ],
-        "normal": [
-          84,
-          102
-        ],
-        "ghost": [
-          26,
-          42
-        ]
-      },
-      "snare_alt": {
-        "accent": [
-          88,
-          106
-        ],
-        "normal": [
-          60,
-          78
-        ],
-        "ghost": [
-          28,
-          44
-        ]
-      },
-      "clap": {
-        "accent": [
-          102,
-          120
-        ],
-        "normal": [
-          84,
-          100
-        ]
-      },
-      "clap_room": {
-        "accent": [
-          88,
-          106
-        ],
-        "normal": [
-          74,
-          92
-        ]
-      },
-      "clap_click": {
-        "accent": [
-          78,
-          94
-        ],
-        "normal": [
-          64,
-          80
-        ]
-      },
-      "hat": {
-        "accent": [
-          82,
-          98
-        ],
-        "normal": [
-          60,
-          76
-        ],
-        "ghost": [
-          34,
-          48
-        ]
-      },
-      "hat_open": {
-        "accent": [
-          92,
-          110
-        ],
-        "normal": [
-          76,
-          94
-        ]
-      },
-      "ride": {
-        "accent": [
-          88,
-          106
-        ],
-        "normal": [
-          66,
-          84
-        ]
-      },
-      "crash": {
-        "accent": [
-          104,
-          122
-        ],
-        "normal": [
-          90,
-          106
-        ]
-      },
-      "tom1": {
-        "accent": [
-          92,
-          110
-        ],
-        "normal": [
-          72,
-          90
-        ]
-      },
-      "tom3": {
-        "accent": [
-          96,
-          114
-        ],
-        "normal": [
-          76,
-          94
-        ]
-      },
-      "tom5": {
-        "accent": [
-          100,
-          118
-        ],
-        "normal": [
-          80,
-          98
-        ]
-      },
-      "shaker": {
-        "accent": [
-          62,
-          78
-        ],
-        "normal": [
-          48,
-          64
-        ],
-        "ghost": [
-          28,
-          42
-        ]
-      },
-      "perc": {
-        "accent": [
-          70,
-          90
-        ],
-        "normal": [
-          54,
-          74
-        ],
-        "ghost": [
-          32,
-          48
-        ]
-      }
-    }
-  },
-  "anchor": [
-    {
-      "id": "verse-four",
-      "x": [
-        0,
-        0.28
-      ],
-      "pattern": {
-        "kick": "|O--- O--- O--- O---|",
-        "snare": "|---- O--- ---- O---|"
-      }
-    },
-    {
-      "id": "pre-lift",
-      "x": [
-        0.28,
-        0.58
-      ],
-      "pattern": {
-        "kick": "|O--- O--- O--- O---|O--- O--- O--o O---|",
-        "snare": "|---- O--- ---- O--g|---- O--g ---- O---|"
-      }
-    },
-    {
-      "id": "chorus-pop",
-      "x": [
-        0.58,
-        0.82
-      ],
-      "pattern": {
-        "kick": "|O--- O--g O--- O--o|O--- O--o O--- O-o-|",
-        "snare": "|---g O--g ---g O--g|---g O--g -g-g O---|"
-      }
-    },
-    {
-      "id": "dance-peak",
-      "x": [
-        0.82,
-        1
-      ],
-      "pattern": {
-        "kick": "|O--o O--- O--o O--o|O--o O--- O-oo O-o-|",
-        "snare": "|---g O--g ---g O--g|---g O--g -g-g O-o-|"
-      }
-    }
-  ],
-  "roles": {
-    "kick_sub": [
-      {
-        "x": [
-          0,
-          0.58
-        ],
-        "pattern": "|O--- O--- O--- O---|"
-      },
-      {
-        "x": [
-          0.58,
-          1
-        ],
-        "pattern": "|O--- O--- O--- O---|O--- O--- O--o O---|"
-      }
-    ],
-    "snare_alt": [
-      {
-        "x": [
-          0,
-          0.58
-        ],
-        "y": [
-          0.25,
-          1
-        ],
-        "pattern": "|---g ---- ---g ----|"
-      },
-      {
-        "x": [
-          0.58,
-          1
-        ],
-        "y": [
-          0.25,
-          1
-        ],
-        "pattern": "|---g ---g ---g ---g|"
-      }
-    ],
-    "clap": [
-      {
-        "x": [
-          0,
-          0.6
-        ],
-        "y": [
-          0.3,
-          1
-        ],
-        "pattern": "|---- O--- ---- O---|"
-      },
-      {
-        "x": [
-          0.6,
-          1
-        ],
-        "y": [
-          0.3,
-          1
-        ],
-        "pattern": "|---- O--- ---- O---|---- O--- ---- O--g|"
-      }
-    ],
-    "clap_room": [
-      {
-        "x": [
-          0,
-          1
-        ],
-        "y": [
-          0.3,
-          1
-        ],
-        "pattern": "|---- o--- ---- o---|"
-      }
-    ],
-    "clap_click": [
-      {
-        "x": [
-          0.25,
-          1
-        ],
-        "y": [
-          0.4,
-          1
-        ],
-        "pattern": "|---- o--- ---- o---|"
-      }
-    ],
-    "shaker": [
-      {
-        "x": [
-          0,
-          0.45
-        ],
-        "pattern": "|x-x- x-x- x-x- x-x-|"
-      },
-      {
-        "x": [
-          0.45,
-          1
-        ],
-        "pattern": "|xgxg xgxg xgxg xgxg|"
-      }
-    ],
-    "perc": [
-      {
-        "x": [
-          0.25,
-          1
-        ],
-        "euclid": {
-          "hits": 5,
-          "steps": 16,
-          "rotation": 4
+    
+      "anchor": [
+        {
+          "id": "verse-four",
+          "x": [
+            0,
+            0.28
+          ],
+          "pattern": {
+            "kick": "|O--- O--- O--- O---|",
+            "snare": "|---- O--- ---- O---|"
+          },
+          "weight": 1.5
         },
-        "hit": "ghost"
-      }
-    ],
-    "hat": [
-      {
-        "x": [
-          0,
-          0.28
-        ],
-        "y": [
-          0,
-          0.45
-        ],
-        "pattern": "|X-x- X-x- X-x- X-x-|"
-      },
-      {
-        "x": [
-          0.28,
-          0.65
-        ],
-        "y": [
-          0,
-          0.45
-        ],
-        "pattern": "|Xgxg Xgxg Xgxg Xgxg|"
-      },
-      {
-        "x": [
-          0.65,
-          1
-        ],
-        "y": [
-          0,
-          0.45
-        ],
-        "pattern": "|Xxxx Xxxx Xxxx XxXx|"
-      },
-      {
-        "x": [
-          0,
-          0.58
-        ],
-        "y": [
-          0.45,
-          0.68
-        ],
-        "pattern": "|X--- X--- X--- X---|"
-      },
-      {
-        "x": [
-          0.58,
-          1
-        ],
-        "y": [
-          0.45,
-          0.68
-        ],
-        "pattern": "|Xg-g Xg-g Xg-g Xg-g|"
-      }
-    ],
-    "hat_open": [
-      {
-        "x": [
-          0,
-          1
-        ],
-        "y": [
-          0.45,
-          0.68
-        ],
-        "pattern": "|--X- --X- --X- --X-|"
-      }
-    ],
-    "ride": [
-      {
-        "x": [
-          0,
-          0.5
-        ],
-        "y": [
-          0.68,
-          1
-        ],
-        "pattern": "|X-x- X-x- X-x- X-x-|"
-      },
-      {
-        "x": [
-          0.5,
-          1
-        ],
-        "y": [
-          0.68,
-          1
-        ],
-        "pattern": "|X-X- X-X- X-X- X-X-|"
-      }
-    ],
-    "crash": [
-      {
-        "x": [
-          0,
-          0.6
-        ],
-        "y": [
-          0.76,
-          1
-        ],
-        "pattern": "|X--- ---- ---- ----|---- ---- ---- ----|"
-      },
-      {
-        "x": [
-          0.6,
-          1
-        ],
-        "y": [
-          0.76,
-          1
-        ],
-        "pattern": "|X--- ---- ---- ----|---- ---- X--- ----|"
-      }
-    ],
-    "tom5": [
-      {
-        "x": [
-          0.55,
-          1
-        ],
-        "pattern": "|---- ---- ---- ----|---- ---- ---- --o-|"
-      }
-    ]
-  },
-  "fills": {
-    "beat": [
-      {
-        "id": "pop-clap-beat",
-        "x": [
-          0,
-          1
-        ],
-        "weight": 2,
-        "pattern": {
-          "kick": "|O---|",
-          "snare": "|o-oO|",
-          "clap": "|---O|"
+        {
+          "id": "verse-four-pickup",
+          "x": [
+            0,
+            0.28
+          ],
+          "pattern": {
+            "kick": "|O--- O--- O--- O--o|",
+            "snare": "|---- O--- ---- O---|"
+          },
+          "weight": 1
+        },
+        {
+          "id": "verse-four-skip",
+          "x": [
+            0,
+            0.28
+          ],
+          "pattern": {
+            "kick": "|O--- O--o O--- O---|",
+            "snare": "|---- O--- ---- O---|"
+          },
+          "weight": 1
+        },
+        {
+          "id": "pre-lift",
+          "x": [
+            0.28,
+            0.58
+          ],
+          "pattern": {
+            "kick": "|O--- O--- O--- O---|O--- O--- O--o O---|",
+            "snare": "|---- O--- ---- O--g|---- O--g ---- O---|"
+          },
+          "weight": 1.5
+        },
+        {
+          "id": "pre-lift-turned",
+          "x": [
+            0.28,
+            0.58
+          ],
+          "pattern": {
+            "kick": "|O--- O--o O--- O---|O--- O--- O--o O--o|",
+            "snare": "|---- O--- ---- O--g|---- O--g ---- O---|"
+          },
+          "weight": 1
+        },
+        {
+          "id": "chorus-pop",
+          "x": [
+            0.58,
+            0.82
+          ],
+          "pattern": {
+            "kick": "|O--- O--g O--- O--o|O--- O--o O--- O-o-|",
+            "snare": "|---g O--g ---g O--g|---g O--g -g-g O---|"
+          },
+          "weight": 1.5
+        },
+        {
+          "id": "chorus-pop-turned",
+          "x": [
+            0.58,
+            0.82
+          ],
+          "pattern": {
+            "kick": "|O--- O--- O--g O--o|O--- O--o O--o O---|",
+            "snare": "|---g O--g ---g O--g|---g O--g -g-g O---|"
+          },
+          "weight": 1
+        },
+        {
+          "id": "dance-peak",
+          "x": [
+            0.82,
+            1
+          ],
+          "pattern": {
+            "kick": "|O--o O--- O--o O--o|O--o O--- O-oo O-o-|",
+            "snare": "|---g O--g ---g O--g|---g O--g -g-g O-o-|"
+          },
+          "weight": 1.5
+        },
+        {
+          "id": "dance-peak-turned",
+          "x": [
+            0.82,
+            1
+          ],
+          "pattern": {
+            "kick": "|O--o O--o O--- O--o|O--o O--- O-oo O-o-|",
+            "snare": "|---g O--g ---g O--g|---g O--g -g-g O-o-|"
+          },
+          "weight": 1
         }
-      },
-      {
-        "id": "pop-toms-beat",
-        "x": [
-          0.4,
-          1
+      ],
+    
+      "roles": {
+        "kick_sub": [
+          {"x": [0, 0.58], "pattern": "|O--- O--- O--- O---|"},
+          {"x": [0.58, 1], "pattern": "|O--- O--- O--- O---|O--- O--- O--o O---|"}
         ],
-        "pattern": {
-          "tom1": "|o---|",
-          "tom3": "|-o--|",
-          "tom5": "|--oO|"
-        }
+        "snare_alt": [
+          {"x": [0, 0.58], "y": [0.25, 1], "pattern": "|---g ---- ---g ----|"},
+          {"x": [0.58, 1], "y": [0.25, 1], "pattern": "|---g ---g ---g ---g|"}
+        ],
+        "clap": [
+          {"x": [0, 0.6], "y": [0.3, 1], "pattern": "|---- O--- ---- O---|"},
+          {"x": [0.6, 1], "y": [0.3, 1], "pattern": "|---- O--- ---- O---|---- O--- ---- O--g|"}
+        ],
+        "clap_room": [
+          {"x": [0, 1], "y": [0.3, 1], "pattern": "|---- o--- ---- o---|"}
+        ],
+        "clap_click": [
+          {"x": [0.25, 1], "y": [0.4, 1], "pattern": "|---- o--- ---- o---|"}
+        ],
+        "shaker": [
+          {"x": [0, 0.45], "pattern": "|x-x- x-x- x-x- x-x-|"},
+          {"x": [0.45, 1], "pattern": "|xgxg xgxg xgxg xgxg|"}
+        ],
+        "perc": [
+          {"x": [0.25, 1], "euclid": {"hits": 5, "steps": 16, "rotation": 4}, "hit": "ghost", "weight": 1.5},
+          {"x": [0.25, 1], "euclid": {"hits": 5, "steps": 16, "rotation": 9}, "hit": "ghost", "weight": 1}
+        ],
+        "hat": [
+          {"x": [0, 0.28], "y": [0, 0.45], "pattern": "|X-x- X-x- X-x- X-x-|", "weight": 1.5},
+          {"x": [0, 0.28], "y": [0, 0.45], "pattern": "|X-xx X-x- X-xx X-x-|", "weight": 1},
+          {"x": [0.28, 0.65], "y": [0, 0.45], "pattern": "|Xgxg Xgxg Xgxg Xgxg|", "weight": 1.5},
+          {"x": [0.28, 0.65], "y": [0, 0.45], "pattern": "|X-xg Xgx- X-xg Xgxg|", "weight": 1},
+          {"x": [0.65, 1], "y": [0, 0.45], "pattern": "|Xxxx Xxxx Xxxx XxXx|", "weight": 1.5},
+          {"x": [0.65, 1], "y": [0, 0.45], "pattern": "|XxXx XxXx XxXx XxXx|", "weight": 1},
+          {"x": [0, 0.58], "y": [0.45, 0.68], "pattern": "|X--- X--- X--- X---|", "weight": 1.5},
+          {"x": [0, 0.58], "y": [0.45, 0.68], "pattern": "|X--x X--- X--x X---|", "weight": 1},
+          {"x": [0.58, 1], "y": [0.45, 0.68], "pattern": "|Xg-g Xg-g Xg-g Xg-g|", "weight": 1.5},
+          {"x": [0.58, 1], "y": [0.45, 0.68], "pattern": "|X--g X--g X--g X--g|", "weight": 1}
+        ],
+        "hat_open": [
+          {"x": [0, 1], "y": [0.45, 0.68], "pattern": "|--X- --X- --X- --X-|"}
+        ],
+        "ride": [
+          {"x": [0, 0.5], "y": [0.68, 1], "pattern": "|X-x- X-x- X-x- X-x-|", "weight": 1.5},
+          {"x": [0, 0.5], "y": [0.68, 1], "pattern": "|X-xx X-x- X-xx X-x-|", "weight": 1},
+          {"x": [0.5, 1], "y": [0.68, 1], "pattern": "|X-X- X-X- X-X- X-X-|", "weight": 1.5},
+          {"x": [0.5, 1], "y": [0.68, 1], "pattern": "|X-X- X-Xx X-X- X-Xx|", "weight": 1}
+        ],
+        "crash": [
+          {"x": [0, 0.6], "y": [0.76, 1], "pattern": "|X--- ---- ---- ----|---- ---- ---- ----|"},
+          {"x": [0.6, 1], "y": [0.76, 1], "pattern": "|X--- ---- ---- ----|---- ---- X--- ----|"}
+        ],
+        "tom5": [
+          {"x": [0.55, 1], "pattern": "|---- ---- ---- ----|---- ---- ---- --o-|"}
+        ]
+      },
+    
+      "fills": {
+        "beat": [
+          { "id": "pop-clap-beat", "x": [0, 1], "weight": 2,
+            "pattern": {"kick": "|O---|", "snare": "|o-oO|", "clap": "|---O|"} },
+          { "id": "pop-toms-beat", "x": [0.4, 1],
+            "pattern": {"tom1": "|o---|", "tom3": "|-o--|", "tom5": "|--oO|"} }
+        ],
+        "half": [
+          { "id": "dance-lift-half", "x": [0, 1], "weight": 2,
+            "pattern": {"kick": "|O--- O---|", "snare": "|o-o- oooO|", "clap": "|---- O--O|"} },
+          { "id": "hook-toms-half", "x": [0.4, 1],
+            "pattern": {"kick": "|O--- O---|", "snare": "|o-o- ----|", "tom1": "|---- oo--|", "tom3": "|---- --o-|", "tom5": "|---- ---O|"} }
+        ],
+        "bar": [
+          { "id": "chorus-launch-hat", "x": [0, 1], "y": [0, 0.68], "weight": 2,
+            "pattern": {"kick": "|O--- O--- O--- O---|", "snare": "|---- O--- o-o- oooO|", "clap": "|---- O--- ---- O--O|", "hat": "|X--- X--- ---- ----|", "hat_open": "|--X- --X- ---- ----|"} },
+          { "id": "chorus-launch-ride", "x": [0, 1], "y": [0.68, 1], "weight": 2,
+            "pattern": {"kick": "|O--- O--- O--- O---|", "snare": "|---- O--- o-o- oooO|", "clap": "|---- O--- ---- O--O|", "ride": "|X-X- X-X- ---- ----|"} },
+          { "id": "pop-stop-bar", "x": [0.45, 1],
+            "pattern": {"kick": "|O--- O--- ---- O---|", "clap": "|---- O--- ---- o-oO|", "snare": "|---- O--- ---- -ooO|", "crash": "|X--- ---- ---- ----|"} }
+        ]
       }
-    ],
-    "half": [
-      {
-        "id": "dance-lift-half",
-        "x": [
-          0,
-          1
-        ],
-        "weight": 2,
-        "pattern": {
-          "kick": "|O--- O---|",
-          "snare": "|o-o- oooO|",
-          "clap": "|---- O--O|"
-        }
-      },
-      {
-        "id": "hook-toms-half",
-        "x": [
-          0.4,
-          1
-        ],
-        "pattern": {
-          "kick": "|O--- O---|",
-          "snare": "|o-o- ----|",
-          "tom1": "|---- oo--|",
-          "tom3": "|---- --o-|",
-          "tom5": "|---- ---O|"
-        }
-      }
-    ],
-    "bar": [
-      {
-        "id": "chorus-launch-hat",
-        "x": [
-          0,
-          1
-        ],
-        "y": [
-          0,
-          0.68
-        ],
-        "weight": 2,
-        "pattern": {
-          "kick": "|O--- O--- O--- O---|",
-          "snare": "|---- O--- o-o- oooO|",
-          "clap": "|---- O--- ---- O--O|",
-          "hat": "|X--- X--- ---- ----|",
-          "hat_open": "|--X- --X- ---- ----|"
-        }
-      },
-      {
-        "id": "chorus-launch-ride",
-        "x": [
-          0,
-          1
-        ],
-        "y": [
-          0.68,
-          1
-        ],
-        "weight": 2,
-        "pattern": {
-          "kick": "|O--- O--- O--- O---|",
-          "snare": "|---- O--- o-o- oooO|",
-          "clap": "|---- O--- ---- O--O|",
-          "ride": "|X-X- X-X- ---- ----|"
-        }
-      },
-      {
-        "id": "pop-stop-bar",
-        "x": [
-          0.45,
-          1
-        ],
-        "pattern": {
-          "kick": "|O--- O--- ---- O---|",
-          "clap": "|---- O--- ---- o-oO|",
-          "snare": "|---- O--- ---- -ooO|",
-          "crash": "|X--- ---- ---- ----|"
-        }
-      }
-    ]
-  }
-}
+    }
   ],
   "parts": [
     {

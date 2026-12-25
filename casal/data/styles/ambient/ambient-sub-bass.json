@@ -11,7 +11,7 @@
   "drone",
   "long"
  ],
- "description": "A very long sub note on the root, one a bar or one every two bars. It anchors the harmony without a rhythm.",
+ "description": "A very long sub note on the root that anchors the harmony without a rhythm. X adds a pickup on the fourth beat that walks to the next note, Reroll chooses which bars take it, and Y plays harder and sometimes moves the pickup.",
  "variants": [
   {
    "name": "Every bar",
@@ -22,23 +22,75 @@
      "length": 8,
      "steps": [
       1,
-      0,
-      0,
-      0,
       1,
-      0,
-      0,
-      0
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
      ],
      "weights": [
       100,
-      0,
-      0,
-      0,
       100,
+      100,
+      40,
+      100,
+      100,
+      100,
+      30
+     ]
+    },
+    "velocity": {
+     "length": 8,
+     "steps": [
+      78,
+      78,
+      78,
+      60,
+      72,
+      72,
+      72,
+      58
+     ]
+    },
+    "length": {
+     "length": 8,
+     "steps": [
+      100,
+      100,
+      100,
+      70,
+      100,
+      100,
+      100,
+      70
+     ]
+    },
+    "hold": {
+     "length": 8,
+     "steps": [
+      1,
+      1,
       0,
+      0,
+      1,
+      1,
       0,
       0
+     ]
+    },
+    "chance": {
+     "length": 8,
+     "steps": [
+      100,
+      100,
+      100,
+      75,
+      100,
+      100,
+      100,
+      75
      ]
     },
     "pitchA": {
@@ -51,52 +103,13 @@
       0,
       0,
       0,
-      0
-     ]
-    },
-    "velocity": {
-     "length": 8,
-     "steps": [
-      80,
-      64,
-      64,
-      64,
-      76,
-      64,
-      64,
-      64
-     ]
-    },
-    "length": {
-     "length": 8,
-     "steps": [
-      100,
-      80,
-      80,
-      80,
-      100,
-      80,
-      80,
-      80
+      1
      ]
     },
     "octave": {
      "length": 1,
      "steps": [
       1
-     ]
-    },
-    "hold": {
-     "length": 8,
-     "steps": [
-      1,
-      1,
-      1,
-      0,
-      1,
-      1,
-      1,
-      0
      ]
     }
    }
@@ -110,23 +123,75 @@
      "length": 8,
      "steps": [
       1,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
      ],
      "weights": [
       100,
-      0,
-      0,
-      0,
-      0,
-      0,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      35
+     ]
+    },
+    "velocity": {
+     "length": 8,
+     "steps": [
+      78,
+      78,
+      78,
+      78,
+      78,
+      78,
+      78,
+      60
+     ]
+    },
+    "length": {
+     "length": 8,
+     "steps": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      70
+     ]
+    },
+    "hold": {
+     "length": 8,
+     "steps": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
       0,
       0
+     ]
+    },
+    "chance": {
+     "length": 8,
+     "steps": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      75
      ]
     },
     "pitchA": {
@@ -139,52 +204,13 @@
       0,
       0,
       0,
-      0
-     ]
-    },
-    "velocity": {
-     "length": 8,
-     "steps": [
-      80,
-      64,
-      64,
-      64,
-      64,
-      64,
-      64,
-      64
-     ]
-    },
-    "length": {
-     "length": 8,
-     "steps": [
-      100,
-      80,
-      80,
-      80,
-      80,
-      80,
-      80,
-      80
+      1
      ]
     },
     "octave": {
      "length": 1,
      "steps": [
       1
-     ]
-    },
-    "hold": {
-     "length": 8,
-     "steps": [
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      0
      ]
     }
    }
@@ -198,23 +224,75 @@
      "length": 8,
      "steps": [
       1,
-      0,
-      0,
-      0,
       1,
-      0,
-      0,
-      0
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
      ],
      "weights": [
       100,
-      0,
-      0,
-      0,
       100,
+      100,
+      45,
+      100,
+      100,
+      100,
+      30
+     ]
+    },
+    "velocity": {
+     "length": 8,
+     "steps": [
+      78,
+      78,
+      78,
+      58,
+      70,
+      70,
+      70,
+      56
+     ]
+    },
+    "length": {
+     "length": 8,
+     "steps": [
+      100,
+      100,
+      100,
+      70,
+      100,
+      100,
+      100,
+      70
+     ]
+    },
+    "hold": {
+     "length": 8,
+     "steps": [
+      1,
+      1,
       0,
+      0,
+      1,
+      1,
       0,
       0
+     ]
+    },
+    "chance": {
+     "length": 8,
+     "steps": [
+      100,
+      100,
+      100,
+      75,
+      100,
+      100,
+      100,
+      75
      ]
     },
     "pitchA": {
@@ -223,56 +301,17 @@
       0,
       0,
       0,
-      0,
+      1,
       2,
-      0,
-      0,
-      0
-     ]
-    },
-    "velocity": {
-     "length": 8,
-     "steps": [
-      80,
-      64,
-      64,
-      64,
-      70,
-      64,
-      64,
-      64
-     ]
-    },
-    "length": {
-     "length": 8,
-     "steps": [
-      100,
-      80,
-      80,
-      80,
-      100,
-      80,
-      80,
-      80
+      2,
+      2,
+      1
      ]
     },
     "octave": {
      "length": 1,
      "steps": [
       1
-     ]
-    },
-    "hold": {
-     "length": 8,
-     "steps": [
-      1,
-      1,
-      1,
-      0,
-      1,
-      1,
-      1,
-      0
      ]
     }
    }

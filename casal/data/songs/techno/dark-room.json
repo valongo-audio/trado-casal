@@ -1108,13 +1108,13 @@
           0,
           0,
           1,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
           1,
           0,
           0,
@@ -1126,13 +1126,13 @@
           0,
           0,
           100,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
           100,
           0,
           0,
@@ -1222,7 +1222,7 @@
           1,
           1,
           1,
-          1,
+          0,
           0,
           0,
           0,
@@ -1289,7 +1289,7 @@
     {
      "id": "techno-rumble-pad",
      "name": "Techno rumble pad",
-     "rate": "1/4",
+     "rate": "1/8",
      "kind": "pad",
      "energy": 2,
      "tags": [
@@ -1299,7 +1299,7 @@
       "drone",
       "texture"
      ],
-     "description": "A low, dark chord held under the beat: more texture than harmony. The root and fifth keep it open.",
+     "description": "A low, dark root and fifth held under the beat: more texture than harmony. X adds off-beat pulses before the chord is struck again; Y only plays it harder, so the drone never leaves the chord.",
      "variants": [
       {
        "name": "Held bar",
@@ -1307,8 +1307,12 @@
        "pitchA": "chord",
        "lanes": {
         "gate": {
-         "length": 4,
+         "length": 8,
          "steps": [
+          1,
+          1,
+          1,
+          1,
           1,
           1,
           1,
@@ -1318,33 +1322,49 @@
           100,
           100,
           100,
-          100
+          100,
+          100,
+          100,
+          100,
+          40
          ]
         },
         "velocity": {
-         "length": 4,
+         "length": 8,
          "steps": [
           60,
           60,
           60,
-          60
+          60,
+          60,
+          60,
+          60,
+          50
          ]
         },
         "length": {
-         "length": 4,
+         "length": 8,
          "steps": [
           100,
           100,
           100,
-          100
+          100,
+          100,
+          100,
+          100,
+          90
          ]
         },
         "hold": {
-         "length": 4,
+         "length": 8,
          "steps": [
           1,
           1,
           1,
+          1,
+          1,
+          1,
+          0,
           0
          ]
         }
@@ -1356,8 +1376,16 @@
        "pitchA": "chord",
        "lanes": {
         "gate": {
-         "length": 8,
+         "length": 16,
          "steps": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
           1,
           1,
           1,
@@ -1375,11 +1403,19 @@
           100,
           100,
           100,
-          100
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          35
          ]
         },
         "velocity": {
-         "length": 8,
+         "length": 16,
          "steps": [
           56,
           56,
@@ -1388,11 +1424,19 @@
           56,
           56,
           56,
-          56
+          56,
+          56,
+          56,
+          56,
+          56,
+          56,
+          56,
+          56,
+          48
          ]
         },
         "length": {
-         "length": 8,
+         "length": 16,
          "steps": [
           100,
           100,
@@ -1401,11 +1445,19 @@
           100,
           100,
           100,
-          100
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          90
          ]
         },
         "hold": {
-         "length": 8,
+         "length": 16,
          "steps": [
           1,
           1,
@@ -1414,6 +1466,14 @@
           1,
           1,
           1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
           0
          ]
         }
@@ -1425,8 +1485,12 @@
        "pitchA": "chord",
        "lanes": {
         "gate": {
-         "length": 4,
+         "length": 8,
          "steps": [
+          1,
+          1,
+          1,
+          1,
           1,
           1,
           1,
@@ -1436,33 +1500,49 @@
           100,
           100,
           100,
-          100
+          45,
+          100,
+          100,
+          100,
+          30
          ]
         },
         "velocity": {
-         "length": 4,
+         "length": 8,
          "steps": [
           66,
-          48,
+          66,
+          66,
+          46,
           60,
-          48
+          60,
+          60,
+          46
          ]
         },
         "length": {
-         "length": 4,
+         "length": 8,
          "steps": [
           100,
           100,
           100,
-          100
+          90,
+          100,
+          100,
+          100,
+          90
          ]
         },
         "hold": {
-         "length": 4,
+         "length": 8,
          "steps": [
           1,
+          1,
+          0,
           0,
           1,
+          1,
+          0,
           0
          ]
         }
@@ -1495,19 +1575,19 @@
       "y": 28
      },
      "humanizeVelocity": 3,
-     "voice": {
-      "registerLow": 54,
-      "registerHigh": 70
-     },
      "chord": {
       "harmonize": "diatonic",
       "shape": "maj",
-      "stepsPerChord": 16,
+      "stepsPerChord": 32,
       "cells": [
        {
         "degree": 0
        }
       ]
+     },
+     "voice": {
+      "registerLow": 54,
+      "registerHigh": 70
      }
     },
     {
@@ -1518,24 +1598,24 @@
       "y": 52
      },
      "humanizeVelocity": 3,
-     "voice": {
-      "registerLow": 54,
-      "registerHigh": 70
-     },
      "chord": {
       "harmonize": "diatonic",
       "shape": "maj",
-      "stepsPerChord": 8,
+      "stepsPerChord": 16,
       "cells": [
        {
         "degree": 0,
-        "steps": 32
+        "steps": 16
        },
        {
         "degree": 6,
-        "steps": 32
+        "steps": 16
        }
       ]
+     },
+     "voice": {
+      "registerLow": 54,
+      "registerHigh": 70
      }
     },
     {
@@ -1546,14 +1626,10 @@
       "y": 65
      },
      "humanizeVelocity": 3,
-     "voice": {
-      "registerLow": 54,
-      "registerHigh": 70
-     },
      "chord": {
       "harmonize": "diatonic",
       "shape": "maj",
-      "stepsPerChord": 4,
+      "stepsPerChord": 8,
       "cells": [
        {
         "degree": 0
@@ -1568,6 +1644,10 @@
         "degree": 2
        }
       ]
+     },
+     "voice": {
+      "registerLow": 54,
+      "registerHigh": 70
      }
     },
     {
@@ -1578,19 +1658,19 @@
       "y": 45
      },
      "humanizeVelocity": 3,
-     "voice": {
-      "registerLow": 54,
-      "registerHigh": 70
-     },
      "chord": {
       "harmonize": "diatonic",
       "shape": "maj",
-      "stepsPerChord": 8,
+      "stepsPerChord": 16,
       "cells": [
        {
         "degree": 0
        }
       ]
+     },
+     "voice": {
+      "registerLow": 54,
+      "registerHigh": 70
      }
     }
    ]
