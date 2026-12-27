@@ -1,10 +1,13 @@
 // E78.2 (Casal C136, Trado D144): pazo-link's list, pull and push. The test maps the segment a second time, claims the slots of
 // two instances and answers from another thread as the plugins will.
 #include "check.h"
+#include "TestPlatform.h"
 #include "pazo_link.h"
 
 #include <atomic>
+#include <chrono>
 #include <cstdlib>
+#include <filesystem>
 #include <thread>
 
 namespace
@@ -21,14 +24,16 @@ struct Rig
     Rig()
     {
         char prefix[24];
-        std::snprintf (prefix, sizeof (prefix), "/pwplt.%d.", static_cast<int> (getpid()));
+        std::snprintf (prefix, sizeof (prefix), "/pwplt.%d.", static_cast<int> (testProcessId()));
         static int counter = 0;
         segmentName (name, prefix, static_cast<uint32_t> (++counter));
         unlinkSegment (name);
 
-        char pattern[] = "/tmp/pazo-link-test.XXXXXX";
-        const char* made = mkdtemp (pattern);
-        dir = made != nullptr ? made : "/tmp/pazo-link-test";
+        dir = (std::filesystem::temp_directory_path()
+               / ("pazo-link-test-" + std::to_string (testProcessId()) + "-" + std::to_string (counter)))
+                  .u8string();
+        std::error_code error;
+        std::filesystem::remove_all (pazolink::fsPath (dir), error);
         options.segment = name;
         options.liveDir = dir + "/live";
         options.pullWaitMs = options.pushWaitMs = 2000;
@@ -39,11 +44,8 @@ struct Rig
 
     ~Rig()
     {
-        for (const auto& file : pazolink::fileNames (options.liveDir))
-            unlink (path (file).c_str());
-        unlink (path (".lock").c_str());
-        rmdir (options.liveDir.c_str());
-        rmdir (dir.c_str());
+        std::error_code error;
+        std::filesystem::remove_all (pazolink::fsPath (dir), error);
         unlinkSegment (name);
     }
 
@@ -56,11 +58,12 @@ struct Rig
         {
             std::fputs (text.c_str(), f);
             std::fclose (f);
-            std::rename (temporary.c_str(), path (file).c_str());
+            std::error_code error; // replaces an existing file on every system (std::rename does not on Windows)
+            std::filesystem::rename (pazolink::fsPath (temporary), pazolink::fsPath (path (file)), error);
         }
     }
 
-    bool exists (const std::string& file) const { return access (path (file).c_str(), F_OK) == 0; }
+    bool exists (const std::string& file) const { return std::filesystem::exists (pazolink::fsPath (path (file))); }
 
     int claim (const char* id, Kind kind, const char* track, int activePart, bool playing, uint32_t editRev, int64_t now)
     {
@@ -77,7 +80,7 @@ struct Rig
         const uint64_t before = bus.generation (g);
         return std::thread ([this, g, before, answer] {
             for (int i = 0; i < 5000 && bus.generation (g) == before; ++i)
-                usleep (1000);
+                pazolink::sleepMs (1);
             answer (std::to_string (bus.generation (g)));
         });
     }
@@ -114,7 +117,7 @@ TEST (pazo_link_pull_waits_for_the_snapshots_of_its_generation)
 
     auto plugin = rig.answerWhen (Generation::pull, [&rig] (const std::string& gen) {
         rig.write ("casal-1.json", "{\"payload\":{\"gen\":0},\"gen\":99}"); // another generation: ignored and deleted
-        usleep (20000);
+        pazolink::sleepMs (20);
         rig.write ("casal-1.json", "{\"id\":\"casal-1\",\"payload\":{\"gen\":0},\"gen\":" + gen + "}");
         rig.write ("reza-1.xml", "<?xml version=\"1.0\"?>\n<PAZO_LIVE id=\"reza-1\" gen=\"" + gen + "\"><REZA/></PAZO_LIVE>");
     });
@@ -141,7 +144,7 @@ TEST (pazo_link_default_pull_accepts_a_snapshot_after_the_old_deadline)
     rig.options.pullWaitMs = pazolink::Options {}.pullWaitMs;
     rig.claim ("casal-1", Kind::casal, "Bass", 0, true, 5, nowMs());
     auto plugin = rig.answerWhen (Generation::pull, [&rig] (const std::string& gen) {
-        usleep (300000);
+        pazolink::sleepMs (300);
         rig.write ("casal-1.json", "{\"gen\":" + gen + "}");
     });
     const auto result = pazolink::run ("pull", rig.options);
@@ -162,7 +165,7 @@ TEST (pazo_link_push_returns_and_deletes_the_acknowledgements)
 
     auto plugin = rig.answerWhen (Generation::push, [&rig] (const std::string& gen) {
         rig.write ("trado-1.ack.json", "{\"status\":\"conflict\",\"gen\":77}");
-        usleep (20000);
+        pazolink::sleepMs (20);
         rig.write ("casal-1.ack.json", "{\"status\":\"queued\",\"new_edit_rev\":6,\"gen\":" + gen + "}\n");
         rig.write ("trado-1.ack.json", "{\"status\":\"conflict\",\"current_edit_rev\":4,\"gen\":" + gen + "}");
     });

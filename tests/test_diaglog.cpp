@@ -2,9 +2,11 @@
 
 #include "DiagLog.h"
 
-#include <sys/stat.h>
 #include <thread>
-#include <unistd.h>
+#if ! defined(_WIN32)
+#include <sys/stat.h>
+#endif
+#include "TestPlatform.h"
 
 namespace
 {
@@ -17,7 +19,7 @@ struct TempDir
     {
         static int seq = 0;
         dir = juce::File::getSpecialLocation (juce::File::tempDirectory)
-                  .getChildFile ("trado-diaglog-" + juce::String (tag) + "-" + juce::String (static_cast<int> (getpid()))
+                  .getChildFile ("trado-diaglog-" + juce::String (tag) + "-" + juce::String (static_cast<int> (testProcessId()))
                                  + "-" + juce::String (++seq));
         dir.deleteRecursively();
         dir.createDirectory();
@@ -25,10 +27,12 @@ struct TempDir
 
     ~TempDir()
     {
+#if ! defined(_WIN32)
         // Restore writable permissions on any read-only subdir before deleting.
         for (const auto& entry : juce::RangedDirectoryIterator (dir, true, "*", juce::File::findFilesAndDirectories))
             ::chmod (entry.getFile().getFullPathName().toRawUTF8(), 0755);
         ::chmod (dir.getFullPathName().toRawUTF8(), 0755);
+#endif
         dir.deleteRecursively();
     }
 };
@@ -150,6 +154,7 @@ TEST (diaglog_fails_silently_on_readonly_or_invalid_paths)
     CHECK (asDir.createDirectory().wasOk());
     CHECK (! diaglog::appendLine (asDir, diaglog::Level::error, "test", "cannot write"));
 
+#if ! defined(_WIN32) // a read-only attribute does not stop new files in a Windows folder
     // Case 3: read-only directory (skip check if running as root, which bypasses 0555).
     if (::geteuid() != 0)
     {
@@ -161,6 +166,7 @@ TEST (diaglog_fails_silently_on_readonly_or_invalid_paths)
         CHECK (! roFile.existsAsFile());
         ::chmod (roDir.getFullPathName().toRawUTF8(), 0755);
     }
+#endif
 }
 
 TEST (diaglog_preserves_the_active_file_when_rotation_fails)

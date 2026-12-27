@@ -12,6 +12,7 @@
 #include "CasalWindowSize.h"
 #include "CasalUserSave.h"
 #include "CasalExplore.h"
+#include "ValongoJucePaths.h"
 
 #include <map>
 
@@ -45,8 +46,7 @@ namespace
 // The interface zoom, as in Trado: the last one chosen is the default of the next instance. Not part of the song or the state.
 juce::File zoomFile()
 {
-    return juce::File::getSpecialLocation (juce::File::userApplicationDataDirectory)
-        .getChildFile ("Application Support").getChildFile ("Valongo Audio").getChildFile ("Casal").getChildFile ("Zoom.xml");
+    return valongo::userDataDirectory().getChildFile ("Casal").getChildFile ("Zoom.xml");
 }
 
 int loadZoom()
@@ -74,8 +74,7 @@ void saveZoom (int percent)
 // View preference (Compose | Lanes, C118): UI-only, never stored in XML state or.casalsong.
 juce::File viewPrefFile()
 {
-    return juce::File::getSpecialLocation (juce::File::userApplicationDataDirectory)
-        .getChildFile ("Application Support").getChildFile ("Valongo Audio").getChildFile ("Casal").getChildFile ("View.xml");
+    return valongo::userDataDirectory().getChildFile ("Casal").getChildFile ("View.xml");
 }
 
 bool loadComposePref()

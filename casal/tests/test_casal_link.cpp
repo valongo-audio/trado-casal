@@ -8,7 +8,7 @@
 #include "CasalState.h"
 #include "LinkBus.h"
 
-#include <unistd.h>
+#include "TestPlatform.h"
 
 // Link: the message, what an instance does with it, the bar line and the mailbox file.
 namespace
@@ -609,7 +609,7 @@ TEST (casal_link_bus_announces_the_mailbox_and_the_harmony_file_without_stat)
     using namespace casal::link;
     // A writer and a reader map one test segment; the reader reads a file only when its generation changed.
     char name[linkbus::kMaxSegmentName + 1] {};
-    CHECK (linkbus::segmentName (name, "/pwlcl.", (uint32_t) getpid()));
+    CHECK (linkbus::segmentName (name, "/pwlcl.", (uint32_t) testProcessId()));
     linkbus::unlinkSegment (name);
     linkbus::Bus writerBus, readerBus;
     const auto t0 = linkbus::nowMs();

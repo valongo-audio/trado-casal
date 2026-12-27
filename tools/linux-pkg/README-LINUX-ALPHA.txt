@@ -1,0 +1,30 @@
+Valongo Audio for Linux x86_64 - ALPHA
+Trado, Casal and Reza (VST3), the Pazo helpers and, optionally, Pazo.
+
+This is an early build. It has been compiled and checked automatically, but not yet tried in a DAW on a real Linux
+system. Expect problems, and please report them.
+
+INSTALL
+  tar -xzf Trado-Casal-Linux-x86_64-*.tar.gz
+  cd Trado-Casal-Linux-x86_64-*/
+  ./install-linux.sh                 (asks about Pazo)
+  ./install-linux.sh --with-pazo     (or --without-pazo)
+
+No sudo: everything goes into your home folder.
+  Plug-ins:          ~/.vst3
+  Helpers, factory:  ~/.local/share/Valongo Audio   ($XDG_DATA_HOME if you set it)
+Then rescan the plug-ins in your DAW.
+
+NEEDS
+  A 64-bit Intel or AMD system with glibc 2.35 or later (Ubuntu 22.04 or newer and similar), and a DAW that
+  loads VST3. On Debian or Ubuntu, if a plug-in does not load:
+    sudo apt install libasound2 libfreetype6 libfontconfig1 libx11-6 libxext6 libxrandr2 libxinerama1 libxcursor1
+
+PAZO
+  Optional. Needs an internet connection the first time. To set it up later:
+    bash "$HOME/.local/share/Valongo Audio/pazo/install-pazo.sh"
+  Offline audio validation in Pazo is macOS only.
+
+UNINSTALL
+  bash "$HOME/.local/share/Valongo Audio/uninstall-linux.sh"
+Your songs, styles, kits, voices, presets and settings stay.

@@ -3,6 +3,7 @@
 // The favourites of the browsers (progressions, styles and songs): a star on an entry, and a "Favorites" chip that shows only those. Like Trado's songs (bug 22) they are kept
 // apart from the data they point at, in one file next to Casal's user folder (`…/Casal/favorites.json`), as keys "<kind>/<id>". Message thread only.
 #include <juce_core/juce_core.h>
+#include "ValongoJucePaths.h"
 
 #include <set>
 #include <string>
@@ -11,8 +12,7 @@ namespace casal::favorites
 {
 inline juce::File defaultFile()
 {
-    return juce::File::getSpecialLocation (juce::File::userApplicationDataDirectory)
-        .getChildFile ("Application Support").getChildFile ("Valongo Audio").getChildFile ("Casal").getChildFile ("favorites.json");
+    return valongo::userDataDirectory().getChildFile ("Casal").getChildFile ("favorites.json");
 }
 
 inline std::string keyOf (const char* kind, const std::string& id) { return std::string (kind) + "/" + id; }

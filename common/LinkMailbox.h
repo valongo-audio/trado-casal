@@ -1,13 +1,14 @@
 #pragma once
 
 // Shared Link mailbox for Trado and Casal (Casal C95/C111, Trado D128, E44.3):
-// One small JSON file, ~/Library/Application Support/Valongo Audio/link.json, written atomically (temporary file + rename)
+// One small JSON file, link.json in Valongo Audio's user folder (ValongoPaths.h), written atomically (temporary file + rename)
 // and read/written only on the message thread. Holds only the last message:
 //   - Casal message (source "casal"): { id, from, source, song { path, factory, name }, part, atPpq };
 //     an empty path and factory carries only a part selection, not a song load.
 //   - Trado message (source "trado"): { id, from, source, part, atPpq } (no song: Trado drives part switches only)
 // Pure bar-line helpers (`barLineAtOrAfter`, `barLineAhead`) have zero allocation and are safe anywhere.
 #include <juce_core/juce_core.h>
+#include "ValongoJucePaths.h"
 
 #include <algorithm>
 #include <cmath>
@@ -181,8 +182,7 @@ inline std::optional<Message> readMessage (const juce::String& text)
 
 inline juce::File defaultMailbox()
 {
-    return juce::File::getSpecialLocation (juce::File::userApplicationDataDirectory)
-        .getChildFile ("Application Support").getChildFile ("Valongo Audio").getChildFile ("link.json");
+    return valongo::userDataDirectory().getChildFile ("link.json");
 }
 
 // Atomic write: text goes to a temporary file next to the mailbox, then replaces it via rename.

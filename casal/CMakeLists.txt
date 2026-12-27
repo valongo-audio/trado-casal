@@ -19,29 +19,33 @@ juce_add_plugin(Casal
     COPY_PLUGIN_AFTER_BUILD     ${VALONGO_COPY_PLUGINS}
 )
 
-juce_add_plugin(CasalMIDI
-    COMPANY_NAME                "Valongo Audio"
-    BUNDLE_ID                   "com.valongoaudio.casal.midi"
-    PRODUCT_NAME                "Casal MIDI"
-    PLUGIN_NAME                 "Casal MIDI"
-    DESCRIPTION                 "Melodic polyrhythmic step sequencer (MIDI FX)"
-    PLUGIN_MANUFACTURER_CODE    Vlng
-    PLUGIN_CODE                 Csam
-    FORMATS                     AU
-    IS_SYNTH                    FALSE
-    IS_MIDI_EFFECT              TRUE
-    NEEDS_MIDI_INPUT            TRUE
-    NEEDS_MIDI_OUTPUT           TRUE
-    EDITOR_WANTS_KEYBOARD_FOCUS FALSE
-    COPY_PLUGIN_AFTER_BUILD     ${VALONGO_COPY_PLUGINS}
-)
+set(CASAL_PLUGINS Casal)
+if(APPLE) # AU exists only on macOS
+    juce_add_plugin(CasalMIDI
+        COMPANY_NAME                "Valongo Audio"
+        BUNDLE_ID                   "com.valongoaudio.casal.midi"
+        PRODUCT_NAME                "Casal MIDI"
+        PLUGIN_NAME                 "Casal MIDI"
+        DESCRIPTION                 "Melodic polyrhythmic step sequencer (MIDI FX)"
+        PLUGIN_MANUFACTURER_CODE    Vlng
+        PLUGIN_CODE                 Csam
+        FORMATS                     AU
+        IS_SYNTH                    FALSE
+        IS_MIDI_EFFECT              TRUE
+        NEEDS_MIDI_INPUT            TRUE
+        NEEDS_MIDI_OUTPUT           TRUE
+        EDITOR_WANTS_KEYBOARD_FOCUS FALSE
+        COPY_PLUGIN_AFTER_BUILD     ${VALONGO_COPY_PLUGINS}
+    )
+    list(APPEND CASAL_PLUGINS CasalMIDI)
+endif()
 
 # Casal's musical data (casal/data/**/*.json) embedded into a generated header (C3).
 include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/CasalEmbed.cmake)
 set(CASAL_GENERATED_DIR ${CMAKE_CURRENT_BINARY_DIR}/generated)
 casal_generate_data(${CMAKE_CURRENT_SOURCE_DIR}/data ${CASAL_GENERATED_DIR}/casal_data.h)
 
-foreach(plugin Casal CasalMIDI)
+foreach(plugin IN LISTS CASAL_PLUGINS)
     target_sources(${plugin} PRIVATE
         src/CasalState.h
         src/CasalStarter.h

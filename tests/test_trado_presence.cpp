@@ -6,14 +6,13 @@
 #include "check.h"
 #include "pazo_link.h"
 
-#include <sys/mman.h>
-#include <unistd.h>
+#include "TestPlatform.h"
 
 namespace
 {
 struct PresenceBench
 {
-    std::string name = "/pwltp." + std::to_string (static_cast<long> (getpid()));
+    std::string name = "/pwltp." + std::to_string (static_cast<long> (testProcessId()));
     juce::File dir = juce::File::getSpecialLocation (juce::File::tempDirectory)
                          .getNonexistentChildFile ("trado-presence", "");
     juce::File mailbox = dir.getChildFile ("link.json");
@@ -22,14 +21,14 @@ struct PresenceBench
     PresenceBench()
     {
         CHECK (dir.createDirectory());
-        shm_unlink (name.c_str());
+        linkbus::unlinkSegment (name.c_str());
         reader.open (name.c_str(), linkbus::nowMs());
     }
 
     ~PresenceBench()
     {
         reader.close();
-        shm_unlink (name.c_str());
+        linkbus::unlinkSegment (name.c_str());
         dir.deleteRecursively();
     }
 

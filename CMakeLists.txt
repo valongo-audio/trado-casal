@@ -15,6 +15,25 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 option(VALONGO_COPY_PLUGINS "Copy built plug-ins to the user plug-in directories" ON)
 
+# --- Windows and Linux (before JUCE, so its modules get the same flags) ------
+if(MSVC)
+    # Static C runtime: the plug-ins run on a clean PC, without the Visual C++ redistributable.
+    set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+    # Not for the resource compiler (JUCE generates .rc files), which rejects these.
+    add_compile_options("$<$<COMPILE_LANGUAGE:C,CXX>:/utf-8;/bigobj>" "$<$<COMPILE_LANGUAGE:CXX>:/permissive-;/Zc:__cplusplus>")
+    add_compile_definitions(NOMINMAX _USE_MATH_DEFINES)
+    # .pdb files for Release too (M1-33.10): tools/win-installer/archive-pdbs.ps1 keeps them; the installer never ships them.
+    add_compile_options("$<$<AND:$<CONFIG:Release>,$<COMPILE_LANGUAGE:C,CXX>>:/Zi>")
+    add_link_options("$<$<CONFIG:Release>:/DEBUG:FULL>" "$<$<CONFIG:Release>:/OPT:REF>" "$<$<CONFIG:Release>:/OPT:ICF>")
+endif()
+if(UNIX AND NOT APPLE)
+    include(CheckSymbolExists)
+    check_symbol_exists(shm_open "sys/mman.h" VALONGO_SHM_OPEN_IN_LIBC) # the Link bus; librt before glibc 2.34
+    if(NOT VALONGO_SHM_OPEN_IN_LIBC)
+        link_libraries(rt)
+    endif()
+endif()
+
 # --- JUCE 8 (pinned) ---------------------------------------------------------
 include(FetchContent)
 FetchContent_Declare(
@@ -24,6 +43,8 @@ FetchContent_Declare(
     GIT_SHALLOW    TRUE
 )
 FetchContent_MakeAvailable(JUCE)
+
+include(cmake/EmbedText.cmake)
 
 # Drummer factory styles: styles/**/*.json embedded in a generated header; empty folder = empty factory library.
 include(cmake/GenerateFactoryStyles.cmake)
@@ -61,24 +82,28 @@ juce_add_plugin(Trado
     COPY_PLUGIN_AFTER_BUILD     ${VALONGO_COPY_PLUGINS}
 )
 
-juce_add_plugin(TradoMIDI
-    COMPANY_NAME                "Valongo Audio"
-    BUNDLE_ID                   "com.valongoaudio.trado.midi"
-    PRODUCT_NAME                "Trado MIDI"
-    PLUGIN_NAME                 "Trado MIDI"
-    DESCRIPTION                 "TR-style step sequencer (MIDI FX)"
-    PLUGIN_MANUFACTURER_CODE    Vlng
-    PLUGIN_CODE                 Trdm
-    FORMATS                     AU
-    IS_SYNTH                    FALSE
-    IS_MIDI_EFFECT              TRUE
-    NEEDS_MIDI_INPUT            TRUE
-    NEEDS_MIDI_OUTPUT           TRUE
-    EDITOR_WANTS_KEYBOARD_FOCUS FALSE
-    COPY_PLUGIN_AFTER_BUILD     ${VALONGO_COPY_PLUGINS}
-)
+set(TRADO_PLUGINS Trado)
+if(APPLE) # AU exists only on macOS
+    juce_add_plugin(TradoMIDI
+        COMPANY_NAME                "Valongo Audio"
+        BUNDLE_ID                   "com.valongoaudio.trado.midi"
+        PRODUCT_NAME                "Trado MIDI"
+        PLUGIN_NAME                 "Trado MIDI"
+        DESCRIPTION                 "TR-style step sequencer (MIDI FX)"
+        PLUGIN_MANUFACTURER_CODE    Vlng
+        PLUGIN_CODE                 Trdm
+        FORMATS                     AU
+        IS_SYNTH                    FALSE
+        IS_MIDI_EFFECT              TRUE
+        NEEDS_MIDI_INPUT            TRUE
+        NEEDS_MIDI_OUTPUT           TRUE
+        EDITOR_WANTS_KEYBOARD_FOCUS FALSE
+        COPY_PLUGIN_AFTER_BUILD     ${VALONGO_COPY_PLUGINS}
+    )
+    list(APPEND TRADO_PLUGINS TradoMIDI)
+endif()
 
-foreach(plugin Trado TradoMIDI)
+foreach(plugin IN LISTS TRADO_PLUGINS)
     target_sources(${plugin} PRIVATE
         Source/CcLanes.h
         Source/DrumMap.h

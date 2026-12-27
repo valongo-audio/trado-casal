@@ -1,6 +1,7 @@
 #include "Library.h"
 
 #include "StyleParse.h"
+#include "ValongoJucePaths.h"
 
 #include "FactoryStyles.h"
 
@@ -66,8 +67,7 @@ const LibraryEntry* Library::find (const std::string& id) const
 
 juce::File defaultUserDirectory()
 {
-    return juce::File::getSpecialLocation (juce::File::userApplicationDataDirectory) // ~/Library on macOS
-        .getChildFile ("Application Support").getChildFile ("Valongo Audio").getChildFile ("Trado").getChildFile ("Styles");
+    return valongo::userDataDirectory().getChildFile ("Trado").getChildFile ("Styles");
 }
 
 std::vector<SourceText> embeddedFactory()

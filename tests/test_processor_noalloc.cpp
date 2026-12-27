@@ -1,4 +1,5 @@
 #include "check.h"
+#include "TestPlatform.h"
 
 #include "PluginProcessor.h"
 #include "HostSim.h"
@@ -41,12 +42,10 @@ void* countedAlignedAlloc (std::size_t n, std::size_t align)
     if (g_counting.load (std::memory_order_relaxed))
         g_allocs.fetch_add (1, std::memory_order_relaxed);
 
-    void* p = nullptr;
+    if (void* p = testAlignedAlloc (n == 0 ? 1 : n, align < sizeof (void*) ? sizeof (void*) : align))
+        return p;
 
-    if (posix_memalign (&p, align < sizeof (void*) ? sizeof (void*) : align, n == 0 ? 1 : n) != 0)
-        throw std::bad_alloc();
-
-    return p;
+    throw std::bad_alloc();
 }
 
 struct AllocGuard
@@ -123,10 +122,10 @@ void operator delete (void* p) noexcept                                    { std
 void operator delete[] (void* p) noexcept                                  { std::free (p); }
 void operator delete (void* p, std::size_t) noexcept                       { std::free (p); }
 void operator delete[] (void* p, std::size_t) noexcept                     { std::free (p); }
-void operator delete (void* p, std::align_val_t) noexcept                  { std::free (p); }
-void operator delete[] (void* p, std::align_val_t) noexcept                { std::free (p); }
-void operator delete (void* p, std::size_t, std::align_val_t) noexcept     { std::free (p); }
-void operator delete[] (void* p, std::size_t, std::align_val_t) noexcept   { std::free (p); }
+void operator delete (void* p, std::align_val_t) noexcept                  { testAlignedFree (p); }
+void operator delete[] (void* p, std::align_val_t) noexcept                { testAlignedFree (p); }
+void operator delete (void* p, std::size_t, std::align_val_t) noexcept     { testAlignedFree (p); }
+void operator delete[] (void* p, std::size_t, std::align_val_t) noexcept   { testAlignedFree (p); }
 
 TEST (processor_noalloc_guard_counts_allocations)
 {
@@ -743,7 +742,6 @@ TEST (processor_active_part_declares_meta_parameter_for_auval)
 #include "pazo_link.h"
 
 #include <thread>
-#include <unistd.h>
 
 namespace
 {
@@ -760,10 +758,10 @@ struct TradoLiveRig
         static int count = 0;
         ++count;
         dir = juce::File::getSpecialLocation (juce::File::tempDirectory)
-                  .getChildFile ("trado-live-" + juce::String ((int) getpid()) + "-" + juce::String (count));
+                  .getChildFile ("trado-live-" + juce::String ((int) testProcessId()) + "-" + juce::String (count));
         dir.deleteRecursively();
         dir.createDirectory();
-        segment = "/pwltl" + std::to_string (getpid() % 100000) + "n" + std::to_string (count);
+        segment = "/pwltl" + std::to_string (testProcessId() % 100000) + "n" + std::to_string (count);
         linkbus::unlinkSegment (segment.c_str());
 
         auto& p = pattern();
@@ -1130,7 +1128,7 @@ TEST (processor_diaglog_logs_lifecycle_and_errors_without_touching_audio_thread)
 {
     const juce::ScopedJuceInitialiser_GUI messageManager;
     const auto tempDir = juce::File::getSpecialLocation (juce::File::tempDirectory)
-                             .getChildFile ("trado-proc-diag-" + juce::String (static_cast<int> (getpid())));
+                             .getChildFile ("trado-proc-diag-" + juce::String (static_cast<int> (testProcessId())));
     tempDir.deleteRecursively();
     tempDir.createDirectory();
     const auto logFile = tempDir.getChildFile ("trado.log");

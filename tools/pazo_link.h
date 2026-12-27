@@ -10,18 +10,26 @@
 //         the acknowledgements and deletes them.
 //
 // Every command prints one JSON object; the contract is the one pazo/src/pazo/link.py reads. In it active_part is 1-based (the
-// bus holds it 0-based). pull and push hold a flock on live/.lock. Snapshots and acknowledgements carry "gen", the generation that
-// asked for them: one of another generation is ignored and deleted.
+// bus holds it 0-based). pull and push hold a lock on live/.lock. Snapshots and acknowledgements carry "gen", the generation that
+// asked for them: one of another generation is ignored and deleted. Paths are UTF-8 strings (Windows included).
 
 #include "LinkBus.h"
 
 #include <algorithm>
+#include <chrono>
 #include <cstdio>
+#include <filesystem>
+#include <fstream>
+#include <iterator>
 #include <string>
+#include <system_error>
+#include <thread>
 #include <vector>
 
-#include <dirent.h>
+#if ! defined(_WIN32)
 #include <sys/file.h>
+#endif
+// LinkBus.h brings <windows.h> on Windows.
 
 namespace pazolink
 {
@@ -213,26 +221,38 @@ inline std::string_view xmlRootAttribute (std::string_view xml, std::string_view
 
 // --- Files ------------------------------------------------------------------------------------------------------------------
 
+inline std::filesystem::path fsPath (const std::string& utf8) { return std::filesystem::u8path (utf8); }
+
+inline void sleepMs (int ms) { std::this_thread::sleep_for (std::chrono::milliseconds (ms)); }
+
 inline bool readFile (const std::string& path, std::string& out)
 {
-    std::FILE* f = std::fopen (path.c_str(), "rb");
-    if (f == nullptr)
+    std::ifstream in (fsPath (path), std::ios::binary);
+    if (! in)
         return false;
-    out.clear();
-    char buffer[16384];
-    for (size_t n = 0; (n = std::fread (buffer, 1, sizeof (buffer), f)) > 0;)
-        out.append (buffer, n);
-    std::fclose (f);
+    out.assign (std::istreambuf_iterator<char> (in), std::istreambuf_iterator<char>());
     return true;
+}
+
+inline void removeFile (const std::string& path)
+{
+    std::error_code error;
+    std::filesystem::remove (fsPath (path), error);
 }
 
 inline bool makeDirectories (const std::string& path)
 {
+#if defined(_WIN32)
+    std::error_code error;
+    std::filesystem::create_directories (fsPath (path), error);
+    return std::filesystem::is_directory (fsPath (path), error);
+#else
     for (size_t slash = path.find ('/', 1); slash != std::string::npos; slash = path.find ('/', slash + 1))
         mkdir (path.substr (0, slash).c_str(), 0700);
     mkdir (path.c_str(), 0700);
     struct stat st {};
     return stat (path.c_str(), &st) == 0 && S_ISDIR (st.st_mode);
+#endif
 }
 
 inline bool endsWith (std::string_view s, std::string_view suffix)
@@ -244,29 +264,53 @@ inline bool endsWith (std::string_view s, std::string_view suffix)
 inline std::vector<std::string> fileNames (const std::string& dir)
 {
     std::vector<std::string> names;
-    if (DIR* d = opendir (dir.c_str()))
+    std::error_code error;
+    for (std::filesystem::directory_iterator it (fsPath (dir), error), end; ! error && it != end; it.increment (error))
     {
-        while (const dirent* entry = readdir (d))
-            if (entry->d_name[0] != '.')
-                names.emplace_back (entry->d_name);
-        closedir (d);
+        const std::string name = it->path().filename().u8string();
+        if (! name.empty() && name[0] != '.')
+            names.push_back (name);
     }
     std::sort (names.begin(), names.end());
     return names;
 }
 
-// Anything an earlier run left behind that is not a patch: snapshots and acknowledgements (the counters restart with the Mac, so
-// "gen" alone would not tell an old one apart).
+// Anything an earlier run left behind that is not a patch: snapshots and acknowledgements (the counters restart with the machine,
+// so "gen" alone would not tell an old one apart).
 inline void sweepAnswers (const std::string& dir)
 {
     for (const auto& name : fileNames (dir))
         if (name.find (".patch.") == std::string::npos && (endsWith (name, ".json") || endsWith (name, ".xml")))
-            unlink ((dir + "/" + name).c_str());
+            removeFile (dir + "/" + name);
 }
 
+// An exclusive, non-blocking lock on a file, released with the object.
 class Lock
 {
 public:
+#if defined(_WIN32)
+    explicit Lock (const std::string& path)
+        : file_ (CreateFileW (fsPath (path).c_str(), GENERIC_READ | GENERIC_WRITE, FILE_SHARE_READ | FILE_SHARE_WRITE, nullptr,
+                              OPEN_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr))
+    {
+        if (file_ == INVALID_HANDLE_VALUE)
+            return;
+        OVERLAPPED region {};
+        held_ = LockFileEx (file_, LOCKFILE_EXCLUSIVE_LOCK | LOCKFILE_FAIL_IMMEDIATELY, 0, 1, 0, &region) != 0;
+        busy_ = ! held_ && GetLastError() == ERROR_LOCK_VIOLATION;
+    }
+    ~Lock()
+    {
+        if (file_ == INVALID_HANDLE_VALUE)
+            return;
+        if (held_)
+        {
+            OVERLAPPED region {};
+            UnlockFileEx (file_, 0, 1, 0, &region);
+        }
+        CloseHandle (file_);
+    }
+#else
     explicit Lock (const std::string& path) : fd_ (::open (path.c_str(), O_CREAT | O_RDWR | O_CLOEXEC, 0600))
     {
         held_ = fd_ >= 0 && flock (fd_, LOCK_EX | LOCK_NB) == 0;
@@ -277,6 +321,7 @@ public:
         if (fd_ >= 0)
             ::close (fd_); // releases the flock
     }
+#endif
     Lock (const Lock&) = delete;
     Lock& operator= (const Lock&) = delete;
 
@@ -284,7 +329,11 @@ public:
     bool busy() const noexcept { return busy_; }
 
 private:
+#if defined(_WIN32)
+    HANDLE file_ = INVALID_HANDLE_VALUE;
+#else
     int fd_;
+#endif
     bool held_ = false, busy_ = false;
 };
 
@@ -355,7 +404,7 @@ inline bool openBus (linkbus::Bus& bus, const std::string& segment)
     bus.open (segment.c_str(), linkbus::nowMs());
     while (bus.state() == linkbus::OpenState::waiting)
     {
-        usleep (5000);
+        sleepMs (5);
         bus.poll (linkbus::nowMs());
     }
     return bus.ready();
@@ -404,14 +453,14 @@ inline Result pull (linkbus::Bus& bus, const Options& options)
                     if (fileGen == genText)
                         files[i] = name;
                     else
-                        unlink (path.c_str());
+                        removeFile (path);
                 }
             }
             arrived += files[i].empty() ? 0 : 1;
         }
         if (arrived == instances.size() || linkbus::nowMs() >= deadline)
             break;
-        usleep (static_cast<useconds_t> (options.pollMs) * 1000);
+        sleepMs (options.pollMs);
     }
 
     // An instance that did not answer is listed without "file": Pazo reports it.
@@ -470,19 +519,19 @@ inline Result push (linkbus::Bus& bus, const Options& options)
                     const std::string_view ack = json::object (text, "gen", ackGen);
                     if (! ack.empty() && ackGen == genText)
                         w.ack = ack;
-                    unlink (path.c_str());
+                    removeFile (path);
                 }
             }
             pending += w.live && w.ack.empty() ? 1 : 0;
         }
         if (pending == 0 || linkbus::nowMs() >= deadline)
             break;
-        usleep (static_cast<useconds_t> (options.pollMs) * 1000);
+        sleepMs (options.pollMs);
     }
 
     // A patch nobody took is removed, so that a later push cannot apply it after Pazo was told "timeout".
     for (const auto& name : patches)
-        unlink ((options.liveDir + "/" + name).c_str());
+        removeFile (options.liveDir + "/" + name);
 
     std::string out;
     for (const auto& w : waiting)

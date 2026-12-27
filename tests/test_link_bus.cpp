@@ -7,9 +7,13 @@
 #include <cstring>
 #include <thread>
 
+#include <string>
+
+#if ! defined(_WIN32)
 #include <signal.h>
 #include <sys/wait.h>
-#include <unistd.h>
+#endif
+#include "TestPlatform.h"
 
 namespace
 {
@@ -24,11 +28,24 @@ struct TestSegment
     {
         static int counter = 0;
         char prefix[24];
-        std::snprintf (prefix, sizeof (prefix), "/pwlbt.%d.", static_cast<int> (getpid()));
+        std::snprintf (prefix, sizeof (prefix), "/pwlbt.%d.", static_cast<int> (testProcessId()));
         segmentName (name, prefix, static_cast<uint32_t> (++counter));
         unlinkSegment (name);
+#if defined(_WIN32)
+        // A Windows mapping goes with its last handle: hold one, so the segment outlives its buses as it does in POSIX.
+        keeper = CreateFileMappingA (INVALID_HANDLE_VALUE, nullptr, PAGE_READWRITE, 0, static_cast<DWORD> (kSegmentBytes), name);
+#endif
     }
+#if defined(_WIN32)
+    ~TestSegment()
+    {
+        if (keeper != nullptr)
+            CloseHandle (keeper);
+    }
+    HANDLE keeper = nullptr;
+#else
     ~TestSegment() { unlinkSegment (name); }
+#endif
 };
 
 // Fills every byte of a Presence from n (stored in its first 4 bytes), so any torn copy fails `isPattern`.
@@ -67,7 +84,11 @@ TEST (link_bus_segment_name_fits_and_layout_is_fixed)
 {
     char name[kMaxSegmentName + 1];
     CHECK (defaultSegmentName (name));
+#if defined(_WIN32)
+    CHECK (std::strcmp (name, "Local\\valink1") == 0);
+#else
     CHECK (std::strncmp (name, "/valink1.", 9) == 0);
+#endif
     CHECK (std::strlen (name) <= kMaxSegmentName);
 
     CHECK (segmentName (name, kSegmentPrefix, 0xffffffffu));
@@ -150,6 +171,7 @@ TEST (link_bus_open_creates_an_empty_ready_bus)
     for (int i = 0; i < kSlots; ++i)
         CHECK (bus.ownerOf (i) == 0);
 
+#if ! defined(_WIN32)
     struct stat st {};
     const int fd = shm_open (seg.name, O_RDWR, 0600);
     CHECK (fd >= 0);
@@ -160,6 +182,7 @@ TEST (link_bus_open_creates_an_empty_ready_bus)
         CHECK ((st.st_mode & 0777) == 0600);
         close (fd);
     }
+#endif
 
     bus.close();
     CHECK (bus.state() == OpenState::closed);
@@ -449,6 +472,7 @@ TEST (link_bus_concurrent_writer_and_reader_never_tear)
     CHECK (last == kWrites);
 }
 
+#if ! defined(_WIN32)
 // fork(): the child opens the segment by name in another process, claims a slot and publishes while the parent reads.
 TEST (link_bus_fork_shares_the_bus_between_processes)
 {
@@ -540,6 +564,90 @@ TEST (link_bus_fork_shares_the_bus_between_processes)
     CHECK (parent.ownerOf (0) == 0);
 }
 
+#else
+// No fork() on Windows: the other process is this same test binary, told by the environment to play the child.
+TEST (link_bus_child_process)
+{
+    const char* segment = std::getenv ("PWL_CHILD_SEGMENT");
+    if (segment == nullptr || segment[0] == '\0')
+        return; // only runs as the child of the test below
+
+    Bus child;
+    if (child.open (segment, nowMs()) != OpenState::ready)
+        std::_Exit (10);
+    Presence p;
+    fillPattern (p, 0);
+    const int slot = child.claim (0xC41D, nowMs(), p);
+    if (slot != 0)
+        std::_Exit (11);
+    for (uint32_t n = 1; n <= 50000; ++n)
+    {
+        fillPattern (p, n);
+        if (child.publish (slot, 0xC41D, p) != WriteResult::ok)
+            std::_Exit (12);
+    }
+    child.bump (Generation::mailbox);
+    child.bump (Generation::harmony);
+    child.bump (Generation::harmony);
+    std::_Exit (0); // without vacating, as a process that died
+}
+
+TEST (link_bus_two_processes_share_the_bus)
+{
+    TestSegment seg;
+    Bus parent;
+    CHECK (parent.open (seg.name, nowMs()) == OpenState::ready);
+
+    wchar_t exe[MAX_PATH] {};
+    CHECK (GetModuleFileNameW (nullptr, exe, MAX_PATH) > 0);
+    std::wstring command = L"\"" + std::wstring (exe) + L"\" link_bus_child_process";
+    SetEnvironmentVariableA ("PWL_CHILD_SEGMENT", seg.name);
+    STARTUPINFOW startup {};
+    startup.cb = sizeof (startup);
+    PROCESS_INFORMATION process {};
+    const BOOL started = CreateProcessW (exe, command.data(), nullptr, nullptr, FALSE, 0, nullptr, nullptr, &startup, &process);
+    SetEnvironmentVariableA ("PWL_CHILD_SEGMENT", nullptr);
+    CHECK (started);
+    if (! started)
+        return;
+
+    int torn = 0, changed = 0;
+    uint32_t seen = kNeverSeen, last = 0;
+    Presence got;
+    auto readOnce = [&] {
+        if (parent.ownerOf (0) != 0xC41D)
+            return;
+        if (parent.read (0, seen, got) == ReadResult::changed)
+        {
+            ++changed;
+            uint32_t n = 0;
+            if (! isPattern (got, n))
+                ++torn;
+            else
+                last = n;
+        }
+    };
+    const int64_t deadline = nowMs() + 30000;
+    while (WaitForSingleObject (process.hProcess, 0) == WAIT_TIMEOUT && nowMs() < deadline)
+        readOnce();
+    DWORD exitCode = 1;
+    if (WaitForSingleObject (process.hProcess, 0) == WAIT_TIMEOUT)
+        TerminateProcess (process.hProcess, 2);
+    WaitForSingleObject (process.hProcess, 5000);
+    GetExitCodeProcess (process.hProcess, &exitCode);
+    CloseHandle (process.hThread);
+    CloseHandle (process.hProcess);
+    readOnce();
+
+    CHECK (exitCode == 0);
+    CHECK (torn == 0);
+    CHECK (changed >= 1);
+    CHECK (last == 50000);
+    CHECK (parent.generation (Generation::mailbox) == 1);
+    CHECK (parent.generation (Generation::harmony) == 2);
+}
+#endif
+
 // The test segments are removed when each test ends (shm_unlink): opening the name again without O_CREAT fails.
 TEST (link_bus_test_segments_are_removed)
 {
@@ -550,11 +658,18 @@ TEST (link_bus_test_segments_are_removed)
         Bus bus;
         CHECK (bus.open (seg.name, nowMs()) == OpenState::ready);
     }
+#if defined(_WIN32)
+    const HANDLE mapping = OpenFileMappingA (FILE_MAP_READ, FALSE, name);
+    CHECK (mapping == nullptr);
+    if (mapping != nullptr)
+        CloseHandle (mapping);
+#else
     errno = 0;
     const int fd = shm_open (name, O_RDWR, 0600);
     CHECK (fd < 0 && errno == ENOENT);
     if (fd >= 0)
         close (fd);
+#endif
 }
 
 TEST (link_bus_generation_watch_reads_only_when_the_counter_changes)

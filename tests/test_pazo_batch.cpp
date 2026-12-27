@@ -22,7 +22,7 @@
 #include <memory>
 #include <string>
 #include <thread>
-#include <unistd.h>
+#include "TestPlatform.h"
 
 namespace
 {
@@ -46,10 +46,10 @@ struct BatchRig
         static int count = 0;
         ++count;
         dir = juce::File::getSpecialLocation (juce::File::tempDirectory)
-                  .getChildFile ("pazo-batch-" + juce::String ((int) getpid()) + "-" + juce::String (count));
+                  .getChildFile ("pazo-batch-" + juce::String ((int) testProcessId()) + "-" + juce::String (count));
         dir.deleteRecursively();
         dir.createDirectory();
-        segment = "/pwlbt" + std::to_string (getpid() % 100000) + "n" + std::to_string (count);
+        segment = "/pwlbt" + std::to_string (testProcessId() % 100000) + "n" + std::to_string (count);
         linkbus::unlinkSegment (segment.c_str());
         const auto mailbox = dir.getChildFile ("link.json");
 

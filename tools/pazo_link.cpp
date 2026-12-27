@@ -1,6 +1,7 @@
-// pazo-link list|pull|push (E78.2; Casal C136, Trado D144). See pazo_link.h. "make build" installs it in
-// ~/Library/Application Support/Valongo Audio/bin/; PAZO_LIVE_DIR overrides the exchange folder, as in Pazo.
+// pazo-link list|pull|push (E78.2; Casal C136, Trado D144). See pazo_link.h. "make build" and the installers put it in the bin/ of
+// Valongo Audio's folder; PAZO_LIVE_DIR overrides the exchange folder, as in Pazo.
 #include "pazo_link.h"
+#include "ValongoPaths.h"
 
 #include <charconv>
 #include <cstdlib>
@@ -39,12 +40,10 @@ int main (int argc, char** argv)
     if (linkbus::defaultSegmentName (segment))
         options.segment = segment;
 
-    const char* live = std::getenv ("PAZO_LIVE_DIR");
-    const char* home = std::getenv ("HOME");
-    if (live != nullptr && live[0] != '\0')
-        options.liveDir = live;
-    else if (home != nullptr && home[0] != '\0')
-        options.liveDir = std::string (home) + "/Library/Application Support/Valongo Audio/live";
+    if (const auto live = valongo::environmentPath ("PAZO_LIVE_DIR"); ! live.empty())
+        options.liveDir = live.u8string();
+    else if (const auto root = valongo::userDataPath(); ! root.empty())
+        options.liveDir = (root / "live").u8string();
 
     const auto result = pazolink::run (command, options);
     std::puts (result.json.c_str());

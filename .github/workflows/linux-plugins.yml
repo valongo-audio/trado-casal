@@ -1,0 +1,170 @@
+name: Linux plugins (alpha)
+
+'on':
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      reza_repo:
+        description: "Repository to take Reza from ('none' builds Trado and Casal only)"
+        default: valongo-audio/reza
+      reza_ref:
+        description: "Reza branch, tag or commit (empty: the pinned commit, or main for another repository)"
+        default: ''
+      package_name:
+        description: 'Name of the archive without .tar.gz (empty: Trado-Casal-Linux-x86_64-<version>-alpha)'
+        default: ''
+      pazo_wheel_url:
+        description: 'Pazo wheel URL (empty: the one of the macOS package)'
+        default: ''
+      pazo_wheel_sha256:
+        description: 'SHA-256 of that wheel: the archive then carries the verified file'
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    # Hosted CI runs only in the public repository; a manual run also works in the private one.
+    if: github.repository == 'valongo-audio/trado-casal' || github.event_name == 'workflow_dispatch'
+    # The oldest supported system, so the binaries also run on newer ones.
+    runs-on: ubuntu-22.04
+    timeout-minutes: 120
+    env:
+      REZA_REPO: ${{ inputs.reza_repo || 'valongo-audio/reza' }}
+      # The pinned commit must be a public Reza with Linux support: move it when promoting.
+      REZA_REF: ${{ inputs.reza_ref || (inputs.reza_repo != '' && inputs.reza_repo != 'valongo-audio/reza' && 'main') || '1497680458e107faf22bdc3381ca4c66ae6bf385' }}
+      INPUT_PACKAGE_NAME: ${{ inputs.package_name }}
+      INPUT_PAZO_WHEEL_URL: ${{ inputs.pazo_wheel_url }}
+      INPUT_PAZO_WHEEL_SHA256: ${{ inputs.pazo_wheel_sha256 }}
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+
+      - name: Check out Reza
+        if: env.REZA_REPO != 'none'
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          repository: ${{ env.REZA_REPO }}
+          ref: ${{ env.REZA_REF }}
+          path: reza-ci
+          # Needed only for a private Reza: a token that can read its contents.
+          token: ${{ secrets.REZA_REPO_TOKEN || github.token }}
+          persist-credentials: false
+
+      - name: Check that this Reza builds on Linux
+        if: env.REZA_REPO != 'none'
+        run: |
+          [ -f reza-ci/Source/ValongoPaths.h ] ||
+            { echo "::error::$REZA_REPO at $REZA_REF has no Linux support. Run again with another reza_repo / reza_ref."; exit 1; }
+
+      - name: Install the build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential cmake ninja-build pkg-config xvfb xauth \
+            libasound2-dev libfreetype-dev libfontconfig1-dev libx11-dev libxcomposite-dev libxcursor-dev libxext-dev \
+            libxinerama-dev libxrandr-dev libxrender-dev libgl1-mesa-dev
+
+      - name: Build Trado, Casal, pazo-link and pazo-midi
+        run: |
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DVALONGO_COPY_PLUGINS=OFF -DTRADO_BUILD_TESTS=ON -DTRADO_BUILD_STYLECHECK=ON -DTRADO_BUILD_SONGCHECK=ON
+          cmake --build build
+          # EXCLUDE_FROM_ALL in CMakeLists.txt: the default target leaves the two helpers out.
+          cmake --build build --target pazo_link pazo_midi
+
+      - name: Test Trado and Casal
+        run: xvfb-run -a ctest --test-dir build --output-on-failure --no-tests=error
+
+      - name: Build and test Reza
+        if: env.REZA_REPO != 'none'
+        run: |
+          cmake -S reza-ci -B reza-ci/build -G Ninja -DCMAKE_BUILD_TYPE=Release -DVALONGO_COPY_PLUGINS=OFF
+          cmake --build reza-ci/build
+          xvfb-run -a ctest --test-dir reza-ci/build --output-on-failure --no-tests=error
+
+      - name: Download pluginval v1.0.4
+        env:
+          PLUGINVAL_SHA256: c01c49d8063965c4c2dea8324468336768f5c9139e0b1caebde14c2400b55352
+        run: |
+          archive="$RUNNER_TEMP/pluginval_Linux.zip"
+          curl --fail --show-error --silent --location --retry 3 --output "$archive" \
+            https://github.com/Tracktion/pluginval/releases/download/v1.0.4/pluginval_Linux.zip
+          sha256sum -c <<< "$PLUGINVAL_SHA256  $archive"
+          unzip -q "$archive" -d "$RUNNER_TEMP/pluginval"
+
+      - name: Validate the VST3 plug-ins with pluginval level 5
+        run: |
+          pluginval="$RUNNER_TEMP/pluginval/pluginval"
+          xvfb-run -a "$pluginval" --strictness-level 5 --validate "$PWD/build/Trado_artefacts/Release/VST3/Trado.vst3"
+          xvfb-run -a "$pluginval" --strictness-level 5 --validate "$PWD/build/casal/Casal_artefacts/Release/VST3/Casal.vst3"
+          if [ "$REZA_REPO" != none ]; then
+            xvfb-run -a "$pluginval" --strictness-level 5 --validate-in-process --validate "$PWD/reza-ci/build/Reza_artefacts/Release/VST3/Reza.vst3"
+          fi
+
+      - name: Package the .tar.gz
+        run: |
+          name="$INPUT_PACKAGE_NAME"
+          if [ -z "$name" ]; then
+            version="$(sed -nE 's/^project\(Trado VERSION ([0-9.]+).*/\1/p' CMakeLists.txt)"
+            name="Trado-Casal-Linux-x86_64-$version-alpha"
+          fi
+          echo "PACKAGE_NAME=$name" >> "$GITHUB_ENV"
+          args=(build dist --name "$name")
+          if [ "$REZA_REPO" = none ]; then
+            args+=(--without-reza)
+          else
+            args+=(--reza-root "$PWD/reza-ci" --reza-build "$PWD/reza-ci/build")
+          fi
+          if [ -n "$INPUT_PAZO_WHEEL_SHA256" ]; then
+            [ -n "$INPUT_PAZO_WHEEL_URL" ] || { echo "::error::pazo_wheel_sha256 needs pazo_wheel_url"; exit 1; }
+            wheel="$RUNNER_TEMP/$(basename "${INPUT_PAZO_WHEEL_URL%%\?*}")"
+            curl --proto '=https' --fail --show-error --silent --location --retry 3 --output "$wheel" "$INPUT_PAZO_WHEEL_URL"
+            sha256sum -c <<< "$INPUT_PAZO_WHEEL_SHA256  $wheel"
+            args+=(--pazo-wheel "$wheel")
+          elif [ -n "$INPUT_PAZO_WHEEL_URL" ]; then
+            args+=(--pazo-wheel-url "$INPUT_PAZO_WHEEL_URL")
+          fi
+          bash tools/package-linux-tar.sh "${args[@]}"
+
+      - name: Install, check and uninstall the package
+        run: |
+          mkdir -p "$RUNNER_TEMP/unpacked" "$RUNNER_TEMP/home"
+          tar -xzf "dist/$PACKAGE_NAME.tar.gz" -C "$RUNNER_TEMP/unpacked"
+          export HOME="$RUNNER_TEMP/home"
+          "$RUNNER_TEMP/unpacked/$PACKAGE_NAME/install-linux.sh" --non-interactive
+          data="$HOME/.local/share/Valongo Audio"
+          "$data/bin/pazo-link" --version
+          "$data/bin/pazo-midi" --version
+          test -d "$HOME/.vst3/Trado.vst3"
+          test -d "$HOME/.vst3/Casal.vst3"
+          if [ "$REZA_REPO" != none ]; then
+            test -d "$HOME/.vst3/Reza.vst3"
+            expected="$(find reza-ci/library/kits -name '*.rezakit' -type f | wc -l)"
+            installed="$(find "$data/Reza/Kits/Factory" -name '*.rezakit' -type f | wc -l)"
+            echo "Reza factory kits: $installed installed, $expected in the library"
+            test "$expected" -gt 0
+            test "$installed" -eq "$expected"
+            test -n "$(find "$data/Reza/Voices/Factory" -name '*.rezavoice' -type f -print -quit)"
+          fi
+          bash "$data/uninstall-linux.sh"
+          test ! -e "$HOME/.vst3/Trado.vst3"
+          test ! -e "$HOME/.vst3/Casal.vst3"
+          test ! -e "$HOME/.vst3/Reza.vst3"
+          test ! -e "$data/Reza/Kits/Factory"
+          test ! -e "$data/bin"
+
+      - name: Upload the archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.PACKAGE_NAME }}
+          path: |
+            dist/${{ env.PACKAGE_NAME }}.tar.gz
+            dist/${{ env.PACKAGE_NAME }}.tar.gz.sha256
+          if-no-files-found: error

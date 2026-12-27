@@ -2,7 +2,7 @@
 #include "CasalProcessor.h"
 #include "CasalSong.h"
 
-#include <unistd.h>
+#include "TestPlatform.h"
 
 namespace
 {
@@ -26,7 +26,7 @@ struct SongLiveRig
 {
     const juce::File dir = juce::File::getSpecialLocation (juce::File::tempDirectory)
                                .getNonexistentChildFile ("casal-song-test", "");
-    const std::string segment = "/casalsongtest" + std::to_string (getpid());
+    const std::string segment = "/casalsongtest" + std::to_string (testProcessId());
     PlayingHost host;
     CasalProcessor processor;
     linkbus::Bus pazo;
