@@ -12,6 +12,7 @@ Free, open-source music plug-ins for your DAW: Casal for chords and bass, Trado 
 Both plug-ins ship in one Apple Developer ID signed and notarized macOS installer, together with the Pazo helpers, Casal's factory Vital presets and, optionally, the Pazo AI assistant and the [Reza](https://github.com/valongo-audio/reza) drum synthesizer.
 
 - **Websites:** [valongoaudio.com/trado](https://valongoaudio.com/trado/) · [valongoaudio.com/casal](https://valongoaudio.com/casal/)
+- **Videos:** [Trado demo (0:48)](https://youtu.be/mSPAD9suefk) · [Casal demo (0:48)](https://youtu.be/jU8_kDqUsig) · [macOS installation guide (1:10)](https://youtu.be/iGjTkvrLKTI) · [YouTube channel](https://www.youtube.com/@ValongoAudio)
 - **Trado docs:** [Trado User Guide](https://valongoaudio.com/docs/trado/) · [User Guide (repo)](docs/USER-GUIDE-TRADO.md) · [Quick Start (repo)](docs/QUICKSTART-TRADO.md)
 - **Casal docs:** [Casal User Guide](https://valongoaudio.com/docs/casal/) · [User Guide (repo)](docs/USER-GUIDE-CASAL.md)
 - **Deep dives:** [Polyrhythms, locks & repeatable chance](https://valongoaudio.com/blog/polyrhythms-locks-and-repeatable-chance/) · [Example prompts for Pazo](https://valongoaudio.com/docs/pazo/#example-prompts)
@@ -26,6 +27,8 @@ Program 32-part drum arrangements by hand, or start from 81 Drummer styles and m
 
 Trado emits MIDI only; it has no built-in sound engine. Your drum plug-in makes the sound.
 
+[![Watch Trado — Free MIDI Drum Sequencer for the Drum Plug-ins You Own (0:48)](https://img.youtube.com/vi/mSPAD9suefk/maxresdefault.jpg)](https://youtu.be/mSPAD9suefk)
+
 - **32 parts & Song Mode:** Arrange song blocks with per-part repeat counts, groove settings, and pattern rate.
 - **Per-step editing:** Set velocity, chance, note repeat, accent, flam, conditions, cell locks, and −63 to +63 ms offsets.
 - **81 styles & musical dynamics:** Pick a Drummer style or factory song, then pull the groove softer, harder, simpler, or busier in real time on the XY pad — keeping every velocity and kit shift musical. Drag any part or song into your DAW as `.mid`.
@@ -38,6 +41,8 @@ Trado emits MIDI only; it has no built-in sound engine. Your drum plug-in makes 
 Chords and bass for the instruments you already own. Pick one of 105 progressions or play your own, choose a voicing and a strum, and let polyrhythmic lanes turn it into a living chord part, arpeggio or bass line. Casal sends real MIDI to any instrument plug-in in your DAW — a synth, sampler, piano or pad. Vital and Surge XT have ready-made profiles; nothing is limited to them. Your instrument makes the sound.
 
 Casal emits MIDI only; it has no built-in sound engine. Your instrument makes the sound.
+
+[![Watch Casal — Free Chord, Arp & Bass Sequencer for the Synths You Own (0:48)](https://img.youtube.com/vi/jU8_kDqUsig/maxresdefault.jpg)](https://youtu.be/jU8_kDqUsig)
 
 - **A chord row you can draw or play:** Pick from 105 progressions or click blocks to write your own. Capture chords from a MIDI keyboard, and Casal names whatever you hold.
 - **Polyrhythmic lanes:** Gate, two melodies, chance, ratchets, slides, tie, velocity, offsets and CC — each lane with its own length, so a short loop takes bars to repeat.
@@ -68,6 +73,8 @@ If your DAW has an MCP server connected to your AI app, Pazo can use it to add t
 ## How to get started (macOS)
 
 ### 1. Download & install
+
+[![Watch the macOS installation guide (1:10)](https://img.youtube.com/vi/iGjTkvrLKTI/maxresdefault.jpg)](https://youtu.be/iGjTkvrLKTI)
 
 1. Download **`Trado-Casal-macOS-beta19.pkg`** from the [v1.0.0-beta.19 release](https://github.com/valongo-audio/trado-casal/releases/tag/v1.0.0-beta.19).
 2. Double-click **`Trado-Casal-macOS-beta19.pkg`** and follow the macOS Installer. It is **signed with an Apple Developer ID and notarized by Apple** (Universal `arm64` + `x86_64`, macOS 10.15+) and installs:
