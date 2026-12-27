@@ -1,6 +1,7 @@
 #include "StyleValidate.h"
 
 #include <algorithm>
+#include <bitset>
 #include <cmath>
 #include <cstdio>
 #include <set>
@@ -623,7 +624,7 @@ struct Validator
             {
                 for (std::size_t g = 0; g < chokeMasks.size(); ++g)
                 {
-                    if (__builtin_popcount (hitting & chokeMasks[g]) > 1)
+                    if (std::bitset<32> (hitting & chokeMasks[g]).count() > 1)
                     {
                         p.choke = s;
                         p.group = g;

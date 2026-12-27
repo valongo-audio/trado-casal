@@ -37,7 +37,7 @@ jobs:
     env:
       REZA_REPO: ${{ inputs.reza_repo || 'valongo-audio/reza' }}
       # The pinned commit must be a public Reza with Windows support: move it when promoting.
-      REZA_REF: ${{ inputs.reza_ref || (inputs.reza_repo != '' && inputs.reza_repo != 'valongo-audio/reza' && 'main') || '1497680458e107faf22bdc3381ca4c66ae6bf385' }}
+      REZA_REF: ${{ inputs.reza_ref || (inputs.reza_repo != '' && inputs.reza_repo != 'valongo-audio/reza' && 'main') || '01e4a4dfaa54757ad4c05ecae689c4a2cd07c0d8' }}
       INPUT_PACKAGE_NAME: ${{ inputs.package_name }}
       INPUT_DISPLAY_VERSION: ${{ inputs.display_version }}
       INPUT_PAZO_WHEEL_URL: ${{ inputs.pazo_wheel_url }}
@@ -85,7 +85,8 @@ jobs:
 
       - name: Build Trado, Casal, pazo-link and pazo-midi
         run: |
-          cmake --build build-win
+          # -k 0: one run reports every compile error, not only the first.
+          cmake --build build-win -- -k 0
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           # EXCLUDE_FROM_ALL in CMakeLists.txt: the default target leaves the two helpers out.
           cmake --build build-win --target pazo_link pazo_midi
@@ -100,7 +101,7 @@ jobs:
 
       - name: Build Reza and its factory kits tool
         if: env.REZA_REPO != 'none'
-        run: cmake --build reza-ci/build-win
+        run: cmake --build reza-ci/build-win -- -k 0
 
       - name: Test Reza
         if: env.REZA_REPO != 'none'

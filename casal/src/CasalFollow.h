@@ -9,6 +9,7 @@
 
 #include <algorithm>
 #include <array>
+#include <bitset>
 #include <cstdint>
 
 namespace casal
@@ -77,7 +78,7 @@ public:
     }
 
     int transpose() const { return transposeNow; }
-    int heldCount() const { return __builtin_popcountll (held[0]) + __builtin_popcountll (held[1]); }
+    int heldCount() const { return static_cast<int> (std::bitset<64> (held[0]).count() + std::bitset<64> (held[1]).count()); }
     bool chordActive (bool followOn) const { return followOn && heldCount() >= 2; }
 
     // The held notes as a chord: the lowest note is the root (in the octave of the progression's base note), and the other pitch

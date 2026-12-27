@@ -35,7 +35,7 @@ jobs:
     env:
       REZA_REPO: ${{ inputs.reza_repo || 'valongo-audio/reza' }}
       # The pinned commit must be a public Reza with Linux support: move it when promoting.
-      REZA_REF: ${{ inputs.reza_ref || (inputs.reza_repo != '' && inputs.reza_repo != 'valongo-audio/reza' && 'main') || '1497680458e107faf22bdc3381ca4c66ae6bf385' }}
+      REZA_REF: ${{ inputs.reza_ref || (inputs.reza_repo != '' && inputs.reza_repo != 'valongo-audio/reza' && 'main') || '01e4a4dfaa54757ad4c05ecae689c4a2cd07c0d8' }}
       INPUT_PACKAGE_NAME: ${{ inputs.package_name }}
       INPUT_PAZO_WHEEL_URL: ${{ inputs.pazo_wheel_url }}
       INPUT_PAZO_WHEEL_SHA256: ${{ inputs.pazo_wheel_sha256 }}
