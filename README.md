@@ -82,7 +82,7 @@ Everything comes from the [v1.0.0-beta.20 release](https://github.com/valongo-au
 | Windows, 64-bit (x64) | `Trado-Casal-Windows-x64-beta20.exe` | VST3 | Unsigned |
 | Linux x86_64 (glibc 2.35 or later) | `Trado-Casal-Linux-x86_64-beta20.tar.gz` | VST3 | Unsigned |
 
-See the [code signing policy](CODE_SIGNING_POLICY.md). The Windows and Linux builds are new in this beta: so far they have been tried with REAPER on Windows 11 and on Ubuntu under WSL2, not yet on a native Linux system. Please [report](https://github.com/valongo-audio/trado-casal/issues) what you find.
+See the [code signing policy](CODE_SIGNING_POLICY.md). Please [report](https://github.com/valongo-audio/trado-casal/issues) what you find.
 
 #### macOS
 
@@ -101,8 +101,6 @@ Double-click **`Trado-Casal-macOS-beta20.pkg`** and follow the macOS Installer. 
 The Installer lists every component: untick the plug-ins, formats or Pazo you do not want. The Pazo helpers always install so they stay matched to the plug-in binaries.
 
 To uninstall, run `sudo bash "/Library/Application Support/Valongo Audio/uninstall.sh"`. Your presets, styles and songs in `~/Library/Application Support/Valongo Audio` are never touched.
-
-> **Upgrading from Beta 6 or earlier?** Projects saved with those versions do not keep the state of Trado and Casal; start new projects with this installer.
 
 #### Windows
 
