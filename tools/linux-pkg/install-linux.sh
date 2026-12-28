@@ -11,10 +11,10 @@ Usage:
   ./install-linux.sh [options]
 
 Options:
-  --with-pazo                 Also set up Pazo (AI orchestrator; needs an internet connection)
+  --with-pazo                 Set up Pazo, the AI orchestrator, without asking (needs an internet connection)
   --without-pazo              Do not set up Pazo
   --pazo-wheel <path-or-url>  Set up Pazo from this .whl (implies --with-pazo)
-  -y, --non-interactive       Never ask; Pazo only with --with-pazo
+  -y, --non-interactive       Never ask; Pazo is set up unless --without-pazo
   -h, --help                  Show this help
 USAGE
 }
@@ -113,11 +113,11 @@ if [ -f "$MANIFEST" ] && grep -q '^pazo' "$MANIFEST"; then record pazo installed
 mv -f "$NEW_MANIFEST" "$MANIFEST"
 
 if [ -z "$WITH_PAZO" ]; then
-  WITH_PAZO=0
+  WITH_PAZO=1
   if [ "$INTERACTIVE" -eq 1 ] && [ -t 0 ]; then
-    printf 'Also set up Pazo, the AI orchestrator? It downloads uv and Python packages. [y/N] '
+    printf 'Set up Pazo, the AI orchestrator? It downloads uv and Python packages. [Y/n] '
     read -r answer || answer=""
-    case "$answer" in y|Y|yes|YES) WITH_PAZO=1 ;; esac
+    case "$answer" in n|N|no|NO) WITH_PAZO=0 ;; esac
   fi
 fi
 

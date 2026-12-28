@@ -137,8 +137,9 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/unpacked" "$RUNNER_TEMP/home"
           tar -xzf "dist/$PACKAGE_NAME.tar.gz" -C "$RUNNER_TEMP/unpacked"
+          ls "$RUNNER_TEMP/unpacked/$PACKAGE_NAME/pazo/"pazo-*.whl
           export HOME="$RUNNER_TEMP/home"
-          "$RUNNER_TEMP/unpacked/$PACKAGE_NAME/install-linux.sh" --non-interactive
+          "$RUNNER_TEMP/unpacked/$PACKAGE_NAME/install-linux.sh" --non-interactive --without-pazo
           data="$HOME/.local/share/Valongo Audio"
           "$data/bin/pazo-link" --version
           "$data/bin/pazo-midi" --version

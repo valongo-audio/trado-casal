@@ -28,7 +28,8 @@ Options:
   --reza-kits-tool <file>  reza_factory_kits_install (default: <reza-build>/reza_factory_kits_install)
   --without-reza           Package without Reza
   --pazo-wheel <path.whl>  Bundle a local Pazo wheel
-  --pazo-wheel-url <url>   Install Pazo from this URL (default: the one of the macOS package)
+  --pazo-wheel-url <url>   Download and bundle this wheel (default: the one of the macOS package;
+                           another URL needs PAZO_WHEEL_SHA256)
 USAGE
 }
 
@@ -145,12 +146,14 @@ if [ -n "$PAZO_WHEEL" ]; then
   case "$(basename "$PAZO_WHEEL")" in pazo-*.whl) ;; *) die "the wheel must be named pazo-*.whl" ;; esac
   cp "$PAZO_WHEEL" "$STAGE/pazo/"
 else
-  if [ -z "$PAZO_WHEEL_URL" ]; then
-    PAZO_WHEEL_URL="$(sed -nE 's/^DEFAULT_PAZO_WHEEL_URL="([^"]+)"$/\1/p' "$REPO_ROOT/tools/package-trado-macos-pkg.sh")"
-    [ -n "$PAZO_WHEEL_URL" ] || die "no default Pazo wheel URL found"
-  fi
-  case "$PAZO_WHEEL_URL" in https://*) ;; *) die "the Pazo wheel URL must be https" ;; esac
-  printf '%s\n' "$PAZO_WHEEL_URL" >"$STAGE/pazo/pazo-wheel-url.txt"
+  mac_script="$REPO_ROOT/tools/package-trado-macos-pkg.sh"
+  default_url="$(sed -nE 's/^DEFAULT_PAZO_WHEEL_URL="([^"]+)"$/\1/p' "$mac_script")"
+  default_sha="$(sed -nE 's/^DEFAULT_PAZO_WHEEL_SHA256="([^"]+)"$/\1/p' "$mac_script")"
+  [ -n "$default_url" ] && [ -n "$default_sha" ] || die "no default Pazo wheel found"
+  [ -n "$PAZO_WHEEL_URL" ] || PAZO_WHEEL_URL="$default_url"
+  wheel_sha="${PAZO_WHEEL_SHA256:-}"
+  if [ -z "$wheel_sha" ] && [ "$PAZO_WHEEL_URL" = "$default_url" ]; then wheel_sha="$default_sha"; fi
+  bash "$REPO_ROOT/tools/fetch-pazo-wheel.sh" "$PAZO_WHEEL_URL" "$wheel_sha" "$STAGE/pazo" >/dev/null
 fi
 
 cp "$ASSETS/install-linux.sh" "$ASSETS/uninstall-linux.sh" "$ASSETS/README-LINUX-ALPHA.txt" "$STAGE/"

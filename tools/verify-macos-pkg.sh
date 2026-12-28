@@ -192,14 +192,11 @@ test -x "$CHECK_DIR/pazo.pkg/Scripts/postinstall"
 shopt -s nullglob
 pazo_whls=("$pazo_dir"/pazo-*.whl)
 shopt -u nullglob
-if [ "${#pazo_whls[@]}" -gt 0 ]; then
-  pazo_source="bundled wheel $(basename "${pazo_whls[0]}")"
-elif [ -s "$pazo_dir/pazo-wheel-url.txt" ]; then
-  pazo_source="wheel URL $(head -n 1 "$pazo_dir/pazo-wheel-url.txt")"
-else
-  echo "Error: pazo.pkg must include either a pazo-*.whl or pazo-wheel-url.txt" >&2
+if [ "${#pazo_whls[@]}" -ne 1 ]; then
+  echo "Error: pazo.pkg must include one pazo-*.whl (found ${#pazo_whls[@]})" >&2
   exit 1
 fi
+pazo_source="bundled wheel $(basename "${pazo_whls[0]}")"
 # Installer documentation must refer to this release. The independently released,
 # immutable Pazo wheel may retain a historical installer reference in its metadata.
 beta="$(sed -n 's/.*<title>.* Beta \([0-9][0-9]*\)<\/title>.*/\1/p' "$dist")"

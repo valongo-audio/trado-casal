@@ -20,6 +20,7 @@ PACKAGE_NAME="${TRADO_PKG_NAME:-Trado-Casal-macOS-beta19}"
 PKG_VERSION="${TRADO_PKG_VERSION:-}"
 DISPLAY_VERSION="${TRADO_DISPLAY_VERSION:-}"
 DEFAULT_PAZO_WHEEL_URL="https://github.com/valongo-audio/pazo/releases/download/v1.0.0-beta.22/pazo-1.0.0b22-py3-none-any.whl"
+DEFAULT_PAZO_WHEEL_SHA256="3415f10d3935e17d4df9c86113308d860958da8481db3e72ed314c3b59f494a7"
 PAZO_WHEEL="${PAZO_WHEEL:-}"
 PAZO_WHEEL_URL="${PAZO_WHEEL_URL:-}"
 CODESIGN_IDENTITY="${CODESIGN_IDENTITY:-}"
@@ -46,7 +47,7 @@ Options:
   --pkg-version <x.y.z>         Numeric pkgbuild version (default: CMake project VERSION)
   --display-version <label>     Display version shown in Installer UI (default: derived from --name / --pkg-version)
   --pazo-wheel <path.whl>       Bundle a local Pazo .whl inside the optional Pazo component (or set PAZO_WHEEL)
-  --pazo-wheel-url <url>        Configure the optional Pazo component to install from this wheel URL (or set PAZO_WHEEL_URL)
+  --pazo-wheel-url <url>        Download this wheel and bundle it (or set PAZO_WHEEL_URL, with PAZO_WHEEL_SHA256)
   --reza-build <dir>            Add Reza from this Reza build directory (the one that holds
                                 Reza_artefacts/<BUILD_TYPE>/{VST3,AU}; use the Universal one for a release), or set REZA_BUILD.
                                 Without it the package is the one without Reza.
@@ -378,6 +379,14 @@ mkdir -p "$OUT_DIR"
 WORK_DIR="$(mktemp -d "${TMPDIR:-/tmp}/trado-pkg.XXXXXX")"
 trap 'rm -rf "$WORK_DIR"' EXIT
 
+# Every package carries Pazo: a wheel URL is downloaded and verified now, not when the user installs.
+if [ -z "$PAZO_WHEEL" ]; then
+  wheel_sha="${PAZO_WHEEL_SHA256:-}"
+  if [ -z "$wheel_sha" ] && [ "$PAZO_WHEEL_URL" = "$DEFAULT_PAZO_WHEEL_URL" ]; then wheel_sha="$DEFAULT_PAZO_WHEEL_SHA256"; fi
+  mkdir "$WORK_DIR/wheel"
+  PAZO_WHEEL="$(bash "$(dirname "${BASH_SOURCE[0]}")/fetch-pazo-wheel.sh" "$PAZO_WHEEL_URL" "$wheel_sha" "$WORK_DIR/wheel")"
+fi
+
 STAGE_VST3="$WORK_DIR/root-vst3"
 STAGE_AU="$WORK_DIR/root-au"
 STAGE_CASAL_VST3="$WORK_DIR/root-casal-vst3"
@@ -468,15 +477,9 @@ chmod 0755 "$STAGE_AU_SCRIPTS/postinstall"
 
 cp "$PKG_ASSETS/install-pazo.sh" "$PAZO_DIR_STAGED/install-pazo.sh"
 chmod 0755 "$PAZO_DIR_STAGED/install-pazo.sh"
-if [ -n "$PAZO_WHEEL" ]; then
-  cp "$PAZO_WHEEL" "$PAZO_DIR_STAGED/$(basename "$PAZO_WHEEL")"
-  chmod 0644 "$PAZO_DIR_STAGED/$(basename "$PAZO_WHEEL")"
-  echo "Bundling Pazo wheel: $(basename "$PAZO_WHEEL")"
-else
-  printf '%s\n' "$PAZO_WHEEL_URL" > "$PAZO_DIR_STAGED/pazo-wheel-url.txt"
-  chmod 0644 "$PAZO_DIR_STAGED/pazo-wheel-url.txt"
-  echo "Configuring Pazo wheel URL: $PAZO_WHEEL_URL"
-fi
+cp "$PAZO_WHEEL" "$PAZO_DIR_STAGED/$(basename "$PAZO_WHEEL")"
+chmod 0644 "$PAZO_DIR_STAGED/$(basename "$PAZO_WHEEL")"
+echo "Bundling Pazo wheel: $(basename "$PAZO_WHEEL")"
 cp "$PKG_ASSETS/pazo-scripts/postinstall" "$STAGE_PAZO_SCRIPTS/postinstall"
 chmod 0755 "$STAGE_PAZO_SCRIPTS/postinstall"
 

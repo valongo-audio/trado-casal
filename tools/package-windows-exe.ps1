@@ -15,7 +15,7 @@ param(
     [string]$DisplayVersion = '',  # the version the setup shows; default "<version> Beta"
     [string]$PazoWheel = '',       # a local pazo-*.whl to bundle
     [string]$PazoWheelUrl = '',    # default: the URL the macOS package uses
-    [string]$PazoWheelSha256 = '', # with -PazoWheelUrl: download, verify and bundle the wheel
+    [string]$PazoWheelSha256 = '', # required with a -PazoWheelUrl other than the default
     [switch]$WithoutReza,
     [switch]$Build,
     [string]$Iscc = ''
@@ -163,24 +163,22 @@ if ($PazoWheel) {
     Copy-Item -LiteralPath $PazoWheel -Destination $pazo
     Write-Host "Bundling Pazo wheel: $(Split-Path -Leaf $PazoWheel)"
 } else {
-    if (-not $PazoWheelUrl) {
-        if ($PazoWheelSha256) { throw '-PazoWheelSha256 needs -PazoWheelUrl.' }
-        $macScript = Get-Content -Raw -LiteralPath (Join-Path $PSScriptRoot 'package-trado-macos-pkg.sh')
-        if ($macScript -notmatch 'DEFAULT_PAZO_WHEEL_URL="([^"]+)"') { throw 'No default Pazo wheel URL found.' }
-        $PazoWheelUrl = $Matches[1]
-    }
+    # Every setup carries Pazo: the wheel is downloaded and verified now, not when the user installs.
+    $macScript = Get-Content -Raw -LiteralPath (Join-Path $PSScriptRoot 'package-trado-macos-pkg.sh')
+    if ($macScript -notmatch 'DEFAULT_PAZO_WHEEL_URL="([^"]+)"') { throw 'No default Pazo wheel URL found.' }
+    $defaultUrl = $Matches[1]
+    if ($macScript -notmatch 'DEFAULT_PAZO_WHEEL_SHA256="([0-9a-fA-F]{64})"') { throw 'No default Pazo wheel SHA-256 found.' }
+    $defaultSha = $Matches[1]
+    if (-not $PazoWheelUrl) { $PazoWheelUrl = $defaultUrl }
+    if (-not $PazoWheelSha256 -and $PazoWheelUrl -eq $defaultUrl) { $PazoWheelSha256 = $defaultSha }
+    if (-not $PazoWheelSha256) { throw "Pass -PazoWheelSha256 with the SHA-256 of $PazoWheelUrl" }
     if (-not $PazoWheelUrl.StartsWith('https://')) { throw "The Pazo wheel URL must be https: $PazoWheelUrl" }
-    if ($PazoWheelSha256) {
-        $wheelFile = Join-Path $pazo (Split-Path -Leaf ([Uri]$PazoWheelUrl).AbsolutePath)
-        if ((Split-Path -Leaf $wheelFile) -notlike 'pazo-*.whl') { throw "The URL must end in pazo-*.whl: $PazoWheelUrl" }
-        Invoke-WebRequest -UseBasicParsing -Uri $PazoWheelUrl -OutFile $wheelFile
-        $actual = (Get-FileHash -Algorithm SHA256 -LiteralPath $wheelFile).Hash
-        if ($actual -ne $PazoWheelSha256.Trim()) { throw "Pazo wheel SHA-256 mismatch: expected $PazoWheelSha256, got $actual" }
-        Write-Host "Bundling the verified Pazo wheel from $PazoWheelUrl"
-    } else {
-        Set-Content -LiteralPath (Join-Path $pazo 'pazo-wheel-url.txt') -Value $PazoWheelUrl -Encoding Ascii
-        Write-Host "Configuring Pazo wheel URL: $PazoWheelUrl"
-    }
+    $wheelFile = Join-Path $pazo (Split-Path -Leaf ([Uri]$PazoWheelUrl).AbsolutePath)
+    if ((Split-Path -Leaf $wheelFile) -notlike 'pazo-*.whl') { throw "The URL must end in pazo-*.whl: $PazoWheelUrl" }
+    Invoke-WebRequest -UseBasicParsing -Uri $PazoWheelUrl -OutFile $wheelFile
+    $actual = (Get-FileHash -Algorithm SHA256 -LiteralPath $wheelFile).Hash
+    if ($actual -ne $PazoWheelSha256.Trim()) { throw "Pazo wheel SHA-256 mismatch: expected $PazoWheelSha256, got $actual" }
+    Write-Host "Bundling the verified Pazo wheel from $PazoWheelUrl"
 }
 
 # --- Setup -------------------------------------------------------------------
