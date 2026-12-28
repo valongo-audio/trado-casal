@@ -45,6 +45,55 @@ function Find-Uv {
     return $null
 }
 
+# uv reaches its own Python through a link per minor version. A failed run can leave one that cannot be followed
+# (os error 448), and every later attempt then fails on it. Removes only such a link, never a real folder or a link
+# that works. Returns $true if it removed one.
+function Remove-BrokenPythonLink([string]$Uv) {
+    $ErrorActionPreference = 'Continue'  # this function only; see Invoke-Logged
+    $pythonDir = & $Uv python dir 2>$null | Select-Object -First 1
+    if (-not $pythonDir -or -not (Test-Path -LiteralPath $pythonDir)) { return $false }
+    $links = @(Get-ChildItem -LiteralPath $pythonDir -Force | Where-Object {
+            $_.Name -match '^cpython-3\.12-windows-[^-]+-none$' -and ($_.Attributes -band [IO.FileAttributes]::ReparsePoint) })
+    $removed = $false
+    foreach ($link in $links) {
+        $python = Join-Path $link.FullName 'python.exe'
+        if (Test-Path -LiteralPath $python -PathType Leaf -ErrorAction SilentlyContinue) { continue }
+        $link.Delete()  # the link itself, not what it points to
+        Write-Log "Removed a Python link that could not be followed: $($link.FullName)"
+        $removed = $true
+    }
+    return $removed
+}
+
+# An AI app keeps pazo-mcp running and Windows does not let uv replace files that are in use: the update stops halfway
+# and leaves Pazo broken. Stops only what runs from uv's Pazo folder or its two launchers, and what those started.
+function Stop-RunningPazo([string]$Uv) {
+    $ErrorActionPreference = 'Continue'  # this function only; see Invoke-Logged
+    $toolDir = & $Uv tool dir 2>$null | Select-Object -First 1
+    $binDir = & $Uv tool dir --bin 2>$null | Select-Object -First 1
+    if (-not $toolDir -or -not $binDir) { return }
+    $pazoDir = (Join-Path $toolDir 'pazo') + '\'
+    $launchers = @((Join-Path $binDir 'pazo.exe'), (Join-Path $binDir 'pazo-mcp.exe'))
+    $processes = @(Get-CimInstance Win32_Process -ErrorAction SilentlyContinue | Where-Object { $_.ProcessId -ne $PID })
+    $running = @($processes | Where-Object {
+            $_.ExecutablePath -and
+            ($launchers -contains $_.ExecutablePath -or $_.ExecutablePath.StartsWith($pazoDir, [StringComparison]::OrdinalIgnoreCase))
+        })
+    if (-not $running) { return }
+    # The venv's python.exe starts uv's own Python, which holds Pazo's libraries but lives outside its folder.
+    do {
+        $ids = @($running | ForEach-Object { $_.ProcessId })
+        $children = @($processes | Where-Object {
+                $_.Name -like 'python*.exe' -and $ids -contains $_.ParentProcessId -and $ids -notcontains $_.ProcessId })
+        $running += $children
+    } while ($children)
+    Write-Log "Closing $($running.Count) running Pazo process(es) to update them. Reopen your AI app afterwards."
+    foreach ($process in $running) {
+        Stop-Process -Id $process.ProcessId -Force -ErrorAction SilentlyContinue
+        Wait-Process -Id $process.ProcessId -Timeout 10 -ErrorAction SilentlyContinue
+    }
+}
+
 function Get-WheelSource {
     if ($Wheel) { return $Wheel }
     $bundled = Get-ChildItem -LiteralPath $PSScriptRoot -Filter 'pazo-*.whl' | Sort-Object Name | Select-Object -Last 1
@@ -92,12 +141,22 @@ function Install-Pazo {
     $installArgs = @('tool', 'install', '--force', '--no-build', '--reinstall-package', 'pazo', '--python', '3.12')
     if ($FromInstaller) { $installArgs += '--no-progress' }
     if (-not $env:UV_HTTP_TIMEOUT) { $env:UV_HTTP_TIMEOUT = '30' }
+    Remove-BrokenPythonLink $uv | Out-Null  # left by an earlier attempt
+    Stop-RunningPazo $uv
     $code = Invoke-Logged $uv ($installArgs + $spec)
+    if ($code -ne 0 -and (Remove-BrokenPythonLink $uv)) {
+        Write-Log 'Trying again...'
+        $code = Invoke-Logged $uv ($installArgs + $spec)
+    }
     if ($code -ne 0 -and $isLocal) {
         Write-Log 'Online install failed; trying an offline install from the local cache...'
+        Stop-RunningPazo $uv  # an AI app may have started it again
         $code = Invoke-Logged $uv ($installArgs + '--offline' + $spec)
     }
-    if ($code -ne 0) { throw "uv tool install failed (exit $code). The first install needs an internet connection." }
+    if ($code -ne 0) {
+        Remove-BrokenPythonLink $uv | Out-Null  # so that it does not block the next attempt
+        throw "uv tool install failed (exit $code). The first install needs an internet connection."
+    }
 
     # Adds uv's tool folder to the user's PATH for new terminals.
     Invoke-Logged $uv @('tool', 'update-shell') | Out-Null

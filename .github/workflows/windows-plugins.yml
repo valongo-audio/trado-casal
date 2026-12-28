@@ -32,7 +32,7 @@ jobs:
     env:
       REZA_REPO: ${{ inputs.reza_repo || 'valongo-audio/reza' }}
       # The pinned commit must be a public Reza with Windows support: move it when promoting.
-      REZA_REF: ${{ inputs.reza_ref || (inputs.reza_repo != '' && inputs.reza_repo != 'valongo-audio/reza' && 'main') || '77555bd93ed200c8444fd01495b76a29cd7100fa' }}
+      REZA_REF: ${{ inputs.reza_ref || (inputs.reza_repo != '' && inputs.reza_repo != 'valongo-audio/reza' && 'main') || 'fefb2be9cb4f261caea68da6f991028753394f9d' }}
       INPUT_PACKAGE_NAME: ${{ inputs.package_name }}
       INPUT_DISPLAY_VERSION: ${{ inputs.display_version }}
       INPUT_PAZO_WHEEL_URL: ${{ inputs.pazo_wheel_url }}
@@ -180,3 +180,34 @@ jobs:
             dist-symbols/${{ env.PACKAGE_NAME }}.pdb.zip.sha256
           retention-days: 90
           if-no-files-found: error
+
+      - name: Check that Pazo updates while its MCP server is running
+        run: |
+          $wheel = $env:INPUT_PAZO_WHEEL_URL
+          if (-not $wheel) {
+            if ((Get-Content -Raw tools/package-trado-macos-pkg.sh) -notmatch 'DEFAULT_PAZO_WHEEL_URL="([^"]+)"') { throw 'No Pazo wheel URL' }
+            $wheel = $Matches[1]
+          }
+          $install = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', 'tools\win-installer\install-pazo.ps1', '-DryRun', '-Wheel', $wheel)
+          powershell.exe @install
+          if ($LASTEXITCODE -ne 0) { throw 'The first install failed' }
+          $uv = (Get-Command uv.exe -ErrorAction SilentlyContinue).Source
+          if (-not $uv) { $uv = Join-Path $env:USERPROFILE '.local\bin\uv.exe' }
+          # The two ways an AI app starts it. They wait on their input, which stays open.
+          $servers = @(
+              @{ File = Join-Path (& $uv tool dir) 'pazo\Scripts\python.exe'; Arguments = '-m pazo.mcp_server' },
+              @{ File = Join-Path (& $uv tool dir --bin) 'pazo-mcp.exe'; Arguments = '' }
+          ) | ForEach-Object {
+              $info = [Diagnostics.ProcessStartInfo]::new($_.File, $_.Arguments)
+              $info.UseShellExecute = $false
+              $info.RedirectStandardInput = $true
+              $info.RedirectStandardOutput = $true
+              [Diagnostics.Process]::Start($info)
+          }
+          Start-Sleep -Seconds 10
+          if ($servers | Where-Object HasExited) { throw 'pazo-mcp did not stay running' }
+          powershell.exe @install
+          if ($LASTEXITCODE -ne 0) { throw 'The update with pazo-mcp running failed' }
+          if ($servers | Where-Object { -not $_.HasExited }) { throw 'A pazo-mcp server is still running' }
+          & (Join-Path (& $uv tool dir --bin) 'pazo.exe') --version
+          if ($LASTEXITCODE -ne 0) { throw 'Pazo does not start after the update' }

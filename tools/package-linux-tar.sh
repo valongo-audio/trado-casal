@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Packages the Linux x86_64 build (alpha) as a .tar.gz with its .sha256: Trado, Casal and Reza (VST3), pazo-link,
+# Packages the Linux x86_64 build (beta) as a .tar.gz with its .sha256: Trado, Casal and Reza (VST3), pazo-link,
 # pazo-midi, the factory content and the scripts of tools/linux-pkg.
 set -euo pipefail
 
@@ -22,7 +22,7 @@ Usage:
   bash tools/package-linux-tar.sh [BUILD_DIR] [OUT_DIR] [options]
 
 Options:
-  --name <name>            Package and folder name (default: Trado-Casal-Linux-x86_64-<version>-alpha)
+  --name <name>            Package and folder name (default: Trado-Casal-Linux-x86_64-<version>-beta)
   --reza-build <dir>       Reza build directory (default: <reza-root>/build)
   --reza-root <dir>        Reza checkout (default: ../drum-synth, then ../reza)
   --reza-kits-tool <file>  reza_factory_kits_install (default: <reza-build>/reza_factory_kits_install)
@@ -67,7 +67,7 @@ case "$OUT_DIR" in /*) ;; *) OUT_DIR="$REPO_ROOT/$OUT_DIR" ;; esac
 
 VERSION="$(sed -nE 's/^project\(Trado VERSION ([0-9]+(\.[0-9]+)*).*/\1/p' "$REPO_ROOT/CMakeLists.txt" | head -n 1)"
 [ -n "$VERSION" ] || die "no version in CMakeLists.txt"
-[ -n "$PACKAGE_NAME" ] || PACKAGE_NAME="Trado-Casal-Linux-x86_64-$VERSION-alpha"
+[ -n "$PACKAGE_NAME" ] || PACKAGE_NAME="Trado-Casal-Linux-x86_64-$VERSION-beta"
 case "$PACKAGE_NAME" in *[!A-Za-z0-9._-]*|.*) die "unsafe package name: $PACKAGE_NAME" ;; esac
 [ -z "$PAZO_WHEEL" ] || [ -z "$PAZO_WHEEL_URL" ] || die "pass --pazo-wheel or --pazo-wheel-url, not both"
 
@@ -156,7 +156,7 @@ else
   bash "$REPO_ROOT/tools/fetch-pazo-wheel.sh" "$PAZO_WHEEL_URL" "$wheel_sha" "$STAGE/pazo" >/dev/null
 fi
 
-cp "$ASSETS/install-linux.sh" "$ASSETS/uninstall-linux.sh" "$ASSETS/README-LINUX-ALPHA.txt" "$STAGE/"
+cp "$ASSETS/install-linux.sh" "$ASSETS/uninstall-linux.sh" "$ASSETS/README-LINUX-BETA.txt" "$STAGE/"
 
 # The same modes whatever the umask and the checkout.
 chmod -R u=rwX,go=rX "$STAGE"

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Installs Trado, Casal and Reza (VST3), the Pazo helpers and the factory content for the current user. Alpha.
+# Installs Trado, Casal and Reza (VST3), the Pazo helpers and the factory content for the current user. Beta.
 # Run it from the unpacked folder, without sudo. Running it again upgrades; your songs, kits and presets stay.
 set -euo pipefail
 

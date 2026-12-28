@@ -1,8 +1,9 @@
-Valongo Audio for Linux x86_64 - ALPHA
+Valongo Audio for Linux x86_64 - BETA
 Trado, Casal and Reza (VST3), the Pazo helpers and Pazo.
 
-This is an early build. It has been compiled and checked automatically, but not yet tried in a DAW on a real Linux
-system. Expect problems, and please report them.
+This is a beta build. It is compiled and checked automatically, and has been tried with REAPER on Ubuntu under WSL2,
+not yet on a native Linux system. Expect problems, and please report them:
+https://github.com/valongo-audio/trado-casal/issues
 
 INSTALL
   tar -xzf Trado-Casal-Linux-x86_64-*.tar.gz

@@ -33,6 +33,12 @@ SolidCompression=yes
 WizardStyle=modern
 UninstallDisplayName=Valongo Audio
 CloseApplications=yes
+; Inno Setup 6.7 turns RedirectionGuard on by default, and the programs in [Run] inherit it: uv then cannot follow the
+; link it creates for its own Python (os error 448). runasoriginaluser does not avoid it if the setup was started as
+; administrator.
+#if Ver >= 0x06070000
+RedirectionGuard=no
+#endif
 
 [Types]
 Name: "standard"; Description: "Full suite: instruments and Pazo"

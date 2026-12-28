@@ -1,4 +1,4 @@
-name: Linux plugins (alpha)
+name: Linux plugins (beta)
 
 'on':
   workflow_dispatch:
@@ -10,7 +10,7 @@ name: Linux plugins (alpha)
         description: "Reza branch, tag or commit (empty: the pinned commit, or main for another repository)"
         default: ''
       package_name:
-        description: 'Name of the archive without .tar.gz (empty: Trado-Casal-Linux-x86_64-<version>-alpha)'
+        description: 'Name of the archive without .tar.gz (empty: Trado-Casal-Linux-x86_64-<version>-beta)'
         default: ''
       pazo_wheel_url:
         description: 'Pazo wheel URL (empty: the one of the macOS package)'
@@ -30,7 +30,7 @@ jobs:
     env:
       REZA_REPO: ${{ inputs.reza_repo || 'valongo-audio/reza' }}
       # The pinned commit must be a public Reza with Linux support: move it when promoting.
-      REZA_REF: ${{ inputs.reza_ref || (inputs.reza_repo != '' && inputs.reza_repo != 'valongo-audio/reza' && 'main') || '77555bd93ed200c8444fd01495b76a29cd7100fa' }}
+      REZA_REF: ${{ inputs.reza_ref || (inputs.reza_repo != '' && inputs.reza_repo != 'valongo-audio/reza' && 'main') || 'fefb2be9cb4f261caea68da6f991028753394f9d' }}
       INPUT_PACKAGE_NAME: ${{ inputs.package_name }}
       INPUT_PAZO_WHEEL_URL: ${{ inputs.pazo_wheel_url }}
       INPUT_PAZO_WHEEL_SHA256: ${{ inputs.pazo_wheel_sha256 }}
@@ -106,7 +106,7 @@ jobs:
           name="$INPUT_PACKAGE_NAME"
           if [ -z "$name" ]; then
             version="$(sed -nE 's/^project\(Trado VERSION ([0-9.]+).*/\1/p' CMakeLists.txt)"
-            name="Trado-Casal-Linux-x86_64-$version-alpha"
+            name="Trado-Casal-Linux-x86_64-$version-beta"
           fi
           echo "PACKAGE_NAME=$name" >> "$GITHUB_ENV"
           args=(build dist --name "$name")
