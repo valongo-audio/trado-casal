@@ -345,11 +345,20 @@ int run (const Command& command)
 }
 } // namespace
 
+// On Windows a narrow argv is in the ANSI code page: wmain keeps the accented paths.
+#if defined(_WIN32)
+int wmain (int argc, wchar_t** argv)
+{
+    juce::StringArray args;
+    for (int i = 1; i < argc; ++i)
+        args.add (juce::String (argv[i]));
+#else
 int main (int argc, char** argv)
 {
     juce::StringArray args;
     for (int i = 1; i < argc; ++i)
         args.add (juce::String::fromUTF8 (argv[i]));
+#endif
 
     if (args.size() == 1 && args[0] == "--version")
     {

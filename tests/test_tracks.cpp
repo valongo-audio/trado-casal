@@ -2,6 +2,7 @@
 
 #include "Scheduler.h"
 
+#include <memory>
 #include <set>
 #include <vector>
 

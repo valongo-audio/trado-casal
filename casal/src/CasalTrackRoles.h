@@ -127,7 +127,8 @@ struct RolePlan
 inline BankSnapshot roleBank (const BankSnapshot& templateBank, int usedParts, TrackRole role, const Library& lib, const std::string& preferredGenre, const RolePlan* plan,
                               std::array<std::string, kPatterns>& syncedChords, std::array<std::string, kPatterns>& syncedKeys)
 {
-    BankSnapshot newBank = PatternBank().snapshot();
+    const auto blank = std::make_unique<PatternBank>(); // 120 KB: not on the stack
+    BankSnapshot newBank = blank->snapshot();
     newBank.active = 0;
 
     const auto& spec = specOf (role);
@@ -210,12 +211,12 @@ inline std::optional<juce::String> addTrackWithRole (const juce::var& base,
         return std::nullopt;
 
     // Start from the song's common parts/names/harmony using track 0 as the harmonic template.
-    const auto templateBank = instanceBank (*loaded, 0);
+    const std::unique_ptr<BankSnapshot> templateBank (new BankSnapshot (instanceBank (*loaded, 0)));
     const int usedParts = std::clamp (songPartCount (*loaded), 1, kPatterns);
 
     std::array<std::string, kPatterns> syncedChords, syncedKeys;
-    const auto newBank = roleBank (templateBank, usedParts, role, lib, preferredGenre, plan, syncedChords, syncedKeys);
-    return writeSongFile (base, trackName, false, newBank, lib, syncedChords, syncedKeys);
+    const std::unique_ptr<BankSnapshot> newBank (new BankSnapshot (roleBank (*templateBank, usedParts, role, lib, preferredGenre, plan, syncedChords, syncedKeys)));
+    return writeSongFile (base, trackName, false, *newBank, lib, syncedChords, syncedKeys);
 }
 
 } // namespace casal::roles

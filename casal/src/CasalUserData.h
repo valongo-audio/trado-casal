@@ -11,6 +11,7 @@
 #include "CasalBlockSig.h"
 #include "CasalBlocks.h"
 #include "CasalLibrary.h"
+#include "ValongoJucePaths.h"
 
 #include <algorithm>
 #include <set>
@@ -34,8 +35,7 @@ struct Loaded
 
 inline juce::File defaultDirectory()
 {
-    return juce::File::getSpecialLocation (juce::File::userApplicationDataDirectory)
-        .getChildFile ("Application Support").getChildFile ("Valongo Audio").getChildFile ("Casal");
+    return valongo::userDataDirectory().getChildFile ("Casal");
 }
 
 /** The folder of a table inside the data folder: its name capitalized ("styles" -> "Styles"), like Songs and like Trado's folders. */
@@ -162,7 +162,7 @@ inline Loaded load (const juce::File& dir)
         int added = 0; // ids that are not in the factory table: the ones that grow it
         for (const auto& file : files)
         {
-            const auto name = file.getRelativePathFrom (dir);
+            const auto name = file.getRelativePathFrom (dir).replaceCharacter ('\\', '/'); // the same on Windows
             const auto discard = [&] (const juce::String& reason) { out.discarded.push_back ({ name, reason }); };
 
             if (file.getSize() > kMaxFileBytes)

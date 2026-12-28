@@ -9,6 +9,7 @@
 #include <array>
 #include <atomic>
 #include <cstdint>
+#include <memory>
 #include <mutex>
 #include <random>
 #include <string>
@@ -1326,6 +1327,20 @@ private:
     std::atomic<bool> followTradoValue { true };
     std::array<std::atomic<int>, kPatterns> partBarsValue {};
 };
+
+// A PatternBank is 120 KB and a BankSnapshot 40 KB, and a Windows thread has 1 MB of stack: a function that needs a bank of
+// its own keeps it on the heap. `new BankSnapshot (...)` builds the snapshot there, without a copy on the caller's stack.
+inline std::unique_ptr<BankSnapshot> snapshotOnHeap (const PatternBank& bank)
+{
+    return std::unique_ptr<BankSnapshot> (new BankSnapshot (bank.snapshot()));
+}
+
+// The bank of a new instance.
+inline std::unique_ptr<BankSnapshot> newBankSnapshot()
+{
+    const auto bank = std::make_unique<PatternBank>();
+    return snapshotOnHeap (*bank);
+}
 
 // UI thread only. Randomizes one lane over all 32 cells, skipping the locked ones; it never touches the key or the chord lane.
 // Musical rules (the same weights the generator uses, C35):

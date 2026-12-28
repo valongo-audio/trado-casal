@@ -1,10 +1,16 @@
 #!/usr/bin/env bash
 # Install uv (if missing), install Pazo with MCP support via uv, and run `pazo setup`.
-# Invoked as the desktop user by the macOS .pkg postinstall (and safe to re-run manually in Terminal).
+# Invoked as the desktop user by the macOS .pkg postinstall and by install-linux.sh (and safe to re-run manually).
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-RETRY_CMD="bash \"/Library/Application Support/Valongo Audio/pazo/install-pazo.sh\""
+if [ "$(uname -s)" = "Darwin" ]; then
+  OS_NAME="macOS"
+  RETRY_CMD="bash \"/Library/Application Support/Valongo Audio/pazo/install-pazo.sh\""
+else
+  OS_NAME="Linux"
+  RETRY_CMD="bash \"$SCRIPT_DIR/install-pazo.sh\""
+fi
 
 FROM_PKG=0
 WHEEL_OVERRIDE="${PAZO_WHEEL_SOURCE:-}"
@@ -52,7 +58,7 @@ done
 
 if [ "$(id -u)" -eq 0 ] && [ "${PAZO_ALLOW_ROOT:-0}" != "1" ]; then
   echo "Error: do not run install-pazo.sh with sudo." >&2
-  echo "Run it as your normal macOS user:" >&2
+  echo "Run it as your normal $OS_NAME user:" >&2
   echo "  $RETRY_CMD" >&2
   exit 1
 fi
@@ -63,7 +69,7 @@ if [ -n "${PAZO_INSTALL_LOG:-}" ]; then
   mkdir -p "$(dirname "$PAZO_INSTALL_LOG")"
   exec >>"$PAZO_INSTALL_LOG" 2>&1
   echo ""
-  echo "=== Pazo macOS setup started: $(date '+%Y-%m-%d %H:%M:%S %z') (user=$(id -un), home=$HOME) ==="
+  echo "=== Pazo $OS_NAME setup started: $(date '+%Y-%m-%d %H:%M:%S %z') (user=$(id -un), home=$HOME) ==="
 fi
 
 TMP_WORK="$(mktemp -d "${TMPDIR:-/tmp}/valongo-pazo-install.XXXXXX")"
@@ -88,6 +94,17 @@ find_uv() {
     fi
   done
   return 1
+}
+
+# curl, or wget where a Linux system has no curl.
+download_https() {
+  if command -v curl >/dev/null 2>&1 || ! command -v wget >/dev/null 2>&1; then
+    curl --proto '=https' --tlsv1.2 --fail --show-error --silent --location \
+      --connect-timeout 10 --max-time 120 --output "$2" "$1"
+  else
+    case "$1" in https://*) ;; *) return 1 ;; esac
+    wget --https-only --quiet --timeout=120 --output-document="$2" "$1"
+  fi
 }
 
 resolve_wheel_source() {
@@ -124,10 +141,7 @@ if [ -z "$UV_BIN" ]; then
   UV_INSTALLER_URL="${PAZO_UV_INSTALLER_URL:-https://astral.sh/uv/install.sh}"
   echo "uv not found; downloading the official uv installer from $UV_INSTALLER_URL ..."
   UV_INSTALL_SCRIPT="$TMP_WORK/uv-install.sh"
-  if ! curl --proto '=https' --tlsv1.2 --fail --show-error --silent --location \
-      --connect-timeout 10 --max-time 120 \
-      --output "$UV_INSTALL_SCRIPT" \
-      "$UV_INSTALLER_URL"; then
+  if ! download_https "$UV_INSTALLER_URL" "$UV_INSTALL_SCRIPT"; then
     echo "Error: could not download uv (check your internet connection)." >&2
     echo "Trado & Casal plug-ins are still installed. Once online, run:" >&2
     echo "  $RETRY_CMD" >&2

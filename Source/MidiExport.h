@@ -55,9 +55,9 @@ int totalSongBars (const trado::Pattern& pattern, int barsPerPart = 0, double be
 int writeAllParts (const trado::Pattern& pattern, int barsPerPart, double bpm, const juce::File& dir, bool includeMuted = false,
                    double beatsPerBar = 4.0, const juce::String& songName = {});
 
-/** Renders every part (1 .. getNumParts()) sequentially into one format-0 MIDI file, using each part's real Song Mode bars (`barsPerPart == 0`)
-    or a fixed `barsPerPart > 0`, with part Marker meta-events at each boundary, per-track MIDI channels, and paired noteOn/noteOff.
-    Works on a copy so the live pattern is untouched (D131). */
+/** One pass of the song into one format-0 MIDI file, as Song mode plays it from bar 1 (`offline::renderSong`), using each part's real
+    Song Mode bars (`barsPerPart == 0`) or a fixed `barsPerPart > 0`, with part Marker meta-events at each boundary, per-track MIDI
+    channels, and paired noteOn/noteOff. Works on a copy so the live pattern is untouched (D131). */
 juce::MidiFile buildSong (const trado::Pattern& pattern, int barsPerPart, double bpm, bool includeMuted = false,
                           double beatsPerBar = 4.0, const juce::String& songName = {});
 

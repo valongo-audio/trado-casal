@@ -1,4 +1,5 @@
 #include "check.h"
+#include "TestPlatform.h"
 
 #include "CasalProcessor.h"
 
@@ -38,12 +39,10 @@ void* countedAlignedAlloc (std::size_t n, std::size_t align)
     if (g_counting.load (std::memory_order_relaxed))
         g_allocs.fetch_add (1, std::memory_order_relaxed);
 
-    void* p = nullptr;
+    if (void* p = testAlignedAlloc (n == 0 ? 1 : n, align < sizeof (void*) ? sizeof (void*) : align))
+        return p;
 
-    if (posix_memalign (&p, align < sizeof (void*) ? sizeof (void*) : align, n == 0 ? 1 : n) != 0)
-        throw std::bad_alloc();
-
-    return p;
+    throw std::bad_alloc();
 }
 
 struct AllocGuard
@@ -183,10 +182,10 @@ void operator delete (void* p) noexcept                                    { std
 void operator delete[] (void* p) noexcept                                  { std::free (p); }
 void operator delete (void* p, std::size_t) noexcept                       { std::free (p); }
 void operator delete[] (void* p, std::size_t) noexcept                     { std::free (p); }
-void operator delete (void* p, std::align_val_t) noexcept                  { std::free (p); }
-void operator delete[] (void* p, std::align_val_t) noexcept                { std::free (p); }
-void operator delete (void* p, std::size_t, std::align_val_t) noexcept     { std::free (p); }
-void operator delete[] (void* p, std::size_t, std::align_val_t) noexcept   { std::free (p); }
+void operator delete (void* p, std::align_val_t) noexcept                  { testAlignedFree (p); }
+void operator delete[] (void* p, std::align_val_t) noexcept                { testAlignedFree (p); }
+void operator delete (void* p, std::size_t, std::align_val_t) noexcept     { testAlignedFree (p); }
+void operator delete[] (void* p, std::size_t, std::align_val_t) noexcept   { testAlignedFree (p); }
 
 TEST (casal_processor_noalloc_guard_counts_allocations)
 {
@@ -690,7 +689,6 @@ TEST (casal_processor_idle_timer_bench_8_instances_1000_ticks)
 #include "pazo_link.h"
 
 #include <thread>
-#include <unistd.h>
 
 namespace
 {
@@ -707,10 +705,10 @@ struct LiveRig
         static int count = 0;
         ++count;
         dir = juce::File::getSpecialLocation (juce::File::tempDirectory)
-                  .getChildFile ("casal-live-" + juce::String ((int) getpid()) + "-" + juce::String (count));
+                  .getChildFile ("casal-live-" + juce::String ((int) testProcessId()) + "-" + juce::String (count));
         dir.deleteRecursively();
         dir.createDirectory();
-        segment = "/valink1t" + std::to_string (getpid() % 100000) + "n" + std::to_string (count);
+        segment = "/valink1t" + std::to_string (testProcessId() % 100000) + "n" + std::to_string (count);
         linkbus::unlinkSegment (segment.c_str());
         sim.processor.startLinkForTests (dir.getChildFile ("link.json"), segment.c_str());
         tick(); // opens the bus and claims a slot

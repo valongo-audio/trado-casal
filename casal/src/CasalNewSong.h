@@ -191,7 +191,8 @@ inline std::optional<Built> build (const Choice& c, const Library& lib)
         return std::nullopt;
 
     // The harmony every track shares: a progression per kind of part, the key, the names.
-    BankSnapshot harmony = PatternBank().snapshot();
+    const auto harmonyOwner = newBankSnapshot();
+    BankSnapshot& harmony = *harmonyOwner;
     harmony.active = 0;
     for (int i = 0; i < parts; ++i)
     {
@@ -234,8 +235,8 @@ inline std::optional<Built> build (const Choice& c, const Library& lib)
         if (made == 0)
         {
             std::array<std::string, kPatterns> chords, keys;
-            const auto bank = roles::roleBank (harmony, parts, pick.role, lib, c.genre, &plan, chords, keys);
-            auto base = juce::JSON::parse (writeSongFile (juce::var(), trackName, false, bank, lib, chords, keys));
+            const std::unique_ptr<BankSnapshot> bank (new BankSnapshot (roles::roleBank (harmony, parts, pick.role, lib, c.genre, &plan, chords, keys)));
+            auto base = juce::JSON::parse (writeSongFile (juce::var(), trackName, false, *bank, lib, chords, keys));
             if (! preset::isJsonObject (base))
                 return std::nullopt;
             applySongInfo (base, info);

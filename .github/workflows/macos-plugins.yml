@@ -1,9 +1,6 @@
 name: macOS plugins
 
 'on':
-  pull_request:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -11,12 +8,10 @@ permissions:
 
 jobs:
   validate:
-    # Hosted CI runs only in the public repository.
-    if: github.repository == 'valongo-audio/trado-casal'
     runs-on: macos-15
     timeout-minutes: 90
     env:
-      REZA_COMMIT: 32fc804a8b9a55bb19a926a239858326d94c3bc9
+      REZA_COMMIT: fefb2be9cb4f261caea68da6f991028753394f9d
     defaults:
       run:
         shell: bash

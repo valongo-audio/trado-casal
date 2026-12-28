@@ -3,7 +3,7 @@
 #include "CasalPeers.h"
 
 #include <algorithm>
-#include <unistd.h>
+#include "TestPlatform.h"
 
 TEST (casal_peers_live_expired_and_pick_free_track)
 {
@@ -113,7 +113,7 @@ TEST (casal_peers_presence_round_trips_through_the_bus_and_expires)
 {
     // Two mappings of one test segment stand for two Casal instances: no file is involved.
     char name[linkbus::kMaxSegmentName + 1] {};
-    CHECK (linkbus::segmentName (name, "/pwlct.", (uint32_t) getpid()));
+    CHECK (linkbus::segmentName (name, "/pwlct.", (uint32_t) testProcessId()));
     linkbus::unlinkSegment (name);
 
     linkbus::Bus busA, busB;

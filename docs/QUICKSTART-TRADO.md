@@ -1,10 +1,18 @@
 # Trado quick start
 
-Get your first beat playing in about three minutes once Trado is installed. You'll need a Mac, one of the DAWs below and a drum instrument with a kit loaded. Trado sends the notes and your instrument makes the sound. The Drummer, Song Mode and MIDI export work with this setup alone.
+Get your first beat playing in about three minutes once Trado is installed. You'll need a Mac, a Windows PC or a Linux computer, one of the DAWs below and a drum instrument with a kit loaded. Trado sends the notes and your instrument makes the sound. The Drummer, Song Mode and MIDI export work with this setup alone.
 
 ## 1. Connect Trado to your drum instrument
 
-Double-click **`Trado-Casal-macOS-beta19.pkg`** to install the signed and notarized Universal (`arm64` + `x86_64`) VST3 plug-in, AU MIDI FX plug-in, and Pazo local helpers into `/Library/Audio/Plug-Ins/` and `/Library/Application Support/Valongo Audio/`. Untick **Pazo — AI assistant** if you only want the plug-ins. Restart your DAW (and rescan plug-ins if needed). A manual install from source puts `Trado.vst3` in `~/Library/Audio/Plug-Ins/VST3` or `Trado MIDI.component` in `~/Library/Audio/Plug-Ins/Components` for Logic Pro and UA LUNA.
+Download the installer for your system from the [releases page](https://github.com/valongo-audio/trado-casal/releases):
+
+- **macOS:** double-click **`Trado-Casal-macOS-beta20.pkg`**, signed and notarized, Universal (`arm64` + `x86_64`). It installs the VST3 and AU MIDI FX plug-ins into `/Library/Audio/Plug-Ins/` and the Pazo local helpers into `/Library/Application Support/Valongo Audio/`.
+- **Windows (64-bit):** run **`Trado-Casal-Windows-x64-beta20.exe`**. It is unsigned: check its SHA-256 and, if SmartScreen warns, choose **More info → Run anyway**. It installs the VST3 into `C:\Program Files\Common Files\VST3\`.
+- **Linux (x86_64, glibc 2.35+):** unpack **`Trado-Casal-Linux-x86_64-beta20.tar.gz`** and run `./install-linux.sh` without `sudo`. It installs the VST3 into `~/.vst3`.
+
+Untick or decline Pazo if you only want the plug-ins, then restart your DAW (and rescan plug-ins if needed). Full steps and uninstalling are in the [README](https://github.com/valongo-audio/trado-casal#how-to-get-started).
+
+Logic Pro and UA LUNA use the AU MIDI FX, which is macOS only. On Windows and Linux follow the steps of your DAW below with the VST3.
 
 ### Logic Pro
 
@@ -64,7 +72,7 @@ Drag **Part** or **Song** from the **.mid** control in Trado's top bar onto your
 
 Trado is a complete, independent sequencer on its own. Pair it with [Pazo](https://valongoaudio.com/pazo/) — its local AI MCP server and CLI — to generate multi-part `.tradosong` arrangements, author custom Drummer styles, and iterate live inside your open DAW:
 
-1. Install Trado with the macOS `.pkg` installer (which installs the VST3, AU MIDI FX, and local Pazo bridge automatically).
+1. Install Trado with the installer for your system (it installs the plug-in and the local Pazo bridge).
 2. Install Pazo and run `pazo setup`, then verify with `pazo doctor`.
 3. Enable **Settings → SONG → Pazo Link** in Trado for live DAW editing, or load generated songs with **≡ (File) → Import song from file...** / **Import song from clipboard**.
 

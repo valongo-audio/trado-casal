@@ -1,10 +1,10 @@
 # Casal User Guide
 
-Casal is a macOS polyrhythmic chord, arpeggio and bass sequencer. It sends MIDI notes and CC to the instrument plug-in you load after it (a synth, sampler, piano or pad: any VST3 or Audio Unit instrument), which provides the sound. The VST3 passes incoming audio through unchanged, and the Audio Unit runs as a MIDI FX plug-in in Logic Pro and UA LUNA.
+Casal is a polyrhythmic chord, arpeggio and bass sequencer for macOS, Windows and Linux. It sends MIDI notes and CC to the instrument plug-in you load after it (a synth, sampler, piano or pad: any VST3 instrument, or any Audio Unit on macOS), which provides the sound. The VST3 passes incoming audio through unchanged. On macOS Casal also comes as an Audio Unit that runs as a MIDI FX plug-in in Logic Pro and UA LUNA.
 
 ## First sound
 
-You need a macOS DAW, Casal (VST3 or AU MIDI FX) and a MIDI instrument such as a piano or synth.
+You need a DAW on macOS, Windows or Linux, Casal (VST3, or AU MIDI FX on macOS) and a MIDI instrument such as a piano or synth.
 
 1. Route Casal to the instrument using [DAW setup](#macos-and-daw-setup), turn **Sync** on and start the DAW transport.
 2. Choose a key and a progression in **Chords**. In **Voice**, try **Chords**, then **Arpeggio**; edit **Gate** and **Pitch A** to shape the phrase.
@@ -52,16 +52,25 @@ Casal makes no sound of its own — it is the hands, and your instrument plug-in
 | **Song (`.casalsong`)** | Casal's portable file: up to 32 parts, each with chords and key, plus up to 16 **tracks** (what each instance plays: Chords, Bass, Lead…). |
 | **Instance** | One Casal loaded on one DAW track. One instance plays one track of the song. |
 
-## macOS and DAW setup
+<span id="macos-and-daw-setup"></span>
 
-Casal ships in the same [signed and notarized macOS `.pkg` installer](https://valongoaudio.com/download/trado-beta) as Trado (Universal `arm64` + `x86_64`, macOS 10.15+). Run it once to install both products system-wide, then restart and rescan plug-ins in your DAW. For a manual build from source, copy the bundles into the matching user plug-in folders.
+## Installation and DAW setup
 
-| Bundle | System installer (`.pkg`) | Manual / source install |
-| --- | --- | --- |
-| `Casal.vst3` | `/Library/Audio/Plug-Ins/VST3` | `~/Library/Audio/Plug-Ins/VST3` |
-| `Casal MIDI.component` | `/Library/Audio/Plug-Ins/Components` | `~/Library/Audio/Plug-Ins/Components` |
+Casal comes in the same installer as Trado, one per system, from the [releases page](https://github.com/valongo-audio/trado-casal/releases). Install it, then restart your DAW and rescan plug-ins. The [README](https://github.com/valongo-audio/trado-casal#how-to-get-started) has the steps, the checksum check, the warning Windows shows for the unsigned setup and how to uninstall.
+
+| System | Installer | Formats | Plug-in folder |
+| --- | --- | --- | --- |
+| macOS 10.15+ (Universal `arm64` + `x86_64`) | `.pkg`, signed and notarized | VST3 and AU MIDI FX | `/Library/Audio/Plug-Ins/VST3` and `/Library/Audio/Plug-Ins/Components` |
+| Windows, 64-bit | `.exe`, unsigned | VST3 | `C:\Program Files\Common Files\VST3` |
+| Linux x86_64 (glibc 2.35+) | `.tar.gz` with `install-linux.sh`, unsigned | VST3 | `~/.vst3` |
+
+For a manual build from source, copy the bundles into your user plug-in folders.
+
+> **Windows and Linux:** press `Ctrl` wherever this guide and the plug-in's tooltips say `Cmd`.
 
 Casal routes exactly like Trado: it must sit **before** your instrument so its MIDI reaches it. Where Trado drives a drum instrument, Casal drives any melodic instrument plug-in: a synth, sampler, piano or pad, yours to choose.
+
+The AU MIDI FX route of Logic Pro and UA LUNA is macOS only. The VST3 steps of the other DAWs are the same on every system where the DAW runs.
 
 ### Logic Pro
 
@@ -471,7 +480,7 @@ The **.mid** handle exports the current part. Click for the export dialog or **d
 
 ### Your own data
 
-Progressions, styles, voicings, strums, passing chords and instrument profiles are plain JSON files. **File → Open folder → User data** opens `~/Library/Application Support/Valongo Audio/Casal/`; drop yours into `Styles/`, `Progressions/`, `Voicings/`, `Strums/`, `Passing/`, `Qualities/` or `Synths/`. Sub-folders become categories (`Styles/techno/`), except in `Synths/`. New styles and progressions appear the next time you open their browser, also in instances already open; the other files are read by new instances. A style or progression the instance already has keeps its version, so your project does not change. The factory styles are built into Casal; the installer also leaves a read-only copy in `/Library/Application Support/Valongo Audio/Casal/Styles/` to look at or copy from. If a file is rejected, **File → User data: N file(s) discarded…** tells you which one and why.
+Progressions, styles, voicings, strums, passing chords and instrument profiles are plain JSON files. **File → Open folder → User data** opens `Valongo Audio/Casal/` in your user data folder (macOS `~/Library/Application Support`, Windows `%APPDATA%`, Linux `~/.local/share`); drop yours into `Styles/`, `Progressions/`, `Voicings/`, `Strums/`, `Passing/`, `Qualities/` or `Synths/`. Sub-folders become categories (`Styles/techno/`), except in `Synths/`. New styles and progressions appear the next time you open their browser, also in instances already open; the other files are read by new instances. A style or progression the instance already has keeps its version, so your project does not change. The factory styles are built into Casal; the installer also leaves a read-only copy in `/Library/Application Support/Valongo Audio/Casal/Styles/` to look at or copy from. If a file is rejected, **File → User data: N file(s) discarded…** tells you which one and why.
 
 ## Sync, MIDI input and automation
 
@@ -640,7 +649,7 @@ Casal plays one voice per instance (a note, or one chord per step). It doesn't c
 
 | Shortcut | Action |
 | --- | --- |
-| `Cmd+Z` / `Shift+Cmd+Z` | Undo / redo (per part, up to 100 edits) |
+| `Cmd+Z` / `Shift+Cmd+Z` | Undo / redo (per part, up to 100 edits). On Windows and Linux, `Ctrl` in place of `Cmd` |
 | `Cmd+↑` / `Cmd+↓` | Previous / next part |
 | `Cmd+←` / `Cmd+→` | Previous / next style |
 | Right-click or `Alt`-click a cell | Lock or unlock the cell |

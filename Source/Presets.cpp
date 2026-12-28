@@ -1,6 +1,7 @@
 #include "Presets.h"
 
 #include "PatternState.h"
+#include "ValongoJucePaths.h"
 
 namespace trado::presets
 {
@@ -58,8 +59,7 @@ bool writeFileAtomically (const juce::File& target, const juce::MemoryBlock& blo
 
 juce::File baseDirectory()
 {
-    return juce::File::getSpecialLocation (juce::File::userApplicationDataDirectory) // ~/Library on macOS
-        .getChildFile ("Application Support").getChildFile ("Valongo Audio").getChildFile ("Trado");
+    return valongo::userDataDirectory().getChildFile ("Trado");
 }
 
 juce::String sanitiseName (const juce::String& typed)

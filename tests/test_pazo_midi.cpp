@@ -3,6 +3,7 @@
 
 #include "DrummerBatch.h"
 #include "Library.h"
+#include "MidiExport.h"
 #include "OfflineRender.h"
 #include "PatternState.h"
 #include "SongFileImport.h"
@@ -55,7 +56,72 @@ void writeTwoPartState (const juce::File& file)
     pattern->setSelectedPattern (1); // a pass of the song still starts at part 1
     file.replaceWithText (stateXml (*pattern));
 }
+// (pitch, channel, velocity, tick) of every note-on, in an order that does not depend on the file's.
+std::vector<std::tuple<int, int, int, double>> notesOf (const juce::MidiMessageSequence& track, double end)
+{
+    std::vector<std::tuple<int, int, int, double>> out;
+    for (const auto* e : track)
+        if (e->message.isNoteOn() && e->message.getTimeStamp() < end)
+            out.emplace_back (e->message.getNoteNumber(), e->message.getChannel(), (int) e->message.getVelocity(), e->message.getTimeStamp());
+    std::sort (out.begin(), out.end());
+    return out;
+}
+
+// The exported song and what pazo-midi's processor played are the same notes (a tick of rounding apart). The last 120 ticks are
+// left out: the processor, which loops, brings forward into them the early first notes of the next pass, which the file does not hold.
+bool sameNotes (const trado::Pattern& pattern, const Smf& played, double bpm = 120.0)
+{
+    const auto file = trado::midiexport::buildSong (pattern, 0, bpm);
+    const double end = file.getTrack (0)->getEndTime() - 120.0;
+    const auto a = notesOf (*file.getTrack (0), end), b = notesOf (played.track, end);
+    bool same = ! a.empty() && a.size() == b.size();
+    for (size_t i = 0; same && i < a.size(); ++i)
+        same = std::get<0> (a[i]) == std::get<0> (b[i]) && std::get<1> (a[i]) == std::get<1> (b[i]) && std::get<2> (a[i]) == std::get<2> (b[i])
+            && std::abs (std::get<3> (a[i]) - std::get<3> (b[i])) <= 1.0;
+    return same;
+}
 } // namespace
+
+TEST (the_exported_song_is_what_song_mode_plays_whatever_depends_on_the_position)
+{
+    // Part 2 starts where a track of 12 steps, a 1:3 and a First condition, chance and humanize are no longer at their start.
+    auto pattern = std::make_unique<trado::Pattern>();
+    pattern->setNumParts (3);
+    for (int part = 0; part < 3; ++part)
+    {
+        pattern->setSelectedPattern (part);
+        pattern->setNumStepsAt (part, 16);
+        pattern->setHumanizeVelocityAt (part, 8);
+        pattern->setHumanizeTimingAt (part, 4);
+        for (int step = 0; step < 16; step += 2)
+        {
+            pattern->set (0, step, true);
+            pattern->set (1, step, true);
+            pattern->setChance (1, step, 60);
+        }
+        pattern->setPartBarsAt (part, 1 + part);
+    }
+    pattern->setSelectedPattern (1);
+    pattern->set (2, 0, true);
+    pattern->setCondition (2, 0, trado::condition::k1of3);
+    pattern->set (3, 4, true);
+    pattern->setCondition (3, 4, trado::condition::kFirst);
+    pattern->setTrackLength (0, 12);
+    pattern->setSongMode (true);
+
+    TempDir tmp;
+    const auto state = tmp ("state.xml"), out = tmp ("song.mid");
+    for (const int mode : { trado::patswitch::kBar, trado::patswitch::kPatternEnd, trado::patswitch::kImmediate })
+    {
+        pattern->setSwitchMode (mode);
+        state.replaceWithText (stateXml (*pattern));
+        // At 125 bpm and 48 kHz a bar is a whole number of pazo-midi's blocks, so an Immediate change is on the bar line there too.
+        const auto r = run ({ "render", "--state", state.getFullPathName(), "--bpm", "125", "--out", out.getFullPathName() });
+        CHECK (r.exit == 0 && r.json["status"].toString() == "ok");
+        const auto smf = readSmf (out);
+        CHECK (smf.ok && sameNotes (*pattern, smf, 125.0));
+    }
+}
 
 TEST (pazo_midi_version_says_the_contract)
 {
@@ -86,6 +152,7 @@ TEST (pazo_midi_factory_songs_play_part_1_as_the_offline_renderer_and_mark_every
         trado::undo::SectionStacks stacks;
         const auto plan = trado::drummer::batch::plan (parsed.value, trado::drummer::batch::rowsOf (*pattern));
         CHECK (plan.ok() && trado::drummer::batch::write (plan, *pattern, state, stacks));
+        CHECK (sameNotes (*pattern, smf));
 
         // One marker per part, in the bar where it comes in; the length is the sum of songBars.
         const auto markers = smf.markers();

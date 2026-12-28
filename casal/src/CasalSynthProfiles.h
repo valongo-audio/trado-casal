@@ -8,6 +8,7 @@
 #include "CasalPattern.h"
 #include "CasalSong.h" // kSlideNames: one reader of the slide names, the song's
 #include "casal_data.h"
+#include "ValongoJucePaths.h"
 
 #include <juce_core/juce_core.h>
 
@@ -198,8 +199,7 @@ inline Table factoryTable()
 
 inline juce::File defaultDirectory()
 {
-    return juce::File::getSpecialLocation (juce::File::userApplicationDataDirectory)
-        .getChildFile ("Application Support").getChildFile ("Valongo Audio").getChildFile ("Casal").getChildFile ("Synths");
+    return valongo::userDataDirectory().getChildFile ("Casal").getChildFile ("Synths");
 }
 
 /** The factory profiles plus the `*.json` files of `userDir` (it may not exist: then only the factory ones). A user profile with the id of a factory one

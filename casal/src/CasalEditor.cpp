@@ -12,6 +12,7 @@
 #include "CasalWindowSize.h"
 #include "CasalUserSave.h"
 #include "CasalExplore.h"
+#include "ValongoJucePaths.h"
 
 #include <map>
 
@@ -45,8 +46,7 @@ namespace
 // The interface zoom, as in Trado: the last one chosen is the default of the next instance. Not part of the song or the state.
 juce::File zoomFile()
 {
-    return juce::File::getSpecialLocation (juce::File::userApplicationDataDirectory)
-        .getChildFile ("Application Support").getChildFile ("Valongo Audio").getChildFile ("Casal").getChildFile ("Zoom.xml");
+    return valongo::userDataDirectory().getChildFile ("Casal").getChildFile ("Zoom.xml");
 }
 
 int loadZoom()
@@ -74,8 +74,7 @@ void saveZoom (int percent)
 // View preference (Compose | Lanes, C118): UI-only, never stored in XML state or.casalsong.
 juce::File viewPrefFile()
 {
-    return juce::File::getSpecialLocation (juce::File::userApplicationDataDirectory)
-        .getChildFile ("Application Support").getChildFile ("Valongo Audio").getChildFile ("Casal").getChildFile ("View.xml");
+    return valongo::userDataDirectory().getChildFile ("Casal").getChildFile ("View.xml");
 }
 
 bool loadComposePref()
@@ -1269,12 +1268,12 @@ void CasalEditor::songViewCellAction (int slot, int track, casal::ui::CellAction
         if (! any)
             menu.addItem (1, "No other part of this track has notes", false);
         menu.showMenuAsync (juce::PopupMenu::Options().withTargetScreenArea (area),
-                            [safe, slot, name, own, from = *bankNow] (int r)
+                            [safe, slot, name, own, from = std::make_shared<const BankSnapshot> (*bankNow)] (int r)
                             {
                                 if (safe == nullptr || r < 100 || r >= 100 + kPatterns)
                                     return;
-                                const auto src = from.patterns[(size_t) (r - 100)];
-                                const auto srcRec = from.recipes[(size_t) (r - 100)];
+                                const auto src = from->patterns[(size_t) (r - 100)];
+                                const auto srcRec = from->recipes[(size_t) (r - 100)];
                                 safe->editCell (slot, name, [src, srcRec, own] (Snapshot& s, Recipe& rec, const Library&)
                                 {
                                     auto copy = src;
@@ -1658,8 +1657,10 @@ void CasalEditor::applySong (casal::LoadedSong song, int track, const juce::File
 // New song (as Trado's): all 32 parts go back to a fresh bank and the song link goes away; the instance keeps its own MIDI settings and Sync.
 void CasalEditor::newSong()
 {
-    const auto current = bank.snapshot();
-    auto fresh = PatternBank().snapshot();
+    const auto currentOwner = snapshotOnHeap (bank);
+    const auto& current = *currentOwner;
+    const auto freshOwner = newBankSnapshot();
+    auto& fresh = *freshOwner;
     fresh.patterns[0] = Pattern::newSongSnapshot();
     fresh.sync = current.sync;
     fresh.trackOffset = current.trackOffset;

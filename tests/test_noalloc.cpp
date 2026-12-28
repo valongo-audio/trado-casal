@@ -1,4 +1,5 @@
 #include "check.h"
+#include "TestPlatform.h"
 
 #include "Activity.h"
 #include "Audition.h"
@@ -34,12 +35,10 @@ void* countedAlignedAlloc (std::size_t n, std::size_t align)
     if (g_counting.load (std::memory_order_relaxed))
         g_allocs.fetch_add (1, std::memory_order_relaxed);
 
-    void* p = nullptr;
+    if (void* p = testAlignedAlloc (n == 0 ? 1 : n, align < sizeof (void*) ? sizeof (void*) : align))
+        return p;
 
-    if (posix_memalign (&p, align < sizeof (void*) ? sizeof (void*) : align, n == 0 ? 1 : n) != 0)
-        throw std::bad_alloc();
-
-    return p;
+    throw std::bad_alloc();
 }
 
 /** Counts allocations made while it is alive. */
@@ -59,10 +58,10 @@ void operator delete (void* p) noexcept                           { std::free (p
 void operator delete[] (void* p) noexcept                         { std::free (p); }
 void operator delete (void* p, std::size_t) noexcept              { std::free (p); }
 void operator delete[] (void* p, std::size_t) noexcept            { std::free (p); }
-void operator delete (void* p, std::align_val_t) noexcept         { std::free (p); }
-void operator delete[] (void* p, std::align_val_t) noexcept       { std::free (p); }
-void operator delete (void* p, std::size_t, std::align_val_t) noexcept   { std::free (p); }
-void operator delete[] (void* p, std::size_t, std::align_val_t) noexcept { std::free (p); }
+void operator delete (void* p, std::align_val_t) noexcept         { testAlignedFree (p); }
+void operator delete[] (void* p, std::align_val_t) noexcept       { testAlignedFree (p); }
+void operator delete (void* p, std::size_t, std::align_val_t) noexcept   { testAlignedFree (p); }
+void operator delete[] (void* p, std::size_t, std::align_val_t) noexcept { testAlignedFree (p); }
 
 using namespace trado;
 

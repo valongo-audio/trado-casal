@@ -5,7 +5,8 @@
 // Contract:
 //   - Writes only on the JUCE message thread. Never call from processBlock.
 //   - Bounded rotating UTF-8 text files: <file> and <file>.1 (at most 2 files, <= kDefaultMaxFileBytes each).
-//   - Sanitizes the user's home directory prefix ($HOME / userHomeDirectory) to "~" so macOS usernames are never written.
+//   - Sanitizes the user's home directory prefix ($HOME / userHomeDirectory, %USERPROFILE% on Windows) to "~" so user names are
+//     never written. On Windows the match ignores case and takes either slash.
 //   - Lazy: constructing a Logger creates no directories or files; disk I/O only happens when log() is called.
 //   - Resilient: never throws, never crashes the host; read-only or unavailable paths fail silently and return false.
 //   - Zero networking: uses local files only.
@@ -14,9 +15,22 @@
 #include <algorithm>
 #include <cstdio>
 #include <cstdlib>
+#if defined(_WIN32)
+#ifndef WIN32_LEAN_AND_MEAN
+#define WIN32_LEAN_AND_MEAN
+#endif
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#ifndef NOGDI
+#define NOGDI
+#endif
+#include <windows.h>
+#else
 #include <fcntl.h>
 #include <sys/file.h>
 #include <unistd.h>
+#endif
 
 namespace diaglog
 {
@@ -66,7 +80,15 @@ namespace detail
     inline juce::String replaceHomePrefix (const juce::String& text, const juce::String& rawHome)
     {
         const auto home = stripTrailingSlashes (rawHome.trim());
-        if (home.length() <= 1 || ! text.contains (home))
+        const auto find = [&text, &home] (int from)
+        {
+#if defined(_WIN32)
+            return text.indexOfIgnoreCase (from, home); // Windows paths
+#else
+            return text.indexOf (from, home);
+#endif
+        };
+        if (home.length() <= 1 || find (0) < 0)
             return text;
 
         juce::String out;
@@ -78,7 +100,7 @@ namespace detail
 
         while (pos < totalLen)
         {
-            const int found = text.indexOf (pos, home);
+            const int found = find (pos);
             if (found < 0)
             {
                 out += text.substring (pos);
@@ -133,6 +155,33 @@ namespace detail
     }
 
     // Both plugin formats and all hosts share this directory. Lock it without creating a third file.
+#if defined(_WIN32)
+    // A named mutex of the folder: a folder cannot be locked on Windows.
+    struct DirectoryLock
+    {
+        explicit DirectoryLock (const juce::File& dir)
+            : mutex (CreateMutexW (nullptr, FALSE,
+                                   ("Local\\ValongoDiagLog." + juce::String::toHexString (dir.getFullPathName().toLowerCase().hashCode64()))
+                                       .toWideCharPointer())),
+              acquired (mutex != nullptr && owns (WaitForSingleObject (mutex, 0)))
+        {
+        }
+
+        ~DirectoryLock()
+        {
+            if (acquired)
+                ReleaseMutex (mutex);
+            if (mutex != nullptr)
+                CloseHandle (mutex);
+        }
+
+        static bool owns (DWORD wait) noexcept { return wait == WAIT_OBJECT_0 || wait == WAIT_ABANDONED; }
+
+        const HANDLE mutex;
+        const bool acquired;
+        JUCE_DECLARE_NON_COPYABLE (DirectoryLock)
+    };
+#else
     struct DirectoryLock
     {
         explicit DirectoryLock (const juce::File& dir)
@@ -147,6 +196,18 @@ namespace detail
         const bool acquired;
         JUCE_DECLARE_NON_COPYABLE (DirectoryLock)
     };
+#endif
+
+    // Replaces `to` with `from` in one step; an existing `to` file is overwritten.
+    inline bool replaceByRename (const juce::File& from, const juce::File& to) noexcept
+    {
+#if defined(_WIN32)
+        return MoveFileExW (from.getFullPathName().toWideCharPointer(), to.getFullPathName().toWideCharPointer(),
+                            MOVEFILE_REPLACE_EXISTING) != 0;
+#else
+        return std::rename (from.getFullPathName().toRawUTF8(), to.getFullPathName().toRawUTF8()) == 0;
+#endif
+    }
 } // namespace detail
 
 /** Replaces occurrences of the user's home directory path (both explicit `homeOverride` if provided,
@@ -156,19 +217,30 @@ inline juce::String sanitizePaths (const juce::String& text, const juce::String&
     if (text.isEmpty())
         return text;
 
+    // A Windows home also shows up with forward slashes (file:// links, chat text).
+    const auto replace = [] (juce::String in, const juce::String& home)
+    {
+        in = detail::replaceHomePrefix (in, home);
+#if defined(_WIN32)
+        in = detail::replaceHomePrefix (in, home.replaceCharacter ('\\', '/'));
+#endif
+        return in;
+    };
+
     if (homeOverride.isNotEmpty())
-        return detail::replaceHomePrefix (text, homeOverride);
+        return replace (text, homeOverride);
 
     juce::String out = text;
     const auto juceHome = juce::File::getSpecialLocation (juce::File::userHomeDirectory).getFullPathName();
-    out = detail::replaceHomePrefix (out, juceHome);
+    out = replace (out, juceHome);
 
-    if (const char* envHome = std::getenv ("HOME"); envHome != nullptr && envHome[0] != '\0')
-    {
-        const auto envStr = juce::String::fromUTF8 (envHome);
-        if (envStr != juceHome)
-            out = detail::replaceHomePrefix (out, envStr);
-    }
+#if defined(_WIN32)
+    const auto envHome = juce::SystemStats::getEnvironmentVariable ("USERPROFILE", {});
+#else
+    const auto envHome = juce::SystemStats::getEnvironmentVariable ("HOME", {});
+#endif
+    if (envHome.isNotEmpty() && envHome != juceHome)
+        out = replace (out, envHome);
 
     return out;
 }
@@ -258,8 +330,7 @@ inline bool appendLine (const juce::File& activeFile,
         {
             const auto backup = backupFileFor (activeFile);
             // Atomically replace the backup. If rotation fails, leave the existing log intact.
-            if (backup.isSymbolicLink() || ::rename (activeFile.getFullPathName().toRawUTF8(),
-                                                     backup.getFullPathName().toRawUTF8()) != 0)
+            if (backup.isSymbolicLink() || ! detail::replaceByRename (activeFile, backup))
                 return false;
         }
 

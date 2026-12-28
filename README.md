@@ -6,10 +6,10 @@ Free, open-source music plug-ins for your DAW: Casal for chords and bass, Trado 
 
 | Plug-in | What it does | Formats & platform | Status |
 | --- | --- | --- | --- |
-| **[Trado](https://valongoaudio.com/trado/)** | Free MIDI drum sequencer that plays your drum plug-ins. | VST3 & AU MIDI FX · macOS Universal | Open Public Beta |
-| **[Casal](https://valongoaudio.com/casal/)** | Chords, arpeggios and bass that play any instrument. | VST3 & AU MIDI FX · macOS Universal | Open Public Beta |
+| **[Trado](https://valongoaudio.com/trado/)** | Free MIDI drum sequencer that plays your drum plug-ins. | macOS: VST3 and AU MIDI FX · Windows x64 and Linux x86_64: VST3 | Open Public Beta |
+| **[Casal](https://valongoaudio.com/casal/)** | Chords, arpeggios and bass that play any instrument. | macOS: VST3 and AU MIDI FX · Windows x64 and Linux x86_64: VST3 | Open Public Beta |
 
-Both plug-ins ship in one Apple Developer ID signed and notarized macOS installer, together with the Pazo helpers, Casal's factory Vital presets and, optionally, the Pazo AI assistant and the [Reza](https://github.com/valongo-audio/reza) drum synthesizer.
+Both plug-ins ship in one installer for macOS, Windows or Linux, together with the Pazo helpers, Casal's factory presets and, optionally, the Pazo AI assistant and the [Reza](https://github.com/valongo-audio/reza) drum synthesizer. [Download and install](#how-to-get-started).
 
 - **Websites:** [valongoaudio.com/trado](https://valongoaudio.com/trado/) · [valongoaudio.com/casal](https://valongoaudio.com/casal/)
 - **Videos:** [Trado demo (0:48)](https://youtu.be/mSPAD9suefk) · [Casal demo (0:48)](https://youtu.be/jU8_kDqUsig) · [macOS installation guide (1:10)](https://youtu.be/iGjTkvrLKTI) · [YouTube channel](https://www.youtube.com/@ValongoAudio)
@@ -66,39 +66,97 @@ Develop custom styles or full arrangements in conversation with Claude, Codex, L
 
 If your DAW has an MCP server connected to your AI app, Pazo can use it to add the Trado and Casal tracks and route them into your instruments, then write into them over Link as usual. Pazo neither bundles nor depends on any DAW MCP server. See [how Pazo works with a DAW MCP server](https://valongoaudio.com/docs/pazo/#working-with-a-daw-mcp-server) and the [list of DAW MCP servers](https://valongoaudio.com/docs/daw-mcp-servers/).
 
-**100% offline, zero telemetry:** Valongo Audio plug-ins have no internet access built in and require no account, activation, or DRM. Pazo runs locally on your Mac with whichever AI assistant you choose.
+**100% offline, zero telemetry:** Valongo Audio plug-ins have no internet access built in and require no account, activation, or DRM. Pazo runs locally on your computer with whichever AI assistant you choose.
 
 ---
 
-## How to get started (macOS)
+## How to get started
 
 ### 1. Download & install
 
+Everything comes from the [v1.0.0-beta.20 release](https://github.com/valongo-audio/trado-casal/releases/tag/v1.0.0-beta.20): one installer per platform, each with its `.sha256` file.
+
+| Platform | Installer | Plug-in formats | Signature |
+| --- | --- | --- | --- |
+| macOS 10.15+ (Apple Silicon and Intel) | `Trado-Casal-macOS-beta20.pkg` | VST3 and AU | Apple Developer ID signed and notarized |
+| Windows, 64-bit (x64) | `Trado-Casal-Windows-x64-beta20.exe` | VST3 | Unsigned |
+| Linux x86_64 (glibc 2.35 or later) | `Trado-Casal-Linux-x86_64-beta20.tar.gz` | VST3 | Unsigned |
+
+See the [code signing policy](CODE_SIGNING_POLICY.md). The Windows and Linux builds are new in this beta: so far they have been tried with REAPER on Windows 11 and on Ubuntu under WSL2, not yet on a native Linux system. Please [report](https://github.com/valongo-audio/trado-casal/issues) what you find.
+
+#### macOS
+
 [![Watch the macOS installation guide (1:10)](https://img.youtube.com/vi/iGjTkvrLKTI/maxresdefault.jpg)](https://youtu.be/iGjTkvrLKTI)
 
-1. Download **`Trado-Casal-macOS-beta19.pkg`** from the [v1.0.0-beta.19 release](https://github.com/valongo-audio/trado-casal/releases/tag/v1.0.0-beta.19).
-2. Double-click **`Trado-Casal-macOS-beta19.pkg`** and follow the macOS Installer. It is **signed with an Apple Developer ID and notarized by Apple** (Universal `arm64` + `x86_64`, macOS 10.15+) and installs:
-   - **Trado** (`VST3`) → `/Library/Audio/Plug-Ins/VST3/Trado.vst3`
-   - **Trado MIDI** (`AU MIDI FX`) → `/Library/Audio/Plug-Ins/Components/Trado MIDI.component`
-   - **Casal** (`VST3`) → `/Library/Audio/Plug-Ins/VST3/Casal.vst3`
-   - **Casal MIDI** (`AU MIDI FX`) → `/Library/Audio/Plug-Ins/Components/Casal MIDI.component`
-   - **Pazo local bridge, factory styles, Casal's Vital presets & docs** (always installed) → `/Library/Application Support/Valongo Audio/`
-   - **Pazo — AI assistant** (optional, selected by default, needs internet) → installs [Pazo](https://github.com/valongo-audio/pazo) for your user and adds it to the AI apps it finds
-   - **Reza** (`VST3` and `AU`, optional, selected by default) → the [drum synthesizer](https://valongoaudio.com/reza/), with its factory kits and voices ([source code](https://github.com/valongo-audio/reza))
-3. Restart your DAW (rescan plug-ins if needed).
+Double-click **`Trado-Casal-macOS-beta20.pkg`** and follow the macOS Installer. It installs:
+
+- **Trado** (`VST3`) → `/Library/Audio/Plug-Ins/VST3/Trado.vst3`
+- **Trado MIDI** (`AU MIDI FX`) → `/Library/Audio/Plug-Ins/Components/Trado MIDI.component`
+- **Casal** (`VST3`) → `/Library/Audio/Plug-Ins/VST3/Casal.vst3`
+- **Casal MIDI** (`AU MIDI FX`) → `/Library/Audio/Plug-Ins/Components/Casal MIDI.component`
+- **Pazo local bridge, factory styles, Casal's factory presets & docs** (always installed) → `/Library/Application Support/Valongo Audio/`
+- **Pazo — AI assistant** (optional, selected by default, needs internet) → installs [Pazo](https://github.com/valongo-audio/pazo) for your user and adds it to the AI apps it finds
+- **Reza** (`VST3` and `AU`, optional, selected by default) → the [drum synthesizer](https://valongoaudio.com/reza/), with its factory kits and voices ([source code](https://github.com/valongo-audio/reza))
+
+The Installer lists every component: untick the plug-ins, formats or Pazo you do not want. The Pazo helpers always install so they stay matched to the plug-in binaries.
+
+To uninstall, run `sudo bash "/Library/Application Support/Valongo Audio/uninstall.sh"`. Your presets, styles and songs in `~/Library/Application Support/Valongo Audio` are never touched.
 
 > **Upgrading from Beta 6 or earlier?** Projects saved with those versions do not keep the state of Trado and Casal; start new projects with this installer.
 
-The Installer lists every component: untick the plug-ins, formats or Pazo you do not want. The Pazo helpers always install so they stay matched to the plug-in binaries. To uninstall later, run `sudo bash "/Library/Application Support/Valongo Audio/uninstall.sh"` (your presets, styles, and songs in `~/Library/Application Support/Valongo Audio` are never touched).
+#### Windows
+
+1. Download **`Trado-Casal-Windows-x64-beta20.exe`** and its `.sha256` file from the release.
+2. Check the download in PowerShell, from the folder that holds it, and compare the result with the `.sha256` file:
+
+   ```powershell
+   Get-FileHash -Algorithm SHA256 .\Trado-Casal-Windows-x64-beta20.exe
+   ```
+
+3. Run the setup. It is **not code-signed**, so Microsoft Defender SmartScreen may show *Windows protected your PC*. If the file comes from this release and its SHA-256 matches, choose **More info → Run anyway**. The setup asks for administrator rights.
+
+It installs:
+
+- **Trado**, **Casal** and **Reza** (`VST3`) → `C:\Program Files\Common Files\VST3\`
+- **Pazo local bridge, factory content & docs** → `C:\ProgramData\Valongo Audio\`. Reza's factory kits and voices are also copied to `%APPDATA%\Valongo Audio\Reza\`
+- **Pazo — AI assistant** (optional, needs internet) → installs Pazo for your user and adds it to the AI apps it finds. Its log is `%APPDATA%\Valongo Audio\Pazo\Logs\install.log`; to run that step again: `powershell -ExecutionPolicy Bypass -File "C:\ProgramData\Valongo Audio\pazo\install-pazo.ps1"`
+
+Choose **Custom** in the setup to untick what you do not want.
+
+To uninstall, open **Settings → Apps → Installed apps → Valongo Audio → Uninstall**. Pazo is installed separately for your user: remove it with `pazo setup --uninstall` and then `uv tool uninstall pazo`. Your songs, styles, kits, voices and settings in `%APPDATA%\Valongo Audio` stay.
+
+#### Linux
+
+1. Download **`Trado-Casal-Linux-x86_64-beta20.tar.gz`** and its `.sha256` file from the release.
+2. Check, unpack and install, **without `sudo`**:
+
+   ```sh
+   sha256sum -c Trado-Casal-Linux-x86_64-beta20.tar.gz.sha256
+   tar -xzf Trado-Casal-Linux-x86_64-beta20.tar.gz
+   cd Trado-Casal-Linux-x86_64-beta20
+   ./install-linux.sh
+   ```
+
+It installs Trado, Casal and Reza (`VST3`) into `~/.vst3`, and the Pazo helpers and factory content into `~/.local/share/Valongo Audio` (`$XDG_DATA_HOME` if you set it). It asks whether to set up Pazo, which needs an internet connection; `--without-pazo` and `--with-pazo` answer in advance. You need a DAW that loads VST3. On Debian or Ubuntu, if a plug-in does not load:
+
+```sh
+sudo apt install libasound2 libfreetype6 libfontconfig1 libx11-6 libxext6 libxrandr2 libxinerama1 libxcursor1
+```
+
+To uninstall, run `bash "$HOME/.local/share/Valongo Audio/uninstall-linux.sh"`. It also removes Pazo if the installer set it up (`--keep-pazo` keeps it). Your songs, styles, kits, voices, presets and settings stay.
+
+Restart your DAW after installing, and rescan plug-ins if needed.
 
 ### 2. Route Trado and Casal to your instruments
 
 Insert **Trado** ahead of a drum instrument and **Casal** ahead of a synth, piano, or sampler:
 
+The AU MIDI FX versions, and so the Logic Pro and UA LUNA route, are macOS only. On Windows and Linux, use the VST3 route.
+
 | Plug-in format | Where to insert it |
 | --- | --- |
 | **Trado** / **Casal** (`VST3` effect with MIDI output) | On the same track before your instrument in **Bitwig Studio**, **REAPER**, **MorningDAW**, **Cubase**, or **Fender Studio Pro 8**; or routed via `MIDI From` in **Ableton Live 12** |
-| **Trado MIDI** / **Casal MIDI** (`AU MIDI FX`) | In the **MIDI FX** slot above your instrument in **Logic Pro** and **UA LUNA** |
+| **Trado MIDI** / **Casal MIDI** (`AU MIDI FX`, macOS only) | In the **MIDI FX** slot above your instrument in **Logic Pro** and **UA LUNA** |
 
 See the [Trado User Guide](https://valongoaudio.com/docs/trado/) ([Quick Start](docs/QUICKSTART-TRADO.md)) and the [Casal User Guide](https://valongoaudio.com/docs/casal/) for DAW-by-DAW routing steps, kit note maps, synth profiles, and pairing with [Pazo](https://valongoaudio.com/pazo/).
 
@@ -106,7 +164,9 @@ See the [Trado User Guide](https://valongoaudio.com/docs/trado/) ([Quick Start](
 
 ## Build and test from source (developers)
 
-Requires Xcode (with license accepted), CMake, and Ninja (`brew install cmake ninja`). CMake fetches JUCE (`8.0.16-security`) automatically on first configuration.
+CMake fetches JUCE (`8.0.16-security`) automatically on first configuration. Releases also package [Reza](https://github.com/valongo-audio/reza): check it out next to this repository (folder `reza` or `drum-synth`).
+
+**macOS.** Requires Xcode (with license accepted), CMake and Ninja (`brew install cmake ninja`).
 
 ```sh
 cmake -S . -B build-universal -G Ninja -DCMAKE_BUILD_TYPE=Release "-DCMAKE_OSX_ARCHITECTURES=x86_64;arm64"
@@ -114,13 +174,30 @@ cmake --build build-universal --target Trado_All TradoMIDI_All Casal_All CasalMI
 bash tools/package-trado-macos-pkg.sh build-universal Release dist --require-universal
 ```
 
-Or use the Makefile shortcuts: `make build` (host architecture), `make build-universal`, `make package-trado-pkg`, and `make test` (runs the Trado, Casal, and Pazo helper test suites).
+Or use the Makefile shortcuts: `make build` (host architecture), `make build-universal`, `make package-trado-pkg`, and `make test` (runs the Trado, Casal and Pazo helper test suites).
+
+**Windows.** Requires Visual Studio 2022 or its Build Tools (*Desktop development with C++*), Git and Inno Setup 6.3 or later. This builds the plug-ins and helpers and packages the setup:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools\package-windows-exe.ps1 -Build
+```
+
+**Linux.** The packages to install are listed in [`linux-plugins.yml`](.github/workflows/linux-plugins.yml).
+
+```sh
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DVALONGO_COPY_PLUGINS=OFF
+cmake --build build --target Trado_VST3 Casal_VST3 pazo_link pazo_midi
+cmake -S ../reza -B ../reza/build -G Ninja -DCMAKE_BUILD_TYPE=Release -DVALONGO_COPY_PLUGINS=OFF
+cmake --build ../reza/build --target Reza_VST3 reza_factory_kits_install
+bash tools/package-linux-tar.sh build dist
+```
 
 ---
 
 ## License, trademarks & contributions
 
 - **Source code and documentation:** [GNU AGPL-3.0-or-later](LICENSE) (`AGPL-3.0-or-later`).
+- **Installers and signatures:** [code signing policy](CODE_SIGNING_POLICY.md).
 - **Original Trado and Casal factory catalogs** (`styles/`, `songs/factory/`, `casal/data/` and `casal/presets/`): [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (`CC-BY-4.0`).
 - **Public schemas** (`docs/*.schema.json` and `casal/docs/*.schema.json`): [MIT](https://opensource.org/licenses/MIT).
 - **Third-party kit note maps** (`kits/`): excluded from the grants above; see [NOTICE.md](NOTICE.md) and [kits/NOTICE.md](kits/NOTICE.md).

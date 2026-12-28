@@ -1,10 +1,10 @@
 # Trado User Guide
 
-Trado is a macOS drum step sequencer with a built-in Drummer and multi-part Song Mode. It sends MIDI notes and CC to your drum instrument, which provides the sound. The VST3 passes incoming audio through unchanged, and the Audio Unit runs as a MIDI FX plug-in in Logic Pro and UA LUNA.
+Trado is a drum step sequencer for macOS, Windows and Linux, with a built-in Drummer and multi-part Song Mode. It sends MIDI notes and CC to your drum instrument, which provides the sound. The VST3 passes incoming audio through unchanged. On macOS Trado also comes as an Audio Unit that runs as a MIDI FX plug-in in Logic Pro and UA LUNA.
 
 ## First sound
 
-You need a macOS DAW, Trado (VST3 or AU MIDI FX) and a drum instrument such as Reza.
+You need a DAW on macOS, Windows or Linux, Trado (VST3, or AU MIDI FX on macOS) and a drum instrument such as Reza.
 
 1. Route Trado to your drum instrument as described in [DAW setup](#macos-and-daw-setup).
 2. Turn **Sync** on and start the DAW transport. Choose a Drummer style and move the XY pad: horizontal changes complexity, vertical changes intensity.
@@ -49,15 +49,23 @@ Trado makes no sound of its own — it is the hands, and your drum instrument is
 | **Song (`.tradosong`)** | Trado's portable preset format: 1 to 32 parts plus their steps, Groove, Rate, recipes, embedded styles, and musical track settings. |
 | **Offset** | Micro-timing shift in milliseconds (`−63` to `+63 ms`). Negative pushes a hit earlier; positive lays it back behind the beat. |
 
-## macOS and DAW setup
+<span id="macos-and-daw-setup"></span>
 
-Run the [latest signed and notarized macOS `.pkg` installer](https://valongoaudio.com/download/trado-beta) to install Trado and [Casal](https://valongoaudio.com/docs/casal/) (both in VST3 and AU MIDI FX formats) and the local Pazo helpers system-wide (Universal `arm64` + `x86_64`, macOS 10.15+), then restart and rescan plug-ins in your DAW. For a manual build from source, copy the bundles into the matching user plug-in folders.
+## Installation and DAW setup
 
-| Bundle | System installer (`.pkg`) | Manual / source install |
-| --- | --- | --- |
-| `Trado.vst3` | `/Library/Audio/Plug-Ins/VST3` | `~/Library/Audio/Plug-Ins/VST3` |
-| `Trado MIDI.component` | `/Library/Audio/Plug-Ins/Components` | `~/Library/Audio/Plug-Ins/Components` |
-| `pazo-link`, `pazo-midi` | `/Library/Application Support/Valongo Audio/bin` | `~/Library/Application Support/Valongo Audio/bin` |
+Trado, [Casal](https://valongoaudio.com/docs/casal/) and the local Pazo helpers come in one installer per system, from the [releases page](https://github.com/valongo-audio/trado-casal/releases). Install it, then restart your DAW and rescan plug-ins. The [README](https://github.com/valongo-audio/trado-casal#how-to-get-started) has the steps, the checksum check, the warning Windows shows for the unsigned setup and how to uninstall.
+
+| System | Installer | Formats | Plug-in folder | `pazo-link`, `pazo-midi` |
+| --- | --- | --- | --- | --- |
+| macOS 10.15+ (Universal `arm64` + `x86_64`) | `.pkg`, signed and notarized | VST3 and AU MIDI FX | `/Library/Audio/Plug-Ins/VST3` and `/Library/Audio/Plug-Ins/Components` | `/Library/Application Support/Valongo Audio/bin` |
+| Windows, 64-bit | `.exe`, unsigned | VST3 | `C:\Program Files\Common Files\VST3` | `C:\ProgramData\Valongo Audio\bin` |
+| Linux x86_64 (glibc 2.35+) | `.tar.gz` with `install-linux.sh`, unsigned | VST3 | `~/.vst3` | `~/.local/share/Valongo Audio/bin` |
+
+For a manual build from source, copy the bundles into your user plug-in folders; on macOS the helpers go in `~/Library/Application Support/Valongo Audio/bin`.
+
+> **Windows and Linux:** press `Ctrl` wherever this guide and the plug-in's tooltips say `Cmd`.
+
+The AU MIDI FX route of Logic Pro and UA LUNA is macOS only. The VST3 steps of the other DAWs are the same on every system where the DAW runs.
 
 ### Logic Pro
 
@@ -341,7 +349,7 @@ Switch the top bar to **Drummer** and choose a style. Drummer writes ordinary, f
 - **Fills**: choose **None**, **Beat**, **Half**, or **Bar** to add a turnaround fill at the end of 32- or 64-step parts.
 - **Reroll (dice)**: searches for another take using the same style, pad position, and pieces, preferring changes in hit positions. If no different figure is found, it may change only dynamics or timing, or report that it found no variation. Locked tracks stay untouched.
 
-- **Your own styles** are `.style` or `.json` files in `~/Library/Application Support/Valongo Audio/Trado/Styles/` (**File (≡) → Open folder → Styles**), in sub-folders if you like. The style browser reads the folder each time you open it; press **Reload** if you add one while it is open. The factory styles are built into Trado; the installer also leaves a read-only copy in `/Library/Application Support/Valongo Audio/Trado/Styles/` to look at or copy from.
+- **Your own styles** are `.style` or `.json` files in `Valongo Audio/Trado/Styles/` in your user data folder: macOS `~/Library/Application Support`, Windows `%APPDATA%`, Linux `~/.local/share` (**File (≡) → Open folder → Styles**), in sub-folders if you like. The style browser reads the folder each time you open it; press **Reload** if you add one while it is open. The factory styles are built into Trado; the installer also leaves a copy to look at or copy from: in `/Library/Application Support/Valongo Audio/Trado/Styles/` (macOS), `C:\ProgramData\Valongo Audio\Trado\Styles\` (Windows) or `~/.local/share/Valongo Audio/Factory/Trado/Styles/` (Linux).
 - The saved recipe retains the internal seed used to reproduce a generated variation.
 - **Way** nudges each piece simpler or richer independently, and its individual **dice** button rerolls just that piece while keeping the rest of the kit in place. The slider changes the figure at its notches. Unavailable controls are dimmed; hover over them for the reason. A piece can still have no alternate figure at the current position even when its dice is enabled.
 - **Groove · this part**: adjust **Swing**, **Humanize**, **Steps** and **Rate** directly, or open **Groove…** for the full panel. **Apply style groove** copies the style's recommended swing and timing/velocity humanization into the part.
@@ -444,7 +452,7 @@ For more examples, follow the [Pazo guide to full Song Mode arrangements](https:
 ### Save, organize and share `.tradosong` files
 
 - **File (≡) → Save song** overwrites the current user song directly (or prompts for a name if you started from a factory song or blank project).
-- **File (≡) → Save song as…** saves a new user song into `~/Library/Application Support/Valongo Audio/Trado/Songs/` with optional **metadata** (description, genre, use, energy `1–5`, BPM, feel tags) that immediately powers the **Presets** filters.
+- **File (≡) → Save song as…** saves a new user song into `Valongo Audio/Trado/Songs/` in your user data folder with optional **metadata** (description, genre, use, energy `1–5`, BPM, feel tags) that immediately powers the **Presets** filters.
 - **Presets → Save file…** writes a standalone `.tradosong` anywhere on disk for backup or sharing.
 - **Portable and kit-independent:** every `.tradosong` embeds the styles its recipes use and maps hits by **Piece** role (or row name if unmapped), never hardcoding your DAW kit's MIDI notes. If you open a 16-row song on an 8-row kit, unmapped instruments stay silent without being lost when you re-save.
 
@@ -480,7 +488,7 @@ Open **Settings (gear) → MIDI OUT → Note map** to match Trado's rows, MIDI n
 
 - **Drag out to DAW:** drag **Part** (selected part) or **Song** (full arrangement in sequence) from the top bar's export control directly onto your drum track's DAW timeline.
 - **Save `.mid` files:** click **Part** or **Song**, or open the dropdown / **File (≡) → Export .mid** for **Active part**, **Whole song**, **All parts to folder…**, and **Custom…**. Toggle **Include muted tracks** if you want muted/non-soloed rows included.
-- **What gets exported** is a rendered note performance (Format 0, 960 PPQ) with swing, humanization, chance, conditions, repeats, flams, offsets, track levels, note lengths, choke, and per-track timing. Export uses the last host tempo (120 BPM fallback) unless you specify a tempo in **Custom…**. CC lanes stay in the DAW project. Turn **Sync** off in Trado when auditioning the exported clip on its own.
+- **What gets exported** is a rendered note performance (Format 0, 960 PPQ) with swing, humanization, chance, conditions, repeats, flams, offsets, track levels, note lengths, choke, and per-track timing. Export uses the last host tempo (120 BPM fallback) unless you specify a tempo in **Custom…**. CC lanes stay in the DAW project. **Whole song** is rendered as **Song** mode plays it from bar 1, so humanization, chance, conditions and tracks with their own length follow the position in the song; a single part starts from its own bar 1. Turn **Sync** off in Trado when auditioning the exported clip on its own.
 - **Import `.mid`:** use **File (≡) → Import a .mid into this part…** or drop a `.mid` file onto Trado. Notes match the current note map first, then General MIDI roles, quantize to the nearest sixteenth, and fill up to 4 bars (stronger velocity wins if two hits share a cell). `Cmd+Z` restores the previous cells.
 
 ## Sync, MIDI input and automation
@@ -629,7 +637,7 @@ Click the grid to give Trado keyboard focus. Your DAW may intercept some shortcu
 
 | Shortcut | Action |
 | --- | --- |
-| `Cmd+Z` / `Cmd+Shift+Z` | Undo / redo |
+| `Cmd+Z` / `Cmd+Shift+Z` | Undo / redo. On Windows and Linux, `Ctrl` in place of `Cmd` throughout |
 | `Cmd+C` / `Cmd+X` / `Cmd+V` | Copy / cut / paste |
 | `Cmd+D` | Duplicate selected steps |
 | `Cmd+A` | Select all steps on the current track |

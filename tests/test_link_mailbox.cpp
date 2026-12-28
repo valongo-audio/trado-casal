@@ -3,7 +3,7 @@
 #include "TradoLink.h"
 
 #include <cmath>
-#include <unistd.h>
+#include "TestPlatform.h"
 
 TEST (link_mailbox_trado_and_casal_messages_round_trip_and_validate)
 {
@@ -62,7 +62,7 @@ TEST (trado_link_receives_casal_only_once_and_does_not_echo)
     const auto dir = juce::File::getSpecialLocation (juce::File::tempDirectory).getChildFile ("trado-link-follow-" + juce::Uuid().toString());
     const auto box = dir.getChildFile ("link.json");
     char name[linkbus::kMaxSegmentName + 1] {};
-    CHECK (linkbus::segmentName (name, "/pwlf.", (uint32_t) getpid()));
+    CHECK (linkbus::segmentName (name, "/pwlf.", (uint32_t) testProcessId()));
     linkbus::unlinkSegment (name);
     linkbus::Bus sender;
     CHECK (sender.open (name, linkbus::nowMs()) == linkbus::OpenState::ready);
@@ -192,7 +192,7 @@ TEST (trado_link_publisher_announces_each_write_on_the_bus)
     using namespace trado::link;
 
     char name[linkbus::kMaxSegmentName + 1] {};
-    CHECK (linkbus::segmentName (name, "/pwltp.", (uint32_t) getpid()));
+    CHECK (linkbus::segmentName (name, "/pwltp.", (uint32_t) testProcessId()));
     linkbus::unlinkSegment (name);
     linkbus::Bus reader;
     CHECK (reader.open (name, linkbus::nowMs()) == linkbus::OpenState::ready);

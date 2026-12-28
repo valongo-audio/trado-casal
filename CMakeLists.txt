@@ -15,6 +15,25 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 option(VALONGO_COPY_PLUGINS "Copy built plug-ins to the user plug-in directories" ON)
 
+# --- Windows and Linux (before JUCE, so its modules get the same flags) ------
+if(MSVC)
+    # Static C runtime: the plug-ins run on a clean PC, without the Visual C++ redistributable.
+    set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+    # Not for the resource compiler (JUCE generates .rc files), which rejects these.
+    add_compile_options("$<$<COMPILE_LANGUAGE:C,CXX>:/utf-8;/bigobj>" "$<$<COMPILE_LANGUAGE:CXX>:/permissive-;/Zc:__cplusplus>")
+    add_compile_definitions(NOMINMAX _USE_MATH_DEFINES)
+    # .pdb files for Release too (M1-33.10): tools/win-installer/archive-pdbs.ps1 keeps them; the installer never ships them.
+    add_compile_options("$<$<AND:$<CONFIG:Release>,$<COMPILE_LANGUAGE:C,CXX>>:/Zi>")
+    add_link_options("$<$<CONFIG:Release>:/DEBUG:FULL>" "$<$<CONFIG:Release>:/OPT:REF>" "$<$<CONFIG:Release>:/OPT:ICF>")
+endif()
+if(UNIX AND NOT APPLE)
+    include(CheckSymbolExists)
+    check_symbol_exists(shm_open "sys/mman.h" VALONGO_SHM_OPEN_IN_LIBC) # the Link bus; librt before glibc 2.34
+    if(NOT VALONGO_SHM_OPEN_IN_LIBC)
+        link_libraries(rt)
+    endif()
+endif()
+
 # --- JUCE 8 (pinned) ---------------------------------------------------------
 include(FetchContent)
 FetchContent_Declare(
@@ -24,6 +43,8 @@ FetchContent_Declare(
     GIT_SHALLOW    TRUE
 )
 FetchContent_MakeAvailable(JUCE)
+
+include(cmake/EmbedText.cmake)
 
 # Drummer factory styles: styles/**/*.json embedded in a generated header; empty folder = empty factory library.
 include(cmake/GenerateFactoryStyles.cmake)
@@ -61,24 +82,28 @@ juce_add_plugin(Trado
     COPY_PLUGIN_AFTER_BUILD     ${VALONGO_COPY_PLUGINS}
 )
 
-juce_add_plugin(TradoMIDI
-    COMPANY_NAME                "Valongo Audio"
-    BUNDLE_ID                   "com.valongoaudio.trado.midi"
-    PRODUCT_NAME                "Trado MIDI"
-    PLUGIN_NAME                 "Trado MIDI"
-    DESCRIPTION                 "TR-style step sequencer (MIDI FX)"
-    PLUGIN_MANUFACTURER_CODE    Vlng
-    PLUGIN_CODE                 Trdm
-    FORMATS                     AU
-    IS_SYNTH                    FALSE
-    IS_MIDI_EFFECT              TRUE
-    NEEDS_MIDI_INPUT            TRUE
-    NEEDS_MIDI_OUTPUT           TRUE
-    EDITOR_WANTS_KEYBOARD_FOCUS FALSE
-    COPY_PLUGIN_AFTER_BUILD     ${VALONGO_COPY_PLUGINS}
-)
+set(TRADO_PLUGINS Trado)
+if(APPLE) # AU exists only on macOS
+    juce_add_plugin(TradoMIDI
+        COMPANY_NAME                "Valongo Audio"
+        BUNDLE_ID                   "com.valongoaudio.trado.midi"
+        PRODUCT_NAME                "Trado MIDI"
+        PLUGIN_NAME                 "Trado MIDI"
+        DESCRIPTION                 "TR-style step sequencer (MIDI FX)"
+        PLUGIN_MANUFACTURER_CODE    Vlng
+        PLUGIN_CODE                 Trdm
+        FORMATS                     AU
+        IS_SYNTH                    FALSE
+        IS_MIDI_EFFECT              TRUE
+        NEEDS_MIDI_INPUT            TRUE
+        NEEDS_MIDI_OUTPUT           TRUE
+        EDITOR_WANTS_KEYBOARD_FOCUS FALSE
+        COPY_PLUGIN_AFTER_BUILD     ${VALONGO_COPY_PLUGINS}
+    )
+    list(APPEND TRADO_PLUGINS TradoMIDI)
+endif()
 
-foreach(plugin Trado TradoMIDI)
+foreach(plugin IN LISTS TRADO_PLUGINS)
     target_sources(${plugin} PRIVATE
         Source/CcLanes.h
         Source/DrumMap.h
@@ -208,6 +233,27 @@ option(TRADO_BUILD_TESTS "Build the unit tests" OFF)
 if(TRADO_BUILD_TESTS)
     enable_testing()
 endif()
+# --- Stack frame guard -----------------------------------------------------------
+# A Windows thread has 1 MB of stack. An optimised build fails if a function of the plug-in code takes more than 64 KB:
+# keep banks, schedulers and songs on the heap. Clang and GCC only, not Debug (its frames are much bigger). It covers
+# our plug-in .cpp files, not JUCE or the tests, and has to be called in every directory that builds them.
+# It works because these targets do not use link time optimisation: with -flto, Clang and GCC do not report frames.
+function(valongo_guard_stack_frames)
+    if(MSVC OR NOT CMAKE_CXX_COMPILER_ID MATCHES "Clang|GNU")
+        return()
+    endif()
+    if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
+        set(flags -Werror=frame-larger-than=65536)
+    else()
+        set(flags -Wframe-larger-than=65536 -Werror=frame-larger-than) # Clang ignores the -Werror=...=65536 spelling
+    endif()
+    file(GLOB sources CONFIGURE_DEPENDS "${CMAKE_SOURCE_DIR}/Source/*.cpp" "${CMAKE_SOURCE_DIR}/casal/src/*.cpp")
+    foreach(flag IN LISTS flags)
+        set_property(SOURCE ${sources} APPEND PROPERTY COMPILE_OPTIONS "$<$<NOT:$<CONFIG:Debug>>:${flag}>")
+    endforeach()
+endfunction()
+valongo_guard_stack_frames()
+
 add_subdirectory(casal)
 
 # Keep both installed helpers traceable to the same source revision.
@@ -438,7 +484,7 @@ if(TRADO_BUILD_TESTS)
     set(_pazo_midi_test_sources ${PAZO_MIDI_TRADO_SOURCES})
     list(REMOVE_ITEM _pazo_midi_test_sources Source/PluginProcessor.cpp)
     add_executable(pazo_midi_tests common/test_main.cpp tests/test_pazo_midi.cpp tests/test_pazo_midi_casal.cpp
-                   tests/pazo_batch_casal.cpp ${_pazo_midi_test_sources})
+                   tests/pazo_batch_casal.cpp Source/MidiExport.cpp ${_pazo_midi_test_sources})
     add_dependencies(pazo_midi_tests pazo_midi)
     target_include_directories(pazo_midi_tests PRIVATE Source casal/src tests common tools
                                ${TRADO_GENERATED_DIR} ${CMAKE_CURRENT_BINARY_DIR}/casal/generated)
@@ -611,4 +657,18 @@ if(TRADO_BUILD_UI_SNAPSHOT AND EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/tools/ui_snap
     )
     target_link_libraries(trado_ui_snapshot PRIVATE juce::juce_audio_processors juce::juce_gui_basics
                           juce::juce_recommended_config_flags juce::juce_recommended_warning_flags)
+endif()
+
+# --- Test stack on Windows -----------------------------------------------------
+# The tests keep patterns, banks and schedulers (up to 280 KB each) on the stack. Windows gives a program 1 MB of stack,
+# macOS and Linux 8 MB: give the test programs, and only them, the same 8 MB.
+if(WIN32 AND TRADO_BUILD_TESTS)
+    foreach(test_program trado_tests trado_part_tear trado_processor_tests pazo_batch_tests pazo_midi_tests
+                         casal_tests casal_part_tear casal_processor_tests)
+        if(MSVC)
+            target_link_options(${test_program} PRIVATE /STACK:8388608)
+        else()
+            target_link_options(${test_program} PRIVATE -Wl,--stack,8388608)
+        endif()
+    endforeach()
 endif()

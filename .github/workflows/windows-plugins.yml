@@ -1,0 +1,213 @@
+name: Windows plugins
+
+'on':
+  workflow_dispatch:
+    inputs:
+      reza_repo:
+        description: "Repository to take Reza from ('none' builds Trado and Casal only)"
+        default: valongo-audio/reza
+      reza_ref:
+        description: "Reza branch, tag or commit (empty: the pinned commit, or main for another repository)"
+        default: ''
+      package_name:
+        description: 'Name of the setup without .exe (empty: Trado-Casal-Windows-x64-<version>-beta)'
+        default: ''
+      display_version:
+        description: 'Version the setup shows (empty: <version> Beta)'
+        default: ''
+      pazo_wheel_url:
+        description: 'Pazo wheel URL (empty: the one of the macOS package)'
+        default: ''
+      pazo_wheel_sha256:
+        description: 'SHA-256 of that wheel: the setup then carries the verified file'
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 150
+    env:
+      REZA_REPO: ${{ inputs.reza_repo || 'valongo-audio/reza' }}
+      # The pinned commit must be a public Reza with Windows support: move it when promoting.
+      REZA_REF: ${{ inputs.reza_ref || (inputs.reza_repo != '' && inputs.reza_repo != 'valongo-audio/reza' && 'main') || 'fefb2be9cb4f261caea68da6f991028753394f9d' }}
+      INPUT_PACKAGE_NAME: ${{ inputs.package_name }}
+      INPUT_DISPLAY_VERSION: ${{ inputs.display_version }}
+      INPUT_PAZO_WHEEL_URL: ${{ inputs.pazo_wheel_url }}
+      INPUT_PAZO_WHEEL_SHA256: ${{ inputs.pazo_wheel_sha256 }}
+    defaults:
+      run:
+        shell: pwsh
+
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+
+      - name: Check out Reza
+        if: env.REZA_REPO != 'none'
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          repository: ${{ env.REZA_REPO }}
+          ref: ${{ env.REZA_REF }}
+          path: reza-ci
+          persist-credentials: false
+
+      - name: Check that this Reza builds on Windows
+        if: env.REZA_REPO != 'none'
+        run: |
+          if (-not (Test-Path reza-ci/Source/ValongoPaths.h)) {
+            throw "$env:REZA_REPO at $env:REZA_REF has no Windows support. Run again with another reza_repo / reza_ref."
+          }
+
+      - name: Set up the x64 MSVC environment
+        run: |
+          $before = @{}
+          Get-ChildItem env: | ForEach-Object { $before[$_.Name] = $_.Value }
+          . ./tools/win-installer/enter-vs-env.ps1
+          Get-ChildItem env: | Where-Object { $before[$_.Name] -cne $_.Value -and $_.Value -notmatch "`n" } |
+            ForEach-Object { "$($_.Name)=$($_.Value)" } >> $env:GITHUB_ENV
+          # Otherwise CMake with Ninja picks the MinGW gcc that the runner also has on PATH.
+          "CC=cl" >> $env:GITHUB_ENV
+          "CXX=cl" >> $env:GITHUB_ENV
+
+      - name: Configure Trado and Casal
+        run: cmake -S . -B build-win -G Ninja -DCMAKE_BUILD_TYPE=Release -DVALONGO_COPY_PLUGINS=OFF -DTRADO_BUILD_TESTS=ON -DTRADO_BUILD_STYLECHECK=ON -DTRADO_BUILD_SONGCHECK=ON
+
+      - name: Build Trado, Casal, pazo-link and pazo-midi
+        run: |
+          # -k 0: one run reports every compile error, not only the first.
+          cmake --build build-win -- -k 0
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          # EXCLUDE_FROM_ALL in CMakeLists.txt: the default target leaves the two helpers out.
+          cmake --build build-win --target pazo_link pazo_midi
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Test Trado and Casal
+        run: ctest --test-dir build-win --output-on-failure --no-tests=error
+
+      - name: Configure Reza
+        if: env.REZA_REPO != 'none'
+        run: cmake -S reza-ci -B reza-ci/build-win -G Ninja -DCMAKE_BUILD_TYPE=Release -DVALONGO_COPY_PLUGINS=OFF
+
+      - name: Build Reza and its factory kits tool
+        if: env.REZA_REPO != 'none'
+        run: cmake --build reza-ci/build-win -- -k 0
+
+      - name: Test Reza
+        if: env.REZA_REPO != 'none'
+        run: ctest --test-dir reza-ci/build-win --output-on-failure --no-tests=error
+
+      - name: Download pluginval v1.0.4
+        env:
+          PLUGINVAL_SHA256: c08e61ce3b96db41636f8ec7e76f4c7e2c13ebdac7fa1b5a1f52b4f32ec715ab
+        run: |
+          $archive = Join-Path $env:RUNNER_TEMP 'pluginval_Windows.zip'
+          Invoke-WebRequest -UseBasicParsing -MaximumRetryCount 3 -OutFile $archive `
+            -Uri https://github.com/Tracktion/pluginval/releases/download/v1.0.4/pluginval_Windows.zip
+          if ((Get-FileHash -Algorithm SHA256 $archive).Hash -ne $env:PLUGINVAL_SHA256) { throw 'pluginval SHA-256 mismatch' }
+          Expand-Archive $archive -DestinationPath (Join-Path $env:RUNNER_TEMP 'pluginval')
+
+      - name: Validate the VST3 plug-ins with pluginval level 5
+        run: |
+          $pluginval = Join-Path $env:RUNNER_TEMP 'pluginval\pluginval.exe'
+          $plugins = @(
+            @{ Path = 'build-win\Trado_artefacts\Release\VST3\Trado.vst3'; Extra = @() },
+            @{ Path = 'build-win\casal\Casal_artefacts\Release\VST3\Casal.vst3'; Extra = @() })
+          if ($env:REZA_REPO -ne 'none') {
+            $plugins += @{ Path = 'reza-ci\build-win\Reza_artefacts\Release\VST3\Reza.vst3'; Extra = @('--validate-in-process') }
+          }
+          foreach ($plugin in $plugins) {
+            $extra = $plugin.Extra
+            # The pipe makes PowerShell wait for this GUI program and set $LASTEXITCODE.
+            & $pluginval --strictness-level 5 @extra --validate (Resolve-Path $plugin.Path).Path | Out-Host
+            if ($LASTEXITCODE -ne 0) { throw "pluginval failed for $($plugin.Path) (exit $LASTEXITCODE)" }
+          }
+
+      # --- SignPath Foundation, 1 of 2 (once the project is accepted, in the public repository) ---
+      # Upload the unsigned .vst3 binaries and pazo-link.exe / pazo-midi.exe as an artifact, submit it with
+      # signpath/github-action-submit-signing-request and put the signed files back before packaging.
+
+      - name: Ensure Inno Setup is available
+        run: |
+          if (-not (Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) {
+            choco install innosetup --yes --no-progress
+            if ($LASTEXITCODE -ne 0) { throw 'Inno Setup could not be installed' }
+          }
+
+      - name: Build the setup
+        run: |
+          $name = $env:INPUT_PACKAGE_NAME
+          if (-not $name) {
+            if ((Get-Content -Raw CMakeLists.txt) -notmatch 'project\(Trado VERSION ([0-9.]+)') { throw 'No version' }
+            $name = "Trado-Casal-Windows-x64-$($Matches[1])-beta"
+          }
+          "PACKAGE_NAME=$name" >> $env:GITHUB_ENV
+          $arguments = @{ BuildDir = 'build-win'; OutDir = 'dist'; PackageName = $name }
+          if ($env:REZA_REPO -eq 'none') { $arguments.WithoutReza = $true }
+          else { $arguments.RezaRoot = "$PWD\reza-ci"; $arguments.RezaBuildDir = "$PWD\reza-ci\build-win" }
+          if ($env:INPUT_DISPLAY_VERSION) { $arguments.DisplayVersion = $env:INPUT_DISPLAY_VERSION }
+          if ($env:INPUT_PAZO_WHEEL_URL) { $arguments.PazoWheelUrl = $env:INPUT_PAZO_WHEEL_URL }
+          if ($env:INPUT_PAZO_WHEEL_SHA256) { $arguments.PazoWheelSha256 = $env:INPUT_PAZO_WHEEL_SHA256 }
+          ./tools/package-windows-exe.ps1 @arguments
+
+      # --- SignPath Foundation, 2 of 2 ---
+      # Submit dist/<name>.exe for signing, replace it with the signed file and write its .sha256 again before uploading.
+
+      - name: Archive the debug symbols
+        run: |
+          $arguments = @{ BuildDir = "$PWD\build-win"; OutDir = "$PWD\dist-symbols"; Name = $env:PACKAGE_NAME }
+          if ($env:REZA_REPO -ne 'none') { $arguments.RezaBuildDir = "$PWD\reza-ci\build-win" }
+          ./tools/win-installer/archive-pdbs.ps1 @arguments
+
+      - name: Upload the setup (unsigned)
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.PACKAGE_NAME }}-unsigned
+          path: |
+            dist/${{ env.PACKAGE_NAME }}.exe
+            dist/${{ env.PACKAGE_NAME }}.exe.sha256
+          if-no-files-found: error
+
+      - name: Upload the debug symbols
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.PACKAGE_NAME }}-pdb
+          path: |
+            dist-symbols/${{ env.PACKAGE_NAME }}.pdb.zip
+            dist-symbols/${{ env.PACKAGE_NAME }}.pdb.zip.sha256
+          retention-days: 90
+          if-no-files-found: error
+
+      - name: Check that Pazo updates while its MCP server is running
+        run: |
+          $wheel = $env:INPUT_PAZO_WHEEL_URL
+          if (-not $wheel) {
+            if ((Get-Content -Raw tools/package-trado-macos-pkg.sh) -notmatch 'DEFAULT_PAZO_WHEEL_URL="([^"]+)"') { throw 'No Pazo wheel URL' }
+            $wheel = $Matches[1]
+          }
+          $install = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', 'tools\win-installer\install-pazo.ps1', '-DryRun', '-Wheel', $wheel)
+          powershell.exe @install
+          if ($LASTEXITCODE -ne 0) { throw 'The first install failed' }
+          $uv = (Get-Command uv.exe -ErrorAction SilentlyContinue).Source
+          if (-not $uv) { $uv = Join-Path $env:USERPROFILE '.local\bin\uv.exe' }
+          # The two ways an AI app starts it. They wait on their input, which stays open.
+          $servers = @(
+              @{ File = Join-Path (& $uv tool dir) 'pazo\Scripts\python.exe'; Arguments = '-m pazo.mcp_server' },
+              @{ File = Join-Path (& $uv tool dir --bin) 'pazo-mcp.exe'; Arguments = '' }
+          ) | ForEach-Object {
+              $info = [Diagnostics.ProcessStartInfo]::new($_.File, $_.Arguments)
+              $info.UseShellExecute = $false
+              $info.RedirectStandardInput = $true
+              $info.RedirectStandardOutput = $true
+              [Diagnostics.Process]::Start($info)
+          }
+          Start-Sleep -Seconds 10
+          if ($servers | Where-Object HasExited) { throw 'pazo-mcp did not stay running' }
+          powershell.exe @install
+          if ($LASTEXITCODE -ne 0) { throw 'The update with pazo-mcp running failed' }
+          if ($servers | Where-Object { -not $_.HasExited }) { throw 'A pazo-mcp server is still running' }
+          & (Join-Path (& $uv tool dir --bin) 'pazo.exe') --version
+          if ($LASTEXITCODE -ne 0) { throw 'Pazo does not start after the update' }
