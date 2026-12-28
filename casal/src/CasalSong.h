@@ -41,7 +41,8 @@ struct LoadedSong
 {
     std::vector<SongTrack> tracks;
     std::array<std::string, kPatterns> partNames;
-    std::array<std::optional<Snapshot>, kPatterns> partChords; // a Snapshot of which only the chord fields count
+    // kPatterns entries, on the heap: 32 Snapshots are 120 KB, too much for a LoadedSong on a Windows thread's stack.
+    std::vector<std::optional<Snapshot>> partChords = std::vector<std::optional<Snapshot>> ((size_t) kPatterns); // only the chord fields count
     std::array<std::vector<std::string>, kPatterns> partAlternatives; // ids of progressions the song proposes for each part
     std::array<std::optional<SongKey>, kPatterns> partKeys;    // the key of each part: its own, else the song's; none = the patterns' own
     std::array<int, kPatterns> partBars {};                    // the bars of each part in Song mode, 0 = its natural length
@@ -252,10 +253,14 @@ inline std::optional<LoadedSong> readSongFile (const juce::String& text, juce::S
 
     if (! hasTracks)
     {
-        auto bank = readPresetVar (root, lib->qualities, &why, lib->music, lib->styles, lib->sources());
-        if (! bank)
+        // A bank is 40 KB: on the heap (see newBankSnapshot), and straight into the song's track.
+        const std::unique_ptr<std::optional<BankSnapshot>> bank (new std::optional<BankSnapshot> (
+            readPresetVar (root, lib->qualities, &why, lib->music, lib->styles, lib->sources())));
+        if (! *bank)
             return reject (why);
-        song.tracks.push_back ({ "Track 1", false, false, *bank });
+        auto& only = song.tracks.emplace_back();
+        only.name = "Track 1";
+        only.bank = **bank;
     }
     else
     {
@@ -270,7 +275,8 @@ inline std::optional<LoadedSong> readSongFile (const juce::String& text, juce::S
                 return reject (where + " must be an object");
             if (! r.onlyKeys (v, preset::keys::track, where))
                 return reject (r.error);
-            SongTrack track;
+            const auto trackOwner = std::make_unique<SongTrack>();
+            SongTrack& track = *trackOwner;
             track.name = v["name"].toString().toStdString();
             if (! v["name"].isString() || track.name.empty() || ! validPartName (track.name))
                 return reject (where + ": 'name' must be text of 1 to " + juce::String (kMaxPartName) + " characters");

@@ -89,7 +89,8 @@ inline bool isBlank (const BankSnapshot& bank)
     }
     if (! used)
         return true;
-    auto fresh = PatternBank().snapshot();
+    const auto freshOwner = newBankSnapshot();
+    auto& fresh = *freshOwner;
     for (int i = 0; i < kPatterns; ++i)
         fresh.patterns[(size_t) i].channel = bank.patterns[(size_t) i].channel;
     return bank.patterns == fresh.patterns && bank.names == fresh.names;

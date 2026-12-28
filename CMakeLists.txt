@@ -233,6 +233,27 @@ option(TRADO_BUILD_TESTS "Build the unit tests" OFF)
 if(TRADO_BUILD_TESTS)
     enable_testing()
 endif()
+# --- Stack frame guard -----------------------------------------------------------
+# A Windows thread has 1 MB of stack. An optimised build fails if a function of the plug-in code takes more than 64 KB:
+# keep banks, schedulers and songs on the heap. Clang and GCC only, not Debug (its frames are much bigger). It covers
+# our plug-in .cpp files, not JUCE or the tests, and has to be called in every directory that builds them.
+# It works because these targets do not use link time optimisation: with -flto, Clang and GCC do not report frames.
+function(valongo_guard_stack_frames)
+    if(MSVC OR NOT CMAKE_CXX_COMPILER_ID MATCHES "Clang|GNU")
+        return()
+    endif()
+    if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
+        set(flags -Werror=frame-larger-than=65536)
+    else()
+        set(flags -Wframe-larger-than=65536 -Werror=frame-larger-than) # Clang ignores the -Werror=...=65536 spelling
+    endif()
+    file(GLOB sources CONFIGURE_DEPENDS "${CMAKE_SOURCE_DIR}/Source/*.cpp" "${CMAKE_SOURCE_DIR}/casal/src/*.cpp")
+    foreach(flag IN LISTS flags)
+        set_property(SOURCE ${sources} APPEND PROPERTY COMPILE_OPTIONS "$<$<NOT:$<CONFIG:Debug>>:${flag}>")
+    endforeach()
+endfunction()
+valongo_guard_stack_frames()
+
 add_subdirectory(casal)
 
 # Keep both installed helpers traceable to the same source revision.
@@ -636,4 +657,18 @@ if(TRADO_BUILD_UI_SNAPSHOT AND EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/tools/ui_snap
     )
     target_link_libraries(trado_ui_snapshot PRIVATE juce::juce_audio_processors juce::juce_gui_basics
                           juce::juce_recommended_config_flags juce::juce_recommended_warning_flags)
+endif()
+
+# --- Test stack on Windows -----------------------------------------------------
+# The tests keep patterns, banks and schedulers (up to 280 KB each) on the stack. Windows gives a program 1 MB of stack,
+# macOS and Linux 8 MB: give the test programs, and only them, the same 8 MB.
+if(WIN32 AND TRADO_BUILD_TESTS)
+    foreach(test_program trado_tests trado_part_tear trado_processor_tests pazo_batch_tests pazo_midi_tests
+                         casal_tests casal_part_tear casal_processor_tests)
+        if(MSVC)
+            target_link_options(${test_program} PRIVATE /STACK:8388608)
+        else()
+            target_link_options(${test_program} PRIVATE -Wl,--stack,8388608)
+        endif()
+    endforeach()
 endif()

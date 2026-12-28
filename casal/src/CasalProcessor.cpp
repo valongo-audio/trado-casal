@@ -675,7 +675,7 @@ void CasalProcessor::setStateInformation (const void* data, int sizeInBytes)
     // a state the host loads (a project, a duplicated track) is what this instance plays. A host may also hand a new instance a
     // blank state (no song, nothing written) as it inserts it, before or after the join ran: that one leaves (or puts back) the join
     // pending, for 3 s from now. Only a plugin instance (startLink) joins.
-    joinPending = linkFile != juce::File() && bank.getSongLink().track.empty() && casal::link::isBlank (bank.snapshot());
+    joinPending = linkFile != juce::File() && bank.getSongLink().track.empty() && casal::link::isBlank (*snapshotOnHeap (bank));
     joinStartedAt = juce::Time::getMillisecondCounter();
     linkFollowsTrado.store (false, std::memory_order_relaxed); // Song mode: a Trado leads again only once it sends something
 }
@@ -716,8 +716,10 @@ void CasalProcessor::applySong (const casal::LoadedSong& song, int track, const 
     using namespace casal;
     if (! keepWorking)
         songWorking.clear(); // a song loaded from elsewhere replaces the working copy
-    const auto current = bank.snapshot();
-    auto loaded = instanceBank (song, track);
+    const auto currentOwner = snapshotOnHeap (bank);
+    const auto& current = *currentOwner;
+    const std::unique_ptr<BankSnapshot> loadedOwner (new BankSnapshot (instanceBank (song, track)));
+    auto& loaded = *loadedOwner;
     if (keepWorking && current.active < songPartCount (song))
         loaded.active = current.active; // a track change within the same song keeps its playing part
     for (auto& p : loaded.patterns) // the MIDI channel is the destination, not the song's: every part keeps the instance's
@@ -821,7 +823,7 @@ void CasalProcessor::clearStarter() noexcept
 
 bool CasalProcessor::isUntouchedStarter() const
 {
-    return starterActive && casal::starter::isUntouchedStarter (bank.snapshot(), starterBaseline);
+    return starterActive && casal::starter::isUntouchedStarter (*snapshotOnHeap (bank), starterBaseline);
 }
 
 // Versions before C121 kept one heartbeat file per instance here. Once, at start: only their files, then the folder if it is empty.
@@ -1076,7 +1078,7 @@ void CasalProcessor::joinLiveSong()
     if (! peerBus.ready())
         return; // still opening: try on a later tick
     joinPending = false;
-    if (! bank.getLinkOn() || ! bank.getSongLink().track.empty() || ! (link::isBlank (bank.snapshot()) || isUntouchedStarter()))
+    if (! bank.getLinkOn() || ! bank.getSongLink().track.empty() || ! (link::isBlank (*snapshotOnHeap (bank)) || isUntouchedStarter()))
         return;
     const auto song = peers::songToJoin (readPeersFromBus(), linkSelf, linkbus::nowMs());
     if (! song)
@@ -1193,7 +1195,7 @@ void CasalProcessor::followMailbox()
     if (! m)
         return;
     const link::Instance me { bank.getLinkOn(), bank.getFollowTrado(), linkSelf, linkSeen, bank.getSongLink(),
-                              bank.getSongLink().track.empty() && (link::isBlank (bank.snapshot()) || isUntouchedStarter()), link::partCount (bank) };
+                              bank.getSongLink().track.empty() && (link::isBlank (*snapshotOnHeap (bank)) || isUntouchedStarter()), link::partCount (bank) };
     linkSeen = m->id;
     if (bank.getLinkOn() && bank.getFollowTrado() && m->source == link::Source::trado && m->id != me.lastSeen)
         linkFollowsTrado.store (true, std::memory_order_relaxed); // with Link, Trado leads; Song mode does not advance by itself
@@ -1316,7 +1318,7 @@ bool CasalProcessor::linkLoadSong (const casal::link::Message& m)
     std::vector<std::string> names;
     for (const auto& t : song->tracks)
         names.push_back (t.name);
-    const bool blankJoin = bank.getSongLink().track.empty() && link::isBlank (bank.snapshot());
+    const bool blankJoin = bank.getSongLink().track.empty() && link::isBlank (*snapshotOnHeap (bank));
     SongLink targetSong;
     targetSong.path = m.song.path;
     targetSong.factory = m.song.factory;
@@ -1716,8 +1718,10 @@ juce::String CasalProcessor::applyLivePatch (const casal::LoadedSong& song, int 
     using namespace casal;
     cancelLiveStage(); // a part that still waited for an earlier patch: this one was checked against the same editRev and replaces it
     clearStarter();
-    const auto current = bank.snapshot();
-    auto target = instanceBank (song, track);
+    const auto currentOwner = snapshotOnHeap (bank);
+    const auto& current = *currentOwner;
+    const std::unique_ptr<BankSnapshot> targetOwner (new BankSnapshot (instanceBank (song, track)));
+    auto& target = *targetOwner;
     for (auto& p : target.patterns) // the MIDI channel is the destination, the instance's (as applySong)
         p.channel = current.patterns[(size_t) std::clamp (current.active, 0, kPatterns - 1)].channel;
 

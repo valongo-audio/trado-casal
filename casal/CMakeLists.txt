@@ -131,6 +131,8 @@ foreach(plugin IN LISTS CASAL_PLUGINS)
     )
 endforeach()
 
+valongo_guard_stack_frames() # root CMakeLists: source properties apply per directory
+
 # Tests: same harness as Trado (common/check.h, no framework), own executable, same option.
 if(TRADO_BUILD_TESTS)
     add_executable(casal_tests

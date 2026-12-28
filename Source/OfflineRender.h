@@ -5,6 +5,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
+#include <memory>
 #include <vector>
 
 namespace trado
@@ -83,7 +84,9 @@ inline Result render (const Pattern& pattern, Options opt)
     opt.beatsPerBar = std::isfinite (opt.beatsPerBar) && opt.beatsPerBar >= 1.0 && opt.beatsPerBar <= 32.0 ? opt.beatsPerBar : 4.0;
 
     Result result;
-    Scheduler scheduler;
+    // A Scheduler is 200 KB and an EventList 28 KB: on the heap, a Windows thread has 1 MB of stack.
+    const auto schedulerOwner = std::make_unique<Scheduler>();
+    Scheduler& scheduler = *schedulerOwner;
     scheduler.prepare (opt.sampleRate);
     scheduler.setIgnoreMuteSolo (opt.includeMuted);
 
@@ -98,7 +101,8 @@ inline Result render (const Pattern& pattern, Options opt)
     // forward into the span does not come in (the first note of the file is clamped to 0 instead, so a loop of the file plays it once).
     scheduler.setNominalEnd (endPpq);
 
-    EventList list;
+    const auto listOwner = std::make_unique<EventList>();
+    EventList& list = *listOwner;
     std::array<bool, static_cast<std::size_t> (kMaxRows)> dropped {}; // the last noteOn of this voice was past the end: so is its noteOff
     std::int64_t position = 0;
     int guard = 0;

@@ -269,10 +269,10 @@ inline juce::MidiFile exportSongTrackMidi (const LoadedSong& song, int trackInde
     const auto partBars = detail::songPartBars (song, trackSnaps, numParts, barsPerPart, beatsPerBar);
 
     const bool isLive = trackIndex == live.index;
-    PatternBank tempBank;
+    const auto tempBank = std::make_unique<PatternBank>(); // 120 KB: not on the stack
     if (! isLive)
-        tempBank.load (trackSnaps[(size_t) trackIndex]);
-    const PatternBank& source = isLive ? *live.bank : tempBank;
+        tempBank->load (trackSnaps[(size_t) trackIndex]);
+    const PatternBank& source = isLive ? *live.bank : *tempBank;
     const auto& trackShapes = isLive && live.shapes != nullptr ? *live.shapes : shapes;
     const auto& ts = trackSnaps[(size_t) trackIndex];
     const auto play = isLive ? PlaySettings::of (ts) : PlaySettings { ts.bendRange, ts.slideMode, ts.portaTime, 0 };
@@ -409,10 +409,10 @@ inline juce::MidiFile exportMultiTrackSongMidi (const LoadedSong& song, int bars
     for (int t = 0; t < numTracks; ++t)
     {
         const bool isLive = t == live.index;
-        PatternBank tempBank;
+        const auto tempBank = std::make_unique<PatternBank>(); // 120 KB: not on the stack
         if (! isLive)
-            tempBank.load (trackSnaps[(size_t) t]);
-        const PatternBank& source = isLive ? *live.bank : tempBank;
+            tempBank->load (trackSnaps[(size_t) t]);
+        const PatternBank& source = isLive ? *live.bank : *tempBank;
         const auto& trackShapes = isLive && live.shapes != nullptr ? *live.shapes : shapes;
         const auto& ts = trackSnaps[(size_t) t];
         const auto play = isLive ? PlaySettings::of (ts) : PlaySettings { ts.bendRange, ts.slideMode, ts.portaTime, 0 };
