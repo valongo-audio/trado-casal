@@ -162,7 +162,7 @@ inline Loaded load (const juce::File& dir)
         int added = 0; // ids that are not in the factory table: the ones that grow it
         for (const auto& file : files)
         {
-            const auto name = file.getRelativePathFrom (dir);
+            const auto name = file.getRelativePathFrom (dir).replaceCharacter ('\\', '/'); // the same on Windows
             const auto discard = [&] (const juce::String& reason) { out.discarded.push_back ({ name, reason }); };
 
             if (file.getSize() > kMaxFileBytes)
