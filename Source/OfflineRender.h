@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Scheduler.h"
+#include "SongMode.h"
 
 #include <algorithm>
 #include <cmath>
@@ -16,9 +17,10 @@ namespace trado
 
     It does NOT reimplement any musical logic: it drives `Scheduler::process` block by block with a simulated transport (as a host
     would: playing from ppq 0 at a constant tempo) and collects what comes out. So swing, humanize, chance, conditions, repeat, flam,
-    note length, choke, rates, directions, rotation, per-track lengths and level are exactly the ones of the real engine. What it does
-    not model: pattern changes (the selected pattern is the one rendered), test notes and panic, and tempo changes. Muted / not soloed
-    tracks stay silent, as in the plugin, unless `Options::includeMuted` asks for them (E11.3, D140). */
+    note length, choke, rates, directions, rotation, per-track lengths and level are exactly the ones of the real engine. `render`
+    plays the selected pattern; `renderSong` plays the parts in order as Song mode does. What it does not model: test notes and
+    panic, and tempo changes. Muted / not soloed tracks stay silent, as in the plugin, unless `Options::includeMuted` asks for them
+    (E11.3, D140). */
 namespace offline
 {
 
@@ -59,6 +61,14 @@ struct Result
     std::vector<Note> notes;     // events paired and converted to ticks, sorted by tickOn then voice
     std::int64_t lengthSamples = 0; // the rendered span (laps x pattern length); notes may end a little after it
     std::int64_t lengthTicks = 0;
+
+    /** `renderSong` only: where each part came in, in ticks, and its slot. */
+    struct Part
+    {
+        std::int64_t tick = 0;
+        int slot = 0;
+    };
+    std::vector<Part> parts;
 };
 
 /** Length of one lap in quarter notes: the selected pattern's steps at the pattern's rate. */
@@ -72,9 +82,10 @@ inline std::int64_t samplesToTicks (std::int64_t sample, double sampleRate, doub
     return static_cast<std::int64_t> (std::llround (static_cast<double> (sample) / sampleRate * bpm / 60.0 * ticksPerQuarter));
 }
 
-/** Runs `laps` laps of the selected pattern from ppq 0 and returns the events and notes. Invalid options are clamped (laps 1..64,
-    block 1..65536, tempo 20..400). The pattern is only read (atomics), so it can be rendered while the plugin is playing. */
-inline Result render (const Pattern& pattern, Options opt)
+namespace detail
+{
+/** Invalid options clamped: laps 1..64, block 1..65536, tempo 20..400. */
+inline Options clamped (Options opt) noexcept
 {
     opt.laps = std::min (std::max (opt.laps, 1), 64);
     opt.blockSize = std::min (std::max (opt.blockSize, 1), 65536);
@@ -82,7 +93,13 @@ inline Result render (const Pattern& pattern, Options opt)
     opt.sampleRate = std::isfinite (opt.sampleRate) && opt.sampleRate >= 8000.0 ? opt.sampleRate : 48000.0;
     opt.ticksPerQuarter = std::min (std::max (opt.ticksPerQuarter, 24), 9600);
     opt.beatsPerBar = std::isfinite (opt.beatsPerBar) && opt.beatsPerBar >= 1.0 && opt.beatsPerBar <= 32.0 ? opt.beatsPerBar : 4.0;
+    return opt;
+}
 
+/** The transport from ppq 0 to `endPpq`. With `song` (the same object as `pattern`) Song mode runs around the scheduler, as in the
+    plugin's processBlock; `opt` is already clamped. */
+inline Result run (const Pattern& pattern, const Options& opt, double endPpq, Pattern* song)
+{
     Result result;
     // A Scheduler is 200 KB and an EventList 28 KB: on the heap, a Windows thread has 1 MB of stack.
     const auto schedulerOwner = std::make_unique<Scheduler>();
@@ -91,9 +108,6 @@ inline Result render (const Pattern& pattern, Options opt)
     scheduler.setIgnoreMuteSolo (opt.includeMuted);
 
     const double samplesPerPpq = opt.sampleRate * 60.0 / opt.bpm;
-    const double endPpq = opt.bars > 0
-        ? static_cast<double> (std::min (std::max (opt.bars, 1), 256)) * opt.beatsPerBar
-        : lapPpq (pattern) * opt.laps;
     result.lengthSamples = static_cast<std::int64_t> (std::llround (endPpq * samplesPerPpq));
     result.lengthTicks = samplesToTicks (result.lengthSamples, opt.sampleRate, opt.bpm, opt.ticksPerQuarter);
 
@@ -103,6 +117,8 @@ inline Result render (const Pattern& pattern, Options opt)
 
     const auto listOwner = std::make_unique<EventList>();
     EventList& list = *listOwner;
+    songmode::SongMode songMode;
+    int playing = -1;
     std::array<bool, static_cast<std::size_t> (kMaxRows)> dropped {}; // the last noteOn of this voice was past the end: so is its noteOff
     std::int64_t position = 0;
     int guard = 0;
@@ -130,7 +146,33 @@ inline Result render (const Pattern& pattern, Options opt)
         transport.bpm = opt.bpm;
         transport.beatsPerBar = opt.beatsPerBar;
 
-        scheduler.process (pattern, transport, opt.blockSize, list);
+        int block = opt.blockSize;
+
+        if (song != nullptr)
+        {
+            // A block starts on every bar line, so a change of part is on time whatever its switch mode.
+            const double nextBar = (std::floor (transport.ppq / opt.beatsPerBar + 1.0e-6) + 1.0) * opt.beatsPerBar;
+            block = static_cast<int> (std::min<std::int64_t> (block, std::max<std::int64_t> (1,
+                        static_cast<std::int64_t> (std::ceil (nextBar * samplesPerPpq - 1.0e-6)) - position)));
+            songMode.beforeBlock (*song, scheduler.getPlayingSlot(), true, transport.ppq, block / samplesPerPpq, opt.beatsPerBar);
+        }
+
+        scheduler.process (pattern, transport, block, list);
+
+        if (song != nullptr)
+        {
+            songMode.afterBlock (*song, scheduler.getPlayingSlot(), scheduler.getSwitchPpq(), transport.ppq, opt.beatsPerBar);
+
+            if (const int slot = scheduler.getPlayingSlot(); slot != playing)
+            {
+                const auto at = playing < 0 ? std::int64_t { 0 }
+                                            : std::max<std::int64_t> (position, std::llround (scheduler.getSwitchPpq() * samplesPerPpq));
+                playing = slot;
+
+                if (at < result.lengthSamples)
+                    result.parts.push_back ({ samplesToTicks (at, opt.sampleRate, opt.bpm, opt.ticksPerQuarter), slot });
+            }
+        }
 
         for (int i = 0; i < list.count; ++i)
         {
@@ -158,7 +200,7 @@ inline Result render (const Pattern& pattern, Options opt)
             result.events.push_back ({ at, e.voice, e.note, e.isNoteOn ? e.velocity : 0, e.isNoteOn });
         }
 
-        position += opt.blockSize;
+        position += block;
     }
 
     // Pair noteOn / noteOff per voice (the scheduler keeps one sounding note per voice).
@@ -198,6 +240,34 @@ inline Result render (const Pattern& pattern, Options opt)
     std::stable_sort (result.notes.begin(), result.notes.end(), [] (const Note& a, const Note& b)
                       { return a.tickOn != b.tickOn ? a.tickOn < b.tickOn : a.voice < b.voice; });
     return result;
+}
+} // namespace detail
+
+/** Runs `laps` laps of the selected pattern from ppq 0 and returns the events and notes. Invalid options are clamped. The pattern is
+    only read (atomics), so it can be rendered while the plugin is playing. */
+inline Result render (const Pattern& pattern, Options opt)
+{
+    opt = detail::clamped (opt);
+    const double endPpq = opt.bars > 0
+        ? static_cast<double> (std::min (std::max (opt.bars, 1), 256)) * opt.beatsPerBar
+        : lapPpq (pattern) * opt.laps;
+    return detail::run (pattern, opt, endPpq, nullptr);
+}
+
+/** One pass of the whole song from bar 1, as Song mode plays it: one scheduler on one time line, so that humanize, chance,
+    conditions and the tracks with their own length follow the position in the song. It selects parts and turns Song mode on in
+    `song`: pass a copy. `Options::bars` and `laps` are not used: the parts last their bars (`songmode::songBars`). */
+inline Result renderSong (Pattern& song, Options opt)
+{
+    opt = detail::clamped (opt);
+    int bars = 0;
+
+    for (int slot = 0; slot < song.getNumParts(); ++slot)
+        bars += songmode::songBars (song, slot, opt.beatsPerBar);
+
+    song.setSongMode (true);
+    song.setSelectedPattern (0);
+    return detail::run (song, opt, bars * opt.beatsPerBar, &song);
 }
 
 } // namespace offline

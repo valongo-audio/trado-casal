@@ -1,9 +1,6 @@
 name: Linux plugins (alpha)
 
 'on':
-  pull_request:
-  push:
-    branches: [main]
   workflow_dispatch:
     inputs:
       reza_repo:
@@ -27,15 +24,13 @@ permissions:
 
 jobs:
   build:
-    # Hosted CI runs only in the public repository; a manual run also works in the private one.
-    if: github.repository == 'valongo-audio/trado-casal' || github.event_name == 'workflow_dispatch'
     # The oldest supported system, so the binaries also run on newer ones.
     runs-on: ubuntu-22.04
     timeout-minutes: 120
     env:
       REZA_REPO: ${{ inputs.reza_repo || 'valongo-audio/reza' }}
       # The pinned commit must be a public Reza with Linux support: move it when promoting.
-      REZA_REF: ${{ inputs.reza_ref || (inputs.reza_repo != '' && inputs.reza_repo != 'valongo-audio/reza' && 'main') || 'aeba86aa07a86fa276bcf8568c603fdaf4d6372f' }}
+      REZA_REF: ${{ inputs.reza_ref || (inputs.reza_repo != '' && inputs.reza_repo != 'valongo-audio/reza' && 'main') || '77555bd93ed200c8444fd01495b76a29cd7100fa' }}
       INPUT_PACKAGE_NAME: ${{ inputs.package_name }}
       INPUT_PAZO_WHEEL_URL: ${{ inputs.pazo_wheel_url }}
       INPUT_PAZO_WHEEL_SHA256: ${{ inputs.pazo_wheel_sha256 }}
@@ -55,8 +50,6 @@ jobs:
           repository: ${{ env.REZA_REPO }}
           ref: ${{ env.REZA_REF }}
           path: reza-ci
-          # Needed only for a private Reza: a token that can read its contents.
-          token: ${{ secrets.REZA_REPO_TOKEN || github.token }}
           persist-credentials: false
 
       - name: Check that this Reza builds on Linux

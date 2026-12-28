@@ -484,7 +484,7 @@ if(TRADO_BUILD_TESTS)
     set(_pazo_midi_test_sources ${PAZO_MIDI_TRADO_SOURCES})
     list(REMOVE_ITEM _pazo_midi_test_sources Source/PluginProcessor.cpp)
     add_executable(pazo_midi_tests common/test_main.cpp tests/test_pazo_midi.cpp tests/test_pazo_midi_casal.cpp
-                   tests/pazo_batch_casal.cpp ${_pazo_midi_test_sources})
+                   tests/pazo_batch_casal.cpp Source/MidiExport.cpp ${_pazo_midi_test_sources})
     add_dependencies(pazo_midi_tests pazo_midi)
     target_include_directories(pazo_midi_tests PRIVATE Source casal/src tests common tools
                                ${TRADO_GENERATED_DIR} ${CMAKE_CURRENT_BINARY_DIR}/casal/generated)

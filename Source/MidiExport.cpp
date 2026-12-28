@@ -193,47 +193,38 @@ juce::MidiFile buildSong (const trado::Pattern& pattern, int barsPerPart, double
     const bool wholeBeats = std::abs (safeBeats - std::round (safeBeats)) < 1.0e-9;
     track.addEvent (juce::MidiMessage::timeSignatureMetaEvent (wholeBeats ? static_cast<int> (std::lround (safeBeats)) : 4, 4), 0.0);
 
-    // Render every part from an isolated copy so live playback is never disturbed.
+    // The song is rendered from a copy, so live playback is never disturbed.
     juce::MemoryBlock block;
     trado::state::write (pattern, block);
     auto copy = std::make_unique<trado::Pattern>();
-    const bool copied = trado::state::read (*copy, block.getData(), static_cast<int> (block.getSize()));
-
-    std::int64_t cursorTicks = 0;
     double lastTick = 0.0;
 
-    if (copied)
+    if (trado::state::read (*copy, block.getData(), static_cast<int> (block.getSize())))
     {
-        const int numParts = std::min (std::max (pattern.getNumParts(), 1), kNumPatterns);
+        for (int slot = 0; slot < copy->getNumParts(); ++slot)
+            copy->setPartBarsAt (slot, resolvedPartBars (pattern, slot, barsPerPart, safeBeats));
 
-        for (int slot = 0; slot < numParts; ++slot)
+        const auto rendered = trado::offline::renderSong (*copy, baseOptions);
+        lastTick = static_cast<double> (rendered.lengthTicks);
+
+        for (const auto& part : rendered.parts)
         {
-            copy->setSelectedPattern (slot);
-            baseOptions.bars = resolvedPartBars (pattern, slot, barsPerPart, safeBeats);
-
-            const auto& rawName = pattern.getPatternName (slot);
-            const auto marker = rawName.empty() ? ("Part " + juce::String (slot + 1))
+            const auto& rawName = pattern.getPatternName (part.slot);
+            const auto marker = rawName.empty() ? ("Part " + juce::String (part.slot + 1))
                                                 : juce::String::fromUTF8 (rawName.c_str());
-            track.addEvent (juce::MidiMessage::textMetaEvent (6, marker), static_cast<double> (cursorTicks));
+            track.addEvent (juce::MidiMessage::textMetaEvent (6, marker), static_cast<double> (part.tick));
+        }
 
-            const auto rendered = trado::offline::render (*copy, baseOptions);
-            const std::int64_t partEnd = cursorTicks + rendered.lengthTicks;
-
-            for (const auto& n : rendered.notes)
-            {
-                const auto note = static_cast<juce::uint8> (std::min (std::max (n.note, 0), 127));
-                const auto velocity = static_cast<juce::uint8> (std::min (std::max (n.velocity, 1), 127));
-                const int own = n.voice >= 0 && n.voice < kMaxRows ? fileOptions.voiceChannels[static_cast<std::size_t> (n.voice)] : 0;
-                const int ch = own >= 1 && own <= 16 ? own : defaultChannel;
-                const std::int64_t onTick = cursorTicks + n.tickOn;
-                const std::int64_t offTick = std::max (onTick + 1, std::min (cursorTicks + n.tickOff, partEnd));
-                track.addEvent (juce::MidiMessage::noteOn (ch, note, velocity), static_cast<double> (onTick));
-                track.addEvent (juce::MidiMessage::noteOff (ch, note, juce::uint8 (0)), static_cast<double> (offTick));
-                lastTick = std::max (lastTick, static_cast<double> (offTick));
-            }
-
-            cursorTicks = partEnd;
-            lastTick = std::max (lastTick, static_cast<double> (cursorTicks));
+        for (const auto& n : rendered.notes)
+        {
+            const auto note = static_cast<juce::uint8> (std::min (std::max (n.note, 0), 127));
+            const auto velocity = static_cast<juce::uint8> (std::min (std::max (n.velocity, 1), 127));
+            const int own = n.voice >= 0 && n.voice < kMaxRows ? fileOptions.voiceChannels[static_cast<std::size_t> (n.voice)] : 0;
+            const int ch = own >= 1 && own <= 16 ? own : defaultChannel;
+            const std::int64_t offTick = std::max (n.tickOn + 1, std::min (n.tickOff, rendered.lengthTicks));
+            track.addEvent (juce::MidiMessage::noteOn (ch, note, velocity), static_cast<double> (n.tickOn));
+            track.addEvent (juce::MidiMessage::noteOff (ch, note, juce::uint8 (0)), static_cast<double> (offTick));
+            lastTick = std::max (lastTick, static_cast<double> (offTick));
         }
     }
 
