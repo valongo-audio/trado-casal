@@ -12,7 +12,7 @@ Free, open-source music plug-ins for your DAW: Casal for chords and bass, Trado 
 Both plug-ins ship in one installer for macOS, Windows or Linux, together with the Pazo helpers, Casal's factory presets and, optionally, the Pazo AI assistant and the [Reza](https://github.com/valongo-audio/reza) drum synthesizer. [Download and install](#how-to-get-started).
 
 - **Websites:** [valongoaudio.com/trado](https://valongoaudio.com/trado/) · [valongoaudio.com/casal](https://valongoaudio.com/casal/)
-- **Videos:** [Trado demo (0:48)](https://youtu.be/mSPAD9suefk) · [Casal demo (0:48)](https://youtu.be/jU8_kDqUsig) · [macOS installation guide (1:10)](https://youtu.be/iGjTkvrLKTI) · [YouTube channel](https://www.youtube.com/@ValongoAudio)
+- **Videos:** [Trado demo (0:48)](https://youtu.be/mSPAD9suefk) · [Casal demo (0:48)](https://youtu.be/jU8_kDqUsig) · [macOS installation guide (1:10)](https://youtu.be/iGjTkvrLKTI) · [Windows installation guide (1:10)](https://youtu.be/WnMy7s0UTRU) · [Linux installation guide (1:10)](https://youtu.be/DnnK8dsDZec) · [YouTube channel](https://www.youtube.com/@ValongoAudio)
 - **Trado docs:** [Trado User Guide](https://valongoaudio.com/docs/trado/) · [User Guide (repo)](docs/USER-GUIDE-TRADO.md) · [Quick Start (repo)](docs/QUICKSTART-TRADO.md)
 - **Casal docs:** [Casal User Guide](https://valongoaudio.com/docs/casal/) · [User Guide (repo)](docs/USER-GUIDE-CASAL.md)
 - **Deep dives:** [Polyrhythms, locks & repeatable chance](https://valongoaudio.com/blog/polyrhythms-locks-and-repeatable-chance/) · [Example prompts for Pazo](https://valongoaudio.com/docs/pazo/#example-prompts)
@@ -106,6 +106,8 @@ To uninstall, run `sudo bash "/Library/Application Support/Valongo Audio/uninsta
 
 #### Windows
 
+[![Watch the Windows installation guide (1:10)](https://img.youtube.com/vi/WnMy7s0UTRU/maxresdefault.jpg)](https://youtu.be/WnMy7s0UTRU)
+
 1. Download **`Trado-Casal-Windows-x64-beta20.exe`** and its `.sha256` file from the release.
 2. Check the download in PowerShell, from the folder that holds it, and compare the result with the `.sha256` file:
 
@@ -126,6 +128,8 @@ Choose **Custom** in the setup to untick what you do not want.
 To uninstall, open **Settings → Apps → Installed apps → Valongo Audio → Uninstall**. Pazo is installed separately for your user: remove it with `pazo setup --uninstall` and then `uv tool uninstall pazo`. Your songs, styles, kits, voices and settings in `%APPDATA%\Valongo Audio` stay.
 
 #### Linux
+
+[![Watch the Linux installation guide (1:10)](https://img.youtube.com/vi/DnnK8dsDZec/maxresdefault.jpg)](https://youtu.be/DnnK8dsDZec)
 
 1. Download **`Trado-Casal-Linux-x86_64-beta20.tar.gz`** and its `.sha256` file from the release.
 2. Check, unpack and install, **without `sudo`**:
