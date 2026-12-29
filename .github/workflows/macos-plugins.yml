@@ -1,6 +1,15 @@
 name: macOS plugins
 
 'on':
+  # Called by suite-pre-release.yml as its macOS check.
+  workflow_call:
+    inputs:
+      reza_ref:
+        type: string
+        default: ''
+      pazo_artifact:
+        type: string
+        default: ''
   workflow_dispatch:
 
 permissions:
@@ -10,8 +19,6 @@ jobs:
   validate:
     runs-on: macos-15
     timeout-minutes: 90
-    env:
-      REZA_COMMIT: fefb2be9cb4f261caea68da6f991028753394f9d
     defaults:
       run:
         shell: bash
@@ -21,11 +28,18 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Read what this release is made of
+        env:
+          REZA_REF_ASKED: ${{ inputs.reza_ref }}
+        run: |
+          grep -E '^SUITE_[A-Z0-9_]+=' tools/suite-release.env >> "$GITHUB_ENV"
+          if [ -n "$REZA_REF_ASKED" ]; then echo "SUITE_REZA_COMMIT=$REZA_REF_ASKED" >> "$GITHUB_ENV"; fi
+
       - name: Check out Reza at the pinned public commit
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
           repository: valongo-audio/reza
-          ref: ${{ env.REZA_COMMIT }}
+          ref: ${{ env.SUITE_REZA_COMMIT }}
           path: reza-ci
           persist-credentials: false
 
@@ -46,6 +60,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: Trado-Casal-macOS-ci-dSYM
+          overwrite: true
           path: |
             dist-symbols/Trado-Casal-macOS-ci.dSYM.zip
             dist-symbols/Trado-Casal-macOS-ci.dSYM.zip.sha256
@@ -98,8 +113,31 @@ jobs:
           auval -v aumi Trdm Vlng
           auval -v aumi Csam Vlng
 
+      # GitHub's "latest" never is a pre-release or a draft: it is the release this one would replace.
+      - name: Download the previous release's installer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download -R valongo-audio/trado-casal -D "$RUNNER_TEMP/previous" \
+            -p 'Trado-Casal-macOS-*.pkg' -p 'Trado-Casal-macOS-*.pkg.sha256'
+          (cd "$RUNNER_TEMP/previous" && shasum -a 256 -c ./*.sha256)
+          mv "$RUNNER_TEMP"/previous/*.pkg "$RUNNER_TEMP/previous-release.pkg"
+
+      - name: Check basic use of the built VST3 plug-ins against the previous release
+        run: |
+          tools/plugin-check/plugin-check.sh "$HOME/Library/Audio/Plug-Ins/VST3" build-universal/_deps/juce-src \
+            "$RUNNER_TEMP/previous-release.pkg"
+
+      - name: Download the Pazo package of this run
+        if: inputs.pazo_artifact != ''
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: ${{ inputs.pazo_artifact }}
+          path: pazo-dist
+
       - name: Build and verify Trado & Casal macOS .pkg installer (unsigned CI check)
         run: |
+          if compgen -G 'pazo-dist/pazo-*.whl' >/dev/null; then export PAZO_WHEEL="$(ls "$PWD"/pazo-dist/pazo-*.whl)"; fi
           bash tools/package-trado-macos-pkg.sh build-universal Release dist --require-universal --name Trado-Casal-macOS-ci --reza-build "$GITHUB_WORKSPACE/reza-ci/build-universal" --reza-root "$GITHUB_WORKSPACE/reza-ci" --reza-kits-tool "$GITHUB_WORKSPACE/reza-ci/build-universal/reza_factory_kits_install"
           bash tools/verify-macos-pkg.sh dist/Trado-Casal-macOS-ci.pkg "$RUNNER_TEMP/valongo-pkg-check"
 
@@ -107,6 +145,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: Trado-Casal-macOS-ci-pkg-unsigned
+          overwrite: true
           path: |
             dist/Trado-Casal-macOS-ci.pkg
             dist/Trado-Casal-macOS-ci.pkg.sha256

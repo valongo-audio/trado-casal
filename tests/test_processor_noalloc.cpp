@@ -686,6 +686,129 @@ TEST (processor_e12_3_pad_xy_automation_rewrites_sounding_part_without_undo_and_
     CHECK (! restored.processor.processPadAutomation (20.0));
 }
 
+TEST (processor_restored_project_is_not_the_untouched_starter)
+{
+    const juce::ScopedJuceInitialiser_GUI messageManager;
+    juce::MemoryBlock state;
+    HostSimulator saved (48000.0);
+    saved.processor.getStateInformation (state);
+
+    HostSimulator reopened (48000.0);
+    reopened.processor.editorMemory.starter = true; // what createPluginFilter sets on a new instance
+    const char junk[] = "not a state";
+    reopened.processor.setStateInformation (junk, static_cast<int> (sizeof (junk)));
+    CHECK (reopened.processor.editorMemory.starter); // a rejected state leaves the new instance as it was
+    reopened.processor.setStateInformation (state.getData(), static_cast<int> (state.getSize()));
+    CHECK (! reopened.processor.editorMemory.starter); // restored work must be asked about before replacing it
+}
+
+TEST (processor_state_save_applies_a_pending_pad_change)
+{
+    const juce::ScopedJuceInitialiser_GUI messageManager; // the flush only writes on the message thread
+
+    const auto prepare = [] (HostSimulator& sim)
+    {
+        auto& ds = sim.processor.getDrummerState();
+        const auto* rock = sim.processor.getDrummerService().getLibrary (ds.songStyles).find ("rock");
+        CHECK (rock != nullptr);
+        trado::drummer::live::chooseStyle (ds.recipe (0), rock->style);
+        ds.recipe (0).seed = 7;
+        sim.processor.syncPadToRecipe();
+        sim.processor.getPattern().setRawAt (0, 0, 3, trado::cell::pack (true, 113, 100, 1)); // a hand edit: regenerating would undo it
+    };
+    const auto save = [] (HostSimulator& sim)
+    {
+        juce::MemoryBlock state;
+        sim.processor.getStateInformation (state);
+        return state;
+    };
+    const auto load = [] (HostSimulator& sim, const juce::MemoryBlock& state)
+    {
+        sim.processor.setStateInformation (state.getData(), static_cast<int> (state.getSize()));
+    };
+    const auto cells = [] (HostSimulator& sim)
+    {
+        std::vector<std::uint32_t> raw;
+        for (int row = 0; row < trado::kMaxRows; ++row)
+            for (int step = 0; step < trado::kMaxSteps; ++step)
+                raw.push_back (sim.processor.getPattern().getRawAt (0, row, step));
+        return raw;
+    };
+
+    HostSimulator sim (48000.0);
+    prepare (sim);
+
+    // Nothing pending: saving regenerates nothing and gives the same bytes.
+    const auto untouched = cells (sim);
+    const auto first = save (sim);
+    CHECK (save (sim) == first);
+    CHECK (cells (sim) == untouched);
+    CHECK (sim.processor.getDrummerWriteCount() == 0u);
+
+    // The host sets Drummer Intensity and takes its snapshot before the timer has run.
+    sim.findParam ("padY")->setValue (0.80f);
+    const auto saved = save (sim);
+    CHECK (sim.processor.getDrummerWriteCount() == 1u);
+    // The save used the real clock: a timer tick well after it finds nothing left to write.
+    const double later = juce::Time::getMillisecondCounterHiRes() * 0.001 + 10.0;
+    CHECK (! sim.processor.processPadAutomation (later));
+    CHECK (! sim.processor.editorMemory.undoStacks[0].canUndo());
+
+    HostSimulator restored (48000.0);
+    load (restored, saved);
+    CHECK (std::abs (restored.findParam ("padY")->getValue() - 0.80f) < 1e-4f);
+    CHECK (cells (restored) == cells (sim));
+
+    // The saved state is the one the timer would have produced.
+    HostSimulator timed (48000.0);
+    prepare (timed);
+    timed.findParam ("padY")->setValue (0.80f);
+    CHECK (timed.processor.processPadAutomation (10.0));
+    CHECK (save (timed) == saved);
+
+    // A change the rate limit is holding back is saved too.
+    timed.findParam ("padY")->setValue (0.30f);
+    CHECK (! timed.processor.processPadAutomation (10.001));
+    HostSimulator throttled (48000.0);
+    load (throttled, save (timed));
+    CHECK (std::abs (throttled.findParam ("padY")->getValue() - 0.30f) < 1e-4f);
+    CHECK (! timed.processor.processPadAutomation (later));
+}
+
+TEST (processor_state_save_during_an_editor_pad_drag_regenerates_nothing)
+{
+    const juce::ScopedJuceInitialiser_GUI messageManager;
+
+    // A host may save from inside the notification of a control that moves.
+    struct SavingHost : juce::AudioProcessorListener
+    {
+        void audioProcessorParameterChanged (juce::AudioProcessor* processor, int, float) override
+        {
+            juce::MemoryBlock state;
+            processor->getStateInformation (state);
+            ++saves;
+        }
+        void audioProcessorChanged (juce::AudioProcessor*, const ChangeDetails&) override {}
+        int saves = 0;
+    };
+
+    HostSimulator sim (48000.0);
+    auto& ds = sim.processor.getDrummerState();
+    const auto* rock = sim.processor.getDrummerService().getLibrary (ds.songStyles).find ("rock");
+    CHECK (rock != nullptr);
+    trado::drummer::live::chooseStyle (ds.recipe (0), rock->style); // a part that pad automation can rewrite
+    sim.processor.syncPadToRecipe();
+    SavingHost host;
+    sim.processor.addListener (&host);
+    sim.processor.movePadHostGesture (0.30, 0.90);
+    sim.processor.removeListener (&host);
+
+    // The editor writes the cells of its own drag, so neither the save nor the timer may write them.
+    CHECK (host.saves > 0);
+    CHECK (! sim.processor.processPadAutomation (juce::Time::getMillisecondCounterHiRes() * 0.001 + 10.0));
+    CHECK (sim.processor.getDrummerWriteCount() == 0u);
+}
+
 TEST (processor_e17_cc_lanes_emit_midi_with_zero_allocations)
 {
     HostSimulator sim (48000.0);

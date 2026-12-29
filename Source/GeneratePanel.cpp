@@ -328,14 +328,14 @@ void GeneratePanel::paint (juce::Graphics& g)
         g.drawText (c.text, c.area, juce::Justification::centredLeft, true);
     }
 
-    // Where the track's own settings went, or (on a locked track) why the generators do nothing.
+    // Only show a notice inside TRACK when the selected track is actually locked (Sequencer Option A cleanup).
     const bool locked = processorRef.getPattern().getLocked (voice);
-    g.setColour (locked ? theme::accent : theme::textDim);
-    g.setFont (juce::FontOptions (locked ? 11.5f : 10.5f));
-    g.drawFittedText (locked ? juce::String ("Track locked: generators skip it")
-                             : advanced ? juce::String ("Track settings: Tracks page (row 2). Basic: Euclid hits and rotation, Random, the dice and Lock.")
-                                        : juce::String ("Track settings: Tracks page (row 2). Advanced: Euclid steps and what Random touches."),
-                      hintArea, juce::Justification::topLeft, 2);
+    if (locked)
+    {
+        g.setColour (theme::accent);
+        g.setFont (juce::FontOptions (11.5f));
+        g.drawFittedText ("Track locked: generators skip it", hintArea, juce::Justification::topLeft, 2);
+    }
 
     if (! advanced)
         paintPreview (g);

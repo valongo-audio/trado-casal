@@ -304,6 +304,7 @@ public:
 
 private:
     static BusesProperties buses();
+    void flushPadAutomation();                   // message thread: applies a pending Pad X / Y change now, before a state save
     void loadState (const void* data, int sizeInBytes);
     void startLinkWith (const juce::File& mailbox, const char* segment, bool withTimer);
     void timerCallback() override;               // Link: looks at the mailbox
@@ -368,6 +369,7 @@ private:
     unsigned seenPadGeneration = 0;           // message thread: last PatternBank::padGen processed or sent by editor
     int lastPadSyncSlot = -1;                 // message thread: last active slot synced into Pad XY atomics
     bool padHostGestureOpen = false;
+    bool padEditorSending = false;            // message thread: the editor is notifying the host of its own pad change
     std::atomic<unsigned> generatorWriteCount { 0 }; // bumped whenever GeneratorService writes cells (editor repaints)
     std::atomic<long long> displayStep { -1 };
     std::array<std::atomic<uint64_t>, 2> heldInput {}; // the input notes held that Chord follow or Capture read, for the Chord row to name

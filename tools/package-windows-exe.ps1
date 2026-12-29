@@ -11,14 +11,15 @@ param(
     [string]$RezaRoot = '',        # Reza checkout; default ..\drum-synth, then ..\reza
     [string]$RezaBuildDir = '',    # default <RezaRoot>\build-win
     [string]$OutDir = 'dist',
-    [string]$PackageName = '',     # default Trado-Casal-Windows-x64-<version>-beta
-    [string]$DisplayVersion = '',  # the version the setup shows; default "<version> Beta"
+    [string]$PackageName = '',     # default Trado-Casal-Windows-x64-beta<N>
+    [string]$DisplayVersion = '',  # the version the setup shows; default "<version> Beta <N>"
     [string]$PazoWheel = '',       # a local pazo-*.whl to bundle
     [string]$PazoWheelUrl = '',    # default: the URL the macOS package uses
     [string]$PazoWheelSha256 = '', # required with a -PazoWheelUrl other than the default
     [switch]$WithoutReza,
     [switch]$Build,
-    [string]$Iscc = ''
+    [string]$Iscc = '',
+    [string]$BinariesManifest = '' # CI: binaries.json of the build job; adds Docs\build-info.json (needs python)
 )
 
 $ErrorActionPreference = 'Stop'
@@ -72,9 +73,12 @@ if ($Build) {
 $cmakeText = Get-Content -Raw -LiteralPath (Join-Path $repo 'CMakeLists.txt')
 if ($cmakeText -notmatch 'project\s*\(\s*Trado\s+VERSION\s+([0-9]+(?:\.[0-9]+)*)') { throw 'No version in CMakeLists.txt' }
 $version = $Matches[1]
-if (-not $PackageName) { $PackageName = "Trado-Casal-Windows-x64-$version-beta" }
+# What this release is made of: its version and the published Pazo wheel every installer carries.
+$suite = Get-Content -Raw -LiteralPath (Join-Path $PSScriptRoot 'suite-release.env') | ConvertFrom-StringData
+$beta = $suite.SUITE_VERSION -replace '^.*beta\.', ''
+if (-not $PackageName) { $PackageName = "Trado-Casal-Windows-x64-beta$beta" }
 if ($PackageName -notmatch '^[A-Za-z0-9._-]+$') { throw "Unsafe package name: $PackageName" }
-if (-not $DisplayVersion) { $DisplayVersion = "$version Beta" }
+if (-not $DisplayVersion) { $DisplayVersion = "$version Beta $beta" }
 if ($DisplayVersion -notmatch '^[A-Za-z0-9 ._()-]+$') { throw "Unsafe display version: $DisplayVersion" }
 
 $vst3 = [ordered]@{
@@ -99,7 +103,7 @@ $null = New-Folder (Join-Path $stage 'vst3')
 foreach ($name in $vst3.Keys) {
     Copy-Item -LiteralPath $vst3[$name] -Destination (Join-Path $stage "vst3\$name.vst3") -Recurse
 }
-# Debug symbols and linker leftovers are never shipped (tools/win-installer/archive-pdbs.ps1 keeps the .pdb files).
+# Debug symbols and linker leftovers are never shipped (tools/win-installer/archive_pdbs.py keeps the .pdb files).
 Get-ChildItem -LiteralPath (Join-Path $stage 'vst3') -Recurse -File |
     Where-Object { '.pdb', '.ilk', '.lib', '.exp' -contains $_.Extension } |
     Remove-Item -Force
@@ -164,11 +168,8 @@ if ($PazoWheel) {
     Write-Host "Bundling Pazo wheel: $(Split-Path -Leaf $PazoWheel)"
 } else {
     # Every setup carries Pazo: the wheel is downloaded and verified now, not when the user installs.
-    $macScript = Get-Content -Raw -LiteralPath (Join-Path $PSScriptRoot 'package-trado-macos-pkg.sh')
-    if ($macScript -notmatch 'DEFAULT_PAZO_WHEEL_URL="([^"]+)"') { throw 'No default Pazo wheel URL found.' }
-    $defaultUrl = $Matches[1]
-    if ($macScript -notmatch 'DEFAULT_PAZO_WHEEL_SHA256="([0-9a-fA-F]{64})"') { throw 'No default Pazo wheel SHA-256 found.' }
-    $defaultSha = $Matches[1]
+    $defaultUrl = $suite.SUITE_PAZO_WHEEL_URL
+    $defaultSha = $suite.SUITE_PAZO_WHEEL_SHA256
     if (-not $PazoWheelUrl) { $PazoWheelUrl = $defaultUrl }
     if (-not $PazoWheelSha256 -and $PazoWheelUrl -eq $defaultUrl) { $PazoWheelSha256 = $defaultSha }
     if (-not $PazoWheelSha256) { throw "Pass -PazoWheelSha256 with the SHA-256 of $PazoWheelUrl" }
@@ -179,6 +180,17 @@ if ($PazoWheel) {
     $actual = (Get-FileHash -Algorithm SHA256 -LiteralPath $wheelFile).Hash
     if ($actual -ne $PazoWheelSha256.Trim()) { throw "Pazo wheel SHA-256 mismatch: expected $PazoWheelSha256, got $actual" }
     Write-Host "Bundling the verified Pazo wheel from $PazoWheelUrl"
+}
+
+# Which run compiled these binaries, and which wheel the setup carries (E88.2).
+if ($BinariesManifest) {
+    $BinariesManifest = Resolve-UserPath $BinariesManifest (Get-Location).Path
+    Assert-Exists $BinariesManifest
+    $wheels = @(Get-ChildItem -LiteralPath $pazo -File -Filter 'pazo-*.whl')
+    if ($wheels.Count -ne 1) { throw "Expected one Pazo wheel in $pazo" }
+    $buildInfo = Join-Path $docs 'build-info.json'
+    Invoke-Checked python @('-I', (Join-Path $PSScriptRoot 'ci_binaries.py'), 'build-info',
+        '--manifest', $BinariesManifest, '--wheel', $wheels[0].FullName, '--package', $PackageName, '--out', $buildInfo)
 }
 
 # --- Setup -------------------------------------------------------------------
@@ -203,6 +215,7 @@ $setup = Join-Path $OutDir "$PackageName.exe"
 Assert-Exists $setup
 $hash = (Get-FileHash -Algorithm SHA256 -LiteralPath $setup).Hash.ToLowerInvariant()
 [IO.File]::WriteAllText("$setup.sha256", "$hash  $PackageName.exe`n")
+if ($BinariesManifest) { Copy-Item -LiteralPath $buildInfo -Destination (Join-Path $OutDir "$PackageName.build-info.json") }
 
 Write-Host ''
 Write-Host "WARNING: $setup is UNSIGNED; Windows SmartScreen will warn about it."

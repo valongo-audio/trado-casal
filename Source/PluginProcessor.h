@@ -229,7 +229,7 @@ public:
         std::atomic<bool> drummerView { false }; // Sequencer | Drummer: not saved in the project; a new instance starts with the last one chosen (View.xml)
         std::atomic<bool> sequencerAdvanced { false }; // the face of the Sequencer panel, Generate (Basic | Advanced, E10.6); the Drummer's is DrummerState::advanced
         trado::presetlist::View presetsView; // the Presets window's search, tags and order (bug 21): kept while the host runs and in PresetsView.xml for the next instance
-        bool starter = false;                        // the instance began with the starter style (message thread only)
+        std::atomic<bool> starter { false };         // the instance still holds the starter style: a restored project clears it
         std::uint64_t starterFingerprint = 0;        // its content as first seen by an editor: while unchanged, replacing it asks nothing
         std::atomic<bool> tracksPage { false }; // the grid shows the Tracks page (the settings of every track) instead of the step cells
         std::atomic<bool> ccPage { false };     // the grid area shows the CC lanes page  instead of the drum step grid
@@ -308,6 +308,7 @@ public:
 
 private:
     static BusesProperties buses(); // stereo pass-through, or none in the MIDI FX
+    void flushPadAutomation();      // message thread: applies a pending Pad X / Y change now, before a state save
 
     trado::VoiceHits voiceHits;
     trado::Pattern pattern;
@@ -327,6 +328,7 @@ private:
     unsigned seenPadGeneration = 0; // message thread: last Pattern::padGeneration processed or sent by the editor
     int lastPadSyncSlot = -1;       // message thread: last target part synced into Pad XY atomics
     bool padHostGestureOpen = false;
+    bool padEditorSending = false;  // message thread: the editor is notifying the host of its own pad change
     std::atomic<unsigned> drummerWriteCount { 0 }; // bumped whenever DrummerService writes cells (editor repaints grid)
     trado::Scheduler scheduler;
     trado::songmode::SongMode songMode; // the bar count of the part that plays (audio thread)

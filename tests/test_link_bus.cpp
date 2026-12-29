@@ -305,6 +305,77 @@ TEST (link_bus_seqlock_writer_is_exclusive_and_reader_gives_up)
     CHECK (got.trackView() == "u");
 }
 
+// A slot that shows an owner holds that owner's presence: claim() writes it before anybody can see the owner.
+TEST (link_bus_owner_is_never_seen_with_another_presence)
+{
+    TestSegment seg;
+    Bus writer, reader;
+    CHECK (writer.open (seg.name, nowMs()) == OpenState::ready);
+    CHECK (reader.open (seg.name, nowMs()) == OpenState::ready);
+
+    constexpr uint32_t kClaims = 200000;
+    std::atomic<bool> done { false };
+    std::thread claimer ([&]
+    {
+        Presence p;
+        for (uint32_t token = 1; token <= kClaims; ++token)
+        {
+            fillPattern (p, token);
+            if (writer.claim (token, nowMs(), p) != 0)
+                break;
+            // Freed as a reaper does it: the content of the dead owner stays in the slot.
+            writer.segmentForTesting()->slots[0].owner.store (0, std::memory_order_release);
+        }
+        done = true;
+    });
+
+    int foreign = 0;
+    Presence got;
+    while (! done)
+    {
+        const uint32_t owner = reader.ownerOf (0);
+        uint32_t seen = kNeverSeen, n = 0;
+        if (owner == 0 || reader.read (0, seen, got) != ReadResult::changed)
+            continue;
+        if (reader.ownerOf (0) == owner && (! isPattern (got, n) || n != owner))
+            ++foreign;
+    }
+    claimer.join();
+    CHECK (foreign == 0);
+}
+
+TEST (link_bus_claim_leaves_a_slot_that_is_being_written)
+{
+    TestSegment seg;
+    const int64_t t0 = 1000000;
+    Bus bus;
+    CHECK (bus.open (seg.name, t0) == OpenState::ready);
+
+    // A free slot with an odd sequence: somebody is writing it, or died before taking it.
+    Slot& raw = bus.segmentForTesting()->slots[0];
+    raw.sequence.store (1);
+    CHECK (bus.claim (1, t0, presenceOf ("casal", "a")) == 1);
+    CHECK (bus.ownerOf (0) == 0);
+
+    // Two passes in a row with nothing moving free it; one is not enough, and it does not count as a freed owner.
+    ReapMemory memory;
+    CHECK (bus.reap (t0, memory) == 0);
+    CHECK (raw.sequence.load() == 1);
+    CHECK (bus.reap (t0 + 10, memory) == 0);
+    CHECK (raw.sequence.load() == 2);
+    CHECK (bus.claim (2, t0 + 20, presenceOf ("casal-2", "b")) == 0);
+
+    // A fresh heartbeat keeps the lock: a claimer that is only stalled is left alone until kDeadMs.
+    Slot& fresh = bus.segmentForTesting()->slots[2];
+    fresh.sequence.store (1);
+    fresh.heartbeat.store (static_cast<uint64_t> (t0));
+    CHECK (bus.reap (t0 + 30, memory) == 0);
+    CHECK (bus.reap (t0 + 40, memory) == 0);
+    CHECK (fresh.sequence.load() == 1);
+    CHECK (bus.reap (t0 + kDeadMs + 30, memory) == 2); // the two owners above
+    CHECK (fresh.sequence.load() == 2);
+}
+
 TEST (link_bus_reap_frees_dead_slots_only)
 {
     TestSegment seg;

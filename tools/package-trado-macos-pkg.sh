@@ -16,11 +16,14 @@ POS_INDEX=0
 REQUIRE_UNIVERSAL=0
 REQUIRE_SIGNED=0
 DO_NOTARIZE=0
-PACKAGE_NAME="${TRADO_PKG_NAME:-Trado-Casal-macOS-beta20}"
+# What this release is made of: its version and the published Pazo wheel every installer carries.
+# shellcheck source=suite-release.env
+. "$REPO_ROOT/tools/suite-release.env"
+PACKAGE_NAME="${TRADO_PKG_NAME:-Trado-Casal-macOS-beta${SUITE_VERSION##*beta.}}"
 PKG_VERSION="${TRADO_PKG_VERSION:-}"
 DISPLAY_VERSION="${TRADO_DISPLAY_VERSION:-}"
-DEFAULT_PAZO_WHEEL_URL="https://github.com/valongo-audio/pazo/releases/download/v1.0.0-beta.23/pazo-1.0.0b23-py3-none-any.whl"
-DEFAULT_PAZO_WHEEL_SHA256="93cbf44d06e57edaeb04676eeaa2e3458e7c79f73b202add47d4ac5fee1bee70"
+DEFAULT_PAZO_WHEEL_URL="$SUITE_PAZO_WHEEL_URL"
+DEFAULT_PAZO_WHEEL_SHA256="$SUITE_PAZO_WHEEL_SHA256"
 PAZO_WHEEL="${PAZO_WHEEL:-}"
 PAZO_WHEEL_URL="${PAZO_WHEEL_URL:-}"
 CODESIGN_IDENTITY="${CODESIGN_IDENTITY:-}"
@@ -43,7 +46,7 @@ Usage:
   bash tools/package-trado-macos-pkg.sh [BUILD_DIR] [BUILD_TYPE] [OUT_DIR] [options]
 
 Options:
-  --name <name>                 Output package basename without .pkg (default: Trado-Casal-macOS-beta20)
+  --name <name>                 Output package basename without .pkg (default: Trado-Casal-macOS-beta<N>, from suite-release.env)
   --pkg-version <x.y.z>         Numeric pkgbuild version (default: CMake project VERSION)
   --display-version <label>     Display version shown in Installer UI (default: derived from --name / --pkg-version)
   --pazo-wheel <path.whl>       Bundle a local Pazo .whl inside the optional Pazo component (or set PAZO_WHEEL)

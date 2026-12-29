@@ -36,6 +36,7 @@ struct SongBarPart
     juce::String chords, style;
     std::vector<float> density;
     int naturalBars = 0; // the pattern's own length in whole bars: `bars` over it, when it divides exactly, is the "x4" of the card; 0 = unknown
+    juce::String keyBadge; // Casal E61.13: non-empty when this part modulates away from the song's base key (e.g. "D minor")
 };
 
 /** Shared horizontal scrollbar geometry, painting and drag maths for SongBarView, Trado SongView and Casal SongView. */
@@ -248,10 +249,32 @@ public:
 
         const juce::String barsText = narrow ? juce::String (part.bars) : juce::String (songbar::barsLabel (part.bars));
         // The bars on the right only when the name and they fit side by side; a short block gives all its width to the name (the tooltip has the rest).
+        // When the part modulates (keyBadge non-empty, Casal E61.13), place a solid mint pill right after the name whenever there is room.
         const float nameSize = narrow ? 11.0f : 13.0f;
         const float barsWidth = textWidth (barsText, 10.0f, false) + 6.0f;
-        const bool both = textWidth (part.name, nameSize, true) + barsWidth <= top.getWidth();
-        drawText (g, part.name, both ? top.withTrimmedRight (barsWidth) : top, nameSize, c.ink, true, juce::Justification::centredLeft);
+        const float nameW = textWidth (part.name, nameSize, true);
+        const bool wantBadge = ! narrow && part.keyBadge.isNotEmpty();
+        const float badgeW = wantBadge ? textWidth (part.keyBadge, 9.5f, true) + 14.0f : 0.0f;
+        const float badgeGap = wantBadge ? 7.0f : 0.0f;
+        const bool showBadge = wantBadge && (badgeW + 34.0f <= top.getWidth());
+        const bool both = showBadge
+            ? (std::min (nameW, std::max (42.0f, top.getWidth() - barsWidth - badgeW - badgeGap)) + badgeGap + badgeW + barsWidth <= top.getWidth() + 0.5f)
+            : (nameW + barsWidth <= top.getWidth());
+        auto nameArea = both ? top.withTrimmedRight (barsWidth) : top;
+        if (showBadge)
+        {
+            const float maxNameW = std::max (24.0f, nameArea.getWidth() - badgeW - badgeGap);
+            const float drawnNameW = std::min (nameW + 2.0f, maxNameW);
+            drawText (g, part.name, nameArea.withWidth (drawnNameW), nameSize, c.ink, true, juce::Justification::centredLeft);
+            const juce::Rectangle<float> pill (nameArea.getX() + drawnNameW + badgeGap, top.getCentreY() - 7.0f, badgeW, 14.0f);
+            g.setColour (c.second);
+            g.fillRoundedRectangle (pill, 7.0f);
+            drawText (g, part.keyBadge, pill, 9.5f, c.background, true, juce::Justification::centred);
+        }
+        else
+        {
+            drawText (g, part.name, nameArea, nameSize, c.ink, true, juce::Justification::centredLeft);
+        }
         if (both)
             drawText (g, barsText, top, 10.0f, c.dim, false, juce::Justification::centredRight);
 
@@ -514,7 +537,9 @@ public:
                     return {};
                 const auto& p = parts[(size_t) hit.index];
                 const int times = songbar::repeatsOf (p.bars, p.naturalBars);
-                return p.name + " \xc2\xb7 " + juce::String (songbar::barsLabel (p.bars))
+                return p.name
+                       + (p.keyBadge.isNotEmpty() ? juce::String::fromUTF8 (" \xc2\xb7 ") + p.keyBadge : juce::String())
+                       + juce::String::fromUTF8 (" \xc2\xb7 ") + juce::String (songbar::barsLabel (p.bars))
                        + (times >= 2 ? juce::String::fromUTF8 (" (\xc3\x97") + juce::String (times) + " of its " + juce::String (p.naturalBars) + "-bar pattern)" : juce::String())
                        + ". Click to choose, double click to rename, drag to move, right click for more (Repeat)";
             }

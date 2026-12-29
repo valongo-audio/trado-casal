@@ -468,7 +468,7 @@ void TradoEditor::saveSongDialog()
     saveSongAsDialog(); // a new project or a factory song: it needs a name of its own
 }
 
-void TradoEditor::saveSongAsDialog()
+void TradoEditor::saveSongAsDialog (std::function<void()> then)
 {
     using namespace trado::songfile;
     const auto self = juce::Component::SafePointer<TradoEditor> (this);
@@ -513,7 +513,7 @@ void TradoEditor::saveSongAsDialog()
     alert->getComboBoxComponent ("energy")->setSelectedItemIndex (juce::jlimit (0, 5, start.energy), juce::dontSendNotification);
     alert->addButton ("Save", 1, juce::KeyPress (juce::KeyPress::returnKey));
     alert->addButton ("Cancel", 0, juce::KeyPress (juce::KeyPress::escapeKey));
-    alert->enterModalState (true, juce::ModalCallbackFunction::create ([self, alert] (int result)
+    alert->enterModalState (true, juce::ModalCallbackFunction::create ([self, alert, then] (int result)
     {
         if (result != 1 || self == nullptr)
             return;
@@ -528,7 +528,8 @@ void TradoEditor::saveSongAsDialog()
         meta.use = useBox->getSelectedItemIndex() > 0 ? useBox->getText().toStdString() : std::string();
         meta.energy = alert->getComboBoxComponent ("energy")->getSelectedItemIndex();
         meta.bpm = alert->getTextEditorContents ("bpm").getIntValue();
-        self->saveSongNamed (alert->getTextEditorContents ("name"), -1, &meta);
+        if (self->saveSongNamed (alert->getTextEditorContents ("name"), -1, &meta) && then)
+            then();
     }), true);
 }
 
@@ -747,60 +748,42 @@ void TradoEditor::askLoadSong (const trado::songfile::SongFile& t, const juce::S
                     self->songCursor = listed;
             }
             else if (result == 2)
-                self->applyWholeSong (t, note, libraryIndex);
+                self->confirmReplaceWholeSong (t, name, note, libraryIndex);
         }), true);
         return;
     }
 
-    const auto& pattern = processorRef.getPattern();
-    bool anything = false;
+    confirmReplaceWholeSong (t, name, note, libraryIndex);
+}
 
-    for (int slot = 0; slot < pattern.getNumParts() && ! anything; ++slot)
-        anything = pattern.hasSteps (slot);
-
-    if (! anything)
-    {
-        applyWholeSong (t, note, libraryIndex);
-        return;
-    }
-
+void TradoEditor::confirmReplaceWholeSong (const trado::songfile::SongFile& t, const juce::String& name, const juce::String& note, int libraryIndex)
+{
+    const auto self = juce::Component::SafePointer<TradoEditor> (this);
+    const int parts = static_cast<int> (t.parts.size());
     const auto& current = processorRef.getDrummerState().song;
 
-    if (! current.name.empty() && ! current.factory) // a song of the user's with changes: it can be saved first, as in Casal (E84.1)
+    const auto currentName = juce::String::fromUTF8 (current.name.c_str());
+    const bool saveAs = current.name.empty() || current.factory;
+    auto* ask = new juce::AlertWindow ("Load song \"" + name + "\"",
+                                       "This session has changes that will be replaced by \"" + name + "\" (" + juce::String (parts)
+                                           + " parts). This cannot be undone.",
+                                       juce::MessageBoxIconType::WarningIcon, this);
+    ask->addButton ("Save, then load", 1, juce::KeyPress (juce::KeyPress::returnKey));
+    ask->addButton ("Discard changes", 2);
+    ask->addButton ("Cancel", 0, juce::KeyPress (juce::KeyPress::escapeKey));
+    ask->enterModalState (true, juce::ModalCallbackFunction::create ([self, t, note, libraryIndex, currentName, saveAs] (int result)
     {
-        const auto currentName = juce::String::fromUTF8 (current.name.c_str());
-        auto* ask = new juce::AlertWindow ("Load song \"" + name + "\"",
-                                           "The song \"" + currentName + "\" has changes that are not saved. Loading \"" + name + "\" (" + juce::String (parts)
-                                               + " parts) replaces every part of the project, and it cannot be undone.",
-                                           juce::MessageBoxIconType::WarningIcon, this);
-        ask->addButton ("Save, then load", 1, juce::KeyPress (juce::KeyPress::returnKey));
-        ask->addButton ("Discard changes", 2);
-        ask->addButton ("Cancel", 0, juce::KeyPress (juce::KeyPress::escapeKey));
-        ask->enterModalState (true, juce::ModalCallbackFunction::create ([self, t, note, libraryIndex, currentName] (int result)
+        if (self == nullptr || result == 0) return;
+        const auto load = [self, t, note, libraryIndex]
         {
-            if (self == nullptr || result == 0)
-                return;
-
-            if (result == 1)
-            {
-                // Over its own file, keeping the metadata it has (as Save does); if that fails, nothing is loaded.
-                const auto* entry = self->currentSongEntry();
-                const auto meta = entry != nullptr ? trado::songfile::metaOf (entry->value) : trado::songfile::SongMeta();
-
-                if (! self->saveSongNamed (currentName, -1, entry != nullptr ? &meta : nullptr))
-                    return;
-            }
-
-            self->applyWholeSong (t, note, libraryIndex);
-        }), true);
-        return;
-    }
-
-    auto* alert = createSongConfirmWindow (name, parts).release();
-    alert->enterModalState (true, juce::ModalCallbackFunction::create ([self, t, note, libraryIndex] (int result)
-    {
-        if (result == 1 && self != nullptr)
-            self->applyWholeSong (t, note, libraryIndex);
+            if (self != nullptr) self->applyWholeSong (t, note, libraryIndex);
+        };
+        if (result == 2) return load();
+        if (result != 1) return;
+        if (saveAs) return self->saveSongAsDialog (load);
+        const auto* entry = self->currentSongEntry();
+        const auto meta = entry != nullptr ? trado::songfile::metaOf (entry->value) : trado::songfile::SongMeta();
+        if (self->saveSongNamed (currentName, -1, entry != nullptr ? &meta : nullptr)) load();
     }), true);
 }
 

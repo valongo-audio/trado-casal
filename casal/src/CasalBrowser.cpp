@@ -391,12 +391,34 @@ void Browser::paintCell (juce::Graphics& g, int row, int columnId, int width, in
     }
     else
     {
-        g.setColour (selected ? juce::Colours::white : pal.textDim);
-        g.setFont (juce::FontOptions (12.5f));
         const auto text = columnId == colGroup ? juce::String::fromUTF8 (e.group.c_str())
                         : columnId >= colExtra ? (columnId - colExtra < (int) e.cells.size() ? juce::String::fromUTF8 (e.cells[(size_t) (columnId - colExtra)].c_str()) : juce::String())
                                                : joined (e.tags);
-        g.drawText (text, r.reduced (6, 0), juce::Justification::centredLeft, true);
+        const auto colTitle = columnId >= colExtra && (columnId - colExtra) < (int) options.columns.size()
+                            ? options.columns[(size_t) (columnId - colExtra)].title
+                            : juce::String();
+
+        // Unified 5-pip Energy meter matching Trado's Presets browser (in Casal's accent palette).
+        if (colTitle == "Energy" && text.length() >= 1 && text[0] >= '1' && text[0] <= '5')
+        {
+            const int level = text[0] - '0';
+            for (int i = 0; i < 5; ++i)
+            {
+                g.setColour (i < level ? pal.accent : pal.textDim.withAlpha (selected ? 0.45f : 0.28f));
+                g.fillRoundedRectangle (6.0f + (float) i * 9.0f, (float) height * 0.5f - 4.0f, 6.0f, 8.0f, 1.5f);
+            }
+            const auto word = text.fromFirstOccurrenceOf (" ", false, false).trim();
+            g.setColour (selected ? juce::Colours::white : pal.textDim);
+            g.setFont (juce::FontOptions (11.5f));
+            g.drawText (word.isNotEmpty() ? word : text, r.withTrimmedLeft (56).withTrimmedRight (4), juce::Justification::centredLeft, true);
+        }
+        else
+        {
+            const bool isYours = (colTitle == "Source" && text == "Yours");
+            g.setColour (isYours ? pal.accent : (selected ? juce::Colours::white : pal.textDim));
+            g.setFont (juce::FontOptions (12.5f, isYours ? juce::Font::bold : juce::Font::plain));
+            g.drawText (text.isEmpty() ? juce::String::charToString (0x2014) : text, r.reduced (6, 0), juce::Justification::centredLeft, true);
+        }
     }
 }
 

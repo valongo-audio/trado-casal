@@ -1,0 +1,242 @@
+name: Suite pre-release
+# The title says what was built from: release.py finds its run by it.
+run-name: "Suite ${{ inputs.tag }} pazo=${{ inputs.pazo_commit }} reza=${{ inputs.reza_commit }} ${{ inputs.pazo_release }}"
+
+# One run takes the three public repositories at the given commits, builds Pazo's package once, builds Windows and
+# Linux with it, checks macOS and leaves a draft release with the .exe, the .tar.gz, their SHA-256 and the Windows
+# debug symbols. The signed macOS .pkg is built on a Mac with the same Pazo package, added to the draft, and only
+# then the draft becomes the pre-release: nobody sees one without its three installers.
+'on':
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Tag of the pre-release, for example v1.0.0-beta.21'
+        required: true
+      commit:
+        description: 'The commit of this repository that has to be built: the run stops if main is another one'
+        required: true
+      reza_commit:
+        description: 'Public Reza commit to build'
+        required: true
+      pazo_commit:
+        description: 'Public Pazo commit to test and build'
+        required: true
+      pazo_release:
+        description: 'Tag of an existing Pazo release whose package is used as it is (empty: build it from pazo_commit)'
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: suite-pre-release
+  cancel-in-progress: false
+
+jobs:
+  # Fails in seconds what would otherwise fail after an hour of building.
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      windows: ${{ steps.names.outputs.windows }}
+      linux: ${{ steps.names.outputs.linux }}
+      display_version: ${{ steps.names.outputs.display_version }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+
+      - name: Check the inputs
+        env:
+          TAG: ${{ inputs.tag }}
+          COMMIT: ${{ inputs.commit }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ "$GITHUB_SHA" = "$COMMIT" ] || { echo "::error::main is $GITHUB_SHA, not $COMMIT"; exit 1; }
+          [ "$GITHUB_REF" = refs/heads/main ] || { echo "::error::Run it from main"; exit 1; }
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+-beta\.[0-9]+$ ]] || { echo "::error::Unexpected tag: $TAG"; exit 1; }
+          # Published files are never replaced: a failed pre-release takes the next number.
+          # This token does not see drafts, which the last job replaces.
+          ! gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 ||
+            { echo "::error::$TAG is already published"; exit 1; }
+
+      - name: Name the packages
+        id: names
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          beta="${TAG##*beta.}"
+          version="${TAG#v}"
+          {
+            echo "windows=Trado-Casal-Windows-x64-beta$beta"
+            echo "linux=Trado-Casal-Linux-x86_64-beta$beta"
+            echo "display_version=${version%%-*} Beta $beta"
+          } >> "$GITHUB_OUTPUT"
+
+  # The one Pazo package of this release: the same wheel goes into the three installers and into Pazo's release.
+  pazo:
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out Pazo
+        if: inputs.pazo_release == ''
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          repository: valongo-audio/pazo
+          ref: ${{ inputs.pazo_commit }}
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5.4.2
+        if: inputs.pazo_release == ''
+        with:
+          python-version: "3.12"
+
+      - name: Build the wheel, the source archive and their checksums
+        if: inputs.pazo_release == ''
+        run: |
+          uv build --out-dir dist
+          cd dist
+          sha256sum pazo-*.whl pazo-*.tar.gz > SHA256SUMS.txt
+
+      - name: Or take them from the release that already holds them
+        if: inputs.pazo_release != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PAZO_RELEASE: ${{ inputs.pazo_release }}
+        run: |
+          gh release download "$PAZO_RELEASE" -R valongo-audio/pazo -D dist
+          cd dist
+          sha256sum -c SHA256SUMS.txt
+
+      - name: Upload the Pazo files
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: pazo-dist
+          overwrite: true
+          path: |
+            dist/pazo-*.whl
+            dist/pazo-*.tar.gz
+            dist/SHA256SUMS.txt
+          if-no-files-found: error
+
+  # In parallel with the builds, so that nothing waits for them. A reused release was tested when it was built.
+  pazo-tests:
+    needs: check
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - name: Check out Pazo
+        if: inputs.pazo_release == ''
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          repository: valongo-audio/pazo
+          ref: ${{ inputs.pazo_commit }}
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5.4.2
+        if: inputs.pazo_release == ''
+        with:
+          python-version: "3.12"
+
+      - name: Run pytest
+        if: inputs.pazo_release == ''
+        run: uv run --extra dev --extra mcp pytest -q
+
+  windows:
+    needs: [check, pazo]
+    permissions:
+      contents: read
+      actions: read
+    uses: ./.github/workflows/windows-plugins.yml
+    with:
+      release_tag: ${{ inputs.tag }}
+      reza_ref: ${{ inputs.reza_commit }}
+      package_name: ${{ needs.check.outputs.windows }}
+      display_version: ${{ needs.check.outputs.display_version }}
+      pazo_artifact: pazo-dist
+
+  linux:
+    needs: [check, pazo]
+    permissions:
+      contents: read
+      actions: read
+    uses: ./.github/workflows/linux-plugins.yml
+    with:
+      reza_ref: ${{ inputs.reza_commit }}
+      package_name: ${{ needs.check.outputs.linux }}
+      pazo_artifact: pazo-dist
+
+  # Publishes nothing: pluginval, auval and basic use against the latest release.
+  macos:
+    needs: [check, pazo]
+    uses: ./.github/workflows/macos-plugins.yml
+    with:
+      reza_ref: ${{ inputs.reza_commit }}
+      pazo_artifact: pazo-dist
+
+  pre-release:
+    needs: [check, pazo, pazo-tests, windows, linux, macos]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      actions: read
+    env:
+      TAG: ${{ inputs.tag }}
+      GH_TOKEN: ${{ github.token }}
+      WINDOWS: ${{ needs.check.outputs.windows }}
+      LINUX: ${{ needs.check.outputs.linux }}
+      PAZO_COMMIT: ${{ inputs.pazo_commit }}
+      REZA_COMMIT: ${{ inputs.reza_commit }}
+      PAZO_RELEASE: ${{ inputs.pazo_release }}
+    steps:
+      - name: Download the setup
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: ${{ env.WINDOWS }}-unsigned
+          path: assets
+
+      - name: Download the debug symbols
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: ${{ env.WINDOWS }}-pdb
+          path: assets
+
+      - name: Download the Linux archive
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: ${{ env.LINUX }}
+          path: assets
+
+      - name: Create the draft
+        run: |
+          cd assets
+          sha256sum -c "$WINDOWS.exe.sha256" "$LINUX.tar.gz.sha256" "$WINDOWS.pdb.zip.sha256"
+          cat > "$RUNNER_TEMP/notes.md" <<EOF
+          Public beta. One installer per system, each with Trado, Casal, Reza and Pazo, and a .sha256 file.
+
+          - macOS 10.15+ (Apple Silicon and Intel): the .pkg, signed with an Apple Developer ID and notarized.
+          - Windows x64: the .exe, unsigned.
+          - Linux x86_64 (glibc 2.35+): the .tar.gz, unsigned.
+
+          The .pdb.zip and .symbols.json files are Windows debug symbols for crash analysis; nobody needs them to install.
+
+          <!-- built from pazo=$PAZO_COMMIT reza=$REZA_COMMIT download=$PAZO_RELEASE -->
+          <!-- run=$GITHUB_RUN_ID -->
+          EOF
+          # A draft is what an earlier attempt leaves behind. Anything already visible is never replaced.
+          if draft="$(gh release view "$TAG" -R "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft 2>/dev/null)"; then
+            if [ "$draft" != true ]; then
+              echo "::error::$TAG is already published: it is not replaced"; exit 1
+            fi
+            gh release delete "$TAG" -R "$GITHUB_REPOSITORY" --yes
+          fi
+          gh release create "$TAG" -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
+            --draft --title "Trado & Casal $TAG (macOS, Windows, Linux)" --notes-file "$RUNNER_TEMP/notes.md" \
+            "$WINDOWS.exe" "$WINDOWS.exe.sha256" "$LINUX.tar.gz" "$LINUX.tar.gz.sha256" \
+            "$WINDOWS.pdb.zip" "$WINDOWS.pdb.zip.sha256" "$WINDOWS.symbols.json"

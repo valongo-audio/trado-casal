@@ -176,3 +176,27 @@ TEST (casal_peers_presence_round_trips_through_the_bus_and_expires)
     busB.close();
     linkbus::unlinkSegment (name);
 }
+
+TEST (casal_join_part_uses_live_presence_for_the_selected_song)
+{
+    using namespace casal::peers;
+    const int64_t now = 100000;
+    const casal::link::SongRef song { "", "factory", "Song" };
+    std::vector<Peer> peers {
+        { "a", song, "A", 0, now, 3 },
+        { "b", song, "B", 0, now, 2 },
+        { "c", song, "C", 0, now, 2 },
+        { "old", song, "D", 0, now - 9000, 3 },
+        { "me", song, "E", 0, now, 3 },
+        { "other", { "", "other", "" }, "F", 0, now, 3 },
+        { "invalid", song, "G", 0, now, 99 },
+    };
+    CHECK (partToJoin (peers, song, "me", now, 4) == 2);
+    CHECK (partToJoin ({ peers[0], peers[1] }, song, "me", now, 4) == 3); // tie: first slot
+    CHECK (partToJoin (peers, song, "me", now, 2) == std::nullopt);
+    linkbus::Presence presence {};
+    CHECK (presenceOf (presence, peers[0]));
+    linkbus::setLiveState (presence, 3, false, false, 0);
+    const auto decoded = peerFromPresence (presence, now);
+    CHECK (decoded && decoded->activePart == 3);
+}

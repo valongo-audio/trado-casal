@@ -1,6 +1,18 @@
 name: Linux plugins (beta)
 
 'on':
+  # Called by suite-pre-release.yml, which publishes what this builds.
+  workflow_call:
+    inputs:
+      reza_ref:
+        type: string
+        default: ''
+      package_name:
+        type: string
+        default: ''
+      pazo_artifact:
+        type: string
+        default: ''
   workflow_dispatch:
     inputs:
       reza_repo:
@@ -18,22 +30,35 @@ name: Linux plugins (beta)
       pazo_wheel_sha256:
         description: 'SHA-256 of that wheel: the archive then carries the verified file'
         default: ''
+      binaries_run_id:
+        description: 'Package what this earlier run of the same commit compiled (empty: compile; reza_repo and reza_ref are then ignored)'
+        default: ''
 
 permissions:
   contents: read
 
+env:
+  # Both jobs: the packaging one runs the helpers and Reza's kits tool, which load these libraries.
+  APT_PACKAGES: >-
+      build-essential cmake ninja-build pkg-config xvfb xauth libasound2-dev libfreetype-dev libfontconfig1-dev
+      libx11-dev libxcomposite-dev libxcursor-dev libxext-dev libxinerama-dev libxrandr-dev libxrender-dev
+      libgl1-mesa-dev
+
 jobs:
+  # Compiles, tests and validates. Skipped when binaries_run_id lends the binaries of an earlier run.
   build:
+    if: inputs.binaries_run_id == ''
     # The oldest supported system, so the binaries also run on newer ones.
     runs-on: ubuntu-22.04
     timeout-minutes: 120
     env:
       REZA_REPO: ${{ inputs.reza_repo || 'valongo-audio/reza' }}
-      # The pinned commit must be a public Reza with Linux support: move it when promoting.
-      REZA_REF: ${{ inputs.reza_ref || (inputs.reza_repo != '' && inputs.reza_repo != 'valongo-audio/reza' && 'main') || 'fefb2be9cb4f261caea68da6f991028753394f9d' }}
-      INPUT_PACKAGE_NAME: ${{ inputs.package_name }}
-      INPUT_PAZO_WHEEL_URL: ${{ inputs.pazo_wheel_url }}
-      INPUT_PAZO_WHEEL_SHA256: ${{ inputs.pazo_wheel_sha256 }}
+      # Empty: the commit that tools/suite-release.env pins (step "Pick the Reza commit").
+      REZA_REF_ASKED: ${{ inputs.reza_ref || (inputs.reza_repo != '' && inputs.reza_repo != 'valongo-audio/reza' && 'main') || '' }}
+      CCACHE_DIR: ${{ github.workspace }}/.cache/ccache
+      CCACHE_MAXSIZE: 1500M
+      # A new runner image may only touch the compiler's timestamp: compare its contents instead.
+      CCACHE_COMPILERCHECK: content
     defaults:
       run:
         shell: bash
@@ -42,6 +67,14 @@ jobs:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
           persist-credentials: false
+
+      - name: Pick the Reza commit
+        if: env.REZA_REPO != 'none'
+        run: |
+          . tools/suite-release.env
+          ref="${REZA_REF_ASKED:-$SUITE_REZA_COMMIT}"
+          [ -n "$ref" ] || { echo "::error::No Reza commit to build"; exit 1; }
+          echo "REZA_REF=$ref" >> "$GITHUB_ENV"
 
       - name: Check out Reza
         if: env.REZA_REPO != 'none'
@@ -61,9 +94,46 @@ jobs:
       - name: Install the build dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends build-essential cmake ninja-build pkg-config xvfb xauth \
-            libasound2-dev libfreetype-dev libfontconfig1-dev libx11-dev libxcomposite-dev libxcursor-dev libxext-dev \
-            libxinerama-dev libxrandr-dev libxrender-dev libgl1-mesa-dev
+          sudo apt-get install -y --no-install-recommends $APT_PACKAGES
+
+      # The cache only saves time: if this step or the next two fail, everything is compiled as usual.
+      - name: Set up ccache 4.14.4
+        id: ccache
+        continue-on-error: true
+        env:
+          CCACHE_SHA256: fd8e69ccb112308b60e4d2af96dab4f862f92118d115a10510bd6bfd8f52285b
+        run: |
+          name=ccache-4.14.4-linux-x86_64-musl-static
+          curl --fail --show-error --silent --location --retry 3 --output "$RUNNER_TEMP/ccache.tar.xz" \
+            "https://github.com/ccache/ccache/releases/download/v4.14.4/$name.tar.xz"
+          sha256sum -c <<< "$CCACHE_SHA256  $RUNNER_TEMP/ccache.tar.xz"
+          tar -xJf "$RUNNER_TEMP/ccache.tar.xz" -C "$RUNNER_TEMP"
+          reza=none
+          if [ "$REZA_REPO" != none ]; then reza="$(git -C reza-ci rev-parse HEAD)"; fi
+          echo "prefix=ccache-$ImageOS-gcc-$(g++ -dumpfullversion)-" >> "$GITHUB_OUTPUT"
+          echo "reza=$reza" >> "$GITHUB_OUTPUT"
+          # CMake takes its compiler launchers from these variables when it first configures a build.
+          echo "CMAKE_C_COMPILER_LAUNCHER=$RUNNER_TEMP/$name/ccache" >> "$GITHUB_ENV"
+          echo "CMAKE_CXX_COMPILER_LAUNCHER=$RUNNER_TEMP/$name/ccache" >> "$GITHUB_ENV"
+          echo "CCACHE_EXE=$RUNNER_TEMP/$name/ccache" >> "$GITHUB_ENV"
+
+      # Each run restores the newest cache for this image, compiler and Reza commit, and saves its own.
+      - name: Restore the compiler cache
+        id: restore
+        if: steps.ccache.outcome == 'success'
+        continue-on-error: true
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ env.CCACHE_DIR }}
+          key: ${{ steps.ccache.outputs.prefix }}reza-${{ steps.ccache.outputs.reza }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            ${{ steps.ccache.outputs.prefix }}reza-${{ steps.ccache.outputs.reza }}-
+            ${{ steps.ccache.outputs.prefix }}
+
+      - name: Reset the compiler cache statistics
+        if: steps.ccache.outcome == 'success'
+        continue-on-error: true
+        run: '"$CCACHE_EXE" --zero-stats'
 
       - name: Build Trado, Casal, pazo-link and pazo-midi
         run: |
@@ -81,6 +151,20 @@ jobs:
           cmake -S reza-ci -B reza-ci/build -G Ninja -DCMAKE_BUILD_TYPE=Release -DVALONGO_COPY_PLUGINS=OFF
           cmake --build reza-ci/build
           xvfb-run -a ctest --test-dir reza-ci/build --output-on-failure --no-tests=error
+
+      - name: Show the compiler cache statistics
+        if: ${{ !cancelled() && steps.ccache.outcome == 'success' }}
+        continue-on-error: true
+        run: '"$CCACHE_EXE" --show-stats --verbose'
+
+      # Also after a failure: what did compile is worth keeping.
+      - name: Save the compiler cache
+        if: ${{ !cancelled() && steps.restore.outcome == 'success' }}
+        continue-on-error: true
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ env.CCACHE_DIR }}
+          key: ${{ steps.restore.outputs.cache-primary-key }}
 
       - name: Download pluginval v1.0.4
         env:
@@ -101,21 +185,113 @@ jobs:
             xvfb-run -a "$pluginval" --strictness-level 5 --validate-in-process --validate "$PWD/reza-ci/build/Reza_artefacts/Release/VST3/Reza.vst3"
           fi
 
+      - name: Collect the binaries for the packaging job
+        run: |
+          args=(--platform linux --out-dir binaries-out --commit "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID"
+                --run-attempt "$GITHUB_RUN_ATTEMPT" --reza-repo "$REZA_REPO")
+          if [ "$REZA_REPO" != none ]; then args+=(--reza-commit "$(git -C reza-ci rev-parse HEAD)"); fi
+          python3 -I tools/ci_binaries.py collect "${args[@]}"
+
+      - name: Upload the binaries
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: binaries-linux-x86_64
+          path: binaries-out/
+          retention-days: 30
+          overwrite: true
+          if-no-files-found: error
+
+  # Packages the binaries of this run, or of the run binaries_run_id, with the Pazo wheel of this run's inputs.
+  package:
+    needs: build
+    if: ${{ !cancelled() && (needs.build.result == 'success' || (needs.build.result == 'skipped' && inputs.binaries_run_id != '')) }}
+    # The same system as the build: the installation check runs the binaries.
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      actions: read
+    env:
+      BINARIES_RUN_ID: ${{ inputs.binaries_run_id || github.run_id }}
+      INPUT_PACKAGE_NAME: ${{ inputs.package_name }}
+      INPUT_PAZO_WHEEL_URL: ${{ inputs.pazo_wheel_url }}
+      INPUT_PAZO_WHEEL_SHA256: ${{ inputs.pazo_wheel_sha256 }}
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+
+      - name: Check the run that lends its binaries
+        if: inputs.binaries_run_id != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          python3 -I tools/ci_binaries.py check-run --run-id "$BINARIES_RUN_ID" --repo "$GITHUB_REPOSITORY"
+          --workflow .github/workflows/linux-plugins.yml --commit "$GITHUB_SHA"
+
+      - name: Download the binaries
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: binaries-linux-x86_64
+          path: binaries-in
+          run-id: ${{ env.BINARIES_RUN_ID }}
+          github-token: ${{ github.token }}
+
+      - name: Read where the binaries come from
+        id: origin
+        run: >-
+          python3 -I tools/ci_binaries.py origin --platform linux --in-dir binaries-in
+          --commit "$GITHUB_SHA" --run-id "$BINARIES_RUN_ID"
+
+      - name: Check out Reza
+        if: env.REZA_REPO != 'none'
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          repository: ${{ steps.origin.outputs.reza_repo }}
+          ref: ${{ steps.origin.outputs.reza_commit }}
+          path: reza-ci
+          persist-credentials: false
+
+      # After the checkout of Reza, which empties its folder.
+      - name: Put the binaries back
+        run: >-
+          python3 -I tools/ci_binaries.py restore --platform linux --in-dir binaries-in
+          --commit "$GITHUB_SHA" --run-id "$BINARIES_RUN_ID"
+
+      - name: Install the build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends $APT_PACKAGES
+
+      # From suite-pre-release.yml: the wheel that run built, the same for every installer.
+      - name: Download the Pazo package of this run
+        if: inputs.pazo_artifact != ''
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: ${{ inputs.pazo_artifact }}
+          path: pazo-dist
+
       - name: Package the .tar.gz
         run: |
           name="$INPUT_PACKAGE_NAME"
           if [ -z "$name" ]; then
-            version="$(sed -nE 's/^project\(Trado VERSION ([0-9.]+).*/\1/p' CMakeLists.txt)"
-            name="Trado-Casal-Linux-x86_64-$version-beta"
+            . tools/suite-release.env
+            name="Trado-Casal-Linux-x86_64-beta${SUITE_VERSION##*beta.}"
           fi
           echo "PACKAGE_NAME=$name" >> "$GITHUB_ENV"
-          args=(build dist --name "$name")
+          args=(build dist --name "$name" --binaries-manifest "$PWD/binaries-in/binaries.json")
           if [ "$REZA_REPO" = none ]; then
             args+=(--without-reza)
           else
             args+=(--reza-root "$PWD/reza-ci" --reza-build "$PWD/reza-ci/build")
           fi
-          if [ -n "$INPUT_PAZO_WHEEL_SHA256" ]; then
+          if compgen -G 'pazo-dist/pazo-*.whl' >/dev/null; then
+            args+=(--pazo-wheel "$(ls "$PWD"/pazo-dist/pazo-*.whl)")
+          elif [ -n "$INPUT_PAZO_WHEEL_SHA256" ]; then
             [ -n "$INPUT_PAZO_WHEEL_URL" ] || { echo "::error::pazo_wheel_sha256 needs pazo_wheel_url"; exit 1; }
             wheel="$RUNNER_TEMP/$(basename "${INPUT_PAZO_WHEEL_URL%%\?*}")"
             curl --proto '=https' --fail --show-error --silent --location --retry 3 --output "$wheel" "$INPUT_PAZO_WHEEL_URL"
@@ -155,10 +331,12 @@ jobs:
           test ! -e "$data/bin"
 
       - name: Upload the archive
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: ${{ env.PACKAGE_NAME }}
+          overwrite: true
           path: |
             dist/${{ env.PACKAGE_NAME }}.tar.gz
             dist/${{ env.PACKAGE_NAME }}.tar.gz.sha256
+            dist/${{ env.PACKAGE_NAME }}.build-info.json
           if-no-files-found: error

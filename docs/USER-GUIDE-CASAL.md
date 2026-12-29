@@ -138,19 +138,19 @@ Once routed, turn **Sync** on in Casal, start your DAW transport and you should 
 
 This walkthrough loads a factory song so you hear parts, chords and tracks working together. You need two instrument tracks: a piano or pad, and a bass.
 
-1. **Load a song.** On the first track, with Casal in front of the piano, click **Presets** (title bar). In the left column tick **Genre → pop**, pick **Pop ballad** and press **Use**. It is in C Major, has four parts (*Intro, Verse, Chorus, Bridge*) and two tracks (*Chords* and *Bass*). Press play: the *Chords* track sounds.
-2. **Read the chords.** The *Intro* row shows `I vi IV V` with `C Am F G` underneath. The numeral is the chord's **degree** in the scale; the letters are what actually sounds. Writing progressions in numerals is why they follow your key (see [Music theory](#music-theory-in-two-minutes)).
-3. **Change part.** Click **Chorus** in the song bar. Chords become `I V vi IV` and the figure gets denser: every part keeps its own chords and its own way of playing.
+1. **Load a song.** On the first track, with Casal in front of the piano, click **Presets** (title bar). Search for **Sunny verse**, select it and press **Use**. It is in G Major, has five parts (*Intro, Verse, Chorus, Bridge, Last chorus*) and three tracks (*Chords*, *Bass* and *Guitar*). Press play: the *Chords* track sounds.
+2. **Read the chords.** The *Intro* row shows `I V vi IV` with `G D Em C` underneath. The numeral is the chord's **degree** in the scale; the letters are what actually sounds. Writing progressions in numerals is why they follow your key (see [Music theory](#music-theory-in-two-minutes)).
+3. **Change part.** Click **Chorus** in the song bar. Chords become `IV I V vi` and the figure changes: every part keeps its own chords and its own way of playing.
 4. **Add the bass.** On the bass track, load a second Casal. With **Link** lit (the default) it joins the song that is playing and takes the first free track, **Bass**. Both instances now play together on the same chords. (With Link off: save the song from the first instance with **File → Save song…**, import it in the second with **File → Import song from file…** and choose **Bass** in the track selector.)
-5. **Hear what Play as does.** On the piano track, try the three options over an `Am` chord with Pitch A = 0, 1, 2, 3:
+5. **Hear what Play as does.** On the piano track, try the three options over the `Em` chord with Pitch A = 0, 1, 2, 3:
 
    | Play as | What you hear |
    | --- | --- |
-   | **Chords** | The whole chord every step. The Pitch A number picks the **inversion**: 0 = A-C-E, 1 = C-E-A, 2 = E-A-C. |
-   | **Arpeggio** | One chord note per step: A, C, E, then A an octave up. When the chord changes to F, the same cells play F, A, C, F. |
-   | **Notes** | One note per step from the C major scale: C, D, E, F. They **don't change with the chord**. |
+   | **Chords** | The whole chord every step. The Pitch A number picks the **inversion**: 0 = E-G-B, 1 = G-B-E, 2 = B-E-G. |
+   | **Arpeggio** | One chord note per step: E, G, B, then E an octave up. When the chord changes to C, the same cells play C, E, G, C. |
+   | **Notes** | One note per step from the G major scale: G, A, B, C. They **don't change with the chord**. |
 
-6. **Make it yours.** In the *Chorus*, click the `vi` block and choose `ii`: the chorus becomes C G Dm F. Or drag the XY pad in **Generate**: right adds more notes, up adds intensity. **Undo** reverts anything.
+6. **Make it yours.** In the *Chorus*, click the `vi` block and choose `ii`: the chorus becomes C G D Am. Or drag the XY pad in **Generate**: right adds more notes, up adds intensity. **Undo** reverts anything.
 7. **Save.** **File → Save song** writes your changes. Songs saved in your songs folder (**File → Open folder → Songs**) show up under **Yours** in Presets.
 
 ## Interface
@@ -421,7 +421,7 @@ When you switch part during playback, the new part enters on the next bar line: 
 
 A **song** (`.casalsong`) has up to 32 parts shared by all tracks and up to 16 **tracks**. A track is what one instance plays (*Chords*, *Bass*, *Lead*…), with one pattern per part. **Chords belong to the part, not to the track**: every track plays the same chords, so changing a chord in one instance changes it for all (with Link right away; without it, after saving and reloading). A track with **Own harmony** (File menu) keeps its own chords instead, useful for a bridge.
 
-**Presets** opens the song browser with **43 factory songs** in 17 genres (*Pop ballad*, *Twelve-bar blues*, *Lo-fi study loop*, *Bossa nova evening*, *Metal chug*…). They are structures, not finished melodies: named parts, chords from a factory progression, alternative progressions that fit the key and a track per role.
+**Presets** opens the song browser with **43 factory songs** in 17 genres (*Sunny verse*, *Back porch blues*, *Rainy window*, *Calle de noche*, *Chug machine*…). They are structures, not finished melodies: named parts, chords from a factory progression, alternative progressions that fit the key and a track per role.
 
 ![The Presets window with factory songs and details of one song](img/casal-presets.png)
 
@@ -449,7 +449,7 @@ Each instance plays its track and all of them share parts and chords. When anoth
 | **Song info…** | Name, description, genre, use, energy, tempo and tags, so you can find the song later in Presets. |
 | **Import song from clipboard** | Imports a song written as JSON in your clipboard. |
 
-An asterisk `*` next to the song name means unsaved changes. Casal always asks before it would discard something. Switching track keeps your edits in a working copy until you save.
+An asterisk `*` next to the song name means unsaved changes. Before replacing edited work, choose **Save, then load**, **Discard changes**, or **Cancel**. Factory and unnamed songs are saved to a new file; cancelling or failing to save keeps the current work. Switching track keeps your edits in a working copy until you save.
 
 ### Link: keep several instances together
 
@@ -458,7 +458,7 @@ With **Link** lit (the default) the Casal instances in your session follow each 
 - Loading a song in one loads it in the others, each picking its own track.
 - Changing part in one changes it in all, on the next bar line while playing.
 - Part names, keys, chord rows (progression, each chord and its length, *In key* / *Same shape*, *Default length*) travel live. Lanes, styles, voice and clock stay per track.
-- A new Casal dropped on a track joins the song that is playing, taking the first track nobody plays.
+- A new Casal dropped on a track joins the song played by the most live Casal instances, taking the first track nobody plays and the part selected by most of those instances.
 
 Turn Link off on an instance to let it go its own way. With Trado, **Link** also keeps parts in step: selecting a part in Casal moves Trado and the other linked Casal instances to that part, even when their songs differ. Select part 1 to return to the first section without opening Trado. While playing, the change takes effect at the shared bar line; stopped, it is immediate. An instance without that part stays where it is. Trado can also lead Casal (switch off **Follow Trado** in Settings to opt out of Trado’s changes).
 

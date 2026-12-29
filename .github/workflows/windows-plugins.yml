@@ -1,6 +1,24 @@
 name: Windows plugins
 
 'on':
+  # Called by suite-pre-release.yml, which publishes what this builds.
+  workflow_call:
+    inputs:
+      release_tag:
+        type: string
+        default: ''
+      reza_ref:
+        type: string
+        default: ''
+      package_name:
+        type: string
+        default: ''
+      display_version:
+        type: string
+        default: ''
+      pazo_artifact:
+        type: string
+        default: ''
   workflow_dispatch:
     inputs:
       reza_repo:
@@ -15,28 +33,36 @@ name: Windows plugins
       display_version:
         description: 'Version the setup shows (empty: <version> Beta)'
         default: ''
+      release_tag:
+        description: 'Release tag the debug symbols are filed under (empty: the package name)'
+        default: ''
       pazo_wheel_url:
         description: 'Pazo wheel URL (empty: the one of the macOS package)'
         default: ''
       pazo_wheel_sha256:
         description: 'SHA-256 of that wheel: the setup then carries the verified file'
         default: ''
+      binaries_run_id:
+        description: 'Package what this earlier run of the same commit compiled (empty: compile; reza_repo and reza_ref are then ignored)'
+        default: ''
 
 permissions:
   contents: read
 
 jobs:
+  # Compiles, tests and validates. Skipped when binaries_run_id lends the binaries of an earlier run.
   build:
+    if: inputs.binaries_run_id == ''
     runs-on: windows-latest
     timeout-minutes: 150
     env:
       REZA_REPO: ${{ inputs.reza_repo || 'valongo-audio/reza' }}
-      # The pinned commit must be a public Reza with Windows support: move it when promoting.
-      REZA_REF: ${{ inputs.reza_ref || (inputs.reza_repo != '' && inputs.reza_repo != 'valongo-audio/reza' && 'main') || 'fefb2be9cb4f261caea68da6f991028753394f9d' }}
-      INPUT_PACKAGE_NAME: ${{ inputs.package_name }}
-      INPUT_DISPLAY_VERSION: ${{ inputs.display_version }}
-      INPUT_PAZO_WHEEL_URL: ${{ inputs.pazo_wheel_url }}
-      INPUT_PAZO_WHEEL_SHA256: ${{ inputs.pazo_wheel_sha256 }}
+      # Empty: the commit that tools/suite-release.env pins (step "Pick the Reza commit").
+      REZA_REF_ASKED: ${{ inputs.reza_ref || (inputs.reza_repo != '' && inputs.reza_repo != 'valongo-audio/reza' && 'main') || '' }}
+      CCACHE_DIR: ${{ github.workspace }}/.cache/ccache
+      CCACHE_MAXSIZE: 1500M
+      # A new runner image may only touch the compiler's timestamp: compare its contents instead.
+      CCACHE_COMPILERCHECK: content
     defaults:
       run:
         shell: pwsh
@@ -45,6 +71,14 @@ jobs:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
           persist-credentials: false
+
+      - name: Pick the Reza commit
+        if: env.REZA_REPO != 'none'
+        run: |
+          $ref = $env:REZA_REF_ASKED
+          if (-not $ref) { $ref = (Get-Content -Raw tools/suite-release.env | ConvertFrom-StringData).SUITE_REZA_COMMIT }
+          if (-not $ref) { throw 'No Reza commit to build' }
+          "REZA_REF=$ref" >> $env:GITHUB_ENV
 
       - name: Check out Reza
         if: env.REZA_REPO != 'none'
@@ -73,6 +107,46 @@ jobs:
           "CC=cl" >> $env:GITHUB_ENV
           "CXX=cl" >> $env:GITHUB_ENV
 
+      # The cache only saves time: if this step or the next two fail, everything is compiled as usual.
+      # A Reza that compiles with /Zi is not cached.
+      - name: Set up ccache 4.14.4
+        id: ccache
+        continue-on-error: true
+        env:
+          CCACHE_SHA256: e3084bd3660319dd27d561edb95e33a926b11ca1617985ea50ed8a2ec24fe80e
+        run: |
+          $archive = Join-Path $env:RUNNER_TEMP 'ccache.zip'
+          Invoke-WebRequest -UseBasicParsing -MaximumRetryCount 3 -OutFile $archive `
+            -Uri https://github.com/ccache/ccache/releases/download/v4.14.4/ccache-4.14.4-windows-x86_64.zip
+          if ((Get-FileHash -Algorithm SHA256 $archive).Hash -ne $env:CCACHE_SHA256) { throw 'ccache SHA-256 mismatch' }
+          Expand-Archive $archive -DestinationPath (Join-Path $env:RUNNER_TEMP 'ccache')
+          $ccache = (Join-Path $env:RUNNER_TEMP 'ccache\ccache-4.14.4-windows-x86_64\ccache.exe').Replace('\', '/')
+          $reza = if ($env:REZA_REPO -eq 'none') { 'none' } else { git -C reza-ci rev-parse HEAD }
+          "prefix=ccache-$env:ImageOS-msvc-$env:VCToolsVersion-" >> $env:GITHUB_OUTPUT
+          "reza=$reza" >> $env:GITHUB_OUTPUT
+          # CMake takes its compiler launchers from these variables when it first configures a build.
+          "CMAKE_C_COMPILER_LAUNCHER=$ccache" >> $env:GITHUB_ENV
+          "CMAKE_CXX_COMPILER_LAUNCHER=$ccache" >> $env:GITHUB_ENV
+          "CCACHE_EXE=$ccache" >> $env:GITHUB_ENV
+
+      # Each run restores the newest cache for this image, compiler and Reza commit, and saves its own.
+      - name: Restore the compiler cache
+        id: restore
+        if: steps.ccache.outcome == 'success'
+        continue-on-error: true
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ env.CCACHE_DIR }}
+          key: ${{ steps.ccache.outputs.prefix }}reza-${{ steps.ccache.outputs.reza }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            ${{ steps.ccache.outputs.prefix }}reza-${{ steps.ccache.outputs.reza }}-
+            ${{ steps.ccache.outputs.prefix }}
+
+      - name: Reset the compiler cache statistics
+        if: steps.ccache.outcome == 'success'
+        continue-on-error: true
+        run: '& $env:CCACHE_EXE --zero-stats'
+
       - name: Configure Trado and Casal
         run: cmake -S . -B build-win -G Ninja -DCMAKE_BUILD_TYPE=Release -DVALONGO_COPY_PLUGINS=OFF -DTRADO_BUILD_TESTS=ON -DTRADO_BUILD_STYLECHECK=ON -DTRADO_BUILD_SONGCHECK=ON
 
@@ -100,6 +174,20 @@ jobs:
         if: env.REZA_REPO != 'none'
         run: ctest --test-dir reza-ci/build-win --output-on-failure --no-tests=error
 
+      - name: Show the compiler cache statistics
+        if: ${{ !cancelled() && steps.ccache.outcome == 'success' }}
+        continue-on-error: true
+        run: '& $env:CCACHE_EXE --show-stats --verbose'
+
+      # Also after a failure: what did compile is worth keeping.
+      - name: Save the compiler cache
+        if: ${{ !cancelled() && steps.restore.outcome == 'success' }}
+        continue-on-error: true
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ env.CCACHE_DIR }}
+          key: ${{ steps.restore.outputs.cache-primary-key }}
+
       - name: Download pluginval v1.0.4
         env:
           PLUGINVAL_SHA256: c08e61ce3b96db41636f8ec7e76f4c7e2c13ebdac7fa1b5a1f52b4f32ec715ab
@@ -126,9 +214,104 @@ jobs:
             if ($LASTEXITCODE -ne 0) { throw "pluginval failed for $($plugin.Path) (exit $LASTEXITCODE)" }
           }
 
+      - name: Collect the binaries for the packaging job
+        run: |
+          $arguments = @('collect', '--platform', 'windows', '--out-dir', 'binaries-out', '--commit', $env:GITHUB_SHA,
+            '--run-id', $env:GITHUB_RUN_ID, '--run-attempt', $env:GITHUB_RUN_ATTEMPT, '--reza-repo', $env:REZA_REPO)
+          if ($env:REZA_REPO -ne 'none') { $arguments += @('--reza-commit', (git -C reza-ci rev-parse HEAD)) }
+          python -I tools/ci_binaries.py @arguments
+          if ($LASTEXITCODE -ne 0) { throw 'The binaries could not be collected' }
+
+      - name: Upload the binaries
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: binaries-windows-x64
+          path: binaries-out/
+          retention-days: 30
+          overwrite: true
+          if-no-files-found: error
+
+  # Packages the binaries of this run, or of the run binaries_run_id, with the Pazo wheel of this run's inputs.
+  package:
+    needs: build
+    if: ${{ !cancelled() && (needs.build.result == 'success' || (needs.build.result == 'skipped' && inputs.binaries_run_id != '')) }}
+    runs-on: windows-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      actions: read
+    env:
+      BINARIES_RUN_ID: ${{ inputs.binaries_run_id || github.run_id }}
+      INPUT_PACKAGE_NAME: ${{ inputs.package_name }}
+      INPUT_DISPLAY_VERSION: ${{ inputs.display_version }}
+      INPUT_RELEASE_TAG: ${{ inputs.release_tag }}
+      INPUT_PAZO_WHEEL_URL: ${{ inputs.pazo_wheel_url }}
+      INPUT_PAZO_WHEEL_SHA256: ${{ inputs.pazo_wheel_sha256 }}
+    defaults:
+      run:
+        shell: pwsh
+
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+
+      - name: Check the run that lends its binaries
+        if: inputs.binaries_run_id != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          python -I tools/ci_binaries.py check-run --run-id $env:BINARIES_RUN_ID --repo $env:GITHUB_REPOSITORY
+          --workflow .github/workflows/windows-plugins.yml --commit $env:GITHUB_SHA
+
+      - name: Download the binaries
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: binaries-windows-x64
+          path: binaries-in
+          run-id: ${{ env.BINARIES_RUN_ID }}
+          github-token: ${{ github.token }}
+
+      - name: Read where the binaries come from
+        id: origin
+        run: >-
+          python -I tools/ci_binaries.py origin --platform windows --in-dir binaries-in
+          --commit $env:GITHUB_SHA --run-id $env:BINARIES_RUN_ID
+
+      - name: Check out Reza
+        if: env.REZA_REPO != 'none'
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          repository: ${{ steps.origin.outputs.reza_repo }}
+          ref: ${{ steps.origin.outputs.reza_commit }}
+          path: reza-ci
+          persist-credentials: false
+
+      # After the checkout of Reza, which empties its folder.
+      - name: Put the binaries back
+        run: >-
+          python -I tools/ci_binaries.py restore --platform windows --in-dir binaries-in
+          --commit $env:GITHUB_SHA --run-id $env:BINARIES_RUN_ID
+
       # --- SignPath Foundation, 1 of 2 (once the project is accepted, in the public repository) ---
       # Upload the unsigned .vst3 binaries and pazo-link.exe / pazo-midi.exe as an artifact, submit it with
       # signpath/github-action-submit-signing-request and put the signed files back before packaging.
+      # SignPath checks which run built what it signs: confirm it before signing binaries lent by another run.
+
+      # From suite-pre-release.yml: the wheel that run built, the same for every installer.
+      - name: Download the Pazo package of this run
+        if: inputs.pazo_artifact != ''
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: ${{ inputs.pazo_artifact }}
+          path: pazo-dist
+
+      - name: Point the setup at it
+        if: inputs.pazo_artifact != ''
+        run: |
+          $wheel = @(Get-ChildItem pazo-dist -Filter 'pazo-*.whl')
+          if ($wheel.Count -ne 1) { throw 'Expected one Pazo wheel' }
+          "PAZO_WHEEL_FILE=$($wheel[0].FullName)" >> $env:GITHUB_ENV
 
       - name: Ensure Inno Setup is available
         run: |
@@ -141,52 +324,66 @@ jobs:
         run: |
           $name = $env:INPUT_PACKAGE_NAME
           if (-not $name) {
-            if ((Get-Content -Raw CMakeLists.txt) -notmatch 'project\(Trado VERSION ([0-9.]+)') { throw 'No version' }
-            $name = "Trado-Casal-Windows-x64-$($Matches[1])-beta"
+            $suite = Get-Content -Raw tools/suite-release.env | ConvertFrom-StringData
+            $name = "Trado-Casal-Windows-x64-beta$($suite.SUITE_VERSION -replace '^.*beta\.', '')"
           }
           "PACKAGE_NAME=$name" >> $env:GITHUB_ENV
-          $arguments = @{ BuildDir = 'build-win'; OutDir = 'dist'; PackageName = $name }
+          $arguments = @{ BuildDir = 'build-win'; OutDir = 'dist'; PackageName = $name; BinariesManifest = 'binaries-in/binaries.json' }
           if ($env:REZA_REPO -eq 'none') { $arguments.WithoutReza = $true }
           else { $arguments.RezaRoot = "$PWD\reza-ci"; $arguments.RezaBuildDir = "$PWD\reza-ci\build-win" }
           if ($env:INPUT_DISPLAY_VERSION) { $arguments.DisplayVersion = $env:INPUT_DISPLAY_VERSION }
-          if ($env:INPUT_PAZO_WHEEL_URL) { $arguments.PazoWheelUrl = $env:INPUT_PAZO_WHEEL_URL }
-          if ($env:INPUT_PAZO_WHEEL_SHA256) { $arguments.PazoWheelSha256 = $env:INPUT_PAZO_WHEEL_SHA256 }
+          if ($env:PAZO_WHEEL_FILE) { $arguments.PazoWheel = $env:PAZO_WHEEL_FILE }
+          else {
+            if ($env:INPUT_PAZO_WHEEL_URL) { $arguments.PazoWheelUrl = $env:INPUT_PAZO_WHEEL_URL }
+            if ($env:INPUT_PAZO_WHEEL_SHA256) { $arguments.PazoWheelSha256 = $env:INPUT_PAZO_WHEEL_SHA256 }
+          }
           ./tools/package-windows-exe.ps1 @arguments
 
       # --- SignPath Foundation, 2 of 2 ---
       # Submit dist/<name>.exe for signing, replace it with the signed file and write its .sha256 again before uploading.
 
-      - name: Archive the debug symbols
+      # Each binary that the setup packs is matched to its .pdb by the GUID and age of its CodeView record (M1-33.10).
+      # A mismatch, or a .pdb without file and line, fails the run.
+      - name: Check and archive the debug symbols
         run: |
-          $arguments = @{ BuildDir = "$PWD\build-win"; OutDir = "$PWD\dist-symbols"; Name = $env:PACKAGE_NAME }
-          if ($env:REZA_REPO -ne 'none') { $arguments.RezaBuildDir = "$PWD\reza-ci\build-win" }
-          ./tools/win-installer/archive-pdbs.ps1 @arguments
+          $arguments = @('--stage', 'build-win/installer-stage', '--build-dir', 'build-win', '--out-dir', 'dist-symbols',
+            '--name', $env:PACKAGE_NAME, '--commit', $env:GITHUB_SHA, '--run-id', $env:BINARIES_RUN_ID)
+          if ($env:INPUT_RELEASE_TAG) { $arguments += @('--tag', $env:INPUT_RELEASE_TAG) }
+          if ($env:REZA_REPO -ne 'none') {
+            $arguments += @('--reza-build-dir', 'reza-ci/build-win', '--reza-commit', (git -C reza-ci rev-parse HEAD))
+          }
+          python -I tools/win-installer/archive_pdbs.py @arguments
+          if ($LASTEXITCODE -ne 0) { throw 'The debug symbols do not match the packaged binaries' }
 
       - name: Upload the setup (unsigned)
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: ${{ env.PACKAGE_NAME }}-unsigned
+          overwrite: true
           path: |
             dist/${{ env.PACKAGE_NAME }}.exe
             dist/${{ env.PACKAGE_NAME }}.exe.sha256
+            dist/${{ env.PACKAGE_NAME }}.build-info.json
           if-no-files-found: error
 
       - name: Upload the debug symbols
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: ${{ env.PACKAGE_NAME }}-pdb
+          overwrite: true
           path: |
             dist-symbols/${{ env.PACKAGE_NAME }}.pdb.zip
             dist-symbols/${{ env.PACKAGE_NAME }}.pdb.zip.sha256
+            dist-symbols/${{ env.PACKAGE_NAME }}.symbols.json
           retention-days: 90
           if-no-files-found: error
 
       - name: Check that Pazo updates while its MCP server is running
         run: |
-          $wheel = $env:INPUT_PAZO_WHEEL_URL
+          $wheel = $env:PAZO_WHEEL_FILE
+          if (-not $wheel) { $wheel = $env:INPUT_PAZO_WHEEL_URL }
           if (-not $wheel) {
-            if ((Get-Content -Raw tools/package-trado-macos-pkg.sh) -notmatch 'DEFAULT_PAZO_WHEEL_URL="([^"]+)"') { throw 'No Pazo wheel URL' }
-            $wheel = $Matches[1]
+            $wheel = (Get-Content -Raw tools/suite-release.env | ConvertFrom-StringData).SUITE_PAZO_WHEEL_URL
           }
           $install = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', 'tools\win-installer\install-pazo.ps1', '-DryRun', '-Wheel', $wheel)
           powershell.exe @install

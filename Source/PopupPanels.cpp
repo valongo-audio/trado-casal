@@ -552,7 +552,7 @@ PresetPicker::PresetPicker (std::function<std::vector<Entry>()> listPresets) : t
     header.addColumn ("Genre", colGenre, 78, 56, 130, juce::TableHeaderComponent::defaultFlags);
     header.addColumn ("Use", colUse, 94, 70, 130, juce::TableHeaderComponent::defaultFlags);
     header.addColumn ("BPM", colBpm, 48, 42, 80, juce::TableHeaderComponent::defaultFlags);
-    header.addColumn ("Energy", colEnergy, 62, 56, 90, juce::TableHeaderComponent::defaultFlags);
+    header.addColumn ("Energy", colEnergy, 114, 96, 136, juce::TableHeaderComponent::defaultFlags);
     header.addColumn ("Parts", colParts, 58, 48, 100, juce::TableHeaderComponent::defaultFlags);
     header.addColumn ("Source", colSource, 80, 60, 120, juce::TableHeaderComponent::defaultFlags);
     header.setSortColumnId (colName, true);
@@ -832,36 +832,46 @@ void PresetPicker::paintCell (juce::Graphics& g, int row, int columnId, int widt
         case colGenre:
             g.setColour (selected ? juce::Colours::white : theme::textDim);
             g.setFont (juce::FontOptions (12.5f));
-            g.drawText (e.genre.isEmpty() ? juce::String ("-") : e.genre, r.reduced (6, 0), juce::Justification::centredLeft, true);
+            g.drawText (e.genre.isEmpty() ? juce::String::charToString (0x2014) : e.genre, r.reduced (6, 0), juce::Justification::centredLeft, true);
             break;
 
         case colUse:
             g.setColour (selected ? juce::Colours::white : theme::textDim);
             g.setFont (juce::FontOptions (12.5f));
-            g.drawText (e.use.isEmpty() ? juce::String ("-") : e.use, r.reduced (6, 0), juce::Justification::centredLeft, true);
+            g.drawText (e.use.isEmpty() ? juce::String::charToString (0x2014) : e.use, r.reduced (6, 0), juce::Justification::centredLeft, true);
             break;
 
         case colEnergy:
         {
-            // five small bars, as many lit as the energy
+            if (e.energy <= 0)
+            {
+                g.setColour (theme::textDim.withAlpha (0.65f));
+                g.setFont (juce::FontOptions (12.5f));
+                g.drawText (juce::String::charToString (0x2014), r.reduced (6, 0), juce::Justification::centredLeft);
+                break;
+            }
+            // Five amber pips + unified label matching Casal ("1 calm" .. "5 intense").
             for (int i = 0; i < 5; ++i)
             {
-                const bool lit = e.energy > 0 && i < e.energy;
-                g.setColour (lit ? theme::accent : theme::textDim.withAlpha (0.25f));
-                g.fillRect (6 + i * 9, height / 2 - 4, 6, 8);
+                const bool lit = i < e.energy;
+                g.setColour (lit ? theme::accent : theme::textDim.withAlpha (selected ? 0.45f : 0.28f));
+                g.fillRoundedRectangle (6.0f + (float) i * 9.0f, (float) height * 0.5f - 4.0f, 6.0f, 8.0f, 1.5f);
             }
-
+            g.setColour (selected ? juce::Colours::white : theme::textDim);
+            g.setFont (juce::FontOptions (11.5f));
+            g.drawText (juce::String (trado::presetlist::energyLabel (e.energy)), r.withTrimmedLeft (56).withTrimmedRight (4),
+                        juce::Justification::centredLeft, true);
             break;
         }
 
         case colBpm:
             g.setColour (selected ? juce::Colours::white : theme::textDim);
-            g.drawText (e.bpm > 0 ? juce::String (e.bpm) : juce::String ("-"), r.reduced (6, 0), juce::Justification::centredLeft);
+            g.drawText (e.bpm > 0 ? juce::String (e.bpm) : juce::String::charToString (0x2014), r.reduced (6, 0), juce::Justification::centredLeft);
             break;
 
         case colParts:
             g.setColour (e.parts > 1 ? theme::accent : selected ? juce::Colours::white : theme::textDim);
-            g.drawText (e.parts > 0 ? juce::String (e.parts) : juce::String ("-"), r.reduced (6, 0), juce::Justification::centredLeft);
+            g.drawText (e.parts > 0 ? juce::String (e.parts) : juce::String::charToString (0x2014), r.reduced (6, 0), juce::Justification::centredLeft);
             break;
 
         case colSource:
@@ -941,14 +951,17 @@ void PresetPicker::paintBody (juce::Graphics& g)
         const auto& p = e->partLines[static_cast<std::size_t> (i)];
         auto line = d.removeFromTop (20);
         g.setColour (theme::textDim);
-        g.setFont (juce::FontOptions (12.5f));
-        g.drawText (juce::String (i + 1), line.removeFromLeft (20), juce::Justification::centredLeft);
+        g.setFont (juce::FontOptions (12.0f));
+        g.drawText (juce::String (i + 1), line.removeFromLeft (22), juce::Justification::centredLeft);
         g.setColour (theme::text);
         g.setFont (juce::FontOptions (12.0f));
-        g.drawText (p.name.isEmpty() ? juce::String ("-") : p.name, line.removeFromLeft (80), juce::Justification::centredLeft, true);
+        const int nameW = juce::jlimit (76, 124, line.getWidth() * 44 / 100);
+        g.drawText (p.name.isEmpty() ? juce::String::charToString (0x2014) : p.name, line.removeFromLeft (nameW), juce::Justification::centredLeft, true);
+        line.removeFromLeft (8);
         g.setColour (theme::textDim);
         g.setFont (juce::FontOptions (11.0f));
-        g.drawText (juce::String (p.steps) + " st", line.removeFromLeft (38), juce::Justification::centredLeft);
+        g.drawText (juce::String (p.steps) + " st", line.removeFromLeft (38), juce::Justification::centredRight);
+        line.removeFromLeft (10);
         g.drawText (p.what, line, juce::Justification::centredLeft, true);
     }
 

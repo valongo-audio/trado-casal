@@ -30,6 +30,7 @@ struct Peer
     std::string track;
     int playAs = 0; // 0 = Chords, 1 = Arpeggio, 2 = Notes (PlayAs)
     int64_t updatedMs = 0; // the slot's heartbeat, in linkbus::nowMs() time
+    int activePart = 0;
 };
 
 struct Summary
@@ -156,6 +157,25 @@ inline std::optional<link::SongRef> songToJoin (const std::vector<Peer>& peers, 
     return best->first;
 }
 
+// Majority part among live peers of the selected song; ties follow slot order.
+inline std::optional<int> partToJoin (const std::vector<Peer>& peers, const link::SongRef& song,
+                                      const std::string& self, int64_t nowMs, int partCount)
+{
+    std::vector<std::pair<int, int>> counts;
+    for (const auto& p : peers)
+    {
+        const bool same = ! song.path.empty() ? p.song.path == song.path
+                                               : ! song.factory.empty() && p.song.path.empty() && p.song.factory == song.factory;
+        if (p.id == self || ! isLive (p, nowMs) || ! same || p.activePart < 0 || p.activePart >= partCount)
+            continue;
+        auto it = std::find_if (counts.begin(), counts.end(), [&p] (const auto& c) { return c.first == p.activePart; });
+        if (it == counts.end()) counts.emplace_back (p.activePart, 1);
+        else ++it->second;
+    }
+    if (counts.empty()) return std::nullopt;
+    return std::max_element (counts.begin(), counts.end(), [] (const auto& a, const auto& b) { return a.second < b.second; })->first;
+}
+
 // The bus slot a Casal instance publishes. False if its id cannot be published (empty or too long).
 inline bool presenceOf (linkbus::Presence& out, const Peer& p)
 {
@@ -173,6 +193,7 @@ inline std::optional<Peer> peerFromPresence (const linkbus::Presence& s, uint64_
     p.track = std::string (s.trackView());
     p.playAs = std::clamp ((int) s.playAs, 0, 2);
     p.updatedMs = (int64_t) heartbeat;
+    p.activePart = s.activePart;
     return p;
 }
 

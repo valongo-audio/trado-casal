@@ -1123,20 +1123,20 @@ public:
     {
         const float clamped = (v != v) ? 0.5f : std::clamp (v, 0.0f, 1.0f);
         padXValue.store (clamped, std::memory_order_relaxed);
-        padGen.fetch_add (1, std::memory_order_relaxed);
+        padGen.fetch_add (1, std::memory_order_release);
     }
     void setPadY (float v) noexcept
     {
         const float clamped = (v != v) ? 0.5f : std::clamp (v, 0.0f, 1.0f);
         padYValue.store (clamped, std::memory_order_relaxed);
-        padGen.fetch_add (1, std::memory_order_relaxed);
+        padGen.fetch_add (1, std::memory_order_release);
     }
     void syncPadAtomics (int x0_100, int y0_100) noexcept
     {
         padXValue.store (static_cast<float> (std::clamp (x0_100, 0, 100)) * 0.01f, std::memory_order_relaxed);
         padYValue.store (static_cast<float> (std::clamp (y0_100, 0, 100)) * 0.01f, std::memory_order_relaxed);
     }
-    unsigned getPadGeneration() const noexcept { return padGen.load (std::memory_order_relaxed); }
+    unsigned getPadGeneration() const noexcept { return padGen.load (std::memory_order_acquire); }
 
     int getRecallMode() const { return recallModeValue.load (std::memory_order_relaxed); }
     void setRecallMode (int v) { recallModeValue.store (std::clamp (v, 0, kNumRecallModes - 1), std::memory_order_relaxed); }

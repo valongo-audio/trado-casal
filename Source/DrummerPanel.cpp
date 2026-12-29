@@ -859,6 +859,45 @@ void DrummerPanel::updatePreview()
     }
 
     pieceCards.setCards (cards, st != nullptr ? styleName (*st) : juce::String());
+
+    // E87.2: order cards by tier (Active/Locked -> Silent/Off with material -> No material) and active Note Map row order within each tier.
+    std::array<int, style::kNumPieces> order { 0, 1, 2, 3, 4, 5, 6, 7, 8 };
+    std::array<int, style::kNumPieces> firstRow {};
+    for (int i = 0; i < style::kNumPieces; ++i)
+    {
+        const auto mask = drummer::preview::rowsOfPiece (pattern, static_cast<Piece> (i));
+        int first = 999;
+        for (int row = 0; row < pattern.getNumRows(); ++row)
+            if (((mask >> row) & 1u) != 0)
+            {
+                first = row;
+                break;
+            }
+        firstRow[static_cast<std::size_t> (i)] = first;
+    }
+    auto tierOf = [&] (int i) -> int
+    {
+        const auto& c = cards[static_cast<std::size_t> (i)];
+        if (st == nullptr)
+            return c.hasRows ? 0 : 1;
+        if (! c.available)
+            return 2;
+        if (c.locked || c.genLocked || (c.on && c.sounds))
+            return 0;
+        return 1;
+    };
+    std::stable_sort (order.begin(), order.end(), [&] (int a, int b)
+    {
+        const int ta = tierOf (a), tb = tierOf (b);
+        if (ta != tb)
+            return ta < tb;
+        const int ra = firstRow[static_cast<std::size_t> (a)], rb = firstRow[static_cast<std::size_t> (b)];
+        if (ra != rb)
+            return ra < rb;
+        return a < b;
+    });
+    pieceCards.setOrder (order);
+
     pad.setNotches (st != nullptr ? drummer::preview::figureNotches (*st, r.pieces) : std::vector<double>());
     fills.setPart (slot + 1, numSteps);
     updateLivePreview();
@@ -1376,24 +1415,6 @@ void DrummerPanel::paint (juce::Graphics& g)
                 g.drawText (more, sr.withTrimmedLeft (used).withWidth (moreWidth), juce::Justification::centredLeft, false);
             }
         }
-        else
-        {
-            const auto& pName = pattern.getPatternName (slot);
-            const auto partLabel = "Part " + juce::String (slot + 1) + (pName.empty() ? juce::String() : dot + juce::String::fromUTF8 (pName.c_str()))
-                                 + dot + juce::String (pattern.getNumStepsAt (slot)) + " steps";
-            g.setColour (theme::textDim.withAlpha (0.85f));
-            g.drawText (partLabel, sr, juce::Justification::centredLeft, true);
-        }
-    }
-
-    // Keep summary on right of contextual header strip.
-    if (! keepArea.isEmpty() && shownKeep.isNotEmpty())
-    {
-        const auto plan = drummer::locks::planRows (pattern, slot, processorRef.getDrummerState());
-        const bool hasLocks = plan.protectedRows != 0;
-        const auto lockRect = juce::Rectangle<float> ((float) keepArea.getX(), (float) keepArea.getCentreY() - 5.5f, 11.0f, 11.0f);
-        icons.draw (g, IconId::lock, lockRect, hasLocks ? theme::accent : theme::textDim.withAlpha (0.65f));
-        drawText (g, keepArea.withTrimmedLeft (15), shownKeep, hasLocks ? theme::text : theme::textDim, 11.0f, juce::Justification::centredLeft, false);
     }
 
     // 2. Card frames (Left, Right, Bottom Preview).
@@ -1476,60 +1497,31 @@ void DrummerPanel::paint (juce::Graphics& g)
         }
     }
 
-    // Lock protection card.
+    // Compact lock + active pieces pill beside Reroll Groove (Drummer Option B).
     {
-        g.setColour (theme::background.brighter (0.02f));
+        g.setColour (theme::background.brighter (0.03f));
         g.fillRoundedRectangle (lockCardArea.toFloat(), 6.0f);
-        g.setColour (theme::panelRaised);
-        g.drawRoundedRectangle (lockCardArea.toFloat().reduced (0.5f), 6.0f, 1.0f);
-
-        auto box = lockCardArea.reduced (10, 8);
-        auto top = box.removeFromTop (16);
-        drawText (g, top.removeFromLeft (94), "LOCK PROTECTION", theme::textDim, 9.5f, juce::Justification::centredLeft, true);
-
         const auto plan = drummer::locks::planRows (pattern, slot, processorRef.getDrummerState());
         const int lockedCount = drummer::locks::countRows (plan.protectedRows);
-        const int rewrittenCount = drummer::locks::countRows (plan.rewritten);
+        const bool hasLocks = lockedCount > 0;
+        g.setColour (hasLocks ? theme::accent.withAlpha (0.55f) : theme::panelRaised);
+        g.drawRoundedRectangle (lockCardArea.toFloat().reduced (0.5f), 6.0f, 1.0f);
 
-        if (lockedCount > 0)
-        {
-            const auto lockedNames = juce::String::fromUTF8 (drummer::locks::rowNames (plan.protectedRows, 2, &pattern).c_str());
-            auto badgeTxt = lockedNames + " locked";
-            const int avail = top.getWidth() - 16;
-            if (juce::GlyphArrangement::getStringWidthInt (juce::FontOptions (10.5f, juce::Font::bold), badgeTxt) > avail)
-                badgeTxt = juce::String (lockedCount) + " locked";
-            const auto iconR = juce::Rectangle<float> ((float) top.getRight() - 12.0f, (float) top.getCentreY() - 5.0f, 10.0f, 10.0f);
-            icons.draw (g, IconId::lock, iconR, theme::accent);
-            drawText (g, top.withTrimmedRight (15), badgeTxt, theme::accent, 10.5f, juce::Justification::centredRight, true);
-        }
-        else
-        {
-            drawText (g, top, "All unlocked", theme::textDim, 10.5f, juce::Justification::centredRight);
-        }
-
-        box.removeFromTop (4);
-        juce::String desc;
-        if (currentStyle() == nullptr)
-            desc = "Choose a style to rewrite unlocked tracks from XY and Reroll.";
-        else if (rewrittenCount == 0)
-            desc = "Every track is locked; XY pad and Reroll leave all rows unchanged.";
-        else if (lockedCount == 0)
-            desc = "Moving XY or pressing Reroll rewrites all " + juce::String (rewrittenCount) + " Drummer tracks.";
-        else
-            desc = "Moving XY or pressing Reroll rewrites " + juce::String (rewrittenCount)
-                 + (rewrittenCount == 1 ? " track" : " tracks") + " and preserves locked rows.";
-
-        g.setColour (theme::textDim);
-        g.setFont (juce::FontOptions (11.0f));
-        g.drawFittedText (desc, box, juce::Justification::topLeft, 3, 1.0f);
-    }
-
-    // Active pieces meta row below Reroll button.
-    {
-        auto meta = seedMetaArea;
         const int activePieces = countBits (r.pieces & (currentStyle() != nullptr ? style::piecesWithMaterial (*currentStyle()) : 0u));
-        drawText (g, meta, juce::String (activePieces) + (activePieces == 1 ? " active piece" : " active pieces"),
-                  theme::textDim, 10.5f, juce::Justification::centredRight);
+        const juce::String lockLabel = hasLocks ? (juce::String (lockedCount) + " locked") : juce::String ("All unlocked");
+        const juce::String activeLabel = juce::String (activePieces) + " active";
+        const juce::String sep = "  " + juce::String::charToString (0x00b7) + "  ";
+
+        auto box = lockCardArea.reduced (10, 0);
+        const auto iconR = juce::Rectangle<float> ((float) box.getX(), (float) box.getCentreY() - 5.5f, 11.0f, 11.0f);
+        icons.draw (g, IconId::lock, iconR, hasLocks ? theme::accent : theme::textDim.withAlpha (0.75f));
+        box.removeFromLeft (16);
+
+        g.setFont (juce::FontOptions (11.0f));
+        const int lockW = juce::GlyphArrangement::getStringWidthInt (g.getCurrentFont(), lockLabel + sep);
+        drawText (g, box.removeFromLeft (juce::jmin (lockW, box.getWidth())), lockLabel + sep,
+                  hasLocks ? theme::accent : theme::textDim, 11.0f, juce::Justification::centredLeft, hasLocks);
+        drawText (g, box, activeLabel, theme::text.withAlpha (0.90f), 11.0f, juce::Justification::centredLeft, true);
     }
 
     // 4. Right card content: Kit Pieces header, Groove divider + header + labels.
@@ -1537,8 +1529,12 @@ void DrummerPanel::paint (juce::Graphics& g)
         auto hdr = piecesHeaderArea;
         drawText (g, hdr.removeFromLeft (280), "KIT PIECES  " + juce::String::charToString (0x00b7) + "  TOGGLE, LOCK & REROLL",
                   theme::accent, 10.5f, juce::Justification::centredLeft, true);
-        drawText (g, hdr, "Click card to toggle  " + juce::String::charToString (0x00b7) + "  Drag slider for manner",
-                  theme::textDim, 10.5f, juce::Justification::centredRight);
+        const auto pill = hdr.removeFromRight (102).toFloat();
+        g.setColour (theme::background.brighter (0.04f));
+        g.fillRoundedRectangle (pill, 4.0f);
+        g.setColour (theme::panelRaised);
+        g.drawRoundedRectangle (pill.reduced (0.5f), 4.0f, 1.0f);
+        drawText (g, pill.toNearestInt(), "Note map order", theme::textDim, 10.0f, juce::Justification::centred);
     }
 
     g.setColour (theme::panelRaised);
@@ -1587,7 +1583,7 @@ juce::String DrummerPanel::getTooltip()
         return shownNotices.size() > 1 ? shownNotices.joinIntoString ("\n")
                                        : shownNotices[0] + (noticeWarning ? ". The Drummer does not change it: the notice goes away when the cause is corrected" : "");
 
-    if (keepArea.contains (pos))
+    if (keepArea.contains (pos) || lockCardArea.contains (pos))
         return keepTooltip();
 
     return {};
@@ -1607,37 +1603,35 @@ void DrummerPanel::resized()
         h.removeFromLeft (8);
         transportPillArea = h.removeFromLeft (162);
         h.removeFromLeft (10);
-        keepArea = h.removeFromRight (juce::jmin (220, std::max (160, h.getWidth() / 3)));
-        h.removeFromRight (10);
+        keepArea = {};
         statusArea = h;
     }
 
     area.removeFromTop (8);
 
-    // The preview fits nine grouped rows and beat numbers, including at the minimum editor height.
-    const int previewHeight = 154;
+    // Bottom live pattern preview card: header row on top, full-width preview rows below (Drummer Option B).
+    const int previewHeight = 128;
     previewCard = area.removeFromBottom (previewHeight);
     {
         auto p = previewCard.reduced (12, 8);
-        auto side = p.removeFromRight (juce::jmin (300, p.getWidth() / 3));
-        auto info = side.withSizeKeepingCentre (side.getWidth(), 68);
-        previewHeaderArea = info.removeFromTop (32);
-        info.removeFromTop (8);
-        editSequencerButton.setBounds (info.removeFromTop (28).withWidth (juce::jmin (208, info.getWidth())));
-        p.removeFromRight (12);
+        auto hdr = p.removeFromTop (24);
+        editSequencerButton.setBounds (hdr.removeFromRight (juce::jmin (208, hdr.getWidth() / 2)));
+        hdr.removeFromRight (10);
+        previewHeaderArea = hdr;
+        p.removeFromTop (6);
         livePreview.setBounds (p);
     }
 
     area.removeFromBottom (8);
 
-    // 3. Main two columns (~45% Left, ~55% Right).
+    // 3. Main two columns (~43% Left, ~57% Right).
     const int colGap = 10;
-    const int leftW = (area.getWidth() - colGap) * 45 / 100;
+    const int leftW = (area.getWidth() - colGap) * 43 / 100;
     leftCard = area.removeFromLeft (leftW);
     area.removeFromLeft (colGap);
     rightCard = area;
 
-    // Left column: Style selector + tags/desc, then XY Pad (left) + Fills/Lock/Reroll (right).
+    // Left column (Drummer Option B): Style selector + tags/desc, full-width XY Pad, horizontal Fills strip, Reroll + Lock status pill.
     {
         auto l = leftCard.reduced (12, 10);
         auto styleTop = l.removeFromTop (16);
@@ -1652,23 +1646,20 @@ void DrummerPanel::resized()
         styleButton.setBounds (styleRow.reduced (4, 0));
 
         l.removeFromTop (6);
-        styleInfoArea = l.removeFromTop (34);
+        styleInfoArea = l.removeFromTop (36);
         l.removeFromTop (8);
 
-        const int subGap = 10;
-        const int controlsW = juce::jlimit (178, 214, l.getWidth() * 42 / 100);
-        auto padBounds = l.withTrimmedRight (controlsW + subGap);
-        pad.setBounds (padBounds);
+        auto bottomRow = l.removeFromBottom (36);
+        const int rerollW = juce::jlimit (156, 240, bottomRow.getWidth() * 55 / 100);
+        diceButton.setBounds (bottomRow.removeFromLeft (rerollW));
+        bottomRow.removeFromLeft (8);
+        lockCardArea = bottomRow;
+        seedMetaArea = {};
 
-        auto side = l.removeFromRight (controlsW);
-        fills.setBounds (side.removeFromTop (76));
-        side.removeFromTop (8);
-
-        seedMetaArea = side.removeFromBottom (16);
-        side.removeFromBottom (4);
-        diceButton.setBounds (side.removeFromBottom (38));
-        side.removeFromBottom (8);
-        lockCardArea = side;
+        l.removeFromBottom (8);
+        fills.setBounds (l.removeFromBottom (30));
+        l.removeFromBottom (8);
+        pad.setBounds (l);
     }
 
     // Right column: 3x3 Kit Pieces grid + compact Groove section.

@@ -74,13 +74,13 @@ If your DAW has an MCP server connected to your AI app, Pazo can use it to add t
 
 ### 1. Download & install
 
-Everything comes from the [v1.0.0-beta.20 release](https://github.com/valongo-audio/trado-casal/releases/tag/v1.0.0-beta.20): one installer per platform, each with its `.sha256` file.
+Everything comes from the [latest release](https://github.com/valongo-audio/trado-casal/releases/latest): one installer per platform, each with its `.sha256` file. `<N>` in the names below is the beta number.
 
 | Platform | Installer | Plug-in formats | Signature |
 | --- | --- | --- | --- |
-| macOS 10.15+ (Apple Silicon and Intel) | `Trado-Casal-macOS-beta20.pkg` | VST3 and AU | Apple Developer ID signed and notarized |
-| Windows, 64-bit (x64) | `Trado-Casal-Windows-x64-beta20.exe` | VST3 | Unsigned |
-| Linux x86_64 (glibc 2.35 or later) | `Trado-Casal-Linux-x86_64-beta20.tar.gz` | VST3 | Unsigned |
+| macOS 10.15+ (Apple Silicon and Intel) | `Trado-Casal-macOS-beta<N>.pkg` | VST3 and AU | Apple Developer ID signed and notarized |
+| Windows, 64-bit (x64) | `Trado-Casal-Windows-x64-beta<N>.exe` | VST3 | Unsigned |
+| Linux x86_64 (glibc 2.35 or later) | `Trado-Casal-Linux-x86_64-beta<N>.tar.gz` | VST3 | Unsigned |
 
 See the [code signing policy](CODE_SIGNING_POLICY.md). Please [report](https://github.com/valongo-audio/trado-casal/issues) what you find.
 
@@ -88,7 +88,7 @@ See the [code signing policy](CODE_SIGNING_POLICY.md). Please [report](https://g
 
 [![Watch the macOS installation guide (1:10)](https://img.youtube.com/vi/iGjTkvrLKTI/maxresdefault.jpg)](https://youtu.be/iGjTkvrLKTI)
 
-Double-click **`Trado-Casal-macOS-beta20.pkg`** and follow the macOS Installer. It installs:
+Double-click **`Trado-Casal-macOS-beta<N>.pkg`** and follow the macOS Installer. It installs:
 
 - **Trado** (`VST3`) → `/Library/Audio/Plug-Ins/VST3/Trado.vst3`
 - **Trado MIDI** (`AU MIDI FX`) → `/Library/Audio/Plug-Ins/Components/Trado MIDI.component`
@@ -106,11 +106,11 @@ To uninstall, run `sudo bash "/Library/Application Support/Valongo Audio/uninsta
 
 [![Watch the Windows installation guide (1:10)](https://img.youtube.com/vi/WnMy7s0UTRU/maxresdefault.jpg)](https://youtu.be/WnMy7s0UTRU)
 
-1. Download **`Trado-Casal-Windows-x64-beta20.exe`** and its `.sha256` file from the release.
+1. Download **`Trado-Casal-Windows-x64-beta<N>.exe`** and its `.sha256` file from the release.
 2. Check the download in PowerShell, from the folder that holds it, and compare the result with the `.sha256` file:
 
    ```powershell
-   Get-FileHash -Algorithm SHA256 .\Trado-Casal-Windows-x64-beta20.exe
+   Get-FileHash -Algorithm SHA256 .\Trado-Casal-Windows-x64-beta*.exe
    ```
 
 3. Run the setup. It is **not code-signed**, so Microsoft Defender SmartScreen may show *Windows protected your PC*. If the file comes from this release and its SHA-256 matches, choose **More info → Run anyway**. The setup asks for administrator rights.
@@ -129,13 +129,13 @@ To uninstall, open **Settings → Apps → Installed apps → Valongo Audio → 
 
 [![Watch the Linux installation guide (1:10)](https://img.youtube.com/vi/DnnK8dsDZec/maxresdefault.jpg)](https://youtu.be/DnnK8dsDZec)
 
-1. Download **`Trado-Casal-Linux-x86_64-beta20.tar.gz`** and its `.sha256` file from the release.
+1. Download **`Trado-Casal-Linux-x86_64-beta<N>.tar.gz`** and its `.sha256` file from the release.
 2. Check, unpack and install, **without `sudo`**:
 
    ```sh
-   sha256sum -c Trado-Casal-Linux-x86_64-beta20.tar.gz.sha256
-   tar -xzf Trado-Casal-Linux-x86_64-beta20.tar.gz
-   cd Trado-Casal-Linux-x86_64-beta20
+   sha256sum -c Trado-Casal-Linux-x86_64-beta*.tar.gz.sha256
+   tar -xzf Trado-Casal-Linux-x86_64-beta*.tar.gz
+   cd Trado-Casal-Linux-x86_64-beta*
    ./install-linux.sh
    ```
 

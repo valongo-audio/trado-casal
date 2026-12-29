@@ -225,19 +225,24 @@ public:
     {
         g.setColour (panel);
         g.fillRoundedRectangle (getLocalBounds().toFloat(), 8.0f);
+
+        // Vertical lane color bar beside the title for instant visual anchoring (Lanes Option A).
+        g.setColour (col.withAlpha (0.90f));
+        g.fillRoundedRectangle (4.0f, 9.0f, 2.5f, 14.0f, 1.25f);
+
         g.setColour (ink);
         g.setFont (juce::FontOptions (13.0f, juce::Font::bold));
-        g.drawText (name, 10, 6, kHeaderWidth - 12, 18, juce::Justification::centredLeft);
+        g.drawText (name, 12, 6, kHeaderWidth - 14, 18, juce::Justification::centredLeft);
         if (pattern().getDirection (lane) != DirForward || pattern().getRotation (lane) != 0 || pattern().getRateShift (lane) != 0) // this lane does not walk its steps the normal way
         {
             g.setColour (accent);
             g.fillEllipse ((float) kHeaderWidth - 14.0f, 10.0f, 6.0f, 6.0f);
             g.setColour (ink);
         }
-        g.setColour (dim);
+        g.setColour (dim.brighter (0.16f));
         g.setFont (juce::FontOptions (10.0f));
         if (! isCcLane (lane))
-            g.drawText (isPitch() ? (modeShown == PitchChord ? "follows chords" : "ignores chords") : sub, 10, 22, kHeaderWidth - 12, 14, juce::Justification::centredLeft);
+            g.drawText (isPitch() ? (modeShown == PitchChord ? "follows chords" : "ignores chords") : sub, 12, 22, kHeaderWidth - 14, 14, juce::Justification::centredLeft);
         g.setColour (line);
         g.fillRect (kHeaderWidth, 0, 1, getHeight());
 
@@ -246,10 +251,24 @@ public:
         {
             const auto c = cellBounds (i);
             const bool off = i >= len;
-            g.setColour (off ? cellOff : cell);
+            const bool altBeat = ((i / 4) % 2) == 1;
+            g.setColour (off ? cellOff : (altBeat ? cell.brighter (0.04f) : cell));
             g.fillRoundedRectangle (c, 3.0f);
+
+            // Subtle diagonal hatching on steps beyond the lane's loop length so the right half reads as structured unused steps.
+            if (off)
+            {
+                g.setColour (line.withAlpha (0.35f));
+                g.drawRoundedRectangle (c.reduced (0.5f), 3.0f, 0.75f);
+                juce::Graphics::ScopedSaveState clip (g);
+                g.reduceClipRegion (c.reduced (1.0f).toNearestInt());
+                g.setColour (line.withAlpha (0.28f));
+                for (float d = -c.getHeight(); d < c.getWidth(); d += 7.0f)
+                    g.drawLine (c.getX() + d, c.getBottom(), c.getX() + d + c.getHeight(), c.getY(), 1.0f);
+            }
+
             const float v = (float) pattern().step (lane, i) / (float) laneMax (lane);
-            g.setColour (col.withAlpha (off ? 0.14f : 0.9f));
+            g.setColour (col.withAlpha (off ? 0.14f : 0.90f));
             if (isToggle())
             {
                 if (v > 0.0f)
@@ -263,7 +282,7 @@ public:
                 const float mid = c.getCentreY(), y = c.getY() + c.getHeight() * (1.0f - v);
                 if (std::abs (y - mid) > 0.5f)
                     g.fillRoundedRectangle (c.withTop (std::min (y, mid)).withBottom (std::max (y, mid)), 2.0f);
-                g.setColour (ink.withAlpha (off ? 0.1f : 0.35f));
+                g.setColour (ink.withAlpha (off ? 0.12f : 0.35f));
                 g.fillRect (c.getX() + 1.0f, mid - 0.5f, c.getWidth() - 2.0f, 1.0f);
             }
             else if (v > 0.0f)
@@ -271,13 +290,16 @@ public:
 
             if (pattern().locked (lane, i))
             {
-                g.setColour (ink.withAlpha (off ? 0.4f : 0.95f)); // a locked cell: a white dot (the lanes are blue, teal and violet now)
-                g.fillEllipse (c.getRight() - 8.0f, c.getY() + 2.0f, 6.0f, 6.0f);
+                // Crisp locked dot with subtle dark halo so it stays legible over any bar.
+                g.setColour (bg.withAlpha (off ? 0.45f : 0.85f));
+                g.fillEllipse (c.getRight() - 9.0f, c.getY() + 1.5f, 8.0f, 8.0f);
+                g.setColour (ink.withAlpha (off ? 0.45f : 0.96f));
+                g.fillEllipse (c.getRight() - 8.0f, c.getY() + 2.5f, 6.0f, 6.0f);
             }
 
             if (isPitch() && noteName && ! off && pattern().getVoiceMode() != VoiceChord) // the note this step plays now (with a chord voice the number is an inversion)
             {
-                g.setColour (ink.withAlpha (0.8f));
+                g.setColour (ink.withAlpha (0.85f));
                 g.setFont (juce::FontOptions (10.0f, juce::Font::bold));
                 g.drawText (noteName (lane, pattern().step (lane, i), stepShown), c.withHeight (14.0f).translated (0.0f, 2.0f), juce::Justification::centred);
             }
@@ -287,6 +309,15 @@ public:
                 g.setColour (ink);
                 g.drawRoundedRectangle (c.reduced (0.75f), 3.0f, 1.5f);
             }
+        }
+
+        // Colored end-cap marker showing the lane's polyrhythmic loop boundary when length < 32.
+        if (len > 0 && len < kMaxSteps)
+        {
+            const auto lastCell = cellBounds (len - 1);
+            const float capX = lastCell.getRight() + 0.5f;
+            g.setColour (col.withAlpha (0.85f));
+            g.fillRoundedRectangle (capX, 3.0f, 2.0f, (float) getHeight() - 6.0f, 1.0f);
         }
 
         // Subtle vertical chord-change guides projected onto the lane's active steps.

@@ -428,8 +428,8 @@ Click **Presets** in the top bar to browse the **34 factory songs** alongside yo
 
 - Click a song once to read its description, BPM, styles, and part list without touching your current project. **Double-click** or click **Apply** to load it. (Loading a multi-part song replaces the part bank and is not undoable — save first if needed.)
 - Star rows to mark **Favorites** and show them with the **Favorites** chip, or right-click a row to add it to a custom **List**. **Clear all** empties the search and every filter.
-- If your current song has unsaved changes and you load a multi-part song, Trado asks: **Save, then load**, **Discard changes**, or **Cancel**. Factory and unnamed songs have no file of their own to save to, so those only ask **Load** or **Cancel**.
-- **Single-part library:** use **File (≡) → Save part as song…** (or **Save part as song** in Presets) to store a favorite groove or fill as a 1-part `.tradosong`. When you load a 1-part song into a project that has steps, Trado offers **Replace part N** (loads into the selected part only and **is undoable** with `Cmd+Z`) or **Whole song**.
+- If your current song has unsaved changes and you load a whole song, Trado asks: **Save, then load**, **Discard changes**, or **Cancel**. A factory or unnamed song is saved as a new user song; cancelling or failing to save leaves your current work in place.
+- **Single-part library:** use **File (≡) → Save part as song…** (or **Save part as song** in Presets) to store a favorite groove or fill as a 1-part `.tradosong`. When you load a 1-part song into a modified project, Trado offers **Replace part N** (loads into the selected part only and **is undoable** with `Cmd+Z`) or **Whole song**.
 
 ### Way 4: Generate a custom song with Pazo
 
