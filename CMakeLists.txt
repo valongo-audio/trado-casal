@@ -22,8 +22,10 @@ if(MSVC)
     # Not for the resource compiler (JUCE generates .rc files), which rejects these.
     add_compile_options("$<$<COMPILE_LANGUAGE:C,CXX>:/utf-8;/bigobj>" "$<$<COMPILE_LANGUAGE:CXX>:/permissive-;/Zc:__cplusplus>")
     add_compile_definitions(NOMINMAX _USE_MATH_DEFINES)
-    # .pdb files for Release too (M1-33.10): tools/win-installer/archive-pdbs.ps1 keeps them; the installer never ships them.
-    add_compile_options("$<$<AND:$<CONFIG:Release>,$<COMPILE_LANGUAGE:C,CXX>>:/Zi>")
+    # .pdb files for Release too (M1-33.10): tools/win-installer/archive_pdbs.py keeps them; the installer never ships them.
+    # /Z7 keeps the debug information in each object file, so that a compiler cache can store it (/Zi shares one .pdb
+    # between objects). The linker writes the same .pdb next to each binary.
+    add_compile_options("$<$<AND:$<CONFIG:Release>,$<COMPILE_LANGUAGE:C,CXX>>:/Z7>")
     add_link_options("$<$<CONFIG:Release>:/DEBUG:FULL>" "$<$<CONFIG:Release>:/OPT:REF>" "$<$<CONFIG:Release>:/OPT:ICF>")
 endif()
 if(UNIX AND NOT APPLE)
@@ -595,6 +597,15 @@ if(TRADO_BUILD_TESTS)
     target_link_libraries(trado_song_reference PRIVATE juce::juce_core
                           juce::juce_recommended_config_flags juce::juce_recommended_warning_flags)
     add_test(NAME song_reference COMMAND trado_song_reference ${CMAKE_CURRENT_SOURCE_DIR}/songs/factory ${CMAKE_CURRENT_SOURCE_DIR}/tests/reference)
+endif()
+
+# --- Plug-in checks (optional, macOS) --------------------------------------------
+# Loads the built VST3s in a minimal host: tools/plugin-check/README.md.
+option(TRADO_BUILD_PLUGIN_CHECK "Build the checks that load the built VST3s" OFF)
+
+if(TRADO_BUILD_PLUGIN_CHECK AND APPLE)
+    enable_testing()
+    add_subdirectory(tools/plugin-check)
 endif()
 
 # --- UI snapshot tool (optional, development only) -------------------------------

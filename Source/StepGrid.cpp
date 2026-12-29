@@ -809,10 +809,13 @@ void StepGrid::paint (juce::Graphics& g)
 
     if (const auto add = addRowBounds(); ! add.isEmpty() && add.getBottom() > 0 && add.getY() < getHeight()) // the strip that adds a row at the end
     {
-        g.setColour (theme::panel);
-        g.fillRoundedRectangle (add.reduced (0, 1).toFloat(), 4.0f);
-        g.setColour (theme::textDim);
-        g.setFont (juce::FontOptions (11.0f));
+        const auto box = add.reduced (0, 1).toFloat();
+        g.setColour (theme::panelRaised.withAlpha (0.72f));
+        g.fillRoundedRectangle (box, 4.0f);
+        g.setColour (theme::panelRaised.brighter (0.18f));
+        g.drawRoundedRectangle (box.reduced (0.5f), 4.0f, 1.0f);
+        g.setColour (theme::text.withAlpha (0.82f));
+        g.setFont (juce::FontOptions (11.5f, juce::Font::bold));
         g.drawText (juce::String::charToString (0xff0b) + "  Add row", add, juce::Justification::centred);
     }
 

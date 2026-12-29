@@ -72,6 +72,9 @@ public:
         return true;
     }
 
+    /** Lets the next write through at once: a state save cannot wait for the interval. */
+    void releaseRateLimit() noexcept { hasLastWrite = false; }
+
     bool hasPending() const noexcept { return pending; }
 
     /** Clears any pending throttled automation write and resets the limiter (e.g. after setStateInformation or manual UI drag). */

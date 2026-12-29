@@ -24,7 +24,7 @@ namespace
 constexpr int kMinHeight = 620, kMaxAutoHeight = 800, kScrollBar = 12;
 constexpr int kTop = 40, kBottom = 150, kChordHeight = 64;
 constexpr int kSongInfoWidth = 236; // the song's name, key and tempo between the song buttons and Compose | Lanes
-constexpr int kKeyHeight = 40, kChordBarHeight = 34, kChipsHeight = 30, kCompactHeight = 40, kVoiceHeight = 100, kGenerateHeight = 194;
+constexpr int kKeyHeight = 40, kChordBarHeight = 34, kChipsHeight = 30, kLaneRulerHeight = 16, kCompactHeight = 40, kVoiceHeight = 100, kGenerateHeight = 194;
 constexpr int kLaneHeights[kLanes] = { 52, 92, 56, 92, kCompactHeight, kCompactHeight, kCompactHeight, kCompactHeight,
                                        kCompactHeight, kCompactHeight, kCompactHeight, kCompactHeight, kCompactHeight, kCompactHeight, kCompactHeight, kCompactHeight, kCompactHeight };
 const char* const kRateNames[kNumRates] = { "1/4", "1/8", "1/16", "1/32", "1/8 triplet", "1/16 triplet" };
@@ -305,9 +305,37 @@ CasalEditor::CasalEditor (CasalProcessor& p)
     addAndMakeVisible (laneViewport);
     laneHolder.onPaint = [this] (juce::Graphics& g)
     {
-        g.setColour (dim);
+        // Compact 32-step ruler above Gate (Lanes Option A).
+        if (laneHolder.getWidth() > 260)
+        {
+            const float x0 = 104.0f + 4.0f;
+            const float gridW = (float) (laneHolder.getWidth() - 104 - 148 - 12);
+            const float cw = gridW / (float) kMaxSteps;
+            g.setColour (dim.brighter (0.12f));
+            g.setFont (juce::FontOptions (9.5f, juce::Font::bold));
+            g.drawText ("LANE", 12, 0, 88, kLaneRulerHeight, juce::Justification::centredLeft);
+            g.drawText ("STEPS / TOOLS", laneHolder.getWidth() - 148, 0, 140, kLaneRulerHeight, juce::Justification::centredRight);
+            g.setFont (juce::FontOptions (9.5f));
+            for (int i = 0; i < kMaxSteps; ++i)
+            {
+                const int step1 = i + 1;
+                if (step1 == 1 || step1 % 4 == 0 || step1 % 4 == 1)
+                {
+                    g.setColour (step1 <= pattern().length (Gate) ? dim.brighter (0.15f) : dim.withAlpha (0.45f));
+                    g.drawText (juce::String (step1), juce::Rectangle<float> (x0 + cw * (float) i, 0.0f, cw, (float) kLaneRulerHeight),
+                                juce::Justification::centred, false);
+                }
+            }
+        }
+
+        int activeOpt = 0;
+        for (int l = Hold; l < kLanes; ++l)
+            if (pattern().laneOn (l))
+                ++activeOpt;
+        const int totalOpt = kLanes - Hold;
+        g.setColour (dim.brighter (0.12f));
         g.setFont (juce::FontOptions (10.0f, juce::Font::bold));
-        g.drawText ("LANES", chipsLabelBox, juce::Justification::centredLeft);
+        g.drawText ("LANES  " + juce::String (activeOpt) + "/" + juce::String (totalOpt), chipsLabelBox, juce::Justification::centredLeft);
     };
 
     struct Def { int lane; const char* name; const char* sub; juce::Colour col; };
@@ -345,6 +373,7 @@ CasalEditor::CasalEditor (CasalProcessor& p)
             chip.setButtonText (d.name);
             chip.setClickingTogglesState (true);
             chip.setColour (juce::TextButton::buttonOnColourId, d.col);
+            chip.getProperties().set ("laneChip", true);
             chip.setTooltip (juce::String ("Show or hide the ") + d.name + " lane. A hidden lane is not played: it has its neutral value.");
             chip.onClick = [this, lane = d.lane]
             {
@@ -795,10 +824,10 @@ CasalEditor::~CasalEditor()
     setLookAndFeel (nullptr);
 }
 
-// The height of the scrolling stack: the lanes that are on and the chip row.
+// The height of the scrolling stack: the step ruler, the lanes that are on and the chip row.
 int CasalEditor::laneContentHeight() const
 {
-    int h = kChipsHeight + 6;
+    int h = kLaneRulerHeight + 4 + kChipsHeight + 6;
     for (int l = 0; l < kLanes; ++l)
         if (pattern().laneOn (l))
             h += kLaneHeights[l] + 6;
@@ -906,7 +935,7 @@ trado::ui::SongBarColours CasalEditor::songBarColours() const
     return colours;
 }
 
-// One part as the song bar (and the expanded view) draws its block: the name, the kind from the name, the bars and the common chords (up to six).
+// One part as the song bar (and the expanded view) draws its block: the name, the kind from the name, the bars, any modulation key (E61.13), and the common chords (up to six).
 trado::ui::SongBarPart CasalEditor::songBarPartOf (int slot) const
 {
     const auto snap = bank.slot (slot).snapshot();
@@ -925,6 +954,17 @@ trado::ui::SongBarPart CasalEditor::songBarPartOf (int slot) const
     if (snap.chordLength > shown)
         chords += " ...";
     part.chords = juce::String::fromUTF8 (chords.c_str());
+
+    if (totalSongParts() > 1)
+    {
+        const auto baseSnap = bank.slot (0).snapshot();
+        if (snap.root != baseSnap.root || snap.mode != baseSnap.mode)
+        {
+            const juce::String modeName (scaleDef (snap.mode).name);
+            part.keyBadge = juce::String (tonicName (snap.root, snap.mode)) + " "
+                          + (modeName == "Natural minor" ? juce::String ("minor") : modeName.toLowerCase());
+        }
+    }
     return part;
 }
 
@@ -942,7 +982,7 @@ void CasalEditor::updateSongBar()
     for (int slot = 0; slot < total; ++slot)
     {
         auto part = songBarPartOf (slot);
-        sig += part.name.toStdString() + "|" + std::to_string (part.bars) + "/" + std::to_string (part.naturalBars) + "|" + std::to_string ((int) part.kind) + "|" + part.chords.toStdString() + "\n";
+        sig += part.name.toStdString() + "|" + std::to_string (part.bars) + "/" + std::to_string (part.naturalBars) + "|" + std::to_string ((int) part.kind) + "|" + part.keyBadge.toStdString() + "|" + part.chords.toStdString() + "\n";
         parts.push_back (std::move (part));
     }
     if (sig != shownBarSig)
@@ -1712,28 +1752,15 @@ void CasalEditor::askBeforeReplacing (const juce::String& title, const juce::Str
     if (! needsWarning())
         return apply();
     const auto safe = juce::Component::SafePointer<CasalEditor> (this);
-    const auto file = songFile();
-    if (hasUnsaved() && file != juce::File()) // a song with a file: it can be saved first
-    {
-        juce::AlertWindow::showYesNoCancelBox (juce::MessageBoxIconType::QuestionIcon, title,
-                                               "This song has changes that are not saved (in this track or in the working copy of the others). All 32 parts of this track are "
-                                               "replaced by " + what + ", and this cannot be undone.",
-                                               "Save, then load", "Discard changes", "Cancel", nullptr,
-                                               juce::ModalCallbackFunction::create ([safe, file, apply] (int r)
-                                               {
-                                                   if (safe == nullptr)
-                                                       return;
-                                                   if (r == 1 && safe->saveSongTo (file))
-                                                       apply();
-                                                   else if (r == 2)
-                                                       apply();
-                                               }));
-        return;
-    }
-    juce::AlertWindow::showOkCancelBox (juce::MessageBoxIconType::QuestionIcon, title,
-                                        "All 32 parts of this track are replaced by " + what + ", and this cannot be undone. Save the song first if you want it back.",
-                                        "Load", "Cancel", nullptr,
-                                        juce::ModalCallbackFunction::create ([apply = std::move (apply)] (int r) { if (r == 1) apply(); }));
+    juce::AlertWindow::showYesNoCancelBox (juce::MessageBoxIconType::QuestionIcon, title,
+                                           "This session has changes that will be replaced by " + what + ". This cannot be undone.",
+                                           "Save, then load", "Discard changes", "Cancel", nullptr,
+                                           juce::ModalCallbackFunction::create ([safe, apply = std::move (apply)] (int r)
+                                           {
+                                               if (safe == nullptr) return;
+                                               if (r == 1) safe->saveSong (safe->songFile() == juce::File(), apply);
+                                               else if (r == 2) apply();
+                                           }));
 }
 
 void CasalEditor::askNewSong()
@@ -2232,12 +2259,12 @@ void CasalEditor::watchSongFile()
     }
 }
 
-void CasalEditor::saveSong (bool ask)
+void CasalEditor::saveSong (bool ask, std::function<void()> then)
 {
     if (! ask && songFile() != juce::File())
-        return (void) saveSongTo (songFile());
+        return (void) saveSongTo (songFile(), false, std::move (then));
     if (! pendingInfo) // a new file (Save song... of an unlinked song, or Save song as...): say what it is first, as Trado's Save song as
-        return songInfoDialog ([safe = juce::Component::SafePointer<CasalEditor> (this)] { if (safe != nullptr) safe->saveSong (true); });
+        return songInfoDialog ([safe = juce::Component::SafePointer<CasalEditor> (this), then] { if (safe != nullptr) safe->saveSong (true, then); });
     // A new song starts in the user's songs folder, so it appears as "Yours" in the Presets window.
     const auto songsDir = userSongsDirectory();
     if (songFile() == juce::File())
@@ -2245,16 +2272,16 @@ void CasalEditor::saveSong (bool ask)
     chooser = std::make_unique<juce::FileChooser> ("Save song", songFile() != juce::File() ? songFile() : songsDir,
                                                    juce::String ("*") + kPresetExtension);
     chooser->launchAsync (juce::FileBrowserComponent::saveMode | juce::FileBrowserComponent::canSelectFiles,
-                          [safe = juce::Component::SafePointer<CasalEditor> (this)] (const juce::FileChooser& fc)
+                          [safe = juce::Component::SafePointer<CasalEditor> (this), then] (const juce::FileChooser& fc)
                           {
                               auto file = fc.getResult();
                               if (safe == nullptr || file == juce::File())
                                   return;
-                              safe->saveSongTo (file.withFileExtension (kPresetExtension));
+                              safe->saveSongTo (file.withFileExtension (kPresetExtension), false, then);
                           });
 }
 
-bool CasalEditor::saveSongTo (juce::File file, bool confirmed)
+bool CasalEditor::saveSongTo (juce::File file, bool confirmed, std::function<void()> then)
 {
     const auto fail = [&] (const juce::String& why) { juce::AlertWindow::showMessageBoxAsync (juce::MessageBoxIconType::WarningIcon, "Song not saved", why); return false; };
     auto link = bank.getSongLink();
@@ -2264,16 +2291,18 @@ bool CasalEditor::saveSongTo (juce::File file, bool confirmed)
     // changed are rewritten.
     const bool hasWork = casalProcessor.songWorking.isNotEmpty();
     const bool targetIsLinked = file.getFullPathName().toStdString() == link.path;
+    if (then && ! targetIsLinked && file.existsAsFile())
+        return fail ("Choose a new file to save this song before loading another one.");
     const bool useWorking = hasWork && (targetIsLinked || ! file.existsAsFile());
     if (useWorking && targetIsLinked && diskChanged && ! confirmed) // another instance saved since: this would overwrite it
     {
         juce::AlertWindow::showOkCancelBox (juce::MessageBoxIconType::WarningIcon, "Save song",
                                             "The song file changed on disk since you started editing (another instance saved it). Saving writes this session's version over it.",
                                             "Save", "Cancel", nullptr,
-                                            juce::ModalCallbackFunction::create ([safe = juce::Component::SafePointer<CasalEditor> (this), file] (int r)
+                                            juce::ModalCallbackFunction::create ([safe = juce::Component::SafePointer<CasalEditor> (this), file, then] (int r)
                                             {
                                                 if (r == 1 && safe != nullptr)
-                                                    safe->saveSongTo (file, true);
+                                                    safe->saveSongTo (file, true, then);
                                             }));
         return false;
     }
@@ -2348,6 +2377,14 @@ bool CasalEditor::saveSongTo (juce::File file, bool confirmed)
     syncedTime = file.getLastModificationTime();
     diskChanged = false;
     refreshTracks();
+    if (then)
+    {
+        if (hasUnsaved())
+            juce::AlertWindow::showMessageBoxAsync (juce::MessageBoxIconType::WarningIcon, "Song not loaded",
+                                                    "Some changes are still unsaved. Save them before loading another song.");
+        else
+            then();
+    }
     return true;
 }
 
@@ -3007,7 +3044,10 @@ void CasalEditor::closeLayer()
         liveVisit = false;
         if (bank.getActive() == liveVisitSlot)
         {
+            const bool strumChanged = pattern().getStrum() != liveVisitStrum;
             pattern().load (liveVisitBefore.snap);
+            if (strumChanged)
+                casalProcessor.setStrumFromEditor (liveVisitStrum);
             bank.setRecipe (liveVisitSlot, liveVisitBefore.recipe);
             onActivePatternChanged();
         }
@@ -3097,7 +3137,8 @@ std::vector<browser::Entry> CasalEditor::songEntries()
             e.facets.push_back ({ "Tempo", { tempo } });
         if (! energy.empty())
             e.facets.push_back ({ "Energy", { energy } });
-        e.cells = { s.use, s.bpm > 0 ? std::to_string (s.bpm) : std::string(), energy, parts > 0 ? std::to_string (parts) : std::string() };
+        e.cells = { s.use, s.bpm > 0 ? std::to_string (s.bpm) : std::string(), energy, parts > 0 ? std::to_string (parts) : std::string(),
+                    s.yours ? "Yours" : "Factory" };
         entries.push_back (std::move (e));
     }
     return entries;
@@ -3244,7 +3285,7 @@ void CasalEditor::openBrowser (BrowserKind kind)
         // As Trado's Presets window: Genre, Use, Tempo, Energy and Parts as tags and columns, and the song's own tags.
         options = { "Presets", "preset", {}, false, false, {}, "Load file...", [this] { closeLayer(); loadSongFile(); } };
         options.groupTitle = "Genre";
-        options.columns = { { "Use", 84 }, { "BPM", 48 }, { "Energy", 76 }, { "Parts", 52 } };
+        options.columns = { { "Use", 84 }, { "BPM", 48 }, { "Energy", 112 }, { "Parts", 48 }, { "Source", 64 } };
         options.facetOrder = { { "Use", {} }, { "Tempo", { "Slow", "Mid", "Fast", "Very fast" } },
                                { "Energy", { "1 calm", "2 easy", "3 medium", "4 driving", "5 intense" } } };
         // The same open panel as Trado's Presets window: Genre, Use and Energy as cards, Tempo beside the filter search; the closed bar shows Use and Tempo.
@@ -3384,6 +3425,7 @@ void CasalEditor::openBrowser (BrowserKind kind)
         options.live = true;
         liveVisit = true;
         liveVisitSlot = bank.getActive();
+        liveVisitStrum = pattern().getStrum();
         liveVisitBefore = PartState { pattern().snapshot(), bank.recipe (liveVisitSlot) };
         use = [this] (int i)
         {
@@ -3625,6 +3667,7 @@ void CasalEditor::openBrowser (BrowserKind kind)
         options.live = true;
         liveVisit = true;
         liveVisitSlot = bank.getActive();
+        liveVisitStrum = pattern().getStrum();
         liveVisitBefore = PartState { pattern().snapshot(), bank.recipe (liveVisitSlot) };
         liveApply = use;
         use = [this, apply = use] (int i)
@@ -4745,25 +4788,86 @@ void CasalEditor::paintComposePreview (juce::Graphics& g)
 
     auto area = composePreviewBox.reduced (8, 5);
     auto hdr = area.removeFromTop (18);
-    g.setColour (dim);
+    g.setColour (dim.brighter (0.12f));
     g.setFont (juce::FontOptions (9.5f, juce::Font::bold));
-    const auto titleBox = hdr.removeFromLeft (84);
+    const auto titleBox = hdr.removeFromLeft (80);
     g.drawText ("LIVE PHRASE", titleBox, juce::Justification::centredLeft);
 
     const auto& pat = pattern();
+    const auto snap = pat.snapshot();
     const auto* activeSynth = casal::synth::active (bank, synthTable);
     const juce::String synthLabel = activeSynth != nullptr ? juce::String::fromUTF8 (activeSynth->name.c_str()) : juce::String ("MIDI Out");
     const auto badgeText = synthLabel + juce::String::fromUTF8 (" \xc2\xb7 Ch ") + juce::String (pat.getChannel());
-    g.setColour (melodyA.withAlpha (0.85f));
+    g.setColour (melodyA.withAlpha (0.90f));
     g.setFont (juce::FontOptions (10.5f));
-    g.drawText (badgeText, hdr.withTrimmedRight (114), juce::Justification::centredLeft, true);
-    area.removeFromTop (3);
+    const int badgeW = std::min (hdr.getWidth() - 120, juce::roundToInt (trado::ui::SongBarView::textWidth (badgeText, 10.5f, false)) + 10);
+    if (badgeW > 20)
+        g.drawText (badgeText, hdr.removeFromLeft (badgeW), juce::Justification::centredLeft, true);
 
-    const auto snap = pat.snapshot();
+    // Compact loop-length pill ("Gate 8 · Pitch 16") beside MIDI Out (Compose Option B).
+    const juce::String loopPillText = "Gate " + juce::String (snap.length[Gate]) + juce::String::fromUTF8 (" \xc2\xb7 Pitch ") + juce::String (snap.length[PitchA]);
+    const int pillW = juce::roundToInt (trado::ui::SongBarView::textWidth (loopPillText, 9.5f, false)) + 14;
+    if (hdr.getWidth() - 116 >= pillW)
+    {
+        const auto pill = hdr.removeFromLeft (pillW).reduced (0, 1).toFloat();
+        g.setColour (cell);
+        g.fillRoundedRectangle (pill, 4.0f);
+        g.setColour (line);
+        g.drawRoundedRectangle (pill.reduced (0.5f), 4.0f, 1.0f);
+        g.setColour (dim.brighter (0.14f));
+        g.setFont (juce::FontOptions (9.5f));
+        g.drawText (loopPillText, pill, juce::Justification::centred, false);
+    }
+
     const int steps = std::clamp (std::max (snap.length[Gate], snap.length[PitchA]), 1, kMaxSteps);
+    // Beat & chord-name header strip directly above Gate / Pitch A (Compose Option B).
+    if (area.getHeight() >= 56)
+    {
+        auto beatRow = area.removeFromTop (14);
+        const float cellW = (float) beatRow.getWidth() / (float) steps;
+        const int beats = std::max (1, (steps + 3) / 4);
+        const bool flats = prefersFlats (snap.root, snap.mode);
+        for (int b = 0; b < beats; ++b)
+        {
+            const float bx = (float) beatRow.getX() + cellW * (float) (b * 4);
+            const float bw = cellW * (float) std::min (4, steps - b * 4);
+            const float beatAlpha = b * 4 < snap.length[Gate] ? 0.90f : 0.45f;
+            const juce::String beatTxt = "Beat " + juce::String (b + 1);
+            const float beatW = trado::ui::SongBarView::textWidth (beatTxt, 9.5f, false) + 4.0f;
+            g.setColour (dim.withAlpha (beatAlpha));
+            g.setFont (juce::FontOptions (9.5f));
+            g.drawText (beatTxt, juce::Rectangle<float> (bx + 2.0f, (float) beatRow.getY(), std::min (beatW, bw - 4.0f), (float) beatRow.getHeight()),
+                        juce::Justification::centredLeft, false);
+            if (library != nullptr && b < snap.chordLength && bw > beatW + 20.0f)
+            {
+                const auto cname = chordLabel (library->qualities, snap.root, snap.mode, snap.chordDegree[(size_t) b],
+                                               snap.chordQuality[(size_t) b], snap.harmonize, snap.shape, flats).name;
+                g.setColour (melodyA.withAlpha (beatAlpha));
+                g.setFont (juce::FontOptions (9.5f, juce::Font::bold));
+                g.drawText (juce::String::fromUTF8 ("\xc2\xb7 ") + juce::String::fromUTF8 (cname.c_str()),
+                            juce::Rectangle<float> (bx + beatW + 4.0f, (float) beatRow.getY(), std::max (12.0f, bw - beatW - 10.0f), (float) beatRow.getHeight()),
+                            juce::Justification::centredLeft, true);
+            }
+        }
+        area.removeFromTop (2);
+    }
+    else
+    {
+        area.removeFromTop (3);
+    }
+
     const long long globalStep = casalProcessor.getDisplayStep();
     paintPatternRows (g, area, snap, casal::ui::chordMarks (snap, steps), globalStep < 0 ? -1 : laneStepIndex (pat, Gate, globalStep),
                       globalStep < 0 ? -1 : laneStepIndex (pat, PitchA, globalStep), nullptr);
+
+    // Crisp vertical loop boundary bar when Gate is shorter than Pitch A.
+    if (snap.length[Gate] > 0 && snap.length[Gate] < steps)
+    {
+        const float cellW = (float) area.getWidth() / (float) steps;
+        const float lx = (float) area.getX() + cellW * (float) snap.length[Gate];
+        g.setColour (rhythm.withAlpha (0.80f));
+        g.fillRoundedRectangle (lx - 0.75f, (float) area.getY(), 1.5f, (float) area.getHeight(), 0.75f);
+    }
 }
 
 // The LIVE PATTERN rows: Gate, Pitch A and, for the preview of a browser, a row with the notes the engine plays. The editor's own preview
@@ -5469,18 +5573,18 @@ void CasalEditor::resized()
             roleChips.setBounds (roleRow);
             gb.removeFromTop (10);
 
-            composePreviewBox = gb.removeFromBottom (98);
+            composePreviewBox = gb.removeFromBottom (110);
             openLanesButton.setBounds (composePreviewBox.getRight() - 112, composePreviewBox.getY() + 4, 104, 18);
             gb.removeFromBottom (10);
 
-            const int padSide = std::clamp (std::min (gb.getHeight() - 16, (int) ((float) gb.getWidth() * 0.44f)), 176, 296);
+            const int padSide = std::clamp (std::min (gb.getHeight() - 18, (int) ((float) gb.getWidth() * 0.48f)), 184, 318);
             auto padCol = gb.removeFromLeft (padSide);
-            padCaptionBox = padCol.removeFromTop (16);
+            padCaptionBox = padCol.removeFromTop (18);
             pad.setBounds (padCol.removeFromTop (padSide));
             gb.removeFromLeft (14);
 
             auto controls = gb;
-            controls.removeFromTop (16);
+            controls.removeFromTop (18);
             auto styleRow = controls.removeFromTop (34);
             styleNext.setBounds (styleRow.removeFromRight (28));
             styleRow.removeFromRight (4);
@@ -5493,9 +5597,10 @@ void CasalEditor::resized()
             auto diceRow = controls.removeFromBottom (32);
             controls.removeFromBottom (8);
             recipeBox = controls;
-            genDice.setBounds (diceRow.removeFromLeft (138));
-            diceRow.removeFromLeft (10);
-            genSeedLabel.setBounds (diceRow);
+            genDice.setBounds (diceRow.removeFromRight (118));
+            diceRow.removeFromRight (8);
+            genSeedLabel.setJustificationType (juce::Justification::centredRight);
+            genSeedLabel.setBounds (diceRow.removeFromRight (64));
         }
 
         quickFeelBox = rightCol.removeFromBottom (96);
@@ -5695,6 +5800,7 @@ void CasalEditor::resized()
         laneViewport.setBounds (r);
         laneHolder.setSize (r.getWidth() - (scrolls ? kScrollBar : 0), contentHeight);
         auto stack = laneHolder.getLocalBounds();
+        stack.removeFromTop (kLaneRulerHeight + 4); // room for the 32-step ruler painted in laneHolder.onPaint
         const auto place = [&] (int l)
         {
             if (! pattern().laneOn (l))
@@ -5718,7 +5824,7 @@ void CasalEditor::resized()
         generateBox = genRow; // Undo and Redo moved to the title bar
         {
             auto gb = generateBox.reduced (10, 0).withTrimmedTop (26).withTrimmedBottom (10);
-            pad.setBounds (gb.removeFromLeft (200));
+            pad.setBounds (gb.removeFromLeft (220));
             gb.removeFromLeft (14);
             auto controls = gb.removeFromLeft (std::min (gb.getWidth(), 300));
             recipeBox = gb.withTrimmedLeft (16); // what the recipe did: the figure the seed chose and the voice of the style
@@ -5734,6 +5840,7 @@ void CasalEditor::resized()
             auto last = controls.removeFromTop (28);
             genDice.setBounds (last.removeFromLeft (92)); // Reroll: another seed (and perhaps another variant) of the same style
             last.removeFromLeft (10);
+            genSeedLabel.setJustificationType (juce::Justification::centredLeft);
             genSeedLabel.setBounds (last);
         }
     }
@@ -5996,24 +6103,36 @@ void CasalEditor::paintComposeStudioSplit (juce::Graphics& g)
     g.drawText ("HARMONY", harmonyLabelBox, juce::Justification::centredLeft);
     g.drawText ("ROLE", roleLabelBox, juce::Justification::centredLeft);
 
-    // XY Pad header: Complexity x Intensity + live coordinates.
+    // XY Pad header: Complexity x Intensity + pill-framed coordinates (Compose Option B).
     if (! padCaptionBox.isEmpty())
     {
-        g.setColour (dim);
-        g.setFont (juce::FontOptions (9.5f, juce::Font::bold));
-        g.drawText ("COMPLEXITY " + juce::String::fromUTF8 ("\xc3\x97") + " INTENSITY", padCaptionBox.withTrimmedRight (66), juce::Justification::centredLeft);
+        auto cap = padCaptionBox;
+        const auto coordPill = cap.removeFromRight (72).reduced (0, 1).toFloat();
+        g.setColour (cellOff);
+        g.fillRoundedRectangle (coordPill, 4.0f);
+        g.setColour (rhythm.withAlpha (0.45f));
+        g.drawRoundedRectangle (coordPill.reduced (0.5f), 4.0f, 1.0f);
         g.setColour (accent);
         g.setFont (juce::FontOptions (10.0f, juce::Font::bold));
         g.drawText ("X " + juce::String (pad.getX()) + juce::String::fromUTF8 (" \xc2\xb7 Y ") + juce::String (pad.getY()),
-                    padCaptionBox.removeFromRight (70), juce::Justification::centredRight);
+                    coordPill, juce::Justification::centred, false);
+
+        g.setColour (dim.brighter (0.10f));
+        g.setFont (juce::FontOptions (9.5f, juce::Font::bold));
+        g.drawText ("COMPLEXITY " + juce::String::fromUTF8 ("\xc3\x97") + " INTENSITY", cap, juce::Justification::centredLeft);
     }
 
-    // Style caption + tag pills.
+    // Style caption + follows-chords cue + tag pills (Compose Option B).
     {
-        const auto caption = styleSummaryBox.withY (styleBrowse.getY() - 14).withHeight (12);
-        g.setColour (dim);
+        const auto caption = styleSummaryBox.withY (styleBrowse.getY() - 16).withHeight (14);
+        g.setColour (dim.brighter (0.10f));
         g.setFont (juce::FontOptions (9.5f, juce::Font::bold));
-        g.drawText ("STYLE", caption, juce::Justification::centredLeft);
+        g.drawText ("STYLE", caption.withTrimmedRight (140), juce::Justification::centredLeft);
+
+        const bool follows = pattern().getVoiceMode() == VoiceChord || pattern().getPitchMode (PitchA) == PitchChord;
+        g.setColour (follows ? melodyA : dim);
+        g.setFont (juce::FontOptions (10.5f));
+        g.drawText (follows ? "Follows shared chords" : "Ignores chords", caption.withTrimmedLeft (56), juce::Justification::centredRight);
 
         const int index = styleBox.getSelectedId() - 1;
         if (index >= 0 && index < library->styles.size())
@@ -6039,33 +6158,23 @@ void CasalEditor::paintComposeStudioSplit (juce::Graphics& g)
                     break;
                 const auto pill = row.removeFromLeft (w).reduced (0, 1).toFloat();
                 row.removeFromLeft (5);
-                g.setColour (i == 0 ? rhythm.withAlpha (0.2f) : cell);
+                g.setColour (i == 0 ? rhythm.withAlpha (0.20f) : cell);
                 g.fillRoundedRectangle (pill, 4.5f);
-                g.setColour (i == 0 ? rhythm : dim);
+                g.setColour (i == 0 ? rhythm : dim.brighter (0.08f));
                 g.drawText (pills[i], pill, juce::Justification::centred, false);
             }
         }
     }
 
-    // Active Recipe / Description box inside Left Column.
+    // Unboxed Active Recipe / Description flow (Compose Option B: no double nested card borders, clean hairline divider & metadata pills).
     if (recipeBox.getWidth() >= 120 && recipeBox.getHeight() >= 48)
     {
-        g.setColour (cellOff);
-        g.fillRoundedRectangle (recipeBox.toFloat(), 6.0f);
-        g.setColour (line);
-        g.drawRoundedRectangle (recipeBox.toFloat().reduced (0.5f), 6.0f, 1.0f);
-
-        auto r = recipeBox.reduced (10, 7);
+        auto r = recipeBox.reduced (2, 2);
         auto hdr = r.removeFromTop (15);
-        g.setColour (dim);
+        g.setColour (dim.brighter (0.08f));
         g.setFont (juce::FontOptions (9.5f, juce::Font::bold));
         g.drawText ("ACTIVE RECIPE" + juce::String::fromUTF8 (" \xc2\xb7 PART ") + juce::String (bank.getActive() + 1),
-                    hdr.withTrimmedRight (120), juce::Justification::centredLeft);
-
-        const bool follows = pattern().getVoiceMode() == VoiceChord || pattern().getPitchMode (PitchA) == PitchChord;
-        g.setColour (follows ? melodyA : dim);
-        g.setFont (juce::FontOptions (10.5f));
-        g.drawText (follows ? "Follows shared chords" : "Ignores chords", hdr.removeFromRight (130), juce::Justification::centredRight);
+                    hdr, juce::Justification::centredLeft);
 
         const auto& recipe = bank.recipe (bank.getActive());
         const int index = recipe.has() ? library->styles.names.indexOf (recipe.style) : -1;
@@ -6082,38 +6191,71 @@ void CasalEditor::paintComposeStudioSplit (juce::Graphics& g)
             const int variantIndex = pickStyleFigure (style, recipe.seed);
             const auto& figure = style.variants[(size_t) variantIndex];
 
-            r.removeFromTop (3);
+            r.removeFromTop (4);
             if (! style.description.empty())
             {
-                g.setColour (ink.withAlpha (0.88f));
-                g.setFont (juce::FontOptions (11.5f));
-                g.drawFittedText (juce::String::fromUTF8 (style.description.c_str()), r.removeFromTop (std::max (18, r.getHeight() - 18)),
+                g.setColour (ink.withAlpha (0.90f));
+                g.setFont (juce::FontOptions (12.0f));
+                g.drawFittedText (juce::String::fromUTF8 (style.description.c_str()), r.removeFromTop (std::max (18, r.getHeight() - 32)),
                                   juce::Justification::topLeft, 3, 1.0f);
             }
 
-            juce::StringArray laneSummary;
-            const auto& pat = pattern();
-            for (int l : { (int) Gate, (int) PitchA, (int) PitchB, (int) Velocity, (int) Length })
-                if (pat.laneOn (l))
-                    laneSummary.add (juce::String (preset::kLaneKeys[l]).substring (0, 1).toUpperCase()
-                                     + juce::String (preset::kLaneKeys[l]).substring (1) + " " + juce::String (pat.length (l)));
+            // Hairline separator above the footer row (Variant + Polyrhythm pills alongside Reroll/seed).
+            g.setColour (line);
+            g.fillRect (recipeBox.getX(), recipeBox.getBottom() + 2, recipeBox.getWidth(), 1);
+
             const juce::String varName = figure.name.empty() ? ("Var " + juce::String (variantIndex + 1)) : juce::String::fromUTF8 (figure.name.c_str());
-            const auto footerText = varName + " (" + juce::String (variantIndex + 1) + "/" + juce::String (style.numFigures()) + ")"
-                                  + juce::String::fromUTF8 (" \xc2\xb7 Lanes: ") + laneSummary.joinIntoString (juce::String::fromUTF8 (" \xc2\xb7 "));
-            g.setColour (dim);
-            g.setFont (juce::FontOptions (10.5f));
-            g.drawText (footerText, r.removeFromBottom (16), juce::Justification::centredLeft, true);
+            const juce::String varText = "Variant " + juce::String (variantIndex + 1) + "/" + juce::String (style.numFigures())
+                                       + juce::String::fromUTF8 (" \xc2\xb7 ") + varName;
+
+            const auto& pat = pattern();
+            juce::StringArray uniqLens;
+            for (int l : { (int) Gate, (int) PitchA, (int) Velocity, (int) Length })
+                if (pat.laneOn (l))
+                {
+                    const auto s = juce::String (pat.length (l));
+                    if (uniqLens.isEmpty() || uniqLens[uniqLens.size() - 1] != s)
+                        uniqLens.add (s);
+                }
+            const juce::String polyText = (uniqLens.size() > 1 ? "Polyrhythm " : "Loop ")
+                                        + uniqLens.joinIntoString (juce::String::fromUTF8 (" \xc2\xb7 "));
+
+            const int rightLimit = genSeedLabel.getText().isNotEmpty() ? genSeedLabel.getX() : genDice.getX();
+            auto metaRow = juce::Rectangle<int> (recipeBox.getX(), genDice.getY() + 4,
+                                                 std::max (0, rightLimit - recipeBox.getX() - 8), 24);
+            const auto drawMetaPill = [&] (const juce::String& text, juce::Colour textCol)
+            {
+                const int w = std::min (metaRow.getWidth(), juce::roundToInt (trado::ui::SongBarView::textWidth (text, 10.5f, false)) + 16);
+                if (w < 28 || metaRow.getWidth() < w)
+                    return;
+                const auto p = metaRow.removeFromLeft (w).toFloat();
+                metaRow.removeFromLeft (6);
+                g.setColour (cellOff);
+                g.fillRoundedRectangle (p, 5.0f);
+                g.setColour (line);
+                g.drawRoundedRectangle (p.reduced (0.5f), 5.0f, 1.0f);
+                g.setColour (textCol);
+                g.setFont (juce::FontOptions (10.5f));
+                g.drawText (text, p, juce::Justification::centred, true);
+            };
+            drawMetaPill (varText, ink.withAlpha (0.85f));
+            drawMetaPill (polyText, rhythm);
         }
     }
 
     // Active tab captions in Right Column Inspector.
-    g.setColour (dim);
+    g.setColour (dim.brighter (0.10f));
     g.setFont (juce::FontOptions (9.5f, juce::Font::bold));
     if (activeComposeTab == casal::ui::ComposeTab::Voice)
     {
         g.drawText ("PLAY AS", playAsLabelBox, juce::Justification::centredLeft);
         g.drawText ("INSTANCE OCTAVE", octaveLabelBox, juce::Justification::centredLeft);
         g.drawText ("REGISTER RANGE", registerLabelBox, juce::Justification::centredLeft);
+        // Subtle hairline divider between register/identity controls and the selector rows (Compose Option B).
+        const int divY = (registerStrip.getBottom() + voicingLabelBox.getY()) / 2;
+        g.setColour (line);
+        g.fillRect (inspectorBodyBox.getX(), divY, inspectorBodyBox.getWidth(), 1);
+        g.setColour (dim.brighter (0.10f));
         g.drawText ("VOICING / SPREAD", voicingLabelBox, juce::Justification::centredLeft);
         g.drawText ("CHORD CHANGES", smoothLabelBox, juce::Justification::centredLeft);
         g.drawText ("STRUM", strumLabelBox, juce::Justification::centredLeft);

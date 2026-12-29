@@ -149,6 +149,8 @@ void TradoProcessor::beginPadHostGesture()
 
 void TradoProcessor::movePadHostGesture (double x, double y)
 {
+    // A host that saves the state from inside these notifications must not regenerate the cells the editor writes itself.
+    const juce::ScopedValueSetter<bool> sending (padEditorSending, true);
     const float fx = static_cast<float> (trado::drummer::live::clampUnit (x));
     const float fy = static_cast<float> (trado::drummer::live::clampUnit (y));
 
@@ -231,6 +233,19 @@ bool TradoProcessor::processPadAutomation (double nowSec)
         drummerWriteCount.fetch_add (1, std::memory_order_relaxed);
 
     return wrote;
+}
+
+void TradoProcessor::flushPadAutomation()
+{
+    // Cells and recipes are only written on the message thread; a save from another thread takes the state as it is.
+    if (padEditorSending || ! juce::MessageManager::existsAndIsCurrentThread())
+        return;
+
+    if (pattern.getPadGeneration() == seenPadGeneration && ! drummerService.hasPending())
+        return;
+
+    drummerService.releaseRateLimit();
+    processPadAutomation (juce::Time::getMillisecondCounterHiRes() * 0.001);
 }
 
 void TradoProcessor::startLink (const juce::File& mailbox, const char* segment)
@@ -1166,6 +1181,7 @@ void TradoProcessor::getStateInformation (juce::MemoryBlock& destData)
     // Pattern::names and drummerState hold std::string: reading or writing them from another thread while the message thread
     // writes a name or the Drummer state (Debug only; see ARQUITECTURA.md §2) would race.
     JUCE_ASSERT_MESSAGE_THREAD
+    flushPadAutomation(); // hosts take undo snapshots before the timer has applied the last Pad X / Y change
     trado::state::write (pattern, drummerState, destData);
 }
 
@@ -1178,6 +1194,7 @@ void TradoProcessor::setStateInformation (const void* data, int sizeInBytes)
     if (trado::state::read (pattern, drummerState, data, sizeInBytes, onMessageThread ? &stateError : nullptr))
     {
         cancelLiveStage(); // a part waiting for Pazo's patch belongs to the state that was there
+        editorMemory.starter = false; // restored content is someone's work: replacing it asks first
         drummerService.resetAutomation();
         syncPadToRecipe();
     }

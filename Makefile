@@ -6,7 +6,7 @@ CASAL_PLUGIN_AU := $(HOME)/Library/Audio/Plug-Ins/Components/Casal MIDI.componen
 PLUGINVAL ?= /Applications/pluginval.app/Contents/MacOS/pluginval
 VALONGO_BIN := $(HOME)/Library/Application Support/Valongo Audio/bin
 
-.PHONY: all build build-universal package-trado-pkg release-pkg test validate snapshot vital-presets surge-presets clean
+.PHONY: all build build-universal package-trado-pkg release-pkg test validate validate-installed snapshot vital-presets surge-presets clean
 
 all: build
 
@@ -59,6 +59,10 @@ test:
 
 # pluginval on all four plugins, then auval on both AU MIDI FX (after refreshing macOS's AU registry)
 validate: build
+	$(MAKE) validate-installed
+
+# The same checks on what is installed now, without building: the release script uses it on the Universal build.
+validate-installed:
 	$(PLUGINVAL) --strictness-level 5 --validate "$(PLUGIN)"
 	$(PLUGINVAL) --strictness-level 5 --validate "$(CASAL_PLUGIN)"
 	$(PLUGINVAL) --strictness-level 5 --validate "$(PLUGIN_AU)"

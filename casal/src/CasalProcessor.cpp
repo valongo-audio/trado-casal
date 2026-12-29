@@ -149,7 +149,14 @@ void CasalProcessor::setStrumFromEditor (int strum)
     if (strum >= 0 && strum <= strumParameter->getMaxAutomatableStrum())
         strumParameter->setStrumNotifyingHost (strum);
     else
+    {
         bank.current().editVoice ([strum] (casal::VoiceLock& v) { v.strum = strum; });
+        // User-defined strums lie beyond the host's fixed range: report its
+        // clamped value without setting it back and losing the actual selection.
+        strumParameter->beginChangeGesture();
+        strumParameter->sendValueChangedMessageToListeners (strumParameter->getValue());
+        strumParameter->endChangeGesture();
+    }
 }
 
 void CasalProcessor::setHostTransposeFromEditor (int semitones)
@@ -177,6 +184,8 @@ void CasalProcessor::beginPadHostGesture()
 
 void CasalProcessor::movePadHostGesture (int x0_100, int y0_100)
 {
+    // A host that saves the state from inside these notifications must not regenerate the cells the editor writes itself.
+    const juce::ScopedValueSetter<bool> sending (padEditorSending, true);
     const float fx = static_cast<float> (std::clamp (x0_100, 0, 100)) * 0.01f;
     const float fy = static_cast<float> (std::clamp (y0_100, 0, 100)) * 0.01f;
 
@@ -253,6 +262,19 @@ bool CasalProcessor::processPadAutomation (double nowSec)
         generatorWriteCount.fetch_add (1, std::memory_order_relaxed);
 
     return wrote;
+}
+
+void CasalProcessor::flushPadAutomation()
+{
+    // Cells and recipes are only written on the message thread; a save from another thread takes the state as it is.
+    if (padEditorSending || ! juce::MessageManager::existsAndIsCurrentThread())
+        return;
+
+    if (bank.getPadGeneration() == seenPadGeneration && ! generatorService.hasPending())
+        return;
+
+    generatorService.releaseRateLimit();
+    processPadAutomation (juce::Time::getMillisecondCounterHiRes() * 0.001);
 }
 
 void CasalProcessor::auditionChord (int degree, int quality, int previousCell)
@@ -661,6 +683,7 @@ juce::AudioProcessorEditor* CasalProcessor::createEditor()
 
 void CasalProcessor::getStateInformation (juce::MemoryBlock& destData)
 {
+    flushPadAutomation(); // hosts take undo snapshots before the timer has applied the last Pad X / Y change
     bank.setSync (syncParameter->get());
     auto snap = bank.snapshot();
     snap.active = handoff.requestedPart (snap.active); // keeps state consistent with ActivePartParameter::getValue()
@@ -798,10 +821,8 @@ bool CasalProcessor::needsWarning() const
         return false;
     if (! bank.getSongLink().track.empty() && songClean)
         return hasUnsaved();
-    for (int i = 0; i < casal::kPatterns; ++i)
-        if (bank.slot (i).hasNotes() || ! bank.partName (i).empty())
-            return true;
-    return false;
+    // Without a saved baseline, even an empty-looking bank can contain edited settings.
+    return true;
 }
 
 bool CasalProcessor::applyStarterStyle()
@@ -1064,7 +1085,7 @@ void CasalProcessor::pollPeers()
 }
 
 // a new instance, blank and with Link on, takes the song the live instances play (the most played), on a free track, and the
-// part of the mailbox's last message when it is part-only or about that song. Once, within 3 s of startLink; no echo.
+// majority active part of its live peers. Once, within 3 s of startLink; no echo.
 void CasalProcessor::joinLiveSong()
 {
     using namespace casal;
@@ -1080,7 +1101,9 @@ void CasalProcessor::joinLiveSong()
     joinPending = false;
     if (! bank.getLinkOn() || ! bank.getSongLink().track.empty() || ! (link::isBlank (*snapshotOnHeap (bank)) || isUntouchedStarter()))
         return;
-    const auto song = peers::songToJoin (readPeersFromBus(), linkSelf, linkbus::nowMs());
+    const auto now = linkbus::nowMs();
+    const auto livePeers = readPeersFromBus();
+    const auto song = peers::songToJoin (livePeers, linkSelf, now);
     if (! song)
         return;
     link::Message m;
@@ -1088,11 +1111,8 @@ void CasalProcessor::joinLiveSong()
     const juce::ScopedValueSetter<bool> applying (linkApplying, true);
     if (! linkLoadSong (m))
         return;
-    if (const auto last = link::readMailbox (linkFile);
-        last && last->source != link::Source::trado
-        && ((last->song.path.empty() && last->song.factory.empty()) || link::sameSong (last->song, bank.getSongLink()))
-        && last->part < link::partCount (bank))
-        switchNow (last->part);
+    if (const auto part = peers::partToJoin (livePeers, *song, linkSelf, now, link::partCount (bank)))
+        switchNow (*part);
 }
 
 int CasalProcessor::trackToTake (const casal::LoadedSong& song, const juce::File& file, const std::string& factoryId)

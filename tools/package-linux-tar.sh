@@ -15,6 +15,7 @@ REZA_KITS_TOOL=""
 WITHOUT_REZA=0
 PAZO_WHEEL=""
 PAZO_WHEEL_URL=""
+BINARIES_MANIFEST=""
 
 usage() {
   cat <<'USAGE'
@@ -22,7 +23,7 @@ Usage:
   bash tools/package-linux-tar.sh [BUILD_DIR] [OUT_DIR] [options]
 
 Options:
-  --name <name>            Package and folder name (default: Trado-Casal-Linux-x86_64-<version>-beta)
+  --name <name>            Package and folder name (default: Trado-Casal-Linux-x86_64-beta<N>)
   --reza-build <dir>       Reza build directory (default: <reza-root>/build)
   --reza-root <dir>        Reza checkout (default: ../drum-synth, then ../reza)
   --reza-kits-tool <file>  reza_factory_kits_install (default: <reza-build>/reza_factory_kits_install)
@@ -30,6 +31,7 @@ Options:
   --pazo-wheel <path.whl>  Bundle a local Pazo wheel
   --pazo-wheel-url <url>   Download and bundle this wheel (default: the one of the macOS package;
                            another URL needs PAZO_WHEEL_SHA256)
+  --binaries-manifest <f>  CI: binaries.json of the build job; adds docs/build-info.json (needs python3)
 USAGE
 }
 
@@ -38,7 +40,7 @@ die() { echo "Error: $*" >&2; exit 1; }
 POSITIONAL=0
 while [ "$#" -gt 0 ]; do
   case "$1" in
-    --name|--reza-build|--reza-root|--reza-kits-tool|--pazo-wheel|--pazo-wheel-url)
+    --name|--reza-build|--reza-root|--reza-kits-tool|--pazo-wheel|--pazo-wheel-url|--binaries-manifest)
       [ "$#" -ge 2 ] || die "$1 requires an argument"
       case "$1" in
         --name) PACKAGE_NAME="$2" ;;
@@ -47,6 +49,7 @@ while [ "$#" -gt 0 ]; do
         --reza-kits-tool) REZA_KITS_TOOL="$2" ;;
         --pazo-wheel) PAZO_WHEEL="$2" ;;
         --pazo-wheel-url) PAZO_WHEEL_URL="$2" ;;
+        --binaries-manifest) BINARIES_MANIFEST="$2" ;;
       esac
       shift 2 ;;
     --without-reza) WITHOUT_REZA=1; shift ;;
@@ -67,7 +70,9 @@ case "$OUT_DIR" in /*) ;; *) OUT_DIR="$REPO_ROOT/$OUT_DIR" ;; esac
 
 VERSION="$(sed -nE 's/^project\(Trado VERSION ([0-9]+(\.[0-9]+)*).*/\1/p' "$REPO_ROOT/CMakeLists.txt" | head -n 1)"
 [ -n "$VERSION" ] || die "no version in CMakeLists.txt"
-[ -n "$PACKAGE_NAME" ] || PACKAGE_NAME="Trado-Casal-Linux-x86_64-$VERSION-beta"
+# shellcheck source=suite-release.env
+. "$REPO_ROOT/tools/suite-release.env"
+[ -n "$PACKAGE_NAME" ] || PACKAGE_NAME="Trado-Casal-Linux-x86_64-beta${SUITE_VERSION##*beta.}"
 case "$PACKAGE_NAME" in *[!A-Za-z0-9._-]*|.*) die "unsafe package name: $PACKAGE_NAME" ;; esac
 [ -z "$PAZO_WHEEL" ] || [ -z "$PAZO_WHEEL_URL" ] || die "pass --pazo-wheel or --pazo-wheel-url, not both"
 
@@ -146,14 +151,18 @@ if [ -n "$PAZO_WHEEL" ]; then
   case "$(basename "$PAZO_WHEEL")" in pazo-*.whl) ;; *) die "the wheel must be named pazo-*.whl" ;; esac
   cp "$PAZO_WHEEL" "$STAGE/pazo/"
 else
-  mac_script="$REPO_ROOT/tools/package-trado-macos-pkg.sh"
-  default_url="$(sed -nE 's/^DEFAULT_PAZO_WHEEL_URL="([^"]+)"$/\1/p' "$mac_script")"
-  default_sha="$(sed -nE 's/^DEFAULT_PAZO_WHEEL_SHA256="([^"]+)"$/\1/p' "$mac_script")"
-  [ -n "$default_url" ] && [ -n "$default_sha" ] || die "no default Pazo wheel found"
+  default_url="$SUITE_PAZO_WHEEL_URL"
+  default_sha="$SUITE_PAZO_WHEEL_SHA256"
   [ -n "$PAZO_WHEEL_URL" ] || PAZO_WHEEL_URL="$default_url"
   wheel_sha="${PAZO_WHEEL_SHA256:-}"
   if [ -z "$wheel_sha" ] && [ "$PAZO_WHEEL_URL" = "$default_url" ]; then wheel_sha="$default_sha"; fi
   bash "$REPO_ROOT/tools/fetch-pazo-wheel.sh" "$PAZO_WHEEL_URL" "$wheel_sha" "$STAGE/pazo" >/dev/null
+fi
+
+# Which run compiled these binaries, and which wheel the archive carries (E88.2).
+if [ -n "$BINARIES_MANIFEST" ]; then
+  python3 -I "$REPO_ROOT/tools/ci_binaries.py" build-info --manifest "$BINARIES_MANIFEST" \
+    --wheel "$STAGE/pazo/"pazo-*.whl --package "$PACKAGE_NAME" --out "$STAGE/docs/build-info.json"
 fi
 
 cp "$ASSETS/install-linux.sh" "$ASSETS/uninstall-linux.sh" "$ASSETS/README-LINUX-BETA.txt" "$STAGE/"
@@ -166,6 +175,7 @@ mkdir -p "$OUT_DIR"
 ARCHIVE="$OUT_DIR/$PACKAGE_NAME.tar.gz"
 tar -czf "$ARCHIVE" --owner=0 --group=0 --numeric-owner -C "$WORK" "$PACKAGE_NAME"
 (cd "$OUT_DIR" && sha256sum "$PACKAGE_NAME.tar.gz" >"$PACKAGE_NAME.tar.gz.sha256")
+if [ -n "$BINARIES_MANIFEST" ]; then cp "$STAGE/docs/build-info.json" "$OUT_DIR/$PACKAGE_NAME.build-info.json"; fi
 
 echo "Packaged: $ARCHIVE"
 cat "$ARCHIVE.sha256"

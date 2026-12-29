@@ -4,11 +4,11 @@ Get your first beat playing in about three minutes once Trado is installed. You'
 
 ## 1. Connect Trado to your drum instrument
 
-Download the installer for your system from the [releases page](https://github.com/valongo-audio/trado-casal/releases):
+Download the installer for your system from the [latest release](https://github.com/valongo-audio/trado-casal/releases/latest):
 
-- **macOS:** double-click **`Trado-Casal-macOS-beta20.pkg`**, signed and notarized, Universal (`arm64` + `x86_64`). It installs the VST3 and AU MIDI FX plug-ins into `/Library/Audio/Plug-Ins/` and the Pazo local helpers into `/Library/Application Support/Valongo Audio/`.
-- **Windows (64-bit):** run **`Trado-Casal-Windows-x64-beta20.exe`**. It is unsigned: check its SHA-256 and, if SmartScreen warns, choose **More info → Run anyway**. It installs the VST3 into `C:\Program Files\Common Files\VST3\`.
-- **Linux (x86_64, glibc 2.35+):** unpack **`Trado-Casal-Linux-x86_64-beta20.tar.gz`** and run `./install-linux.sh` without `sudo`. It installs the VST3 into `~/.vst3`.
+- **macOS:** double-click **`Trado-Casal-macOS-beta<N>.pkg`**, signed and notarized, Universal (`arm64` + `x86_64`). It installs the VST3 and AU MIDI FX plug-ins into `/Library/Audio/Plug-Ins/` and the Pazo local helpers into `/Library/Application Support/Valongo Audio/`.
+- **Windows (64-bit):** run **`Trado-Casal-Windows-x64-beta<N>.exe`**. It is unsigned: check its SHA-256 and, if SmartScreen warns, choose **More info → Run anyway**. It installs the VST3 into `C:\Program Files\Common Files\VST3\`.
+- **Linux (x86_64, glibc 2.35+):** unpack **`Trado-Casal-Linux-x86_64-beta<N>.tar.gz`** and run `./install-linux.sh` without `sudo`. It installs the VST3 into `~/.vst3`.
 
 Untick or decline Pazo if you only want the plug-ins, then restart your DAW (and rescan plug-ins if needed). Full steps and uninstalling are in the [README](https://github.com/valongo-audio/trado-casal#how-to-get-started).
 

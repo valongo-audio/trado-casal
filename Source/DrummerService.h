@@ -126,6 +126,9 @@ public:
         return true;
     }
 
+    /** Lets the next write through at once: a state save cannot wait for the interval. */
+    void releaseRateLimit() noexcept { limiter.reset(); }
+
     bool hasPending() const noexcept { return pending; }
     int lastWritten() const noexcept { return written; }
 

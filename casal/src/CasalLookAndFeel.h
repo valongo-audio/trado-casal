@@ -53,6 +53,69 @@ public:
         g.strokePath (chevron, juce::PathStrokeType (1.6f, juce::PathStrokeType::curved, juce::PathStrokeType::rounded));
     }
 
+    // Calm lane toggle chips (Lanes Option A): tinted surface + colored dot/border when on, quiet dark outline when off.
+    void drawButtonBackground (juce::Graphics& g, juce::Button& button, const juce::Colour& backgroundColour,
+                               bool highlighted, bool down) override
+    {
+        if (! button.getProperties().contains ("laneChip"))
+        {
+            juce::LookAndFeel_V4::drawButtonBackground (g, button, backgroundColour, highlighted, down);
+            return;
+        }
+        const auto r = button.getLocalBounds().toFloat().reduced (0.5f);
+        const bool on = button.getToggleState();
+        const auto onCol = button.findColour (juce::TextButton::buttonOnColourId);
+        if (on)
+        {
+            g.setColour (onCol.withAlpha (down ? 0.28f : highlighted ? 0.22f : 0.16f));
+            g.fillRoundedRectangle (r, 5.0f);
+            g.setColour (onCol.withAlpha (highlighted ? 0.90f : 0.72f));
+            g.drawRoundedRectangle (r, 5.0f, 1.0f);
+        }
+        else
+        {
+            g.setColour (highlighted ? cell.brighter (0.06f) : cellOff);
+            g.fillRoundedRectangle (r, 5.0f);
+            g.setColour (highlighted ? line.brighter (0.25f) : line);
+            g.drawRoundedRectangle (r, 5.0f, 1.0f);
+        }
+    }
+
+    void drawButtonText (juce::Graphics& g, juce::TextButton& button, bool highlighted, bool down) override
+    {
+        if (! button.getProperties().contains ("laneChip"))
+        {
+            juce::LookAndFeel_V4::drawButtonText (g, button, highlighted, down);
+            return;
+        }
+        const bool on = button.getToggleState();
+        const auto onCol = button.findColour (juce::TextButton::buttonOnColourId);
+        const auto b = button.getLocalBounds().toFloat();
+        const auto text = button.getButtonText();
+        const auto font = juce::Font (juce::FontOptions (11.5f, on ? juce::Font::bold : juce::Font::plain));
+        const float textW = juce::GlyphArrangement::getStringWidth (font, text);
+        const float dotD = 5.0f, gap = 5.0f;
+        const float totalW = dotD + gap + textW;
+        const float startX = std::max (b.getX() + 6.0f, b.getCentreX() - totalW * 0.5f);
+        const float cy = b.getCentreY();
+
+        if (on)
+        {
+            g.setColour (onCol);
+            g.fillEllipse (startX, cy - dotD * 0.5f, dotD, dotD);
+        }
+        else
+        {
+            g.setColour (dim.withAlpha (0.55f));
+            g.drawEllipse (startX + 0.5f, cy - dotD * 0.5f + 0.5f, dotD - 1.0f, dotD - 1.0f, 1.0f);
+        }
+
+        g.setFont (font);
+        g.setColour (on ? ink : (highlighted ? ink.withAlpha (0.85f) : dim.brighter (0.08f)));
+        g.drawText (text, juce::Rectangle<float> (startX + dotD + gap, b.getY(), std::max (10.0f, b.getRight() - (startX + dotD + gap) - 4.0f), b.getHeight()),
+                    juce::Justification::centredLeft, true);
+    }
+
     juce::Font getComboBoxFont (juce::ComboBox&) override { return juce::Font (juce::FontOptions (14.0f)); }
 
     void positionComboBoxText (juce::ComboBox& box, juce::Label& label) override

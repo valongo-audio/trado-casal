@@ -532,6 +532,112 @@ TEST (casal_processor_pad_xy_automation_rewrites_part_respects_locks_and_no_audi
     CHECK (restored.findParam ("padX")->isMetaParameter() && restored.findParam ("padY")->isMetaParameter());
 }
 
+TEST (casal_processor_state_save_applies_a_pending_pad_change)
+{
+    const juce::ScopedJuceInitialiser_GUI messageManager; // the flush only writes on the message thread
+
+    const auto prepare = [] (CasalHostSimulator& sim)
+    {
+        auto& bank = sim.processor.getBank();
+        const auto lib = sim.processor.getLibrary();
+        CHECK (lib != nullptr && lib->styles.size() > 0);
+        bank.setRecipe (0, casal::makeRecipe (lib->styles.names.id[0], 19, 50, 50));
+        bank.slot (0).load (casal::generate (bank.slot (0).snapshot(), lib->styles.items[0], lib->sources(), 19, 50, 50));
+        bank.slot (0).setStep (casal::PitchA, 2, 11); // a hand edit: regenerating would undo it
+        sim.processor.syncPadToRecipe();
+    };
+    const auto save = [] (CasalHostSimulator& sim)
+    {
+        juce::MemoryBlock state;
+        sim.processor.getStateInformation (state);
+        return state;
+    };
+    const auto load = [] (CasalHostSimulator& sim, const juce::MemoryBlock& state)
+    {
+        sim.processor.setStateInformation (state.getData(), static_cast<int> (state.getSize()));
+    };
+    const auto cells = [] (CasalHostSimulator& sim)
+    {
+        std::vector<int> values;
+        for (int lane = 0; lane < casal::kLanes; ++lane)
+            for (int step = 0; step < casal::kMaxSteps; ++step)
+                values.push_back (sim.processor.getBank().slot (0).step (lane, step));
+        return values;
+    };
+
+    CasalHostSimulator sim (48000.0);
+    prepare (sim);
+
+    // Nothing pending: saving regenerates nothing and gives the same bytes.
+    const auto untouched = cells (sim);
+    const auto first = save (sim);
+    CHECK (save (sim) == first);
+    CHECK (cells (sim) == untouched);
+    CHECK (sim.processor.getGeneratorWriteCount() == 0u);
+
+    // The host sets Generate Intensity and takes its snapshot before the timer has run.
+    sim.findParam ("padY")->setValue (0.80f);
+    const auto saved = save (sim);
+    CHECK (sim.processor.getGeneratorWriteCount() == 1u);
+    // The save used the real clock: a timer tick well after it finds nothing left to write.
+    const double later = juce::Time::getMillisecondCounterHiRes() * 0.001 + 10.0;
+    CHECK (! sim.processor.processPadAutomation (later));
+
+    CasalHostSimulator restored (48000.0);
+    load (restored, saved);
+    CHECK (std::abs (restored.findParam ("padY")->getValue() - 0.80f) < 1e-4f);
+    CHECK (restored.processor.getBank().recipe (0).y == 80);
+    CHECK (cells (restored) == cells (sim));
+
+    // The saved state is the one the timer would have produced.
+    CasalHostSimulator timed (48000.0);
+    prepare (timed);
+    timed.findParam ("padY")->setValue (0.80f);
+    CHECK (timed.processor.processPadAutomation (10.0));
+    CHECK (save (timed) == saved);
+
+    // A change the rate limit is holding back is saved too.
+    timed.findParam ("padY")->setValue (0.30f);
+    CHECK (! timed.processor.processPadAutomation (10.001));
+    CasalHostSimulator throttled (48000.0);
+    load (throttled, save (timed));
+    CHECK (std::abs (throttled.findParam ("padY")->getValue() - 0.30f) < 1e-4f);
+    CHECK (! timed.processor.processPadAutomation (later));
+}
+
+TEST (casal_processor_state_save_during_an_editor_pad_drag_regenerates_nothing)
+{
+    const juce::ScopedJuceInitialiser_GUI messageManager;
+
+    // A host may save from inside the notification of a control that moves.
+    struct SavingHost : juce::AudioProcessorListener
+    {
+        void audioProcessorParameterChanged (juce::AudioProcessor* processor, int, float) override
+        {
+            juce::MemoryBlock state;
+            processor->getStateInformation (state);
+            ++saves;
+        }
+        void audioProcessorChanged (juce::AudioProcessor*, const ChangeDetails&) override {}
+        int saves = 0;
+    };
+
+    CasalHostSimulator sim (48000.0);
+    const auto lib = sim.processor.getLibrary();
+    CHECK (lib != nullptr && lib->styles.size() > 0);
+    sim.processor.getBank().setRecipe (0, casal::makeRecipe (lib->styles.names.id[0], 19, 50, 50)); // a part that pad automation can rewrite
+    sim.processor.syncPadToRecipe();
+    SavingHost host;
+    sim.processor.addListener (&host);
+    sim.processor.movePadHostGesture (30, 90);
+    sim.processor.removeListener (&host);
+
+    // The editor writes the cells of its own drag, so neither the save nor the timer may write them.
+    CHECK (host.saves > 0);
+    CHECK (! sim.processor.processPadAutomation (juce::Time::getMillisecondCounterHiRes() * 0.001 + 10.0));
+    CHECK (sim.processor.getGeneratorWriteCount() == 0u);
+}
+
 TEST (casal_processor_stop_only_audition_zero_alloc_and_paired_notes)
 {
     CasalHostSimulator sim (48000.0);

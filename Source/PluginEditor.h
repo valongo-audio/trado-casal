@@ -323,6 +323,7 @@ private:
     bool saveSongNamed (const juce::String& name, int slot, const trado::songfile::SongMeta* meta = nullptr);   // slot -1: every part; refreshes an open picker and says what went in and where
     /** Loads a song from the list: a song of several parts replaces every part after asking when there are steps; a song of 1 part asks "Replace part N" /
         "Whole song" / Cancel. */
+    void confirmReplaceWholeSong (const trado::songfile::SongFile& t, const juce::String& name, const juce::String& note, int libraryIndex);
     void loadPresetEntry (const PresetPicker::Entry& e);
     void stepSong (int direction); // the < > beside the song button: loads like the Presets window does
     void loadSongFile (const juce::File& file, const juce::String& label);  // Load file... or a drop: read like what a chat returned (importSongText)
@@ -333,7 +334,7 @@ private:
     const trado::songfile::SongEntry* currentSongEntry();   // the library entry of the current song (read again from disk), or null
     void saveSongLists();                         // writes songLists to SongLists.xml and refreshes the open Presets window
     juce::PopupMenu songRowMenu (const PresetPicker::Entry& e); // right-click on a song: favourite and lists (bug 22)
-    void saveSongAsDialog();                      // "Save song as...": always asks the name (bug 10)
+    void saveSongAsDialog (std::function<void()> then = {});                      // "Save song as...": always asks the name (bug 10)
     std::uint64_t songFingerprint() const;       // a hash of the parts (cells, lengths, names): to tell unsaved changes
     bool songUnchanged() const;                  // a song is named and the project is as it was loaded or saved (no *): replacing it loses nothing
     void markSongSaved();                        // the project as it is now is the saved one
@@ -409,6 +410,7 @@ private:
     juce::ComboBox lengthBox; // item id == number of steps of the selected part
     void syncLengthBox(); // the list of lengths (plus the part's own when it is not one of them) and the selection
     juce::Rectangle<int> wordmarkArea;  // where the product name is drawn (over the track strips' column)
+    juce::Rectangle<int> modeGroupArea, viewGroupArea; // Sequencer row 2 visual grouping: step modes | Tracks & CC views
     PageStrip pageStrip;
     trado::theme::IconButton followButton { icons, trado::IconId::count, "Follow" }; // jumps the visible page to the one playing; a manual page click turns it off
     bool followPage = false; // view-only, like the page itself: not saved in the project

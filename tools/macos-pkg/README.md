@@ -87,4 +87,4 @@ make release-pkg VERSION=1.0.0-beta.14
 
 ## 4. Unsigned CI installer
 
-The public macOS plug-in workflow checks out Reza at the full SHA in `REZA_COMMIT`, builds its Universal plug-ins and factory-kits tool, and includes them in the unsigned installer checked by `verify-macos-pkg.sh`. The job uses no signing secrets. Its 90-minute timeout provides margin for the extra build; its actual duration is recorded by GitHub Actions.
+The public macOS plug-in workflow checks out Reza at the full SHA in `SUITE_REZA_COMMIT` (`tools/suite-release.env`), builds its Universal plug-ins and factory-kits tool, and includes them in the unsigned installer checked by `verify-macos-pkg.sh`. The job uses no signing secrets. Its 90-minute timeout provides margin for the extra build; its actual duration is recorded by GitHub Actions.

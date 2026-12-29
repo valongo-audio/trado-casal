@@ -96,3 +96,37 @@ TEST (casal_starter_replaced_by_saved_state_or_song)
     cleared.clearStarter();
     CHECK (! cleared.isUntouchedStarter());
 }
+
+TEST (casal_replacement_warns_for_unlinked_edits_without_notes)
+{
+    CasalProcessor processor;
+    processor.clearStarter();
+    processor.getBank().slot (0).setRoot (5);
+    CHECK (processor.needsWarning());
+}
+
+TEST (casal_strum_editor_notifies_host_for_factory_and_custom_values)
+{
+    CasalProcessor processor;
+    juce::AudioProcessorParameter* strum = nullptr;
+    for (auto* p : processor.getParameters())
+        if (auto* id = dynamic_cast<juce::AudioProcessorParameterWithID*> (p); id != nullptr && id->paramID == "strum")
+            strum = p;
+    CHECK (strum != nullptr);
+    if (strum == nullptr) return;
+    struct Listener : juce::AudioProcessorParameter::Listener
+    {
+        int changes = 0, begins = 0, ends = 0;
+        void parameterValueChanged (int, float) override { ++changes; }
+        void parameterGestureChanged (int, bool starting) override { starting ? ++begins : ++ends; }
+    } listener;
+    strum->addListener (&listener);
+    processor.setStrumFromEditor (1);
+    CHECK (processor.getBank().current().getStrum() == 1);
+    processor.setStrumFromEditor (casal::kMaxStrums);
+    CHECK (processor.getBank().current().getStrum() == casal::kMaxStrums);
+    processor.setStrumFromEditor (0);
+    CHECK (processor.getBank().current().getStrum() == 0);
+    CHECK (listener.changes == 3 && listener.begins == 3 && listener.ends == 3);
+    strum->removeListener (&listener);
+}

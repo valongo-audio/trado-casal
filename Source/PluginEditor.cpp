@@ -355,6 +355,21 @@ void TradoEditor::paint (juce::Graphics& g)
     g.setFont (juce::FontOptions (14.0f, juce::Font::bold));
     g.drawText ("T R A D O", wordmarkArea, juce::Justification::centred);
     paintLiveNotice (g);
+
+    // Sequencer row 2 visual grouping (Option A): step-edit modes separated from Tracks / CC page tabs.
+    if (! drummerView && ! modeGroupArea.isEmpty() && ! viewGroupArea.isEmpty())
+    {
+        for (const auto& grp : { modeGroupArea, viewGroupArea })
+        {
+            g.setColour (theme::panel);
+            g.fillRoundedRectangle (grp.toFloat(), 6.0f);
+            g.setColour (theme::panelRaised);
+            g.drawRoundedRectangle (grp.toFloat().reduced (0.5f), 6.0f, 1.0f);
+        }
+        const float divX = (float) (modeGroupArea.getRight() + viewGroupArea.getX()) * 0.5f;
+        g.setColour (theme::panelRaised.brighter (0.15f));
+        g.fillRect (divX - 0.5f, (float) modeGroupArea.getY() + 5.0f, 1.0f, (float) modeGroupArea.getHeight() - 10.0f);
+    }
 }
 
 // The notice under the blocks: a dot, "Pazo · Chorus, Drop" and where it stands (E78.0, variant B).
@@ -438,6 +453,8 @@ void TradoEditor::resized()
 
     if (drummerView)
     {
+        modeGroupArea = {};
+        viewGroupArea = {};
         area.removeFromTop (8);
         drummerPanel.setBounds (area);
     }
@@ -446,33 +463,39 @@ void TradoEditor::resized()
         // Row 2: how you edit. The five modes, Tracks and CC pages, the pages of the grid, then what belongs to the part (Steps, Rate, Groove)
         // and the quiet things: Follow and the two LEDs.
         area.removeFromTop (10);
-        auto stripRow = area.removeFromTop (30); // always reserved, so the grid does not jump when the length changes
+        auto stripRow = area.removeFromTop (32); // always reserved, so the grid does not jump when the length changes
         blockLed.setBounds (stripRow.removeFromRight (18));
         midiLed.setBounds (stripRow.removeFromRight (18));
         stripRow.removeFromRight (6);
-        followButton.setBounds (stripRow.removeFromRight (56).reduced (0, 1));
+        followButton.setBounds (stripRow.removeFromRight (56).reduced (0, 2));
         stripRow.removeFromRight (6);
-        grooveButton.setBounds (stripRow.removeFromRight (66).reduced (0, 1));
+        grooveButton.setBounds (stripRow.removeFromRight (66).reduced (0, 2));
         stripRow.removeFromRight (8);
-        rateBox.setBounds (stripRow.removeFromRight (64).reduced (0, 1));
+        rateBox.setBounds (stripRow.removeFromRight (64).reduced (0, 2));
         rateLabel.setBounds (stripRow.removeFromRight (30));
         stripRow.removeFromRight (6);
-        lengthBox.setBounds (stripRow.removeFromRight (54).reduced (0, 1)); // Steps: the length of the part, beside the pages of the grid
+        lengthBox.setBounds (stripRow.removeFromRight (54).reduced (0, 2)); // Steps: the length of the part, beside the pages of the grid
         lengthLabel.setBounds (stripRow.removeFromRight (36));
         stripRow.removeFromRight (8); // the page tabs never touch Steps
 
         const int widths[] = { 64, 84, 76, 76, 94 };
-
+        const int modeLeft = stripRow.getX();
+        stripRow.removeFromLeft (2);
         for (size_t i = 0; i < modeButtons.size(); ++i)
         {
-            modeButtons[i]->setBounds (stripRow.removeFromLeft (widths[i]).reduced (0, 1));
+            modeButtons[i]->setBounds (stripRow.removeFromLeft (widths[i]).reduced (0, 3));
             stripRow.removeFromLeft (2);
         }
+        modeGroupArea = { modeLeft, stripRow.getY(), stripRow.getX() - modeLeft, stripRow.getHeight() };
 
-        stripRow.removeFromLeft (6); // Tracks and CC are pages, not step edit modes: a little apart
-        tracksButton.setBounds (stripRow.removeFromLeft (66).reduced (0, 1));
+        stripRow.removeFromLeft (12); // clear visual divider between step edit modes and page views
+        const int viewLeft = stripRow.getX();
         stripRow.removeFromLeft (2);
-        ccButton.setBounds (stripRow.removeFromLeft (56).reduced (0, 1));
+        tracksButton.setBounds (stripRow.removeFromLeft (66).reduced (0, 3));
+        stripRow.removeFromLeft (2);
+        ccButton.setBounds (stripRow.removeFromLeft (56).reduced (0, 3));
+        stripRow.removeFromLeft (2);
+        viewGroupArea = { viewLeft, stripRow.getY(), stripRow.getX() - viewLeft, stripRow.getHeight() };
         stripRow.removeFromLeft (10);
         pageStrip.setBounds (stripRow);
         area.removeFromTop (6);

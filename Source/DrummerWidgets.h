@@ -136,6 +136,10 @@ public:
     /** The wheel value each button writes (fillStepsForWheel gives 0, 4, 8 and 16 steps). */
     static double valueOf (int button) noexcept;
 
+#if TRADO_UI_SNAPSHOT
+    juce::Rectangle<int> buttonBoundsForSnapshot (int button) const { return buttonBounds (button); }
+#endif
+
 private:
     juce::Rectangle<int> buttonBounds (int button) const;
 
@@ -215,6 +219,8 @@ public:
     };
 
     void setCards (const std::array<Card, style::kNumPieces>& newCards, const juce::String& styleName);
+    /** Visual slot order of the 9 logical pieces (E87.2: follows the active Note Map and groups No-material cards last). */
+    void setOrder (const std::array<int, style::kNumPieces>& newOrder);
 
     std::function<void (int piece, bool on)> onToggle;
     std::function<void (int piece)> onToggleLock;
@@ -256,6 +262,7 @@ private:
 
     icons::Cache& icons;
     std::array<Card, style::kNumPieces> cards {};
+    std::array<int, style::kNumPieces> displayOrder { 0, 1, 2, 3, 4, 5, 6, 7, 8 };
     juce::String style;
     int hovered = -1;
     int dragging = -1;

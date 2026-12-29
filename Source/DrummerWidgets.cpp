@@ -368,6 +368,16 @@ void FillsButtons::setPart (int part, int numSteps)
 
 juce::Rectangle<int> FillsButtons::buttonBounds (int button) const
 {
+    if (getHeight() <= 44)
+    {
+        // Horizontal 4-way segmented strip (Drummer Option B): "FILLS" caption on the left, 4 segments on the right.
+        constexpr int labelW = 46;
+        const auto strip = getLocalBounds().withTrimmedLeft (labelW).reduced (2, 2);
+        const int x0 = strip.getX() + (strip.getWidth() * button) / 4;
+        const int x1 = strip.getX() + (strip.getWidth() * (button + 1)) / 4;
+        return { x0, strip.getY(), std::max (20, x1 - x0), strip.getHeight() };
+    }
+
     const int top = 16;
     const int gap = 4;
     const int w = (getWidth() - gap) / 2;
@@ -378,10 +388,7 @@ juce::Rectangle<int> FillsButtons::buttonBounds (int button) const
 void FillsButtons::paint (juce::Graphics& g)
 {
     const bool dim = steps <= kDefaultSteps || ! isEnabled();
-    const float alpha = dim ? 0.38f : 1.0f;
-    drawText (g, getLocalBounds().removeFromTop (12), "FILLS  " + juce::String::charToString (0x00b7) + "  PART " + juce::String (partNumber),
-              theme::textDim, 10.0f);
-
+    const float alpha = dim ? 0.42f : 1.0f;
     const int active = [this]
     {
         switch (drummer::fillStepsForWheel (value))
@@ -392,8 +399,36 @@ void FillsButtons::paint (juce::Graphics& g)
             default: return 3;
         }
     }();
-
     const char* names[] = { "None", "Beat", "Half", "Bar" };
+
+    if (getHeight() <= 44)
+    {
+        constexpr int labelW = 46;
+        drawText (g, getLocalBounds().removeFromLeft (labelW), "FILLS", theme::textDim, 10.0f, juce::Justification::centredLeft, true);
+        const auto outer = getLocalBounds().withTrimmedLeft (labelW).toFloat();
+        g.setColour (theme::background.brighter (0.03f));
+        g.fillRoundedRectangle (outer, 6.0f);
+        g.setColour (theme::panelRaised);
+        g.drawRoundedRectangle (outer.reduced (0.5f), 6.0f, 1.0f);
+
+        for (int i = 0; i < 4; ++i)
+        {
+            const auto b = buttonBounds (i).toFloat().reduced (1.0f, 1.0f);
+            if (i == active)
+            {
+                g.setColour (theme::accent.withAlpha (0.20f * alpha));
+                g.fillRoundedRectangle (b, 4.5f);
+                g.setColour (theme::accent.withAlpha (0.78f * alpha));
+                g.drawRoundedRectangle (b.reduced (0.5f), 4.5f, 1.0f);
+            }
+            drawText (g, b.toNearestInt(), names[i], (i == active ? theme::text : theme::textDim).withMultipliedAlpha (alpha), 11.5f,
+                      juce::Justification::centred, i == active);
+        }
+        return;
+    }
+
+    drawText (g, getLocalBounds().removeFromTop (12), "FILLS  " + juce::String::charToString (0x00b7) + "  PART " + juce::String (partNumber),
+              theme::textDim, 10.0f);
 
     for (int i = 0; i < 4; ++i)
     {
@@ -650,6 +685,15 @@ void PieceCardsGrid::setCards (const std::array<Card, style::kNumPieces>& newCar
     }
 }
 
+void PieceCardsGrid::setOrder (const std::array<int, style::kNumPieces>& newOrder)
+{
+    if (newOrder != displayOrder)
+    {
+        displayOrder = newOrder;
+        repaint();
+    }
+}
+
 bool PieceCardsGrid::isMannerMute (int piece) const noexcept
 {
     return cards[static_cast<std::size_t> (juce::jlimit (0, style::kNumPieces - 1, piece))].notches.empty();
@@ -657,9 +701,17 @@ bool PieceCardsGrid::isMannerMute (int piece) const noexcept
 
 juce::Rectangle<int> PieceCardsGrid::cardBounds (int piece) const
 {
+    int slot = piece;
+    for (int s = 0; s < style::kNumPieces; ++s)
+        if (displayOrder[static_cast<std::size_t> (s)] == piece)
+        {
+            slot = s;
+            break;
+        }
+
     constexpr int cols = 3, rows = 3, gap = 8;
-    const int col = piece % cols;
-    const int row = piece / cols;
+    const int col = slot % cols;
+    const int row = slot / cols;
     const int cw = std::max (40, (getWidth() - gap * (cols - 1)) / cols);
     const int ch = std::max (40, (getHeight() - gap * (rows - 1)) / rows);
     const int w = col == cols - 1 ? std::max (cw, getWidth() - col * (cw + gap)) : cw;
@@ -720,19 +772,21 @@ void PieceCardsGrid::paint (juce::Graphics& g)
         const auto b = cardBounds (i).toFloat();
         const auto colour = PieceStrip::pieceColour (i);
         const bool usable = hasStyle && c.available;
+        const bool noMaterial = hasStyle && ! c.available;
         const bool on = hasStyle && c.on;
         const bool locked = c.locked || c.genLocked;
         const bool sounds = on && c.sounds && c.available;
         const bool hoveredCard = i == hovered;
-        const float dimAlpha = ! hasStyle ? 0.42f : ! c.available ? 0.45f : on ? 1.0f : 0.62f;
+        const float dimAlpha = ! hasStyle ? 0.42f : noMaterial ? 0.42f : on ? 1.0f : 0.62f;
 
-        // Card surface and border.
-        const auto bg = sounds ? theme::background.interpolatedWith (colour, 0.08f)
-                               : theme::background.brighter (on ? 0.02f : 0.0f);
+        // Card surface and border: 3 clear visual tiers (Active -> Silent -> recessed No material).
+        const auto bg = sounds     ? theme::background.interpolatedWith (colour, 0.10f)
+                      : noMaterial ? theme::background.darker (0.14f)
+                                   : theme::background.brighter (on ? 0.03f : 0.0f);
         g.setColour (bg);
         g.fillRoundedRectangle (b, 6.0f);
 
-        juce::Colour border = theme::panelRaised;
+        juce::Colour border = noMaterial ? theme::panelRaised.withAlpha (0.55f) : theme::panelRaised;
         float borderWidth = 1.0f;
         if (locked)
         {
@@ -741,11 +795,11 @@ void PieceCardsGrid::paint (juce::Graphics& g)
         }
         else if (sounds)
         {
-            border = colour.withAlpha (0.55f);
+            border = colour.withAlpha (0.62f);
         }
         else if (on && c.available)
         {
-            border = colour.withAlpha (0.35f);
+            border = colour.withAlpha (0.34f);
         }
 
         if (hoveredCard)
@@ -759,33 +813,47 @@ void PieceCardsGrid::paint (juce::Graphics& g)
         const float dotR = 4.0f;
         const float dotX = (float) hdr.getX() + dotR;
         const float dotY = (float) hdr.getCentreY();
-        if (on)
+        if (on && ! noMaterial)
         {
-            g.setColour (colour.withMultipliedAlpha (usable ? 1.0f : 0.45f));
+            g.setColour (colour.withMultipliedAlpha (sounds ? 1.0f : 0.80f));
             g.fillEllipse (dotX - dotR, dotY - dotR, dotR * 2.0f, dotR * 2.0f);
         }
         else
         {
-            g.setColour (colour.withAlpha (0.45f));
-            g.drawEllipse (dotX - dotR + 0.5f, dotY - dotR + 0.5f, dotR * 2.0f - 1.0f, dotR * 2.0f - 1.0f, 1.2f);
+            g.setColour (colour.withAlpha (noMaterial ? 0.28f : 0.45f));
+            if (noMaterial && c.hasRows)
+                g.fillEllipse (dotX - dotR, dotY - dotR, dotR * 2.0f, dotR * 2.0f);
+            else
+                g.drawEllipse (dotX - dotR + 0.5f, dotY - dotR + 0.5f, dotR * 2.0f - 1.0f, dotR * 2.0f - 1.0f, 1.2f);
         }
 
         drawText (g, hdr.withTrimmedLeft (14), PieceStrip::pieceLabel (i),
                   theme::text.withMultipliedAlpha (dimAlpha), 12.5f, juce::Justification::centredLeft, true);
 
-        // ON / OFF toggle pill.
+        // ON / OFF toggle pill (recessed em-dash when style has no material for this piece, never a bright ON pill).
         const auto tb = toggleBounds (i).toFloat();
-        const float toggleAlpha = hasStyle ? 1.0f : 0.35f;
-        g.setColour ((on ? colour.withAlpha (usable ? 0.25f : 0.14f) : theme::panelRaised).withMultipliedAlpha (toggleAlpha));
-        g.fillRoundedRectangle (tb, 4.0f);
-        g.setColour ((on ? colour.withAlpha (0.75f) : theme::panelRaised.brighter (0.15f)).withMultipliedAlpha (toggleAlpha));
-        g.drawRoundedRectangle (tb.reduced (0.5f), 4.0f, 1.0f);
-        drawText (g, tb.toNearestInt(), on ? "ON" : "OFF",
-                  (on ? theme::text : theme::textDim).withMultipliedAlpha (toggleAlpha), 9.5f, juce::Justification::centred, on);
+        if (noMaterial)
+        {
+            g.setColour (theme::panelRaised.withAlpha (0.40f));
+            g.fillRoundedRectangle (tb, 4.0f);
+            g.setColour (theme::panelRaised.withAlpha (0.70f));
+            g.drawRoundedRectangle (tb.reduced (0.5f), 4.0f, 1.0f);
+            drawText (g, tb.toNearestInt(), juce::String::charToString (0x2014), theme::textDim.withAlpha (0.50f), 10.0f, juce::Justification::centred, false);
+        }
+        else
+        {
+            const float toggleAlpha = hasStyle ? 1.0f : 0.35f;
+            g.setColour ((on ? colour.withAlpha (sounds ? 0.26f : 0.16f) : theme::panelRaised).withMultipliedAlpha (toggleAlpha));
+            g.fillRoundedRectangle (tb, 4.0f);
+            g.setColour ((on ? colour.withAlpha (sounds ? 0.80f : 0.50f) : theme::panelRaised.brighter (0.15f)).withMultipliedAlpha (toggleAlpha));
+            g.drawRoundedRectangle (tb.reduced (0.5f), 4.0f, 1.0f);
+            drawText (g, tb.toNearestInt(), on ? "ON" : "OFF",
+                      (on ? theme::text : theme::textDim).withMultipliedAlpha (toggleAlpha), 9.5f, juce::Justification::centred, on);
+        }
 
         // Lock (Keep) button.
         const auto lb = lockBounds (i).toFloat();
-        const float lockAlpha = c.hasRows ? 1.0f : 0.3f;
+        const float lockAlpha = ! c.hasRows ? 0.22f : noMaterial ? 0.32f : 1.0f;
         g.setColour ((locked ? theme::accent.withAlpha (0.24f) : theme::panelRaised).withMultipliedAlpha (lockAlpha));
         g.fillRoundedRectangle (lb, 4.0f);
         if (locked)
@@ -797,7 +865,7 @@ void PieceCardsGrid::paint (juce::Graphics& g)
 
         // Individual Reroll (dice) button.
         const auto db = diceBounds (i).toFloat();
-        const float diceAlpha = usable && c.on && c.hasRows && ! locked && c.rerollAvailable ? 1.0f : 0.3f;
+        const float diceAlpha = usable && c.on && c.hasRows && ! locked && c.rerollAvailable ? 1.0f : 0.24f;
         g.setColour (theme::panelRaised.withMultipliedAlpha (diceAlpha));
         g.fillRoundedRectangle (db, 4.0f);
         icons.draw (g, IconId::dice, db.reduced (3.0f), theme::text.withMultipliedAlpha (diceAlpha));
@@ -807,9 +875,9 @@ void PieceCardsGrid::paint (juce::Graphics& g)
         const float cy = sr.getCentreY(), x0 = sr.getX() + 4.0f, x1 = sr.getRight() - 4.0f;
         const float t = (float) (std::clamp (c.manner, -drummer::kMannerRange, drummer::kMannerRange) / (2.0 * drummer::kMannerRange) + 0.5);
         const float cx = (x0 + x1) * 0.5f, px = x0 + t * (x1 - x0);
-        const float sa = usable && on && c.hasRows && ! locked && ! c.notches.empty() ? 1.0f : 0.32f;
+        const float sa = usable && on && c.hasRows && ! locked && ! c.notches.empty() ? 1.0f : (noMaterial ? 0.22f : 0.32f);
 
-        g.setColour (theme::panelRaised.withMultipliedAlpha (usable ? 0.9f : 0.4f));
+        g.setColour (theme::panelRaised.withMultipliedAlpha (usable ? 0.9f : 0.32f));
         g.fillRoundedRectangle (x0, cy - 2.0f, x1 - x0, 4.0f, 2.0f);
         g.setColour (colour.withMultipliedAlpha (sa));
         g.fillRoundedRectangle (std::min (cx, px), cy - 2.0f, std::abs (px - cx), 4.0f, 2.0f);
@@ -1149,33 +1217,45 @@ void LiveGroovePreview::paint (juce::Graphics& g)
         return;
     }
 
-    constexpr int labelW = 64, beatH = 15, rowPitch = 13, rowH = 12;
+    constexpr int labelW = 64, beatH = 15, rowPitch = 14, rowH = 12;
     const int visible = std::max (1, (r.getHeight() - beatH) / rowPitch);
     const int first = std::min (firstRow, std::max (0, static_cast<int> (previewRows.size()) - visible));
     const int shown = std::min (visible, static_cast<int> (previewRows.size()) - first);
     const float gridX = static_cast<float> (r.getX() + labelW);
     const int beats = std::max (1, (steps + 3) / 4);
-    const float beatGap = steps > 32 ? 2.0f : 4.0f;
-    const float stepGap = steps > 32 ? 1.0f : 2.0f;
+    const float beatGap = steps > 32 ? 2.5f : 6.0f;
+    const float stepGap = steps > 32 ? 1.0f : 2.5f;
     const float totalGaps = static_cast<float> (beats - 1) * beatGap + static_cast<float> (steps - beats) * stepGap;
-    const float cellW = std::max (1.0f, std::min (28.0f, (static_cast<float> (r.getRight()) - gridX - totalGaps) / static_cast<float> (steps)));
+    const float cellW = std::max (1.0f, (static_cast<float> (r.getRight()) - gridX - totalGaps) / static_cast<float> (steps));
     auto stepX = [&] (int step) { return gridX + static_cast<float> (step) * cellW + static_cast<float> (step / 4) * beatGap
                                      + static_cast<float> (step - step / 4) * stepGap; };
 
+    // Beat step numbers (1, 5, 9, 13...) and subtle beat divider lines (Drummer Option B).
     for (int beat = 0; beat < beats; ++beat)
-        drawText (g, juce::Rectangle<int> (static_cast<int> (stepX (beat * 4)), r.getY(), 24, beatH),
-                  juce::String (beat + 1), theme::textDim, 9.0f, juce::Justification::centredLeft);
+    {
+        const float bx = stepX (beat * 4);
+        drawText (g, juce::Rectangle<int> (static_cast<int> (bx), r.getY(), 28, beatH),
+                  juce::String (beat * 4 + 1), theme::textDim.withAlpha (0.85f), 9.5f, juce::Justification::centredLeft);
+        if (beat > 0)
+        {
+            g.setColour (theme::panelRaised.withAlpha (0.65f));
+            g.fillRect (bx - beatGap * 0.5f - 0.5f, static_cast<float> (r.getY() + beatH), 1.0f, static_cast<float> (shown * rowPitch));
+        }
+    }
 
     int playhead = -1;
     for (int i = 0; i < shown; ++i)
     {
         const auto& row = previewRows[static_cast<std::size_t> (first + i)];
         const int y = r.getY() + beatH + i * rowPitch;
-        drawText (g, juce::Rectangle<int> (r.getX(), y, labelW - 5, rowH), row.label, row.colour, 10.0f,
+        // Color bar tag beside each row label.
+        g.setColour (row.colour);
+        g.fillRoundedRectangle (static_cast<float> (r.getX()), static_cast<float> (y + 1), 3.0f, static_cast<float> (rowH - 2), 1.5f);
+        drawText (g, juce::Rectangle<int> (r.getX() + 7, y, labelW - 12, rowH), row.label, theme::text.withAlpha (0.90f), 10.0f,
                   juce::Justification::centredLeft, true);
         if (row.locked)
         {
-            g.setColour (theme::accent.withAlpha (0.65f));
+            g.setColour (theme::accent.withAlpha (0.75f));
             g.fillEllipse (gridX - 7.0f, static_cast<float> (y) + (rowH - 4.0f) * 0.5f, 4.0f, 4.0f);
         }
         if (playhead < 0 && row.playingStep >= 0 && row.playingStep < steps)
@@ -1184,13 +1264,16 @@ void LiveGroovePreview::paint (juce::Graphics& g)
         {
             const auto cell = juce::Rectangle<float> (stepX (step), static_cast<float> (y + 1), cellW, static_cast<float> (rowH - 2));
             const auto velocity = row.velocities[static_cast<std::size_t> (step)];
+            const bool altBeat = ((step / 4) % 2) == 1;
             g.setColour (velocity > 0 ? row.colour.withMultipliedAlpha (0.50f + 0.50f * velocity / 127.0f)
-                                      : theme::background.brighter (0.04f));
+                                      : theme::background.brighter (altBeat ? 0.06f : 0.03f));
             g.fillRoundedRectangle (cell, 2.0f);
             if (step == row.playingStep)
             {
-                g.setColour (theme::accent.withAlpha (0.14f));
+                g.setColour (theme::accent.withAlpha (0.16f));
                 g.fillRoundedRectangle (cell, 2.0f);
+                g.setColour (theme::accent.withAlpha (0.75f));
+                g.drawRoundedRectangle (cell.reduced (0.5f), 2.0f, 1.0f);
             }
             if (velocity > 0 && row.accents[static_cast<std::size_t> (step)])
             {

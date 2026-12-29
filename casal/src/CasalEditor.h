@@ -78,8 +78,8 @@ private:
     void applyLaneVisibility();
     void onActivePatternChanged();
     void updateVoiceEnabled();
-    void saveSong (bool ask);
-    bool saveSongTo (juce::File file, bool confirmed = false); // false: not written (a failure, or waiting for the user to confirm)
+    void saveSong (bool ask, std::function<void()> then = {});
+    bool saveSongTo (juce::File file, bool confirmed = false, std::function<void()> then = {}); // false: not written (a failure, or waiting for the user to confirm)
     void loadSongFile();
     void openSongFile (const juce::File& file); // what the "Load file..." chooser and a drop share
     void reloadSong();
@@ -382,6 +382,7 @@ private:
     trado::ui::StepArrowButton stylePrev { false }, styleNext { true };
     juce::Rectangle<int> styleSummaryBox;             // the line under the style button: genre, variants, energy
     bool liveVisit = false;                          // a live browser (Styles, Progressions, the selector lists) is open and writes at once: Done keeps it, anything else puts the part back
+    int liveVisitStrum = 0;
     casal::PartState liveVisitBefore;                // the part as it was when the visit began
     int liveVisitSlot = 0;
     std::unique_ptr<trado::ui::WindowLayer> layer;      // the browser window over the editor, if open
