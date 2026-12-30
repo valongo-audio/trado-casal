@@ -46,6 +46,10 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(JUCE)
 
+include(cmake/ApplyJuceLinuxXdndPatch.cmake)
+FetchContent_GetProperties(JUCE SOURCE_DIR _valongo_juce_source_dir)
+valongo_apply_juce_linux_xdnd_patch("${_valongo_juce_source_dir}" "${CMAKE_CURRENT_SOURCE_DIR}/cmake/patches/juce-linux-xdnd.patch")
+
 include(cmake/EmbedText.cmake)
 
 # Drummer factory styles: styles/**/*.json embedded in a generated header; empty folder = empty factory library.
