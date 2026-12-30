@@ -32,6 +32,7 @@
 #include "CasalMenuButton.h"
 #include "CasalComposeWidgets.h"
 #include "TopBarWidgets.h"
+#include "UnsavedDialog.h"
 
 #include <optional>
 #include "CasalPreset.h"
@@ -217,7 +218,8 @@ private:
     void createGuidedSong();
     void loadGuidedSong (const casal::newsong::Built&, const casal::newsong::Choice&, bool alsoTrado);
     juce::File companionSongDirectory() const { return casal::userSongsDirectory().getParentDirectory().getParentDirectory().getChildFile ("Trado").getChildFile ("Songs"); } // where Trado keeps its songs                  // Create song: builds the song of the sheet and loads it here
-    void askBeforeReplacing (const juce::String& title, const juce::String& what, std::function<void()> apply);
+    // `target` is the song file being loaded, if any: when Save writes that very file, nothing is loaded over it.
+    void askBeforeReplacing (const juce::String& title, const juce::String& what, std::function<void()> apply, const juce::File& target = {});
     void newSong();
     void switchTrack (const std::string& name);
     // Unsaved work on the song: the track's edits go to a working copy when the track is switched, so nothing is lost on the way.
@@ -464,6 +466,7 @@ private:
     juce::Rectangle<int> songInfoBox;                  // the song's name, key and tempo, at the right of Presets
     std::optional<casal::SongInfo> pendingInfo;               // what the Song info dialog set: written into the file on the next save
     juce::Component::SafePointer<juce::AlertWindow> infoWindow; // Song info while it is open
+    juce::Component::SafePointer<juce::AlertWindow> unsavedWindow; // "Save, then load" while it is open
     std::pair<unsigned, unsigned> infoSongMark;                 // songMark() when it opened
     // Moves when the host loads a state or a Pazo patch writes the song: what Song info shows is then out of date.
     std::pair<unsigned, unsigned> songMark() const { return { casalProcessor.getStateLoads(), casalProcessor.getLivePatchWrites() }; }

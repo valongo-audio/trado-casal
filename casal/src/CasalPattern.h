@@ -938,7 +938,7 @@ struct BankSnapshot
     bool muted = false;                                               // host-automatable instance mute: flushes held notes cleanly
     int hostTranspose = 0;                                            // host-automatable live transpose in semitones, -24..+24
     int recallMode = RecallNextBar, recallNote = kRecallDefaultNote; // recall by MIDI: when it changes and the first of the 32 notes
-    bool transposeOn = true;                                          // Transpose by MIDI: a note in [low, high] transposes live
+    bool transposeOn = false;                                         // Transpose by MIDI: a note in [low, high] transposes live
     bool followOn = false;                                            // Chord follow: two or more held notes of the range are the chord
     bool bindOn = false;                                              // MIDI Bind: white keys trigger Chord Palette pads with 1 finger
     int transposeLow = kTransposeDefaultLow, transposeHigh = kTransposeDefaultHigh;
@@ -1320,7 +1320,7 @@ private:
     std::atomic<float> padXValue { 0.5f }, padYValue { 0.5f };
     std::atomic<unsigned> padGen { 0 };
     std::atomic<int> recallModeValue { RecallNextBar }, recallNoteValue { kRecallDefaultNote };
-    std::atomic<bool> transposeOnValue { true }, followOnValue { false }, bindOnValue { false };
+    std::atomic<bool> transposeOnValue { false }, followOnValue { false }, bindOnValue { false };
     std::atomic<int> transposeLowValue { kTransposeDefaultLow }, transposeHighValue { kTransposeDefaultHigh };
     std::atomic<int> advModeValue { AdvClock };
     std::atomic<int> clockModeValue { ClockHost };

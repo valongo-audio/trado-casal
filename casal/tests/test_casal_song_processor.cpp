@@ -288,3 +288,35 @@ TEST (casal_live_patch_of_another_song_leaves_the_previous_file_alone)
     CHECK (rig.processor.getBank().getSongLink().name == "Cobre en movimiento");
     CHECK (rig.processor.getBank().getSongLink().path.empty());
 }
+
+// Input notes transpose only when asked to (C152): off in a new instance, the latch is published for the .mid export, and Input off clears it.
+TEST (casal_processor_midi_transpose_is_off_by_default_and_input_off_clears_it)
+{
+    CasalProcessor processor;
+    processor.prepareToPlay (48000.0, 512);
+    auto& bank = processor.getBank();
+    juce::AudioBuffer<float> audio (2, 512);
+    const auto play = [&] (int note)
+    {
+        juce::MidiBuffer midi;
+        if (note >= 0)
+            midi.addEvent (juce::MidiMessage::noteOn (1, note, (juce::uint8) 100), 0);
+        processor.processBlock (audio, midi);
+        return midi.getNumEvents();
+    };
+
+    CHECK (! bank.getTransposeOn());
+    CHECK (play (60) == 1); // not consumed
+    CHECK (processor.getMidiTranspose() == 0);
+
+    bank.setTransposeOn (true);
+    CHECK (play (60) == 0);
+    CHECK (processor.getMidiTranspose() == 12);
+
+    bank.setTransposeOn (false);
+    CHECK (processor.getMidiTranspose() == 0); // at once, even if no block runs
+    play (-1);
+    bank.setTransposeOn (true);
+    play (-1);
+    CHECK (processor.getMidiTranspose() == 0); // the latch is gone
+}

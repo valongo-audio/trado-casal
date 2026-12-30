@@ -342,6 +342,7 @@ TradoEditor::~TradoEditor()
         trado::presets::saveWindowSize (trado::presets::defaultWindowSizeFile(), { getWidth(), getHeight() + (panelOpen ? 0 : kFoldDelta) });
 
     layer.reset(); // its callbacks point at this editor
+    unsavedWindow.deleteAndZero();
 
     setLookAndFeel (nullptr);
 }

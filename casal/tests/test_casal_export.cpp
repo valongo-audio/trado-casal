@@ -812,3 +812,12 @@ TEST (casal_octave_steps_shift_export_after_range_folding)
     CHECK (up.on == base.on && down.on == base.on);
     CHECK (up.firstNote == 72 && down.firstNote == 48); // results outside the band are not folded again
 }
+
+// The transposition played by MIDI goes into the file, as it sounds (C152).
+TEST (casal_export_song_adds_the_midi_transpose)
+{
+    const auto bank = std::make_unique<casal::PatternBank>();
+    const auto plain = count (casal::exportSongMidi (*bank, casal::factoryShapes()));
+    const auto up = count (casal::exportSongMidi (*bank, casal::factoryShapes(), 0, 4, 120.0, 12));
+    CHECK (up.on == plain.on && up.firstNote == plain.firstNote + 12);
+}

@@ -620,3 +620,13 @@ TEST (casal_octave_steps_preserve_semitones_and_limits)
     CHECK (step (15, -1) == 3 && step (-15, 1) == -3);
     CHECK (step (13, 1) == 13 && step (-13, -1) == -13);
 }
+
+// New instances do not listen to the input (C152); a state saved with Transpose on keeps it.
+TEST (casal_state_transpose_is_off_by_default_and_a_saved_on_stays)
+{
+    casal::PatternBank bank;
+    CHECK (! bank.getTransposeOn());
+    bank.setTransposeOn (true);
+    const auto back = casal::readState (casal::writeState (bank.snapshot()).get());
+    CHECK (back.has_value() && back->transposeOn);
+}

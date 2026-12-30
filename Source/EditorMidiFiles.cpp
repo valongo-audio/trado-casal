@@ -1,4 +1,5 @@
 #include "PluginEditor.h"
+#include "ValongoJucePaths.h"
 #include "MidiExport.h"
 #include "MidiImportFile.h"
 #include "SongFileImport.h"
@@ -255,7 +256,7 @@ void TradoEditor::dragMidiToHost()
     const auto file = makeDragTempDir().getChildFile (exportFileName() + ".mid");
 
     if (exportMidi (file))
-        juce::DragAndDropContainer::performExternalDragDropOfFiles ({ file.getFullPathName() }, false, &exportHandle);
+        juce::DragAndDropContainer::performExternalDragDropOfFiles ({ valongo::externalDragFileEntry (file) }, false, &exportHandle);
 }
 
 void TradoEditor::dragSongMidiToHost()
@@ -263,7 +264,7 @@ void TradoEditor::dragSongMidiToHost()
     const auto file = makeDragTempDir().getChildFile (exportSongFileName() + ".mid");
 
     if (exportSongMidi (file))
-        juce::DragAndDropContainer::performExternalDragDropOfFiles ({ file.getFullPathName() }, false, &exportHandle);
+        juce::DragAndDropContainer::performExternalDragDropOfFiles ({ valongo::externalDragFileEntry (file) }, false, &exportHandle);
 }
 
 // --- Import a.mid  ----------------------------------------------------------------------------------------------------

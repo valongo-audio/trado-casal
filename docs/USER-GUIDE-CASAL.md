@@ -469,7 +469,7 @@ Turn Link off on an instance to let it go its own way. With Trado, **Link** also
 
 ### Export and drag as MIDI
 
-The **.mid** handle exports the current part. Click for the export dialog or **drag it onto a DAW track** to drop the clip. Exports play the real engine from bar one, with transpose, offsets and pitch bends. Songs export as a multi-track MIDI file.
+The **.mid** handle exports the current part. Click for the export dialog or **drag it onto a DAW track** to drop the clip. Exports play the real engine from bar one, with transpose (including the one you set from the keyboard), offsets and pitch bends. Songs export as a multi-track MIDI file.
 
 ### Import a MIDI file
 
@@ -524,8 +524,8 @@ In **Settings → MIDI IN** choose what incoming notes do (range C1–C3 by defa
 
 | Option | What it does |
 | --- | --- |
-| **Input off** | Nothing. |
-| **Transpose** | The last note transposes the sequence live; C2 is zero. |
+| **Input off** | Incoming notes don't transpose or change chords (default). Choosing it also removes a transposition left over from the keyboard. |
+| **Transpose** | The last note transposes the sequence live; C2 is zero. It stays after stopping, and `.mid` exports include it. |
 | **Chord follow** | One held note transposes; two or more notes **are** the current chord while you hold them, replacing the chord row. |
 | **MIDI Bind** | White keys from C2 trigger the chord palette (see above). |
 

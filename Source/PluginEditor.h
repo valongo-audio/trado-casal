@@ -17,6 +17,7 @@
 #include "PartBlocks.h"
 #include "PartMenuItem.h"
 #include "SongBarView.h"
+#include "UnsavedDialog.h"
 #include "SongView.h"
 #include "TradoNewSongSheet.h"
 #include "TopBar.h"
@@ -177,7 +178,7 @@ public:
 
         return false;
     }
-    juce::AlertWindow* createSongConfirmWindowForSnapshot (const juce::String& name, int parts) { return createSongConfirmWindow (name, parts).release(); }
+    juce::AlertWindow* createUnsavedSongWindowForSnapshot (const juce::String& what) { return unsaved::createWindow ("Load song", what, this).release(); }
 #endif
 
     /** Selects an edit mode by button index (0..4), as if it had been clicked (it leaves the Tracks page). */
@@ -321,6 +322,7 @@ private:
     void saveSongDialog (std::function<void()> then = {});      // Save: writes the song's own file; without one, Save as
     void songInfoDialog();                                      // what the song says about itself (description, genre, use, energy, tempo, tags)
     juce::Component::SafePointer<juce::AlertWindow> infoWindow; // Song info while it is open
+    juce::Component::SafePointer<juce::AlertWindow> unsavedWindow; // "Save, then load" while it is open
     std::pair<unsigned, unsigned> infoSongMark;                 // songMark() when it opened
     // Moves when the host loads a state or a Pazo patch writes the song: what Song info shows is then out of date.
     std::pair<unsigned, unsigned> songMark() const { return { processorRef.editorMemory.stateLoads.load(), processorRef.getLivePatchWrites() }; }
@@ -335,7 +337,6 @@ private:
     void stepSong (int direction); // the < > beside the song button: loads like the Presets window does
     void loadSongFile (const juce::File& file, const juce::String& label);  // Open... or a drop: read like what a chat returned (importSongText)
     std::unique_ptr<juce::AlertWindow> createSongChoiceWindow (const juce::String& label, int partNumber); // the three buttons: 1 part, 2 whole, 0 cancel
-    std::unique_ptr<juce::AlertWindow> createSongConfirmWindow (const juce::String& name, int parts);      // Load (1) / Cancel (0)
     void askLoadSong (const trado::songfile::SongFile& t, const juce::String& name, const juce::String& note = {}, int libraryIndex = -1, const juce::File& file = {}); // asks when it is needed, then applies
     void openDataFolder (const juce::File& dir, const juce::String& what); // File > Open folder (bug 15): creates it when missing and shows it in Finder
     const trado::songfile::SongEntry* currentSongEntry();   // the library entry of the current song (read again from disk), or null

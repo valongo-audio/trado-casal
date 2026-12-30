@@ -238,6 +238,11 @@ public:
     // Global step being played (for the editor's lights), or -1 when stopped.
     long long getDisplayStep() const { return displayStep.load (std::memory_order_relaxed); }
     // The input notes held right now that Chord follow or Capture read, as two 64-bit sets (note n is bit n % 64 of word n / 64).
+    // The transposition played by MIDI that is sounding (0 while the input does not transpose): the .mid export adds it.
+    int getMidiTranspose() const
+    {
+        return bank.getTransposeOn() && ! bank.getBindOn() ? midiTranspose.load (std::memory_order_relaxed) : 0;
+    }
     uint64_t getHeldInput (int word) const { return heldInput[(size_t) word].load (std::memory_order_relaxed); }
 
     // Progression capture: while on, the audio thread queues the input notes for the editor to name.
@@ -374,6 +379,7 @@ private:
     bool padEditorSending = false;            // message thread: the editor is notifying the host of its own pad change
     std::atomic<unsigned> generatorWriteCount { 0 }; // bumped whenever GeneratorService writes cells (editor repaints)
     std::atomic<long long> displayStep { -1 };
+    std::atomic<int> midiTranspose { 0 }; // follow.transpose() for the message thread
     std::array<std::atomic<uint64_t>, 2> heldInput {}; // the input notes held that Chord follow or Capture read, for the Chord row to name
     // Recall by MIDI (audio thread only): the pattern asked for and the position (quarter notes) where it takes effect.
     casal::RecallState recall;

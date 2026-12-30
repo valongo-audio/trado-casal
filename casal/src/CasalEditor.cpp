@@ -821,6 +821,7 @@ CasalEditor::~CasalEditor()
     removeMouseListener (&gestureWatch);
     casalProcessor.stopAudition();
     casalProcessor.setCapturing (false);
+    unsavedWindow.deleteAndZero(); // its buttons act on this editor
     setLookAndFeel (nullptr);
 }
 
@@ -1747,20 +1748,22 @@ void CasalEditor::newSong()
 }
 
 // Loading a song (a template, a file, the clipboard) replaces all 32 parts and cannot be undone: when something is written, ask first (as Trado does).
-void CasalEditor::askBeforeReplacing (const juce::String& title, const juce::String& what, std::function<void()> apply)
+void CasalEditor::askBeforeReplacing (const juce::String& title, const juce::String& what, std::function<void()> apply, const juce::File& target)
 {
     if (! needsWarning())
         return apply();
     const auto safe = juce::Component::SafePointer<CasalEditor> (this);
-    juce::AlertWindow::showYesNoCancelBox (juce::MessageBoxIconType::QuestionIcon, title,
-                                           "This session has changes that will be replaced by " + what + ". This cannot be undone.",
-                                           "Save, then load", "Discard changes", "Cancel", nullptr,
-                                           juce::ModalCallbackFunction::create ([safe, apply = std::move (apply)] (int r)
-                                           {
-                                               if (safe == nullptr) return;
-                                               if (r == 1) safe->saveSong (false, apply);
-                                               else if (r == 2) apply();
-                                           }));
+    unsaved::ask (unsavedWindow, title, what, this,
+                  [safe, apply, target]
+                  {
+                      if (safe != nullptr)
+                          safe->saveSong (false, [safe, apply, target]
+                          {
+                              if (safe != nullptr && (target == juce::File() || safe->songFile() != target))
+                                  apply();
+                          });
+                  },
+                  [safe, apply] { if (safe != nullptr) apply(); });
 }
 
 void CasalEditor::askNewSong()
@@ -2469,7 +2472,8 @@ void CasalEditor::openSongFile (const juce::File& file)
                                 return;
                             safe->applySong (std::move (*shared), track, file);
                             safe->casalProcessor.linkSongLoaded(); // the user's load: the Link tells the others
-                        });
+                        },
+                        file);
 }
 
 bool CasalEditor::isInterestedInFileDrag (const juce::StringArray& files)
@@ -2695,7 +2699,7 @@ bool CasalEditor::writePatternMidi (const juce::File& file, int bars, double bpm
     const auto& named = bank.partName (bank.getActive());
     const auto name = named.empty() ? "Casal part " + std::to_string (bank.getActive() + 1) : named;
     return writeMidiFile (exportMidi (pattern(), library->shapes, bars, casalProcessor.getHostBeatsPerBar(), bpm, bank.getBendRange(), bank.getSlideMode(),
-                                      bank.getPortaTime(), bank.getHostTranspose(), name), file);
+                                      bank.getPortaTime(), bank.getHostTranspose() + casalProcessor.getMidiTranspose(), name), file);
 }
 
 // The song as `ensureWorkingSong` would write it (the file as it is, or the working copy, with this track written in), but only to read it
@@ -2764,7 +2768,7 @@ void CasalEditor::exportSongMidiDialog (bool multiTrack, int barsPerPart, double
         int totalBars = totalSongBars (bank.snapshot(), resolvedBarsPerPart, beatsPerBar);
         if (const auto loaded = songForExport (why, trackName))
         {
-            const LiveTrack live { loaded->trackIndex (trackName), &bank, &library->shapes };
+            const LiveTrack live { loaded->trackIndex (trackName), &bank, &library->shapes, casalProcessor.getMidiTranspose() };
             totalBars = totalMultiTrackSongBars (*loaded, resolvedBarsPerPart, beatsPerBar, live);
         }
         stem = allTracksMidiFileStem (songTitle(), totalBars);
@@ -2794,8 +2798,8 @@ void CasalEditor::exportSongMidiDialog (bool multiTrack, int barsPerPart, double
                                 std::string trackName;
                                 if (const auto loaded = safe->songForExport (why, trackName))
                                 {
-                                    // This instance's track as it plays (pinned voice, Transpose), C135.
-                                    const LiveTrack live { loaded->trackIndex (trackName), &safe->bank, &safe->library->shapes };
+                                    // This instance's track as it plays (pinned voice, Transpose), C135, C152.
+                                    const LiveTrack live { loaded->trackIndex (trackName), &safe->bank, &safe->library->shapes, safe->casalProcessor.getMidiTranspose() };
                                     ok = writeMidiFile (exportMultiTrackSongMidi (*loaded, resolvedBarsPerPart, bpb, resolvedBpm, live), file);
                                 }
                                 else
@@ -2807,7 +2811,8 @@ void CasalEditor::exportSongMidiDialog (bool multiTrack, int barsPerPart, double
                             }
                             else
                             {
-                                ok = writeMidiFile (exportSongMidi (safe->bank, safe->library->shapes, resolvedBarsPerPart, bpb, resolvedBpm), file);
+                                ok = writeMidiFile (exportSongMidi (safe->bank, safe->library->shapes, resolvedBarsPerPart, bpb, resolvedBpm,
+                                                                    safe->casalProcessor.getMidiTranspose()), file);
                             }
                             if (! ok)
                                 juce::AlertWindow::showMessageBoxAsync (juce::MessageBoxIconType::WarningIcon, "MIDI not exported",
@@ -2831,7 +2836,7 @@ void CasalEditor::exportTrackSongMidiDialog (int trackIndex)
 
     const int beatsPerBar = casalProcessor.getHostBeatsPerBar();
     const double bpm = defaultExportBpm();
-    const LiveTrack live { loaded->trackIndex (liveTrackName), &bank, &library->shapes };
+    const LiveTrack live { loaded->trackIndex (liveTrackName), &bank, &library->shapes, casalProcessor.getMidiTranspose() };
     const int totalBars = totalMultiTrackSongBars (*loaded, 0, beatsPerBar, live);
     const auto trackLabel = juce::String::fromUTF8 (loaded->tracks[(size_t) resolvedIndex].name.c_str());
     const auto suggestion = exportDirectory.getChildFile (trackSongMidiFileStem (songTitle(), trackLabel, totalBars) + ".mid");
@@ -2854,7 +2859,7 @@ void CasalEditor::exportTrackSongMidiDialog (int trackIndex)
                                 const int idx = song->trackIndex (targetName);
                                 if (idx < 0)
                                     return;
-                                const LiveTrack lv { song->trackIndex (liveName), &safe->bank, &safe->library->shapes };
+                                const LiveTrack lv { song->trackIndex (liveName), &safe->bank, &safe->library->shapes, safe->casalProcessor.getMidiTranspose() };
                                 const bool ok = writeMidiFile (exportSongTrackMidi (*song, idx, 0, safe->casalProcessor.getHostBeatsPerBar(), bpm, lv), file);
                                 if (! ok)
                                     juce::AlertWindow::showMessageBoxAsync (juce::MessageBoxIconType::WarningIcon, "MIDI not exported",
@@ -2902,15 +2907,16 @@ void CasalEditor::dragMidiToHost()
     const int bars = defaultExportBars();
     const auto file = makeCasalDragTempDir().getChildFile (partExportFileStem (bars) + ".mid");
     if (writePatternMidi (file, bars, defaultExportBpm()))
-        juce::DragAndDropContainer::performExternalDragDropOfFiles ({ file.getFullPathName() }, false, &midiHandle);
+        juce::DragAndDropContainer::performExternalDragDropOfFiles ({ valongo::externalDragFileEntry (file) }, false, &midiHandle);
 }
 
 void CasalEditor::dragSongMidiToHost()
 {
     const auto file = makeCasalDragTempDir().getChildFile (songExportFileStem (0) + ".mid");
-    const auto midi = exportSongMidi (bank, library->shapes, 0, casalProcessor.getHostBeatsPerBar(), defaultExportBpm());
+    const auto midi = exportSongMidi (bank, library->shapes, 0, casalProcessor.getHostBeatsPerBar(), defaultExportBpm(),
+                                     casalProcessor.getMidiTranspose());
     if (writeMidiFile (midi, file))
-        juce::DragAndDropContainer::performExternalDragDropOfFiles ({ file.getFullPathName() }, false, &midiHandle);
+        juce::DragAndDropContainer::performExternalDragDropOfFiles ({ valongo::externalDragFileEntry (file) }, false, &midiHandle);
 }
 
 void CasalEditor::dragTrackSongMidiToHost (int trackIndex, juce::Component* source)
@@ -2929,13 +2935,13 @@ void CasalEditor::dragTrackSongMidiToHost (int trackIndex, juce::Component* sour
 
     const int beatsPerBar = casalProcessor.getHostBeatsPerBar();
     const double bpm = defaultExportBpm();
-    const LiveTrack live { loaded->trackIndex (liveTrackName), &bank, &library->shapes };
+    const LiveTrack live { loaded->trackIndex (liveTrackName), &bank, &library->shapes, casalProcessor.getMidiTranspose() };
     const int totalBars = totalMultiTrackSongBars (*loaded, 0, beatsPerBar, live);
     const auto trackLabel = juce::String::fromUTF8 (loaded->tracks[(size_t) resolvedIndex].name.c_str());
     const auto file = makeCasalDragTempDir().getChildFile (trackSongMidiFileStem (songTitle(), trackLabel, totalBars) + ".mid");
     const auto midi = exportSongTrackMidi (*loaded, resolvedIndex, 0, beatsPerBar, bpm, live);
     if (writeMidiFile (midi, file))
-        juce::DragAndDropContainer::performExternalDragDropOfFiles ({ file.getFullPathName() }, false, source != nullptr ? source : &midiHandle);
+        juce::DragAndDropContainer::performExternalDragDropOfFiles ({ valongo::externalDragFileEntry (file) }, false, source != nullptr ? source : &midiHandle);
 }
 
 void CasalEditor::dragAllTracksMidiToHost (juce::Component* source)
@@ -2948,12 +2954,12 @@ void CasalEditor::dragAllTracksMidiToHost (juce::Component* source)
 
     const int beatsPerBar = casalProcessor.getHostBeatsPerBar();
     const double bpm = defaultExportBpm();
-    const LiveTrack live { loaded->trackIndex (liveTrackName), &bank, &library->shapes };
+    const LiveTrack live { loaded->trackIndex (liveTrackName), &bank, &library->shapes, casalProcessor.getMidiTranspose() };
     const int totalBars = totalMultiTrackSongBars (*loaded, 0, beatsPerBar, live);
     const auto file = makeCasalDragTempDir().getChildFile (allTracksMidiFileStem (songTitle(), totalBars) + ".mid");
     const auto midi = exportMultiTrackSongMidi (*loaded, 0, beatsPerBar, bpm, live);
     if (writeMidiFile (midi, file))
-        juce::DragAndDropContainer::performExternalDragDropOfFiles ({ file.getFullPathName() }, false, source != nullptr ? source : &midiHandle);
+        juce::DragAndDropContainer::performExternalDragDropOfFiles ({ valongo::externalDragFileEntry (file) }, false, source != nullptr ? source : &midiHandle);
 }
 
 void CasalEditor::fileMenu()
@@ -3229,12 +3235,13 @@ void CasalEditor::useSongTemplate (int index)
     const auto& all = songItems;
     if (index < 0 || index >= (int) all.size())
         return;
-    const auto apply = [safe = juce::Component::SafePointer<CasalEditor> (this), index]
+    // A copy: saving first can change the list (a new file in the user's folder).
+    const auto apply = [safe = juce::Component::SafePointer<CasalEditor> (this), item = all[(size_t) index]]
     {
-        if (safe == nullptr || index >= (int) safe->songItems.size())
+        if (safe == nullptr)
             return;
-        const auto& item = safe->songItems[(size_t) index];
-        auto song = readSongFile (item.text);
+        // A song of the user's folder is read again: "Save, then load" may have just written it.
+        auto song = readSongFile (item.yours && item.file.existsAsFile() ? item.file.loadFileAsString() : item.text);
         if (! song)
             return;
         // A song of the user's folder stays linked to its file, as with Load song...; a factory one is a new song.
@@ -3246,12 +3253,11 @@ void CasalEditor::useSongTemplate (int index)
     bool anything = false;
     for (int i = 0; i < kPatterns; ++i)
         anything = anything || bank.slot (i).hasNotes();
-    if (! anything)
+    if (! anything && ! hasUnsaved())
         return apply();
-    juce::AlertWindow::showOkCancelBox (juce::MessageBoxIconType::QuestionIcon, "Load " + juce::String::fromUTF8 (all[(size_t) index].name.c_str()),
-                                        "All 32 parts of this track are replaced by the song's track with the name of the one you chose (its first one if it has none), and this cannot be undone. "
-                                        "The other tracks of the song stay in the track selector for the other instances.",
-                                        "Load", "Cancel", nullptr, juce::ModalCallbackFunction::create ([apply] (int r) { if (r == 1) apply(); }));
+    const auto name = juce::String::fromUTF8 (all[(size_t) index].name.c_str());
+    const auto& item = all[(size_t) index];
+    askBeforeReplacing ("Load song \"" + name + "\"", "\"" + name + "\"", apply, item.yours ? item.file : juce::File());
 }
 
 void CasalEditor::openBrowser (BrowserKind kind)

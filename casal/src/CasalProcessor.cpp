@@ -325,6 +325,7 @@ void CasalProcessor::prepareToPlay (double, int)
     midiBind.reset();
     lastBindOn = false;
     follow.reset();
+    midiTranspose.store (0, std::memory_order_relaxed);
     midiAdvance.stopAll ([] (const casal::Event&, int) {});
     recall.origin = 0;
     recall.resetStep = -1;
@@ -438,6 +439,8 @@ void CasalProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::MidiB
     fs.high = bank.getTransposeHigh();
     fs.transposeOn = transposeOn && ! bindOn;
     fs.followOn = followOn && ! bindOn;
+    if (! fs.transposeOn && ! fs.followOn) // input off (or MIDI Bind): a transposition left latched goes away
+        follow.reset();
     const bool capturingNow = capturing.load (std::memory_order_relaxed);
     const int recallFirst = bank.getRecallNote();
     const bool rangeOn = fs.transposeOn || fs.followOn;
@@ -584,7 +587,9 @@ void CasalProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::MidiB
         thruScratch.clear();
     }
 
-    transport.transpose = (fs.transposeOn ? follow.transpose() : 0) + bank.getHostTranspose(); // live transposition (MIDI + host parameter)
+    const int played = fs.transposeOn ? follow.transpose() : 0;
+    midiTranspose.store (played, std::memory_order_relaxed);
+    transport.transpose = played + bank.getHostTranspose(); // live transposition (MIDI + host parameter)
     transport.trackOffset = bank.getTrackOffset();
     transport.bendRange = bank.getBendRange();
     transport.slideMode = bank.getSlideMode();

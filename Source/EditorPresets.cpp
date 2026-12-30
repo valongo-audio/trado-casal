@@ -768,18 +768,6 @@ std::unique_ptr<juce::AlertWindow> TradoEditor::createSongChoiceWindow (const ju
     return alert;
 }
 
-std::unique_ptr<juce::AlertWindow> TradoEditor::createSongConfirmWindow (const juce::String& name, int parts)
-{
-    auto alert = std::make_unique<juce::AlertWindow> ("Load song \"" + name + "\"",
-                                                      "This song has " + juce::String (parts) + (parts == 1 ? " part" : " parts") + ": it replaces every part "
-                                                      "of the project (steps, names, lengths, grooves, Drummer recipes); the Drummer writes the parts that are only a recipe. "
-                                                      "It cannot be undone.",
-                                                      juce::MessageBoxIconType::WarningIcon, this);
-    alert->addButton ("Load", 1, juce::KeyPress (juce::KeyPress::returnKey));
-    alert->addButton ("Cancel", 0, juce::KeyPress (juce::KeyPress::escapeKey));
-    return alert;
-}
-
 void TradoEditor::askLoadSong (const trado::songfile::SongFile& t, const juce::String& name, const juce::String& note, int libraryIndex, const juce::File& file)
 {
     const auto self = juce::Component::SafePointer<TradoEditor> (this);
@@ -824,23 +812,28 @@ void TradoEditor::confirmReplaceWholeSong (const trado::songfile::SongFile& t, c
     const auto self = juce::Component::SafePointer<TradoEditor> (this);
     const int parts = static_cast<int> (t.parts.size());
 
-    auto* ask = new juce::AlertWindow ("Load song \"" + name + "\"",
-                                       "This session has changes that will be replaced by \"" + name + "\" (" + juce::String (parts)
-                                           + " parts). This cannot be undone.",
-                                       juce::MessageBoxIconType::WarningIcon, this);
-    ask->addButton ("Save, then load", 1, juce::KeyPress (juce::KeyPress::returnKey));
-    ask->addButton ("Discard changes", 2);
-    ask->addButton ("Cancel", 0, juce::KeyPress (juce::KeyPress::escapeKey));
-    ask->enterModalState (true, juce::ModalCallbackFunction::create ([self, t, note, libraryIndex, file] (int result)
+    const auto load = [self, t, note, libraryIndex, file]
     {
-        if (self == nullptr || result == 0) return;
-        const auto load = [self, t, note, libraryIndex, file]
-        {
-            if (self != nullptr) self->applyWholeSong (t, note, libraryIndex, file);
-        };
-        if (result == 2) return load();
-        if (result == 1) self->saveSongDialog (load);
-    }), true);
+        if (self != nullptr) self->applyWholeSong (t, note, libraryIndex, file);
+    };
+    // The file being loaded, when it is one of the user's: if Save writes that very file, the session already is what it holds, and
+    // loading the copy read before the save would take the changes away.
+    auto target = file;
+    if (target == juce::File() && libraryIndex >= 0 && libraryIndex < static_cast<int> (songLibrary.songs.size()))
+        if (const auto& entry = songLibrary.songs[static_cast<std::size_t> (libraryIndex)]; entry.fromUser)
+            target = entry.file;
+
+    unsaved::ask (unsavedWindow, "Load song \"" + name + "\"", "\"" + name + "\" (" + juce::String (parts) + (parts == 1 ? " part)" : " parts)"), this,
+                  [self, load, target]
+                  {
+                      if (self != nullptr)
+                          self->saveSongDialog ([self, load, target]
+                          {
+                              if (self != nullptr && (target == juce::File() || self->currentSongFile() != target))
+                                  load();
+                          });
+                  },
+                  load);
 }
 
 namespace
@@ -1011,14 +1004,16 @@ void TradoEditor::createGuidedSong()
     for (int slot = 0; slot < pattern.getNumParts() && ! anything; ++slot)
         anything = pattern.hasSteps (slot);
 
-    if (! anything)
+    if (! anything || songUnchanged())
     {
         apply();
         return;
     }
 
-    auto* alert = createSongConfirmWindow (juce::String::fromUTF8 (built->name.c_str()), static_cast<int> (built->partNames.size())).release();
-    alert->enterModalState (true, juce::ModalCallbackFunction::create ([apply] (int result) { if (result == 1) apply(); }), true);
+    const auto name = juce::String::fromUTF8 (built->name.c_str());
+    unsaved::ask (unsavedWindow, "New song \"" + name + "\"", "the new song", this,
+                  [self, apply] { if (self != nullptr) self->saveSongDialog (apply); },
+                  apply);
 }
 
 #if TRADO_UI_SNAPSHOT

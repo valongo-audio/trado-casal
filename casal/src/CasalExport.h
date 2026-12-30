@@ -2,8 +2,8 @@
 
 // Exporting a pattern or song as standard MIDI (docs/CASAL.md §4 bis, C21). Runs the same engine the plugin plays, offline, from ppq 0.
 // A whole song keeps one engine and the global step across its parts, like Song mode (C1, C135).
-// Message thread only (allocates). The file uses the instance's Transpose parameter, excludes live input (Transpose and Chord follow by
-// MIDI, recall) and Track offset (C55), and is bounded to [0, end) by Transport::offlineEnd.
+// Message thread only (allocates). The file uses the instance's Transpose parameter and the transposition played by MIDI, excludes the
+// rest of the live input (chords held with Chord follow, recall) and Track offset (C55), and is bounded to [0, end) by Transport::offlineEnd.
 #include "CasalCycle.h"
 #include "CasalEngine.h"
 #include "CasalSong.h"
@@ -34,9 +34,12 @@ inline int defaultPartBars (const Snapshot& s, int beatsPerBar = 4, int explicit
 struct PlaySettings
 {
     int bendRange = 2, slideMode = 0, portaTime = 40;
-    int transpose = 0; // the host Transpose parameter, in semitones
+    int transpose = 0; // the host Transpose parameter plus the transposition played by MIDI, in semitones
 
-    static PlaySettings of (const BankSnapshot& b) { return { b.bendRange, b.slideMode, b.portaTime, b.hostTranspose }; }
+    static PlaySettings of (const BankSnapshot& b, int midiTranspose = 0)
+    {
+        return { b.bendRange, b.slideMode, b.portaTime, b.hostTranspose + midiTranspose };
+    }
 };
 
 // The track of a multitrack export that this instance plays: it is rendered from the live bank with the instance's library, as it
@@ -46,6 +49,7 @@ struct LiveTrack
     int index = -1; // the song track; -1 = none
     const PatternBank* bank = nullptr;
     const ChordShapes* shapes = nullptr; // the instance's tables (the bank's voicing, strum and passing indices point there)
+    int midiTranspose = 0;               // the transposition played by MIDI, in semitones
 };
 
 namespace detail
@@ -177,7 +181,8 @@ inline juce::MidiFile exportMidi (const Pattern& pattern, const ChordShapes& sha
 // `barsPerPart == 0` uses each part's own `bars` if it has them, else its natural length (defaultPartBars); > 0 uses that fixed bar count for every part.
 // Format-0 file (single track with track name, tempo, time signature, part Marker meta-events, and sequential notes/CC/bend), matching Trado and
 // single-part export so dropping onto a DAW instrument track lands as one clean clip without prompting to split tracks.
-inline juce::MidiFile exportSongMidi (const PatternBank& bank, const ChordShapes& shapes, int barsPerPart = 0, int beatsPerBar = 4, double bpm = 120.0)
+inline juce::MidiFile exportSongMidi (const PatternBank& bank, const ChordShapes& shapes, int barsPerPart = 0, int beatsPerBar = 4, double bpm = 120.0,
+                                      int midiTranspose = 0)
 {
     beatsPerBar = std::clamp (beatsPerBar, 1, 16);
     bpm = std::clamp (bpm, 20.0, 400.0);
@@ -205,7 +210,7 @@ inline juce::MidiFile exportSongMidi (const PatternBank& bank, const ChordShapes
         cursor += (double) bars * beatsPerBar * kExportPpqn;
     }
 
-    const double end = detail::renderSongInto (bank, shapes, partBars, beatsPerBar, bpm, PlaySettings::of (snap), track);
+    const double end = detail::renderSongInto (bank, shapes, partBars, beatsPerBar, bpm, PlaySettings::of (snap, midiTranspose), track);
     track.addEvent (juce::MidiMessage::endOfTrack(), end);
     track.sort();
     track.updateMatchedPairs();
@@ -275,7 +280,7 @@ inline juce::MidiFile exportSongTrackMidi (const LoadedSong& song, int trackInde
     const PatternBank& source = isLive ? *live.bank : *tempBank;
     const auto& trackShapes = isLive && live.shapes != nullptr ? *live.shapes : shapes;
     const auto& ts = trackSnaps[(size_t) trackIndex];
-    const auto play = isLive ? PlaySettings::of (ts) : PlaySettings { ts.bendRange, ts.slideMode, ts.portaTime, 0 };
+    const auto play = isLive ? PlaySettings::of (ts, live.midiTranspose) : PlaySettings { ts.bendRange, ts.slideMode, ts.portaTime, 0 };
 
     juce::MidiMessageSequence trackSeq;
     const std::string trackName = song.tracks[(size_t) trackIndex].name.empty()
@@ -415,7 +420,7 @@ inline juce::MidiFile exportMultiTrackSongMidi (const LoadedSong& song, int bars
         const PatternBank& source = isLive ? *live.bank : *tempBank;
         const auto& trackShapes = isLive && live.shapes != nullptr ? *live.shapes : shapes;
         const auto& ts = trackSnaps[(size_t) t];
-        const auto play = isLive ? PlaySettings::of (ts) : PlaySettings { ts.bendRange, ts.slideMode, ts.portaTime, 0 };
+        const auto play = isLive ? PlaySettings::of (ts, live.midiTranspose) : PlaySettings { ts.bendRange, ts.slideMode, ts.portaTime, 0 };
 
         juce::MidiMessageSequence trackSeq;
         const std::string trackName = song.tracks[(size_t) t].name.empty()

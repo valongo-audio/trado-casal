@@ -364,6 +364,7 @@ if(TRADO_BUILD_TESTS)
         tests/test_activity.cpp
         tests/test_offline.cpp
         tests/test_midiexport.cpp
+        tests/test_externaldrag.cpp
         tests/test_midiinput.cpp
         tests/test_midithru.cpp
         tests/test_roles.cpp
