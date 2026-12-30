@@ -229,6 +229,7 @@ inline std::unique_ptr<juce::XmlElement> writeState (const BankSnapshot& b, cons
     xml->setAttribute ("wantedTrack", juce::String::fromUTF8 (b.wantedTrack.c_str()));
     xml->setAttribute ("songName", juce::String::fromUTF8 (b.link.name.c_str()));
     xml->setAttribute ("songFactory", juce::String::fromUTF8 (b.link.factory.c_str()));
+    xml->setAttribute ("songHeader", juce::String::fromUTF8 (b.link.header.c_str()));
     for (int i = 0; i < kPatterns; ++i)
     {
         auto child = writePattern (b.patterns[(size_t) i]);
@@ -347,6 +348,7 @@ inline std::optional<BankSnapshot> readState (const juce::XmlElement* xml, juce:
     b.link.track = xml->getStringAttribute ("songTrack").toStdString();
     b.link.name = xml->getStringAttribute ("songName").toStdString();
     b.link.factory = xml->getStringAttribute ("songFactory").toStdString();
+    b.link.header = xml->getStringAttribute ("songHeader").toStdString(); // optional: a project saved without it has none
     b.wantedTrack = xml->getStringAttribute ("wantedTrack").toStdString(); // validated by b.valid()
     const int own = xml->getIntAttribute ("ownHarmony", -1);
     if (own != 0 && own != 1)

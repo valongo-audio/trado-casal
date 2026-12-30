@@ -502,12 +502,12 @@ PresetPicker::PresetPicker (std::function<std::vector<Entry>()> listPresets) : t
     addTop (closeButton, 78);
     addTop (applyButton, 96, true);
 
-    saveSongButton.setTooltip ("Save song: every part as a song, each with the configuration it has (a Drummer recipe, plus the steps you placed over it; or the steps). "
+    saveSongButton.setTooltip ("Save the song to its file (without one it asks where): every part as a song, each with the configuration it has (a Drummer recipe, plus the steps you placed over it; or the steps). "
                                "Track settings and the note map are not stored");
     savePartButton.setTooltip ("Save part as song: the selected part alone as a song of 1 part. Loading it can replace one part");
     deleteButton.setTooltip ("Delete the selected song of yours from disk (the factory songs stay)");
-    loadFileButton.setTooltip ("Load a .tradosong file from anywhere on disk (you can also drop one on the window)");
-    saveFileButton.setTooltip ("Save the whole song (every part) as a .tradosong file anywhere on disk, to keep or share it");
+    loadFileButton.setTooltip ("Open a .tradosong file from anywhere on disk (you can also drop one on the window)");
+    saveFileButton.setTooltip ("Save the whole song (every part) to another .tradosong file; it is the song's file from then on");
     saveSongButton.onClick = [this] { if (onSaveSong) onSaveSong(); };
     savePartButton.onClick = [this] { if (onSavePartAsSong) onSavePartAsSong(); };
     deleteButton.onClick = [this] { deleteRow (table.getSelectedRow()); };

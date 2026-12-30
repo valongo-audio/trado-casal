@@ -79,8 +79,8 @@ public:
     bool isSending() const noexcept { return sending; }
 
     // The slot Pazo reads. Call it on every timer tick: while sending is on it claims a slot, rewrites it when something
-    // changed and keeps its heartbeat; off, the slot is released. Track is always "Drums" (Trado has no tracks in a song).
-    void publishPresence (std::string_view songName, int activePart, bool songMode, bool playing, uint32_t editRev, int64_t now) noexcept
+    // changed and keeps its heartbeat; off, the slot is released. `track` is the host's track name ("Drums" when it gives none).
+    void publishPresence (std::string_view track, std::string_view songName, int activePart, bool songMode, bool playing, uint32_t editRev, int64_t now) noexcept
     {
         if (! active || ! sending)
         {
@@ -97,7 +97,7 @@ public:
         }
 
         linkbus::Presence mine;
-        if (! linkbus::makePresence (mine, self, linkbus::Kind::trado, 0, "Drums", {}, {}, songName))
+        if (! linkbus::makePresence (mine, self, linkbus::Kind::trado, 0, track, {}, {}, songName))
             return;
         linkbus::setLiveState (mine, activePart, songMode, playing, editRev);
 

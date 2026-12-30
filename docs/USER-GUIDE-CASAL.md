@@ -141,7 +141,7 @@ This walkthrough loads a factory song so you hear parts, chords and tracks worki
 1. **Load a song.** On the first track, with Casal in front of the piano, click **Presets** (title bar). Search for **Sunny verse**, select it and press **Use**. It is in G Major, has five parts (*Intro, Verse, Chorus, Bridge, Last chorus*) and three tracks (*Chords*, *Bass* and *Guitar*). Press play: the *Chords* track sounds.
 2. **Read the chords.** The *Intro* row shows `I V vi IV` with `G D Em C` underneath. The numeral is the chord's **degree** in the scale; the letters are what actually sounds. Writing progressions in numerals is why they follow your key (see [Music theory](#music-theory-in-two-minutes)).
 3. **Change part.** Click **Chorus** in the song bar. Chords become `IV I V vi` and the figure changes: every part keeps its own chords and its own way of playing.
-4. **Add the bass.** On the bass track, load a second Casal. With **Link** lit (the default) it joins the song that is playing and takes the first free track, **Bass**. Both instances now play together on the same chords. (With Link off: save the song from the first instance with **File → Save song…**, import it in the second with **File → Import song from file…** and choose **Bass** in the track selector.)
+4. **Add the bass.** On the bass track, load a second Casal. With **Link** lit (the default) it joins the song that is playing and takes the first free track, **Bass**. Both instances now play together on the same chords. (With Link off: save the song from the first instance with **File → Save as…**, import it in the second with **File → Open…** and choose **Bass** in the track selector.)
 5. **Hear what Play as does.** On the piano track, try the three options over the `Em` chord with Pitch A = 0, 1, 2, 3:
 
    | Play as | What you hear |
@@ -151,7 +151,7 @@ This walkthrough loads a factory song so you hear parts, chords and tracks worki
    | **Notes** | One note per step from the G major scale: G, A, B, C. They **don't change with the chord**. |
 
 6. **Make it yours.** In the *Chorus*, click the `vi` block and choose `ii`: the chorus becomes C G D Am. Or drag the XY pad in **Generate**: right adds more notes, up adds intensity. **Undo** reverts anything.
-7. **Save.** **File → Save song** writes your changes. Songs saved in your songs folder (**File → Open folder → Songs**) show up under **Yours** in Presets.
+7. **Save.** **File → Save** writes your changes. Songs saved in your songs folder (**File → Open folder → Songs**) show up under **Yours** in Presets.
 
 ## Interface
 
@@ -434,22 +434,21 @@ Search by name, genre, use or style, tick **Favorites** to see only the songs yo
 ### Sharing a song between instances
 
 1. Load one Casal per line (chords, bass, lead) on different DAW tracks.
-2. In the first, choose a song and **File → Save song…**.
-3. In the others, **File → Import song from file…** (or drop the file onto the window) and choose another **track** in the selector.
+2. In the first, choose a song and **File → Save as…**.
+3. In the others, **File → Open…** (or drop the file onto the window) and choose another **track** in the selector.
 
 Each instance plays its track and all of them share parts and chords. When another instance saves the song, a **Reload** button appears beside the track label.
 
 | File | What it does |
 | --- | --- |
-| **Save song / Save song…** | Re-reads the file, rewrites **only this instance's track** plus the chords, names and keys you changed, and saves. The last one to save wins. |
-| **Save song as…** | Saves to another file. |
-| **Reload song** | Re-reads the file. Discards unsaved changes after asking. |
+| **Save** | Writes to the song's file: it re-reads it, rewrites **only this instance's track** plus the chords, names and keys you changed, and saves. The last one to save wins. Without a file (a new, factory or Pazo song) it is **Save as…**. |
+| **Save as…** | Writes the song to another file, which becomes the current one. If that file is a song with other tracks, it asks whether to replace it or add this track to it. |
 | **Own harmony** | This track uses its own chords. |
 | **Transpose song…** | Moves the key of all parts. |
 | **Song info…** | Name, description, genre, use, energy, tempo and tags, so you can find the song later in Presets. |
 | **Import song from clipboard** | Imports a song written as JSON in your clipboard. |
 
-An asterisk `*` next to the song name means unsaved changes. Before replacing edited work, choose **Save, then load**, **Discard changes**, or **Cancel**. Factory and unnamed songs are saved to a new file; cancelling or failing to save keeps the current work. Switching track keeps your edits in a working copy until you save.
+An asterisk `*` next to the song name means unsaved changes. Before replacing edited work, choose **Save, then load**, **Discard changes**, or **Cancel**. A song without a file (new, factory or from Pazo) is saved through **Save as…**; cancelling or failing to save keeps the current work. Switching track keeps your edits in a working copy until you save.
 
 ### Link: keep several instances together
 
@@ -466,7 +465,7 @@ Turn Link off on an instance to let it go its own way. With Trado, **Link** also
 
 ### The ≡ File menu
 
-Save and load songs, **Import .mid…**, **Detect chords from .mid…**, **Save chord lane as progression…**, **Save part as style…**, **Randomize all lanes**, **Open folder** shortcuts (songs and user data), **Settings…**.
+**New song**, **Open…**, **Save**, **Save as…**, **Song info…**, **Import .mid…**, **Detect chords from .mid…**, **Save chord lane as progression…**, **Save part as style…**, **Randomize all lanes**, **Open folder** shortcuts (songs and user data), **Settings…**.
 
 ### Export and drag as MIDI
 

@@ -50,6 +50,7 @@ class CasalEditor : public juce::AudioProcessorEditor,
 public:
     explicit CasalEditor (CasalProcessor&);
 #if CASAL_UI_SNAPSHOT
+    void tickForSnapshot() { timerCallback(); }
     void openNewSongSheetForSnapshot() { openNewSongSheet(); }   // the snapshot tool draws the sheet and the song it makes
     void selectComposeTabForSnapshot (casal::ui::ComposeTab tab) { selectComposeTab (tab); }
     void createGuidedSongForSnapshot() // as Create song, without the question a fresh instance would ask
@@ -60,6 +61,116 @@ public:
         if (built)
             loadGuidedSong (*built, choice, false);
     }
+    void setPaletteOpenForSnapshot (bool open) { setPaletteOpen (open); }
+    void setPaletteTabForSnapshot (casal::palette::Tab tab)
+    {
+        if (paletteView != nullptr)
+            paletteView->setTabForSnapshot (tab);
+        shownPaletteSig = 0;
+        refreshPalette();
+    }
+    void selectChordForSnapshot (int idx)
+    {
+        if (chordLane != nullptr)
+        {
+            chordLane->setSelectedBlock (idx);
+            shownPaletteSig = 0;
+            refreshPalette();
+        }
+    }
+    void openChordMenuForSnapshot (int idx)
+    {
+        if (chordLane != nullptr)
+            chordLane->openMenuForSnapshot (idx);
+    }
+    void setChordHoverForSnapshot (int block, int menuBlock)
+    {
+        if (chordLane != nullptr)
+            chordLane->setHoverForSnapshot (block, menuBlock);
+    }
+    void setPaletteHoverForSnapshot (int cardIdx, bool pressed = false, bool onPlus = false)
+    {
+        if (paletteView != nullptr)
+            paletteView->setHoverForSnapshot (cardIdx, pressed, onPlus);
+    }
+    void refreshAfterChordEditForSnapshot()
+    {
+        shownPaletteSig = 0;
+        if (chordLane != nullptr)
+            chordLane->repaint();
+        refreshPalette();
+        updateProgressionButton();
+        repaint();
+    }
+    void setPadVisualPointForSnapshot (double x01, double y01)
+    {
+        pad.setPos ({ juce::jlimit (0.0, 1.0, x01), juce::jlimit (0.0, 1.0, y01) });
+    }
+    void commitPadForSnapshot (int x, int y)
+    {
+        pad.setPoint (x, y);
+        generateNow();
+        syncRecipeControls();
+        repaint();
+    }
+    void stepStyleForSnapshot (int dir) { stepStyle (dir); }
+    juce::Point<float> padPointForSnapshot (double x01, double y01) const
+    {
+        const auto area = pad.getLocalBounds().withTrimmedBottom (trado::ui::PadView::kLabelHeight).toFloat();
+        const juce::Point<float> local {
+            area.getX() + static_cast<float> (juce::jlimit (0.0, 1.0, x01)) * area.getWidth(),
+            area.getY() + static_cast<float> (1.0 - juce::jlimit (0.0, 1.0, y01)) * area.getHeight()
+        };
+        return getLocalPoint (&pad, local);
+    }
+    juce::Point<float> targetPointForSnapshot (const juce::String& target) const
+    {
+        const auto centreOf = [this] (const juce::Component& c) -> juce::Point<float>
+        {
+            return getLocalPoint (&c, c.getLocalBounds().getCentre().toFloat());
+        };
+        if (target == "palette_btn")   return centreOf (paletteToggle);
+        if (target == "style_btn")     return centreOf (styleBrowse);
+        if (target == "style_prev")    return centreOf (stylePrev);
+        if (target == "style_next")    return centreOf (styleNext);
+        if (target == "reroll")        return centreOf (genDice);
+        if (target == "view_compose")  return getLocalPoint (&viewToggle, juce::Point<float> (viewToggle.getWidth() * 0.25f, viewToggle.getHeight() * 0.5f));
+        if (target == "view_lanes")    return getLocalPoint (&viewToggle, juce::Point<float> (viewToggle.getWidth() * 0.75f, viewToggle.getHeight() * 0.5f));
+        if (target == "pad")
+        {
+            const auto pos = pad.getPos();
+            return padPointForSnapshot (pos.x, pos.y);
+        }
+        if (target.startsWith ("pad:"))
+        {
+            const auto rest = target.fromFirstOccurrenceOf ("pad:", false, false);
+            const double x = rest.upToFirstOccurrenceOf (",", false, false).getDoubleValue() / 100.0;
+            const double y = rest.fromFirstOccurrenceOf (",", false, false).getDoubleValue() / 100.0;
+            return padPointForSnapshot (x, y);
+        }
+        if (target.startsWith ("chord:") && chordLane != nullptr)
+        {
+            const int idx = target.fromFirstOccurrenceOf ("chord:", false, false).getIntValue();
+            return getLocalPoint (chordLane.get(), chordLane->blockBoundsForSnapshot (idx).getCentre());
+        }
+        if (target.startsWith ("chord_menu:") && chordLane != nullptr)
+        {
+            const int idx = target.fromFirstOccurrenceOf ("chord_menu:", false, false).getIntValue();
+            return getLocalPoint (chordLane.get(), chordLane->menuIconBoundsForSnapshot (idx).getCentre());
+        }
+        if (target.startsWith ("palette_tab:") && paletteView != nullptr)
+        {
+            const int idx = target.fromFirstOccurrenceOf ("palette_tab:", false, false).getIntValue();
+            return getLocalPoint (paletteView.get(), paletteView->tabBoundsForSnapshot (idx).getCentre().toFloat());
+        }
+        if (target.startsWith ("palette_card:") && paletteView != nullptr)
+        {
+            const int idx = target.fromFirstOccurrenceOf ("palette_card:", false, false).getIntValue();
+            return getLocalPoint (paletteView.get(), paletteView->cardBoundsForSnapshot (idx).getCentre());
+        }
+        return getLocalBounds().getCentre().toFloat();
+    }
+    const casal::ui::PaletteView* paletteViewForSnapshot() const { return paletteView.get(); }
 #endif
     ~CasalEditor() override;
 
@@ -78,8 +189,9 @@ private:
     void applyLaneVisibility();
     void onActivePatternChanged();
     void updateVoiceEnabled();
-    void saveSong (bool ask, std::function<void()> then = {});
-    bool saveSongTo (juce::File file, bool confirmed = false, std::function<void()> then = {}); // false: not written (a failure, or waiting for the user to confirm)
+    enum class Existing { ask, replace, addTrack }; // Save as onto another song that holds other tracks
+    void saveSong (bool ask, std::function<void()> then = {}); // Save (ask false) and Save as (ask true)
+    bool saveSongTo (juce::File file, bool confirmed = false, std::function<void()> then = {}, Existing existing = Existing::ask); // false: not written (a failure, or waiting for the user to confirm)
     void loadSongFile();
     void openSongFile (const juce::File& file); // what the "Load file..." chooser and a drop share
     void reloadSong();
@@ -351,6 +463,10 @@ private:
     int chosenPart();
     juce::Rectangle<int> songInfoBox;                  // the song's name, key and tempo, at the right of Presets
     std::optional<casal::SongInfo> pendingInfo;               // what the Song info dialog set: written into the file on the next save
+    juce::Component::SafePointer<juce::AlertWindow> infoWindow; // Song info while it is open
+    std::pair<unsigned, unsigned> infoSongMark;                 // songMark() when it opened
+    // Moves when the host loads a state or a Pazo patch writes the song: what Song info shows is then out of date.
+    std::pair<unsigned, unsigned> songMark() const { return { casalProcessor.getStateLoads(), casalProcessor.getLivePatchWrites() }; }
     juce::var& songBase;                               // the processor's: it outlives the window
     std::vector<std::string> trackNames;
     int songCachedParts = 1;

@@ -145,6 +145,38 @@ inline SongInfo songInfoOf (const juce::var& root)
     return i;
 }
 
+// What a song says about itself besides its name, as the project keeps it (SongLink::header): "" if it says nothing, or too much.
+inline const char* const kSongHeaderKeys[] = { "description", "use", "bpm", "energy", "tags", "key" };
+inline std::string songHeaderOf (const juce::var& root)
+{
+    if (! preset::isJsonObject (root))
+        return {};
+    juce::var header (new juce::DynamicObject());
+    for (const auto* k : kSongHeaderKeys)
+        if (root.hasProperty (k))
+            header.getDynamicObject()->setProperty (k, root[k]);
+    if (header.getDynamicObject()->getProperties().isEmpty())
+        return {};
+    auto text = juce::JSON::toString (header, true).toStdString();
+    return text.size() <= (size_t) kMaxSongHeader ? text : std::string();
+}
+
+// The root of a song of which only what the project kept is left (a project reopened with a song that has no file): what the writer
+// starts from. It has no tracks and no parts.
+inline juce::var songRootNamed (const std::string& name, const std::string& header = {})
+{
+    auto* o = new juce::DynamicObject();
+    o->setProperty ("format", kPresetFormat);
+    o->setProperty ("version", kPresetVersion);
+    if (! name.empty())
+        o->setProperty ("name", juce::String::fromUTF8 (name.c_str()));
+    const auto kept = juce::JSON::parse (juce::String::fromUTF8 (header.c_str()));
+    for (const auto* k : kSongHeaderKeys)
+        if (kept.hasProperty (k))
+            o->setProperty (k, kept[k]);
+    return juce::var (o);
+}
+
 // "" if the fields are what readSongFile accepts, else why not.
 inline juce::String validateSongInfo (const SongInfo& i)
 {
@@ -419,6 +451,8 @@ inline juce::String writeSongFile (const juce::var& base, const std::string& tra
     obj->setProperty ("format", kPresetFormat);
     obj->setProperty ("version", kPresetVersion);
     obj->removeProperty ("active");
+    // A base without tracks (a new song, or only the header a project kept) has no parts that follow its key: each part writes its own.
+    const bool songHasKey = root.hasProperty ("key") && (root.hasProperty ("tracks") || root.hasProperty ("patterns"));
 
     // A song of one track written as `patterns` becomes a list of tracks (its names move to the parts).
     juce::Array<juce::var> tracks;
@@ -460,7 +494,6 @@ inline juce::String writeSongFile (const juce::var& base, const std::string& tra
                 return true;
         return false;
     };
-    const bool songHasKey = root.hasProperty ("key");
     for (int i = 0; i < kPatterns; ++i)
     {
         const bool named = ! bank.names[(size_t) i].empty();

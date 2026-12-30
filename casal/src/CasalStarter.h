@@ -22,8 +22,6 @@ inline bool writeStarterStyle (PatternBank& bank, const Library& lib)
     const auto& style = lib.styles.items[(size_t) index];
     snap = generate (snap, style, lib.sources(), kStarterSeed, kStarterX, kStarterY);
     applySuggested (snap, style);
-    snap.laneOn[(size_t) Cc1] = true;
-    snap.laneOn[(size_t) Cc2] = true;
     snap.ccNumber[0] = 1;
     snap.ccNumber[1] = 74;
     bank.slot (0).load (snap);

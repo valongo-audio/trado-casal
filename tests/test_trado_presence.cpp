@@ -112,8 +112,21 @@ TEST (trado_presence_follows_send_to_casal_and_leaves_with_the_instance)
         CHECK (p.kind == linkbus::Kind::trado);
         CHECK (p.idView() == processor.getLinkId());
         CHECK (p.songNameView() == "Neon Live");
-        CHECK (p.trackView() == "Drums");
+        CHECK (p.trackView() == "Drums"); // the host gave no track name
         CHECK (p.activePart == 0 && p.songMode == 0 && p.playing == 0);
+
+        // The host's track name, followed on a rename; an empty one falls back to "Drums".
+        juce::AudioProcessor::TrackProperties track;
+        for (const auto& [given, shown] : { std::pair<const char*, const char*> { "QA Reza", "QA Reza" },
+                                            { "  QA Drums Renamed ", "QA Drums Renamed" },
+                                            { "", "Drums" } })
+        {
+            track.name = juce::String (given);
+            processor.updateTrackProperties (track);
+            ticks (processor);
+            CHECK (bench.first().trackView() == shown);
+            CHECK (bench.slots() == 1);
+        }
 
         const auto listed = pazolink::list (bench.reader).json;
         CHECK (listed.find ("\"kind\":\"trado\"") != std::string::npos);
@@ -267,4 +280,158 @@ TEST (trado_part_rate_live_pull_serializes_all_five_parts)
     TradoProcessor reloaded;
     CHECK (loadRateSong (reloaded, juce::JSON::toString (payload).toStdString()));
     checkRateParts (reloaded.getPattern(), expected);
+}
+
+namespace
+{
+// Pazo's push as the processor takes it: the patch file for this instance, then the push generation.
+juce::String pushSong (PresenceBench& bench, TradoProcessor& processor, const char* songJson)
+{
+    ticks (processor); // the edit revision the patch is checked against
+    auto* patch = new juce::DynamicObject();
+    patch->setProperty ("id", juce::String (processor.getLinkId()));
+    patch->setProperty ("kind", "trado");
+    patch->setProperty ("edit_rev", static_cast<juce::int64> (processor.getEditRev()));
+    patch->setProperty ("payload", juce::JSON::parse (songJson));
+    const auto live = bench.dir.getChildFile ("live");
+    CHECK (live.createDirectory());
+    CHECK (liveedit::writeAtomically (liveedit::patchFile (live, processor.getLinkId()), juce::JSON::toString (juce::var (patch))));
+    CHECK (bench.reader.bump (linkbus::Generation::push));
+    ticks (processor);
+    return juce::JSON::parse (liveedit::ackFile (live, processor.getLinkId()).loadFileAsString())["status"].toString();
+}
+} // namespace
+
+// The song Pazo sends over Link is the current one: it showed the name of the song it replaced, and Save wrote over that song's file.
+TEST (trado_live_patch_of_another_song_takes_its_name)
+{
+    juce::ScopedJuceInitialiser_GUI gui;
+    PresenceBench bench;
+    TradoProcessor processor;
+    processor.startLink (bench.mailbox, bench.name.c_str());
+    ticks (processor);
+    processor.getDrummerState().song = { "Funk lento", false, 1 };
+
+    CHECK (pushSong (bench, processor, R"({"schema":1,"type":"song","name":"Cobre en movimiento",
+        "parts":[{"length":16,"rows":[{"instrument":"kick","steps":"1000100010001000"}]}]})") == "applied");
+    CHECK (processor.getDrummerState().song.name == "Cobre en movimiento");
+    CHECK (! processor.getDrummerState().song.savesToItsFile()); // Save asks: a file of this name would be another song
+
+    juce::MemoryBlock state;
+    processor.getStateInformation (state);
+    TradoProcessor reopened;
+    reopened.setStateInformation (state.getData(), static_cast<int> (state.getSize()));
+    CHECK (reopened.getDrummerState().song.name == "Cobre en movimiento");
+    CHECK (! reopened.getDrummerState().song.savesToItsFile());
+}
+
+// An edit of the current song keeps its file and its factory mark; a song that has no name yet stays without one.
+TEST (trado_live_patch_of_the_current_song_keeps_how_it_saves)
+{
+    juce::ScopedJuceInitialiser_GUI gui;
+    PresenceBench bench;
+    TradoProcessor processor;
+    processor.startLink (bench.mailbox, bench.name.c_str());
+    ticks (processor);
+    auto& song = processor.getDrummerState().song;
+    const auto edit = [&] (const char* name)
+    {
+        return pushSong (bench, processor, (juce::String (R"({"schema":1,"type":"song","name":")") + name
+                                            + R"(","parts":[{"length":16,"rows":[{"instrument":"kick","steps":"1000000010000000"}]}]})").toRawUTF8());
+    };
+
+    CHECK (edit ("Trado song") == "applied"); // what a pull calls a song without a name
+    CHECK (song.name.empty());
+
+    song = { "Funk lento", false, 1 };
+    song.file = "/songs/Funk lento.tradosong";
+    CHECK (edit ("Funk lento") != "error");
+    CHECK (song.name == "Funk lento" && song.savesToItsFile());
+
+    song = { "Funk lento", true, 1 };
+    CHECK (edit ("Funk lento") != "error");
+    CHECK (song.factory && ! song.savesToItsFile());
+}
+
+namespace
+{
+juce::var pullSong (PresenceBench& bench, TradoProcessor& processor)
+{
+    CHECK (bench.reader.bump (linkbus::Generation::pull));
+    ticks (processor);
+    const auto file = liveedit::snapshotFile (bench.dir.getChildFile ("live"), processor.getLinkId());
+    return juce::JSON::parse (file.loadFileAsString())["payload"];
+}
+
+void checkHeader (const juce::var& song)
+{
+    CHECK (song["description"].toString() == "Night drive");
+    CHECK (song["use"].toString() == "video");
+    CHECK (static_cast<int> (song["energy"]) == 4);
+    CHECK (static_cast<int> (song["bpm"]) == 122);
+    CHECK (song["tags"].size() == 2 && song["tags"][0].toString() == "house" && song["tags"][1].toString() == "dark");
+}
+} // namespace
+
+// What a song Pazo sends says about itself has no file to be read from: the instance keeps it, in the project too.
+TEST (trado_live_patch_song_header_is_kept_across_save_and_reopen)
+{
+    juce::ScopedJuceInitialiser_GUI gui;
+    PresenceBench bench;
+    TradoProcessor processor;
+    processor.startLink (bench.mailbox, bench.name.c_str());
+    ticks (processor);
+
+    CHECK (pushSong (bench, processor, R"({"schema":1,"type":"song","name":"Afterglow","description":"Night drive","use":"video",
+        "energy":4,"bpm":122,"tags":["house","dark"],"parts":[{"length":16,"rows":[{"instrument":"kick","steps":"1000100010001000"}]}]})") == "applied");
+    checkHeader (pullSong (bench, processor));
+
+    juce::MemoryBlock state;
+    processor.getStateInformation (state);
+    TradoProcessor reopened;
+    reopened.setStateInformation (state.getData(), static_cast<int> (state.getSize()));
+    reopened.startLink (bench.mailbox, bench.name.c_str());
+    ticks (reopened);
+    checkHeader (pullSong (bench, reopened));
+}
+
+TEST (trado_live_patch_song_header_follows_the_song)
+{
+    juce::ScopedJuceInitialiser_GUI gui;
+    PresenceBench bench;
+    TradoProcessor processor;
+    processor.startLink (bench.mailbox, bench.name.c_str());
+    ticks (processor);
+    const auto& song = processor.getDrummerState().song;
+    const auto rows = juce::String (R"("parts":[{"length":16,"rows":[{"instrument":"kick","steps":"STEPS"}]}]})");
+    const auto push = [&] (const char* head, const char* steps)
+    {
+        return pushSong (bench, processor, (juce::String (head) + rows.replace ("STEPS", steps)).toRawUTF8());
+    };
+
+    CHECK (push (R"({"schema":1,"type":"song","name":"Afterglow","bpm":122,"tags":["house"],)", "1000100010001000") == "applied");
+
+    // an edit of the same song that says nothing about it keeps what it had
+    CHECK (push (R"({"schema":1,"type":"song","name":"Afterglow",)", "1000000010000000") != "error");
+    CHECK (song.meta.bpm == 122 && song.meta.tags.size() == 1);
+
+    // one that does replaces it
+    CHECK (push (R"({"schema":1,"type":"song","name":"Afterglow","bpm":90,)", "1000000010000000") != "error");
+    CHECK (song.meta.bpm == 90);
+
+    // what Save writes: the file's header under what the instance holds
+    trado::songfile::SongMeta saved;
+    saved.description = "From the file";
+    saved.bpm = 100;
+    const auto meta = trado::songfile::over (saved, song.meta);
+    CHECK (meta.description == "From the file" && meta.bpm == 90);
+
+    CHECK (trado::songfile::saveSong (processor.getPattern(), processor.getDrummerState(), bench.dir, "Afterglow", nullptr, {}, &meta));
+    const auto file = juce::JSON::parse (trado::songfile::songFile (bench.dir, "Afterglow").loadFileAsString());
+    CHECK (static_cast<int> (file["bpm"]) == 90);
+    CHECK (file["description"].toString() == "From the file");
+
+    // another song does not inherit the previous one's
+    CHECK (push (R"({"schema":1,"type":"song","name":"Cobre",)", "1000100010001000") != "error");
+    CHECK (song.name == "Cobre" && song.meta.empty());
 }

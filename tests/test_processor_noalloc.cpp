@@ -1050,6 +1050,13 @@ TEST (trado_live_pull_writes_unsaved_edits_with_gen_and_edit_rev)
     CHECK (snap["track"].toString() == "Drums");
     CHECK (! snap.hasProperty ("last_patch_cancelled"));
 
+    juce::AudioProcessor::TrackProperties track;
+    track.name = juce::String ("QA Drums Renamed");
+    rig.sim.processor.updateTrackProperties (track);
+    CHECK (rig.pull()["track"].toString() == "QA Drums Renamed");
+    track.name = juce::String();
+    rig.sim.processor.updateTrackProperties (track);
+
     const auto parsed = trado::songfile::parseAndValidate (juce::JSON::toString (snap["payload"]).toStdString());
     CHECK (parsed.parsed && parsed.report.ok());
     CHECK (parsed.value.parts.size() == 2);

@@ -974,6 +974,30 @@ void writeState (const Pattern& pattern, const DrummerState* drummerState, juce:
         root.setAttribute ("song", juce::String::fromUTF8 (drummerState->song.name.c_str()));
         root.setAttribute ("songFactory", drummerState->song.factory ? 1 : 0);
         root.setAttribute ("songSaved", juce::String (static_cast<juce::uint64> (drummerState->song.savedFingerprint)));
+
+        if (! drummerState->song.file.empty()) // optional too: the file Save writes
+            root.setAttribute ("songFile", juce::String::fromUTF8 (drummerState->song.file.c_str()));
+
+        if (drummerState->song.unfiled) // optional, so a project without it loads as before
+            root.setAttribute ("songUnfiled", 1);
+    }
+
+    // What the current song says about itself (also a song without a name yet), optional too.
+    if (drummerState != nullptr && ! drummerState->song.meta.empty())
+    {
+        const auto& meta = drummerState->song.meta;
+        auto header = std::make_unique<juce::DynamicObject>();
+        juce::Array<juce::var> tags;
+
+        for (const auto& tag : meta.tags)
+            tags.add (juce::String::fromUTF8 (tag.c_str()));
+
+        header->setProperty ("description", juce::String::fromUTF8 (meta.description.c_str()));
+        header->setProperty ("use", juce::String::fromUTF8 (meta.use.c_str()));
+        header->setProperty ("energy", meta.energy);
+        header->setProperty ("bpm", meta.bpm);
+        header->setProperty ("tags", tags);
+        root.setAttribute ("songHeader", juce::JSON::toString (juce::var (header.release()), true));
     }
 
     const auto text = root.toString (juce::XmlElement::TextFormat().singleLine().withoutHeader());
@@ -1028,14 +1052,34 @@ bool readState (Pattern& pattern, DrummerState* drummerState, const void* data, 
 
     // The current song. Invalid rejects the state.
     drummer::DrummerState::CurrentSong currentSong;
-    int songFactory = 0;
+    int songFactory = 0, songUnfiled = 0;
 
-    if (xml->getStringAttribute ("song").length() > 256 || ! parseOptionalInt (*xml, "songFactory", 0, 0, 1, songFactory)
+    if (xml->getStringAttribute ("song").length() > 256 || xml->getStringAttribute ("songFile").length() > 4096 || ! parseOptionalInt (*xml, "songFactory", 0, 0, 1, songFactory)
+        || ! parseOptionalInt (*xml, "songUnfiled", 0, 0, 1, songUnfiled)
         || ! parseOptionalUnsigned (*xml, "songSaved", 0, std::numeric_limits<std::uint64_t>::max(), currentSong.savedFingerprint))
         return fail ("invalid song metadata");
 
     currentSong.name = xml->getStringAttribute ("song").toStdString();
+    currentSong.file = xml->getStringAttribute ("songFile").toStdString();
     currentSong.factory = songFactory != 0;
+    currentSong.unfiled = songUnfiled != 0;
+
+    if (const auto text = xml->getStringAttribute ("songHeader"); text.isNotEmpty())
+    {
+        const auto header = juce::JSON::parse (text);
+
+        if (! header.isObject())
+            return fail ("invalid song metadata");
+
+        currentSong.meta.description = header["description"].toString().toStdString();
+        currentSong.meta.use = header["use"].toString().toStdString();
+        currentSong.meta.energy = static_cast<int> (header["energy"]);
+        currentSong.meta.bpm = static_cast<int> (header["bpm"]);
+
+        if (const auto* tags = header["tags"].getArray())
+            for (const auto& tag : *tags)
+                currentSong.meta.tags.push_back (tag.toString().toStdString());
+    }
 
     // Host sync: missing means on. Generate density: missing means 50 %.
     int sync = 1;

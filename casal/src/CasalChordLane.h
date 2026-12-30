@@ -64,6 +64,22 @@ public:
     std::function<void (int)> onAuditionBlockStart;
     std::function<void ()> onAuditionBlockStop;
 
+#if CASAL_UI_SNAPSHOT
+    void openMenuForSnapshot (int cellIndex)
+    {
+        setSelectedBlock (cellIndex);
+        openMenu (cellIndex);
+    }
+    juce::Rectangle<float> blockBoundsForSnapshot (int i) const { return blockBounds (i); }
+    juce::Rectangle<float> menuIconBoundsForSnapshot (int i) const { return menuIconBounds (blockBounds (i)); }
+    void setHoverForSnapshot (int block, int menuBlock)
+    {
+        hoverBlock = block;
+        hoverMenuBlock = menuBlock;
+        repaint();
+    }
+#endif
+
     // Editor timer: the playing global step (-1 stopped). Repaints when the playing chord or anything shown changes.
     void tick (long long globalStep)
     {
@@ -559,7 +575,12 @@ private:
         menu.addSeparator();
         menu.addSubMenu ("Block", blockMenu);
 
-        menu.showMenuAsync (juce::PopupMenu::Options().withTargetScreenArea (localAreaToGlobal (blockBounds (cellIndex).toNearestInt())),
+        auto menuOpts = juce::PopupMenu::Options().withTargetScreenArea (localAreaToGlobal (blockBounds (cellIndex).toNearestInt()));
+#if CASAL_UI_SNAPSHOT
+        if (auto* top = getTopLevelComponent())
+            menuOpts = menuOpts.withParentComponent (top);
+#endif
+        menu.showMenuAsync (menuOpts,
                             [safe = juce::Component::SafePointer<ChordLaneView> (this), cellIndex, suggestions, borrowedOpts] (int result)
                             {
                                 if (safe == nullptr || result == 0)

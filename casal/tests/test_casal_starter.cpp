@@ -3,6 +3,7 @@
 #include "CasalSong.h"
 #include "CasalStarter.h"
 #include "CasalState.h"
+#include "CasalSynthProfiles.h"
 
 TEST (casal_starter_writes_horizon_style_with_valid_recipe)
 {
@@ -25,11 +26,57 @@ TEST (casal_starter_writes_horizon_style_with_valid_recipe)
     CHECK (bank.recipe (0).seed == casal::starter::kStarterSeed);
     CHECK (bank.recipe (0).x == casal::starter::kStarterX);
     CHECK (bank.recipe (0).y == casal::starter::kStarterY);
-    CHECK (bank.slot (0).laneOn (casal::Cc1));
-    CHECK (bank.slot (0).laneOn (casal::Cc2));
+    CHECK (! bank.slot (0).laneOn (casal::Cc1)); // a CC lane sends nothing until the user switches it on
+    CHECK (! bank.slot (0).laneOn (casal::Cc2));
+    CHECK (! bank.slot (0).laneOn (casal::Cc3));
     CHECK (bank.slot (0).ccNumber (casal::Cc1) == 1);
     CHECK (bank.slot (0).ccNumber (casal::Cc2) == 74);
     CHECK (! bank.recipe (1).has());
+}
+
+TEST (casal_style_never_switches_a_cc_lane_on_and_keeps_the_users_switch)
+{
+    const auto lib = casal::factoryLibrary();
+    CHECK (lib != nullptr);
+    if (lib == nullptr)
+        return;
+    const int index = lib->styles.names.indexOf (casal::starter::kStarterStyle); // draws cc1 and cc2
+    CHECK (index >= 0);
+    if (index < 0)
+        return;
+    const auto& style = lib->styles.items[(size_t) index];
+    const auto fresh = casal::Pattern::newSongSnapshot();
+    const auto off = casal::generate (fresh, style, lib->sources(), 1, 55, 60);
+    for (int l = casal::Cc1; l <= casal::Cc3; ++l)
+        CHECK (! off.laneOn[(size_t) l]);
+
+    auto mine = off;
+    mine.laneOn[(size_t) casal::Cc1] = true;
+    const auto again = casal::generate (mine, style, lib->sources(), 2, 55, 60);
+    CHECK (again.laneOn[(size_t) casal::Cc1]);
+    CHECK (! again.laneOn[(size_t) casal::Cc2]);
+    CHECK (again.steps[(size_t) casal::Cc1] == casal::generate (fresh, style, lib->sources(), 2, 55, 60).steps[(size_t) casal::Cc1]); // the shape is there
+}
+
+TEST (casal_picking_a_synth_profile_switches_no_cc_lane_on)
+{
+    const auto lib = casal::factoryLibrary();
+    CHECK (lib != nullptr);
+    if (lib == nullptr)
+        return;
+    const auto table = casal::synth::factoryTable();
+    CHECK (table.profiles.size() >= 3);
+    casal::PatternBank bank;
+    CHECK (casal::starter::writeStarterStyle (bank, *lib));
+    std::vector<std::string> ids { std::string() }; // Generic
+    for (const auto& p : table.profiles)
+        ids.push_back (p.id);
+    for (const auto& id : ids)
+    {
+        CHECK (casal::synth::choose (bank, table, id));
+        for (int l = casal::Cc1; l <= casal::Cc3; ++l)
+            CHECK (! bank.slot (0).laneOn (l));
+    }
 }
 
 TEST (casal_starter_untouched_skips_warning_and_edits_mark_dirty)

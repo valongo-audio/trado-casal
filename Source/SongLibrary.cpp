@@ -283,14 +283,17 @@ bool savePartAsSong (const Pattern& pattern, const drummer::DrummerState& state,
 }
 
 bool saveSongToFile (const Pattern& pattern, const drummer::DrummerState& state, const juce::File& file, SavedCount* count,
-                     const UserStyles& user)
+                     const UserStyles& user, const SongMeta* meta)
 {
     const auto name = songNameFrom (file.getFileNameWithoutExtension());
 
     if (name.empty())
         return false;
 
-    const auto t = build (pattern, state, user, name, 0, pattern.getNumParts());
+    auto t = build (pattern, state, user, name, 0, pattern.getNumParts());
+
+    if (meta != nullptr)
+        applyMeta (t, *meta);
 
     if (! writeSongFile (t, file))
         return false;
@@ -301,9 +304,15 @@ bool saveSongToFile (const Pattern& pattern, const drummer::DrummerState& state,
     return true;
 }
 
-std::string songText (const Pattern& pattern, const drummer::DrummerState& state, const std::string& name, const UserStyles& user)
+std::string songText (const Pattern& pattern, const drummer::DrummerState& state, const std::string& name, const UserStyles& user,
+                      const SongMeta* meta)
 {
-    return writeSong (build (pattern, state, user, name, 0, pattern.getNumParts()));
+    auto t = build (pattern, state, user, name, 0, pattern.getNumParts());
+
+    if (meta != nullptr)
+        applyMeta (t, *meta);
+
+    return writeSong (t);
 }
 
 } // namespace trado::songfile

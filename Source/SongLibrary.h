@@ -97,9 +97,9 @@ bool savePartAsSong (const Pattern& pattern, const drummer::DrummerState& state,
 
 /** The whole song to `file` itself ("Save file…"), named after the file. False if the name is unusable or the write fails. */
 bool saveSongToFile (const Pattern& pattern, const drummer::DrummerState& state, const juce::File& file, SavedCount* count = nullptr,
-                     const UserStyles& user = {});
+                     const UserStyles& user = {}, const SongMeta* meta = nullptr);
 
 /** The whole song as the text of a song file, named `name` (Pazo's live snapshot, E78.5, D144): what "Save file…" would write, without writing it. */
-std::string songText (const Pattern& pattern, const drummer::DrummerState& state, const std::string& name, const UserStyles& user = {});
+std::string songText (const Pattern& pattern, const drummer::DrummerState& state, const std::string& name, const UserStyles& user = {}, const SongMeta* meta = nullptr);
 
 } // namespace trado::songfile

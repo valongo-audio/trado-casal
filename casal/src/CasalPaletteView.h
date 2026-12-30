@@ -71,6 +71,44 @@ public:
     palette::Tab activeTab() const noexcept { return tab; }
     const std::vector<palette::Card>& cards() const noexcept { return cardList; }
 
+#if CASAL_UI_SNAPSHOT
+    void setTabForSnapshot (palette::Tab next)
+    {
+        const int idx = std::clamp (static_cast<int> (next), 0, palette::kNumTabs - 1);
+        tabButtons[(size_t) idx].setToggleState (true, juce::dontSendNotification);
+        if (tab != next)
+        {
+            tab = next;
+            scrollOffset = 0;
+            if (onTabChanged)
+                onTabChanged();
+        }
+        repaint();
+    }
+    juce::Rectangle<int> tabBoundsForSnapshot (int idx) const
+    {
+        if (idx < 0 || idx >= palette::kNumTabs)
+            return {};
+        return tabButtons[(size_t) idx].getBounds();
+    }
+    juce::Rectangle<float> cardBoundsForSnapshot (int cardIdx) const
+    {
+        const int vis = visibleCount();
+        const int end = std::min ((int) cardList.size(), scrollOffset + vis);
+        if (cardIdx < scrollOffset || cardIdx >= end)
+            return {};
+        return cardBounds (cardIdx - scrollOffset, end - scrollOffset);
+    }
+    void setHoverForSnapshot (int cardIdx, bool pressed = false, bool onPlus = false)
+    {
+        hoveredIndex = cardIdx;
+        hoveredPlus = onPlus;
+        pressedIndex = pressed ? cardIdx : -1;
+        pressedOnPlus = pressed && onPlus;
+        repaint();
+    }
+#endif
+
     void setShowBindKeys (bool on)
     {
         if (showBindKeys != on)

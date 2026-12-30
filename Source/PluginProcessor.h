@@ -5,6 +5,7 @@
 #include "Activity.h"
 #include "ActivePartParam.h"
 #include "DiagLog.h"
+#include "HostTrackName.h"
 #include "TradoLink.h"
 #include "TradoLiveEdit.h"
 #include "Audition.h"
@@ -20,6 +21,8 @@
 #include "Scheduler.h"
 #include "StyleFilter.h"
 #include "Undo.h"
+
+#include <mutex>
 
 // Set by juce_add_plugin (NEEDS_MIDI_INPUT). Tools that compile this file outside the plugin target (the UI snapshot) do not get it: 0 there.
 #ifndef JucePlugin_WantsMidiInput
@@ -117,6 +120,7 @@ public:
     bool hasEditor() const override { return true; }
 
     const juce::String getName() const override { return "Trado"; }
+    void updateTrackProperties (const TrackProperties& properties) override;
     // Tied to the NEEDS_MIDI_INPUT flag of juce_add_plugin (JucePlugin_WantsMidiInput): while the flag is FALSE the host sends us no MIDI and the
     // input features  are inert; nothing else changes when the flag is granted.
     bool acceptsMidi() const override           { return JucePlugin_WantsMidiInput != 0; }
@@ -184,6 +188,7 @@ public:
     std::string getLiveNoteMapPreference() const { return liveNoteMapPreference; }
     void clearLiveNoteMapPreference() { liveNoteMapPreference.clear(); }
     std::string currentNoteMapName() const;
+    std::string linkTrackName() const; // the host's track name for Pazo, "Drums" without one
     void setLiveKitDirectoryForTests (const juce::File& dir) { liveKitDirOverride = dir; }
     bool isLivePatchWaiting() const noexcept { return liveStage.isArmed(); }
     /** Resyncs the publisher's observed part without writing to the mailbox (used after state load or structural song/part edits). */
@@ -364,6 +369,8 @@ private:
     std::atomic<int> linkPartTarget { -1 };
     std::atomic<bool> lastPlaying { false };
     trado::link::LinkPublisher linkPublisher; // message thread only
+    mutable std::mutex hostTrackMutex; // the host may name the track from any thread (never the audio one)
+    std::string hostTrackName;
     unsigned linkBlocks = 0;                  // message thread: last blockCount seen moving
     juce::uint32 linkBlocksAt = 0;            // message thread: timestamp of last blockCount advance
     void timerCallback() override;
@@ -390,7 +397,8 @@ private:
     void takeLivePatch();
     juce::String applyLivePatch (const trado::drummer::batch::BatchResult& plan, juce::int64 gen,
                                  const trado::rows::Layout* kitLayout = nullptr, int kitChannel = 0,
-                                 const std::string& kitName = {}, std::optional<bool> songMode = std::nullopt);
+                                 const std::string& kitName = {}, std::optional<bool> songMode = std::nullopt, const std::string& songName = {},
+                                 const trado::songfile::SongMeta& songMeta = {});
     void setLiveNotice (const juce::String& parts, int state);
     const trado::Pattern* waitingView (const trado::drummer::DrummerState*& state); // the state with the waiting part landed, or nullptr
     juce::File effectiveKitDirectory() const;

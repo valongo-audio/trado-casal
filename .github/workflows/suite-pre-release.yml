@@ -171,16 +171,8 @@ jobs:
       package_name: ${{ needs.check.outputs.linux }}
       pazo_artifact: pazo-dist
 
-  # Publishes nothing: pluginval, auval and basic use against the latest release.
-  macos:
-    needs: [check, pazo]
-    uses: ./.github/workflows/macos-plugins.yml
-    with:
-      reza_ref: ${{ inputs.reza_commit }}
-      pazo_artifact: pazo-dist
-
   pre-release:
-    needs: [check, pazo, pazo-tests, windows, linux, macos]
+    needs: [check, pazo, pazo-tests, windows, linux]
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:

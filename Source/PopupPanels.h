@@ -220,7 +220,7 @@ private:
     juce::TextButton favoritesChip { "Favorites" };
     juce::TableListBox table { {}, this };
     juce::TextButton clearButton { "Clear all" }, closeButton { "Close" }, applyButton { "Apply" };
-    juce::TextButton saveSongButton { "Save song" }, savePartButton { "Save part as song" }, deleteButton { "Delete" };
-    juce::TextButton loadFileButton { "Load file..." }, saveFileButton { "Save file..." };
+    juce::TextButton saveSongButton { "Save" }, savePartButton { "Save part as song" }, deleteButton { "Delete" };
+    juce::TextButton loadFileButton { "Open..." }, saveFileButton { "Save as..." };
     std::vector<Entry> all, rows;
 };

@@ -144,7 +144,7 @@ void TradoEditor::showPresetPicker()
     picker->onSaveSong = [this] { saveSongDialog(); };
     picker->onSavePartAsSong = [this] { savePartAsSongDialog(); };
     picker->onLoadFile = [this] { closePresetPicker(); loadSongFileDialog(); };   // the system's dialog takes the focus: the window goes first
-    picker->onSaveFile = [this] { closePresetPicker(); saveSongFileDialog(); };
+    picker->onSaveFile = [this] { closePresetPicker(); saveSongAsDialog(); };
     picker->onToggleFavorite = [this] (const PresetPicker::Entry& e)
     {
         const auto key = trado::songlists::keyOf (e.factory, e.name.toStdString());
@@ -395,6 +395,25 @@ std::uint64_t TradoEditor::songFingerprint() const
                 mix (pattern.getRawAt (slot, r, s));
     }
 
+    // What the song says about itself is saved with it too. Nothing is mixed for a song that says nothing, so older projects keep their mark.
+    if (const auto& meta = processorRef.getDrummerState().song.meta; ! meta.empty())
+    {
+        const auto text = [&mix] (const std::string& value)
+        {
+            for (const char c : value)
+                mix (static_cast<std::uint64_t> (static_cast<unsigned char> (c)));
+
+            mix (0);
+        };
+        text (meta.description);
+        text (meta.use);
+        mix (static_cast<std::uint64_t> (meta.energy));
+        mix (static_cast<std::uint64_t> (meta.bpm));
+
+        for (const auto& tag : meta.tags)
+            text (tag);
+    }
+
     return h;
 }
 
@@ -404,7 +423,7 @@ bool TradoEditor::songUnchanged() const
     if (song.name.empty()) // the untouched starter style of a new instance is nobody's work
         return processorRef.editorMemory.starter && songFingerprint() == processorRef.editorMemory.starterFingerprint;
 
-    return songFingerprint() == song.savedFingerprint; // the same rule as the * of the status line
+    return ! song.unfiled && songFingerprint() == song.savedFingerprint; // the same rule as the * of the status line
 }
 
 void TradoEditor::markSongSaved()
@@ -424,7 +443,7 @@ void TradoEditor::updateSongStatus()
         return;
     }
 
-    const bool changed = songFingerprint() != song.savedFingerprint;
+    const bool changed = song.unfiled || songFingerprint() != song.savedFingerprint;
     const auto name = juce::String::fromUTF8 (song.name.c_str());
     bottomPanel.setSong ("Song: " + name + (song.factory ? " (factory)" : "") + (changed ? " *" : ""));
     presetsButton.setStyleName (name + (changed ? " *" : ""), true);
@@ -436,51 +455,96 @@ juce::String TradoEditor::currentSongLabel() const
     return song.name.empty() ? juce::String ("No song loaded") : "Song: " + juce::String::fromUTF8 (song.name.c_str()) + (song.factory ? " (factory)" : "");
 }
 
+trado::songfile::SongMeta TradoEditor::currentSongMeta()
+{
+    const auto* entry = currentSongEntry();
+    const auto& held = processorRef.getDrummerState().song.meta;
+    return held.empty() && entry != nullptr ? trado::songfile::metaOf (entry->value) : held;
+}
+
 const trado::songfile::SongEntry* TradoEditor::currentSongEntry()
 {
     const auto& memory = processorRef.getDrummerState().song;
 
-    if (memory.name.empty())
+    if (memory.name.empty() || memory.unfiled) // a file with the name of an unfiled song is another song
         return nullptr;
 
     songLibrary = trado::songfile::loadSongs (songDirectory);
 
     for (const auto& e : songLibrary.songs)
-        if (e.displayName == memory.name && e.fromUser == ! memory.factory)
+        if (e.fromUser == ! memory.factory
+            && (memory.file.empty() ? e.displayName == memory.name : e.file == currentSongFile())) // a file elsewhere is not the library's namesake
             return &e;
 
     return nullptr;
 }
 
-void TradoEditor::saveSongDialog()
+juce::File TradoEditor::currentSongFile() const
 {
-    const auto& memory = processorRef.getDrummerState().song;
+    const auto path = juce::String::fromUTF8 (processorRef.getDrummerState().song.file.c_str());
+    return juce::File::isAbsolutePath (path) ? juce::File (path) : juce::File();
+}
 
-    if (! memory.name.empty() && ! memory.factory)
+void TradoEditor::saveSongDialog (std::function<void()> then)
+{
+    const auto file = currentSongFile();
+
+    if (processorRef.getDrummerState().song.savesToItsFile() && file.existsAsFile())
     {
-        // The song you are working on is saved over its own file (bug 10), keeping the metadata it already has (bug 14).
-        const auto* entry = currentSongEntry();
-        const auto meta = entry != nullptr ? trado::songfile::metaOf (entry->value) : trado::songfile::SongMeta();
-        saveSongNamed (juce::String::fromUTF8 (memory.name.c_str()), -1, entry != nullptr ? &meta : nullptr);
+        if (saveSongToFile (file) && then)
+            then();
+
         return;
     }
 
-    saveSongAsDialog(); // a new project or a factory song: it needs a name of its own
+    saveSongAsDialog (std::move (then)); // new, factory, from Pazo, pasted, or its file is gone
 }
 
 void TradoEditor::saveSongAsDialog (std::function<void()> then)
 {
-    using namespace trado::songfile;
     const auto self = juce::Component::SafePointer<TradoEditor> (this);
     const auto& memory = processorRef.getDrummerState().song;
-    const auto current = juce::String::fromUTF8 (memory.name.c_str());
-    const auto suggestion = memory.factory ? current + " copy" : current;
+    auto suggestion = juce::String::fromUTF8 (memory.name.c_str());
 
-    // What the dialog starts with: the metadata of the current song (a factory one too, so a copy keeps its description and tags).
-    SongMeta start;
+    if (suggestion.isEmpty())
+        suggestion = "Trado song";
+    else if (memory.factory)
+        suggestion << " copy";
 
-    if (const auto* entry = currentSongEntry())
-        start = metaOf (entry->value);
+    auto start = currentSongFile();
+
+    if (! start.existsAsFile())
+    {
+        songDirectory.createDirectory();
+        start = songDirectory.getChildFile (juce::File::createLegalFileName (suggestion) + trado::presets::kSongExtension);
+    }
+
+    exportChooser = std::make_unique<juce::FileChooser> ("Save song as", start, juce::String ("*") + trado::presets::kSongExtension);
+    exportChooser->launchAsync (juce::FileBrowserComponent::saveMode | juce::FileBrowserComponent::canSelectFiles | juce::FileBrowserComponent::warnAboutOverwriting,
+                                [self, then] (const juce::FileChooser& chooser)
+    {
+        if (self == nullptr)
+            return;
+
+        const auto file = trado::presets::withSongExtension (chooser.getResult());
+
+        if (file == juce::File())
+            return; // cancelled
+
+        self->songFileDirectory = file.getParentDirectory();
+
+        if (self->saveSongToFile (file) && then)
+            then();
+    });
+}
+
+void TradoEditor::songInfoDialog()
+{
+    using namespace trado::songfile;
+    const auto self = juce::Component::SafePointer<TradoEditor> (this);
+
+    // What the dialog starts with: what the current song says about itself.
+    const SongMeta start = currentSongMeta();
 
     static const char* const uses[] = { "", "background", "live", "dance", "rehearsal", "video", "game", "workout", "ceremony", "party", "study", "commercial" };
     juce::StringArray useItems { "(none)" };
@@ -493,10 +557,8 @@ void TradoEditor::saveSongAsDialog (std::function<void()> then)
 
     juce::StringArray energyItems { "(none)", "1 calm", "2 easy", "3 medium", "4 driving", "5 intense" };
 
-    auto* alert = new juce::AlertWindow ("Save song as", "Each part is stored with the configuration it has: a Drummer part as its recipe (plus its steps when you placed some "
-                                                          "over it), any other part as its steps. Not the track settings nor the note map. The rest is what the Presets window "
-                                                          "shows and filters by; every field is optional.", juce::MessageBoxIconType::NoIcon, this);
-    alert->addTextEditor ("name", suggestion, "Name (one with the same name is replaced)");
+    auto* alert = new juce::AlertWindow ("Song info", "What the Presets window shows and filters by; every field is optional. Save writes it to the file.",
+                                         juce::MessageBoxIconType::NoIcon, this);
     alert->addTextEditor ("description", juce::String::fromUTF8 (start.description.c_str()), "Description");
     alert->addTextEditor ("genre", start.tags.empty() ? juce::String() : juce::String (start.tags.front()), "Genre (one word: rock, house...)");
     alert->addComboBox ("use", useItems, "Use");
@@ -511,11 +573,13 @@ void TradoEditor::saveSongAsDialog (std::function<void()> then)
     alert->addTextEditor ("feel", feel.joinIntoString (", "), "Feel tags (comma separated: dark, driving...)");
     alert->getComboBoxComponent ("use")->setSelectedItemIndex (juce::jmax (0, useItems.indexOf (juce::String (start.use))), juce::dontSendNotification);
     alert->getComboBoxComponent ("energy")->setSelectedItemIndex (juce::jlimit (0, 5, start.energy), juce::dontSendNotification);
-    alert->addButton ("Save", 1, juce::KeyPress (juce::KeyPress::returnKey));
+    alert->addButton ("OK", 1, juce::KeyPress (juce::KeyPress::returnKey));
     alert->addButton ("Cancel", 0, juce::KeyPress (juce::KeyPress::escapeKey));
-    alert->enterModalState (true, juce::ModalCallbackFunction::create ([self, alert, then] (int result)
+    infoWindow = alert;
+    infoSongMark = songMark();
+    alert->enterModalState (true, juce::ModalCallbackFunction::create ([self, alert] (int result)
     {
-        if (result != 1 || self == nullptr)
+        if (result != 1 || self == nullptr || self->songMark() != self->infoSongMark)
             return;
 
         SongMeta meta;
@@ -528,8 +592,15 @@ void TradoEditor::saveSongAsDialog (std::function<void()> then)
         meta.use = useBox->getSelectedItemIndex() > 0 ? useBox->getText().toStdString() : std::string();
         meta.energy = alert->getComboBoxComponent ("energy")->getSelectedItemIndex();
         meta.bpm = alert->getTextEditorContents ("bpm").getIntValue();
-        if (self->saveSongNamed (alert->getTextEditorContents ("name"), -1, &meta) && then)
-            then();
+        meta = sanitised (meta);
+        auto& song = self->processorRef.getDrummerState().song;
+
+        if (meta != self->currentSongMeta())
+        {
+            song.meta = meta;
+            song.savedFingerprint = 0; // unsaved changes
+            self->updateSongStatus();
+        }
     }), true);
 }
 
@@ -568,6 +639,11 @@ bool TradoEditor::saveSongNamed (const juce::String& name, int slot, const trado
     if (slot < 0) // a whole song saved: it is the current one now (a part saved as a song is not)
     {
         processorRef.getDrummerState().song = { trado::songfile::songNameFrom (name), false, 0 };
+        processorRef.getDrummerState().song.file = trado::songfile::songFile (songDirectory, name).getFullPathName().toStdString();
+
+        if (meta != nullptr)
+            processorRef.getDrummerState().song.meta = trado::songfile::sanitised (*meta);
+
         markSongSaved();
     }
 
@@ -582,38 +658,25 @@ bool TradoEditor::saveSongNamed (const juce::String& name, int slot, const trado
 
 // --- Song files anywhere on disk  -----------------------------------------------------------------------------------------
 
-void TradoEditor::saveSongFileDialog()
-{
-    const auto self = juce::Component::SafePointer<TradoEditor> (this);
-    const auto suggestion = songFileDirectory.getChildFile (juce::String ("Trado song") + trado::presets::kSongExtension);
-
-    exportChooser = std::make_unique<juce::FileChooser> ("Save the whole song as a file", suggestion, juce::String ("*") + trado::presets::kSongExtension);
-    exportChooser->launchAsync (juce::FileBrowserComponent::saveMode | juce::FileBrowserComponent::canSelectFiles | juce::FileBrowserComponent::warnAboutOverwriting,
-                                [self] (const juce::FileChooser& chooser)
-    {
-        if (self == nullptr)
-            return;
-
-        const auto file = trado::presets::withSongExtension (chooser.getResult());
-        self->exportChooser.reset();
-
-        if (file == juce::File())
-            return; // cancelled
-
-        self->songFileDirectory = file.getParentDirectory();
-        self->saveSongToFile (file);
-    });
-}
-
 bool TradoEditor::saveSongToFile (const juce::File& file)
 {
     trado::songfile::SavedCount count;
+    const auto meta = currentSongMeta();
 
-    if (! trado::songfile::saveSongToFile (processorRef.getPattern(), processorRef.getDrummerState(), file, &count, userStyles()))
+    if (! trado::songfile::saveSongToFile (processorRef.getPattern(), processorRef.getDrummerState(), file, &count, userStyles(), &meta))
     {
-        juce::AlertWindow::showMessageBoxAsync (juce::MessageBoxIconType::WarningIcon, "Save file", "The song could not be written:\n" + file.getFullPathName(), {}, this);
+        juce::AlertWindow::showMessageBoxAsync (juce::MessageBoxIconType::WarningIcon, "Save", "The song could not be written:\n" + file.getFullPathName(), {}, this);
         return false;
     }
+
+    auto& song = processorRef.getDrummerState().song;
+    song = { trado::songfile::songNameFrom (file.getFileNameWithoutExtension()), false, 0 };
+    song.meta = meta;
+    song.file = file.getFullPathName().toStdString();
+    markSongSaved();
+
+    if (presetPicker != nullptr)
+        presetPicker->refresh();
 
     bottomPanel.showTransient ("Saved the song (" + describeSaved (count) + ") to " + file.getFullPathName());
     return true;
@@ -623,7 +686,7 @@ void TradoEditor::loadSongFileDialog()
 {
     const auto self = juce::Component::SafePointer<TradoEditor> (this);
 
-    exportChooser = std::make_unique<juce::FileChooser> ("Load a song file", songFileDirectory, juce::String ("*") + trado::presets::kSongExtension);
+    exportChooser = std::make_unique<juce::FileChooser> ("Open song", songFileDirectory, juce::String ("*") + trado::presets::kSongExtension);
     exportChooser->launchAsync (juce::FileBrowserComponent::openMode | juce::FileBrowserComponent::canSelectFiles, [self] (const juce::FileChooser& chooser)
     {
         if (self == nullptr)
@@ -688,8 +751,8 @@ void TradoEditor::loadSongFile (const juce::File& file, const juce::String& labe
                               "file exceeds max size bytes=" + juce::String (file.getSize()) + " file=" + diaglog::quoteField (file.getFullPathName()));
         importSongText ({}, label);
     }
-    else
-        importSongText (file.loadFileAsString(), label);
+    else // only a song file is written back by Save: a chat answer in a text file is not
+        importSongText (file.loadFileAsString(), label, trado::presets::isSongFile (file) ? file : juce::File());
 }
 
 std::unique_ptr<juce::AlertWindow> TradoEditor::createSongChoiceWindow (const juce::String& label, int partNumber)
@@ -717,14 +780,14 @@ std::unique_ptr<juce::AlertWindow> TradoEditor::createSongConfirmWindow (const j
     return alert;
 }
 
-void TradoEditor::askLoadSong (const trado::songfile::SongFile& t, const juce::String& name, const juce::String& note, int libraryIndex)
+void TradoEditor::askLoadSong (const trado::songfile::SongFile& t, const juce::String& name, const juce::String& note, int libraryIndex, const juce::File& file)
 {
     const auto self = juce::Component::SafePointer<TradoEditor> (this);
     const int parts = static_cast<int> (t.parts.size());
 
     if (songUnchanged()) // nothing of the current song would be lost: switching songs asks nothing (it is saved, or as loaded)
     {
-        applyWholeSong (t, note, libraryIndex);
+        applyWholeSong (t, note, libraryIndex, file);
         return;
     }
 
@@ -737,7 +800,7 @@ void TradoEditor::askLoadSong (const trado::songfile::SongFile& t, const juce::S
             listed = SongRef { name, ! songLibrary.songs[static_cast<std::size_t> (libraryIndex)].fromUser };
 
         auto* alert = createSongChoiceWindow (name, slot + 1).release();
-        alert->enterModalState (true, juce::ModalCallbackFunction::create ([self, t, name, note, slot, libraryIndex, listed] (int result)
+        alert->enterModalState (true, juce::ModalCallbackFunction::create ([self, t, name, note, slot, libraryIndex, listed, file] (int result)
         {
             if (self == nullptr)
                 return;
@@ -748,22 +811,19 @@ void TradoEditor::askLoadSong (const trado::songfile::SongFile& t, const juce::S
                     self->songCursor = listed;
             }
             else if (result == 2)
-                self->confirmReplaceWholeSong (t, name, note, libraryIndex);
+                self->confirmReplaceWholeSong (t, name, note, libraryIndex, file);
         }), true);
         return;
     }
 
-    confirmReplaceWholeSong (t, name, note, libraryIndex);
+    confirmReplaceWholeSong (t, name, note, libraryIndex, file);
 }
 
-void TradoEditor::confirmReplaceWholeSong (const trado::songfile::SongFile& t, const juce::String& name, const juce::String& note, int libraryIndex)
+void TradoEditor::confirmReplaceWholeSong (const trado::songfile::SongFile& t, const juce::String& name, const juce::String& note, int libraryIndex, const juce::File& file)
 {
     const auto self = juce::Component::SafePointer<TradoEditor> (this);
     const int parts = static_cast<int> (t.parts.size());
-    const auto& current = processorRef.getDrummerState().song;
 
-    const auto currentName = juce::String::fromUTF8 (current.name.c_str());
-    const bool saveAs = current.name.empty() || current.factory;
     auto* ask = new juce::AlertWindow ("Load song \"" + name + "\"",
                                        "This session has changes that will be replaced by \"" + name + "\" (" + juce::String (parts)
                                            + " parts). This cannot be undone.",
@@ -771,19 +831,15 @@ void TradoEditor::confirmReplaceWholeSong (const trado::songfile::SongFile& t, c
     ask->addButton ("Save, then load", 1, juce::KeyPress (juce::KeyPress::returnKey));
     ask->addButton ("Discard changes", 2);
     ask->addButton ("Cancel", 0, juce::KeyPress (juce::KeyPress::escapeKey));
-    ask->enterModalState (true, juce::ModalCallbackFunction::create ([self, t, note, libraryIndex, currentName, saveAs] (int result)
+    ask->enterModalState (true, juce::ModalCallbackFunction::create ([self, t, note, libraryIndex, file] (int result)
     {
         if (self == nullptr || result == 0) return;
-        const auto load = [self, t, note, libraryIndex]
+        const auto load = [self, t, note, libraryIndex, file]
         {
-            if (self != nullptr) self->applyWholeSong (t, note, libraryIndex);
+            if (self != nullptr) self->applyWholeSong (t, note, libraryIndex, file);
         };
         if (result == 2) return load();
-        if (result != 1) return;
-        if (saveAs) return self->saveSongAsDialog (load);
-        const auto* entry = self->currentSongEntry();
-        const auto meta = entry != nullptr ? trado::songfile::metaOf (entry->value) : trado::songfile::SongMeta();
-        if (self->saveSongNamed (currentName, -1, entry != nullptr ? &meta : nullptr)) load();
+        if (result == 1) self->saveSongDialog (load);
     }), true);
 }
 
@@ -1027,7 +1083,7 @@ void TradoEditor::loadGuidedSong (const trado::newsong::Built& built, const trad
     }
 }
 
-bool TradoEditor::applyWholeSong (const trado::songfile::SongFile& t, const juce::String& note, int libraryIndex)
+bool TradoEditor::applyWholeSong (const trado::songfile::SongFile& t, const juce::String& note, int libraryIndex, const juce::File& file)
 {
     if (undoDepth > 0 || drummerPanel.isGestureOpen())
         return false;
@@ -1050,6 +1106,7 @@ bool TradoEditor::applyWholeSong (const trado::songfile::SongFile& t, const juce
     // The current song (bugs 10 and 20): the library entry it came from when the caller knows it (and it is still the same song), else just its name.
     auto& song = processorRef.getDrummerState().song;
     song = { name.toStdString(), false, 0 };
+    song.meta = trado::songfile::metaOf (t);
 
     if (libraryIndex >= 0 && libraryIndex < static_cast<int> (songLibrary.songs.size()))
     {
@@ -1059,7 +1116,18 @@ bool TradoEditor::applyWholeSong (const trado::songfile::SongFile& t, const juce
         {
             song.name = entry.displayName;
             song.factory = ! entry.fromUser;
+
+            if (entry.fromUser)
+                song.file = entry.file.getFullPathName().toStdString();
         }
+    }
+
+    if (file != juce::File()) // opened from disk: it goes by its file name, and Save writes back to it
+    {
+        if (const auto stem = trado::songfile::songNameFrom (file.getFileNameWithoutExtension()); ! stem.empty())
+            song.name = stem;
+
+        song.file = file.getFullPathName().toStdString();
     }
 
     afterPartsChanged (0);

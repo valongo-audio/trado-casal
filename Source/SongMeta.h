@@ -5,6 +5,7 @@
 // at most Style.h kMaxTags tags, energy 1..5, bpm 30..300), so a saved song always loads.
 
 #include "SongFile.h"
+#include "SongMetaFields.h"
 
 #include <algorithm>
 #include <cctype>
@@ -14,15 +15,6 @@
 
 namespace trado::songfile
 {
-
-struct SongMeta
-{
-    std::string description;
-    std::string use;                // one tag, "" = none
-    int energy = 0;                 // 0 = none, else kMinEnergy..kMaxEnergy
-    int bpm = 0;                    // 0 = none, else kMinBpm..kMaxBpm
-    std::vector<std::string> tags;  // the first is the genre
-};
 
 /** A tag as the grammar wants it: lower case, spaces and underscores as "-", only a-z, 0-9 and "-", cut to 24 characters (a trailing "-" of the cut goes too). "" when nothing is left. */
 inline std::string tagFrom (const std::string& typed)
@@ -120,6 +112,27 @@ inline SongMeta metaOf (const SongFile& song)
     m.bpm = song.bpm;
     m.tags = song.tags;
     return m;
+}
+
+/** `base` with every field that `top` fills taken from it: what a song's file says, under what the instance holds for it. */
+inline SongMeta over (SongMeta base, const SongMeta& top)
+{
+    if (! top.description.empty())
+        base.description = top.description;
+
+    if (! top.use.empty())
+        base.use = top.use;
+
+    if (top.energy != 0)
+        base.energy = top.energy;
+
+    if (top.bpm != 0)
+        base.bpm = top.bpm;
+
+    if (! top.tags.empty())
+        base.tags = top.tags;
+
+    return base;
 }
 
 } // namespace trado::songfile

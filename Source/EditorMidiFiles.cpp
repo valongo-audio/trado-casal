@@ -16,12 +16,13 @@ juce::PopupMenu TradoEditor::buildFileMenu()
     menu.addItem (currentSongLabel(), false, false, nullptr); // which song is loaded (bug 20)
     menu.addSeparator();
     menu.addItem ("New song", true, false, [self] { if (self != nullptr) self->openNewSongSheet(); });
+    menu.addItem ("Open...", true, false, [self] { if (self != nullptr) self->loadSongFileDialog(); });
     menu.addSeparator();
-    menu.addItem ("Save song", true, false, [self] { if (self != nullptr) self->saveSongDialog(); });
-    menu.addItem ("Save song as...", true, false, [self] { if (self != nullptr) self->saveSongAsDialog(); });
+    menu.addItem ("Save", true, false, [self] { if (self != nullptr) self->saveSongDialog(); });
+    menu.addItem ("Save as...", true, false, [self] { if (self != nullptr) self->saveSongAsDialog(); });
     menu.addItem ("Save part as song...", true, false, [self] { if (self != nullptr) self->savePartAsSongDialog(); });
     menu.addSeparator();
-    menu.addItem ("Import song from file...", true, false, [self] { if (self != nullptr) self->loadSongFileDialog(); });
+    menu.addItem ("Song info...", true, false, [self] { if (self != nullptr) self->songInfoDialog(); });
     menu.addItem ("Import song from clipboard", true, false, [self] { if (self != nullptr) self->importSongFromClipboard(); });
 
     juce::PopupMenu folders;
@@ -399,7 +400,7 @@ void TradoEditor::importSongFromClipboard()
     importSongText (text, "the clipboard");
 }
 
-void TradoEditor::importSongText (const juce::String& text, const juce::String& label)
+void TradoEditor::importSongText (const juce::String& text, const juce::String& label, const juce::File& file)
 {
     if (undoDepth > 0 || drummerPanel.isGestureOpen())
         return;
@@ -459,5 +460,5 @@ void TradoEditor::importSongText (const juce::String& text, const juce::String& 
         juce::AlertWindow::showMessageBoxAsync (juce::MessageBoxIconType::InfoIcon, "Import song",
             "\"" + name + "\" was read with " + notes + " (ignored fields or parts that will not sound):\n\n" + warningList);
 
-    askLoadSong (t, name, warnings > 0 ? " - " + notes : juce::String());
+    askLoadSong (t, name, warnings > 0 ? " - " + notes : juce::String(), -1, file);
 }

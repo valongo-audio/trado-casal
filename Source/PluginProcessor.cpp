@@ -11,6 +11,11 @@
 #include "SongLibrary.h"
 #include "TrackSettings.h"
 
+namespace
+{
+constexpr const char* kUnnamedLiveSong = "Trado song"; // what a pull calls a song that has no name yet
+}
+
 TradoProcessor::BusesProperties TradoProcessor::buses()
 {
     // The MIDI FX  has no audio at all.
@@ -405,13 +410,27 @@ void TradoProcessor::refreshEditRev()
     editRevKnown = true;
 }
 
+void TradoProcessor::updateTrackProperties (const TrackProperties& properties)
+{
+    AudioProcessor::updateTrackProperties (properties);
+    auto name = properties.name.has_value() ? hosttrack::sanitize (*properties.name) : std::string {};
+    const std::lock_guard<std::mutex> lock (hostTrackMutex);
+    hostTrackName = std::move (name);
+}
+
+std::string TradoProcessor::linkTrackName() const
+{
+    const std::lock_guard<std::mutex> lock (hostTrackMutex);
+    return hostTrackName.empty() ? std::string ("Drums") : hostTrackName;
+}
+
 void TradoProcessor::publishPresence()
 {
     if (! linkPublisher.isActive())
         return;
 
     followLive();
-    linkPublisher.publishPresence (drummerState.song.name, pattern.getSelectedPattern(), pattern.getSongMode(), hostPlaying(),
+    linkPublisher.publishPresence (linkTrackName(), drummerState.song.name, pattern.getSelectedPattern(), pattern.getSongMode(), hostPlaying(),
                                    editRev, linkbus::nowMs());
 }
 
@@ -576,7 +595,7 @@ void TradoProcessor::writeLiveSnapshot()
     info.kind = "trado";
     info.gen = static_cast<juce::int64> (linkPublisher.getBus().generation (linkbus::Generation::pull));
     info.editRev = editRev;
-    info.track = "Drums";
+    info.track = linkTrackName();
     info.songName = drummerState.song.name;
     info.activePart = pattern.getSelectedPattern();
     info.songMode = pattern.getSongMode();
@@ -593,10 +612,10 @@ void TradoProcessor::writeLiveSnapshot()
     }
     auto name = trado::songfile::songNameFrom (juce::String::fromUTF8 (drummerState.song.name.c_str()));
     if (name.empty())
-        name = "Trado song";
+        name = kUnnamedLiveSong;
     // The styles of the user's Drummer folder a recipe names, from the library when it is loaded (a factory style is carried without it).
     const trado::songfile::UserStyles user { drummerService.loadedLibrary(), trado::style::defaultUserDirectory() };
-    const auto payload = juce::JSON::parse (juce::String::fromUTF8 (trado::songfile::songText (*view, *ds, name, user).c_str()));
+    const auto payload = juce::JSON::parse (juce::String::fromUTF8 (trado::songfile::songText (*view, *ds, name, user, &drummerState.song.meta).c_str()));
     if (payload.isVoid())
         logDiag (diaglog::Level::warn, "link.pull", "failed to serialize song snapshot gen=" + juce::String (info.gen));
 
@@ -720,7 +739,8 @@ void TradoProcessor::takeLivePatch()
         return ack (liveedit::ackJson (self, "error", gen, std::nullopt, rev, err));
     }
 
-    const auto status = applyLivePatch (plan, gen, kitLayout ? &*kitLayout : nullptr, kitChannel, resolvedKitName, patch->songMode);
+    const auto status = applyLivePatch (plan, gen, kitLayout ? &*kitLayout : nullptr, kitChannel, resolvedKitName, patch->songMode, parsed.value.name,
+                                        trado::songfile::metaOf (parsed.value));
     ack (liveedit::ackJson (self, status, gen, static_cast<juce::int64> (editRev)));
 }
 
@@ -730,7 +750,8 @@ void TradoProcessor::takeLivePatch()
 // all of it comes in now. One change of the state: editRev + 1 when anything changed. Returns "applied" or "queued".
 juce::String TradoProcessor::applyLivePatch (const trado::drummer::batch::BatchResult& plan, juce::int64 gen,
                                              const trado::rows::Layout* kitLayout, int kitChannel,
-                                             const std::string& kitName, std::optional<bool> songMode)
+                                             const std::string& kitName, std::optional<bool> songMode, const std::string& songName,
+                                             const trado::songfile::SongMeta& songMeta)
 {
     using trado::live::PartContent;
     cancelLiveStage(); // a part that still waited for an earlier patch: this one was checked against the same editRev and replaces it
@@ -770,6 +791,26 @@ juce::String TradoProcessor::applyLivePatch (const trado::drummer::batch::BatchR
         any = true;
         instanceSettingChanged = true;
         changed.add (*songMode ? "Song mode" : "Loop mode");
+    }
+
+    // Under another name the patch is another song: it is the current one now, with no file of its own, so Save asks before writing.
+    // Compared as a file would be named: the pull says that, and "Trado song" for a song that has no name yet.
+    const auto fileName = [] (const std::string& name) { return trado::songfile::songNameFrom (juce::String::fromUTF8 (name.c_str())); };
+    const auto incoming = songName == kUnnamedLiveSong ? std::string() : songName;
+
+    if (fileName (songName) != fileName (drummerState.song.name) && fileName (incoming) != fileName (drummerState.song.name))
+    {
+        drummerState.song = { incoming, false, 0, ! incoming.empty(), songMeta };
+        any = true;
+        instanceSettingChanged = true;
+        changed.add ("Song name");
+    }
+    else if (! songMeta.empty() && trado::songfile::over (drummerState.song.meta, songMeta) != drummerState.song.meta) // a patch that says nothing about the song leaves it as it was
+    {
+        drummerState.song.meta = trado::songfile::over (drummerState.song.meta, songMeta);
+        any = true;
+        instanceSettingChanged = true;
+        changed.add ("Song info");
     }
 
     auto& stacks = editorMemory.undoStacks;

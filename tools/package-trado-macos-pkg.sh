@@ -537,6 +537,22 @@ if [ "$WITH_REZA" -eq 1 ]; then
   xattr -cr "$STAGE_REZA_VST3" "$STAGE_REZA_AU" "$STAGE_REZA_CONTENT" 2>/dev/null || true
 fi
 
+# Strip debug map entries (N_OSO/N_SO) from staged binaries before signing so local build paths never ship.
+# Original binaries in BUILD_DIR stay untouched for archive-dsyms.sh; strip -S preserves LC_UUID and exports.
+echo "Stripping debug symbols from staged binaries..."
+strip -S \
+  "$VST3_STAGED/Contents/MacOS/Trado" \
+  "$AU_STAGED/Contents/MacOS/Trado MIDI" \
+  "$CASAL_VST3_STAGED/Contents/MacOS/Casal" \
+  "$CASAL_AU_STAGED/Contents/MacOS/Casal MIDI" \
+  "$LINK_STAGED" \
+  "$MIDI_STAGED"
+if [ "$WITH_REZA" -eq 1 ]; then
+  strip -S \
+    "$REZA_VST3_STAGED/Contents/MacOS/Reza" \
+    "$REZA_AU_STAGED/Contents/MacOS/Reza"
+fi
+
 sign_item() {
   local target="$1"
   if [ "$SIGNED_MODE" -eq 1 ]; then
@@ -783,19 +799,25 @@ PRODUCTBUILD_ARGS=(
   --package-path "$STAGE_PKGS"
 )
 
-if [ "$SIGNED_MODE" -eq 1 ]; then
-  PRODUCTBUILD_ARGS+=(--sign "$INSTALLER_SIGN_IDENTITY" --timestamp)
-  if [ -n "$SIGN_KEYCHAIN" ]; then
-    PRODUCTBUILD_ARGS+=(--keychain "$SIGN_KEYCHAIN")
-  fi
-fi
-
 echo "Building product archive: $PKG_PATH"
-productbuild "${PRODUCTBUILD_ARGS[@]}" "$PKG_PATH"
+productbuild "${PRODUCTBUILD_ARGS[@]}" "$WORK_DIR/owned.pkg"
+
+# A .pkg is a xar archive, and its table of contents names the account that built each part. Write it again
+# keeping only name, type, mode and data, and sign after that: signing does not put the owners back.
+mkdir "$WORK_DIR/product"
+(cd "$WORK_DIR/product" && xar -xf "$WORK_DIR/owned.pkg" &&
+  xar --distribution --compression none -cf "$WORK_DIR/unowned.pkg" -- *)
 
 if [ "$SIGNED_MODE" -eq 1 ]; then
+  PRODUCTSIGN_ARGS=(--sign "$INSTALLER_SIGN_IDENTITY" --timestamp)
+  if [ -n "$SIGN_KEYCHAIN" ]; then
+    PRODUCTSIGN_ARGS+=(--keychain "$SIGN_KEYCHAIN")
+  fi
+  productsign "${PRODUCTSIGN_ARGS[@]}" "$WORK_DIR/unowned.pkg" "$PKG_PATH"
   echo "Verifying .pkg signature..."
   pkgutil --check-signature "$PKG_PATH"
+else
+  mv "$WORK_DIR/unowned.pkg" "$PKG_PATH"
 fi
 
 if [ "$DO_NOTARIZE" -eq 1 ]; then

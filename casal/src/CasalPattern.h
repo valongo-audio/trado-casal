@@ -906,17 +906,20 @@ inline Recipe makeRecipe (std::string style, uint32_t seed, int x, int y) { retu
 
 // Where this instance's track lives: a song file and the name of the track it plays. Empty path = no song. Message thread only.
 inline constexpr int kMaxSongPath = 1024;
+inline constexpr int kMaxSongHeader = 16384;
 struct SongLink
 {
     std::string path, track;
     bool ownHarmony = false; // the track keeps its own chord lanes instead of the song's common ones
     std::string name {};     // the name the song's button and the File menu show; kept in the project, so it survives a reopen
     std::string factory {};  // the id of the factory song it came from (it has no file): its tracks can be read again after a reopen
-    bool operator== (const SongLink& o) const { return path == o.path && track == o.track && ownHarmony == o.ownHarmony && name == o.name && factory == o.factory; }
+    std::string header {};   // the rest of what the song says about itself (JSON: key, bpm...), for a reopened song with no file to read
+    bool operator== (const SongLink& o) const { return path == o.path && track == o.track && ownHarmony == o.ownHarmony && name == o.name && factory == o.factory && header == o.header; }
     bool valid() const
     {
         return path.size() <= (size_t) kMaxSongPath && validPartName (track) && (path.empty() || ! track.empty()) && name.size() <= (size_t) kMaxSongPath
-               && factory.size() <= (size_t) kMaxSongPath && (! track.empty() || (name.empty() && factory.empty())) && (path.empty() || factory.empty());
+               && factory.size() <= (size_t) kMaxSongPath && (! track.empty() || (name.empty() && factory.empty() && header.empty())) && (path.empty() || factory.empty())
+               && header.size() <= (size_t) kMaxSongHeader;
     }
 };
 

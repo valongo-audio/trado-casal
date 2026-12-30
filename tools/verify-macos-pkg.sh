@@ -219,4 +219,65 @@ if find "$pazo_dir" -type f -exec file {} + | grep -q 'Mach-O'; then
   exit 1
 fi
 
+# Structural hygiene: XAR TOC must not carry build account / filesystem metadata,
+# staged Mach-O binaries must carry no N_OSO/N_SO debug paths, and no file may contain /Users/<account>/.
+toc_xml="$(mktemp "${TMPDIR:-/tmp}/valongo-pkg-toc.XXXXXX.xml")"
+trap 'rm -f "$toc_xml"' EXIT
+xar --dump-toc="$toc_xml" -f "$PKG_PATH"
+python3 - "$toc_xml" "$CHECK_DIR" <<'EOF'
+import re
+import subprocess
+import sys
+import xml.etree.ElementTree as ET
+import zipfile
+from pathlib import Path
+
+toc_path = Path(sys.argv[1])
+check_dir = Path(sys.argv[2])
+
+# 1. XAR TOC must not carry owner, group, xattr, inode, device, or Finder timestamps.
+forbidden_tags = {"user", "uid", "group", "gid", "ea", "inode", "deviceno", "FinderCreateTime"}
+root = ET.parse(toc_path).getroot()
+bad_tags = []
+for f in root.iter("file"):
+    fname = f.findtext("name") or "?"
+    for child in f:
+        if child.tag in forbidden_tags:
+            bad_tags.append(f"{fname}: <{child.tag}>")
+if bad_tags:
+    raise SystemExit("Error: .pkg XAR table of contents carries host metadata:\n  " + "\n  ".join(bad_tags[:20]))
+
+# 2. Shipped Mach-O binaries must not retain N_OSO/N_SO debug map paths.
+debug_hits = []
+user_home_re = re.compile(rb"/Users/(?!Shared(?:/|$))[A-Za-z0-9._-]+/")
+path_hits = []
+
+def check_bytes(label: str, data: bytes) -> None:
+    m = user_home_re.search(data)
+    if m:
+        path_hits.append(f"{label}: {m.group(0).decode(errors='replace')}")
+
+check_bytes("table-of-contents.xml", toc_path.read_bytes())
+for path in sorted(check_dir.rglob("*")):
+    if not path.is_file() or path.is_symlink():
+        continue
+    rel = str(path.relative_to(check_dir))
+    data = path.read_bytes()
+    check_bytes(rel, data)
+    if path.suffix in (".whl", ".zip"):
+        with zipfile.ZipFile(path) as zf:
+            for member in zf.namelist():
+                check_bytes(f"{rel}/{member}", member.encode() + b"\n" + zf.read(member))
+    if data[:4] in (b"\xca\xfe\xba\xbe", b"\xcf\xfa\xed\xfe", b"\xce\xfa\xed\xfe"):
+        nm = subprocess.run(["nm", "-ap", str(path)], capture_output=True, text=True, check=False).stdout
+        oso = [line for line in nm.splitlines() if " OSO " in line or " SO " in line]
+        if oso:
+            debug_hits.append(f"{rel}: {len(oso)} debug-map entries (first: {oso[0].strip()})")
+
+if debug_hits:
+    raise SystemExit("Error: shipped binaries still contain debug-map paths (strip -S missing):\n  " + "\n  ".join(debug_hits))
+if path_hits:
+    raise SystemExit("Error: .pkg contains non-Shared /Users/<account>/ paths:\n  " + "\n  ".join(path_hits[:20]))
+EOF
+
 echo "Package layout OK: $PKG_PATH ($preset_count Casal Vital presets; Pazo: $pazo_source; $reza_note)"

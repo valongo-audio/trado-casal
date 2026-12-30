@@ -146,7 +146,7 @@ inline void applyFigure (Snapshot& s, const Figure& f)
         const auto i = (size_t) l;
         s.length[i] = f.set[i] ? f.length[i] : 16;
         s.steps[i] = f.set[i] ? f.steps[i] : [&] { std::array<uint8_t, kMaxSteps> a; a.fill ((uint8_t) laneNeutral (l)); return a; }();
-        s.laneOn[i] = isFixedLane (l) || f.set[i];
+        s.laneOn[i] = isFixedLane (l) || (f.set[i] && (! isCcLane (l) || s.laneOn[i])); // a style draws a CC lane, only the user switches it on
         s.direction[i] = f.set[i] ? f.direction[i] : DirForward;
         s.rotation[i] = f.set[i] ? f.rotation[i] : 0;
         s.rateShift[i] = f.set[i] ? f.rateShift[i] : 0;

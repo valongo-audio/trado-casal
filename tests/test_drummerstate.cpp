@@ -513,6 +513,7 @@ TEST (drummer_state_keeps_the_current_song_in_the_project)
 {
     DrummerState saved;
     saved.song = { "Rock \xc2\xb7 Live Band", true, 18446744073709551000ull };
+    saved.song.file = "/anywhere/Live Band.tradosong";
     Pattern a;
     juce::MemoryBlock block;
     state::write (a, saved, block);
@@ -521,6 +522,7 @@ TEST (drummer_state_keeps_the_current_song_in_the_project)
     DrummerState back;
     CHECK (state::read (b, back, block.getData(), static_cast<int> (block.getSize())));
     CHECK (back.song.name == saved.song.name && back.song.factory && back.song.savedFingerprint == saved.song.savedFingerprint);
+    CHECK (back.song.file == saved.song.file);
 
     state::write (a, DrummerState {}, block); // no song: nothing is written, and loading it forgets the one there was
     CHECK (! asText (block).contains ("song="));

@@ -1,6 +1,7 @@
 #include "CasalProcessor.h"
 #include "CasalStarter.h"
 #include "CasalSynthProfiles.h"
+#include "HostTrackName.h"
 #include "CasalPinnedVoice.h"
 #include "CasalMusicData.h"
 #if ! CASAL_PROCESSOR_NO_EDITOR
@@ -771,7 +772,7 @@ void CasalProcessor::applySong (const casal::LoadedSong& song, int track, const 
         loaded.portaTime = current.portaTime;
     }
     loaded.link = { file == juce::File() ? std::string() : file.getFullPathName().toStdString(), t.name, t.ownHarmony,
-                    songInfoOf (song.root).name, file == juce::File() ? factoryId : std::string() };
+                    songInfoOf (song.root).name, file == juce::File() ? factoryId : std::string(), songHeaderOf (song.root) };
     if (loaded.link.name.size() > (size_t) kMaxSongPath)
         loaded.link.name.clear(); // an absurd name is not kept in the project
     for (int i = 0; i < kPatterns; ++i)
@@ -937,35 +938,10 @@ void CasalProcessor::switchNow (int part)
     syncPadToRecipe();
 }
 
-static std::string sanitizeHostTrackName (const juce::String& raw)
-{
-    const auto utf8 = raw.trim().toStdString();
-    std::string out;
-    out.reserve ((size_t) casal::kMaxPartName);
-    for (size_t i = 0; i < utf8.size();)
-    {
-        const unsigned char c = (unsigned char) utf8[i];
-        if (c < 0x20 || c == 0x7f)
-        {
-            ++i;
-            continue;
-        }
-        size_t len = 1;
-        if ((c & 0xE0) == 0xC0) len = 2;
-        else if ((c & 0xF0) == 0xE0) len = 3;
-        else if ((c & 0xF8) == 0xF0) len = 4;
-        if (i + len > utf8.size() || out.size() + len > (size_t) casal::kMaxPartName)
-            break;
-        out.append (utf8, i, len);
-        i += len;
-    }
-    return out;
-}
-
 void CasalProcessor::updateTrackProperties (const TrackProperties& properties)
 {
     AudioProcessor::updateTrackProperties (properties);
-    const std::string nextTrack = properties.name.has_value() ? sanitizeHostTrackName (*properties.name) : std::string {};
+    const std::string nextTrack = properties.name.has_value() ? hosttrack::sanitize (*properties.name, (size_t) casal::kMaxPartName) : std::string {};
     {
         std::lock_guard<std::mutex> lock (hostTrackMutex);
         pendingHostTrackName = nextTrack;
@@ -1481,6 +1457,18 @@ juce::String CasalProcessor::songBaseText() const
     return base.isVoid() ? juce::String() : juce::JSON::toString (base, true);
 }
 
+juce::var CasalProcessor::keptSongRoot() const
+{
+    const auto& l = bank.getSongLink();
+    return l.name.empty() && l.header.empty() ? juce::var() : casal::songRootNamed (l.name, l.header);
+}
+
+juce::var CasalProcessor::songRootToWrite() const
+{
+    const auto base = juce::JSON::parse (songBaseText());
+    return base.isVoid() ? keptSongRoot() : base;
+}
+
 casal::BankSnapshot CasalProcessor::effectiveBank() const
 {
     auto b = bank.snapshot();
@@ -1501,8 +1489,7 @@ juce::String CasalProcessor::liveSongText() const
     auto link = bank.getSongLink();
     if (link.track.empty())
         link.track = "Track 1";
-    return casal::writeSongFile (juce::JSON::parse (songBaseText()), link.track, link.ownHarmony, effectiveBank(), *library, syncedChords,
-                                 syncedKeys, renameFrom);
+    return casal::writeSongFile (songRootToWrite(), link.track, link.ownHarmony, effectiveBank(), *library, syncedChords, syncedKeys, renameFrom);
 }
 
 void CasalProcessor::fillTracked (casal::live::Tracked& t) const
@@ -1788,9 +1775,9 @@ juce::String CasalProcessor::applyLivePatch (const casal::LoadedSong& song, int 
     bank.setVoiceLock (target.voiceLock);
     const std::string prevTrack = current.link.track.empty() ? std::string ("Track 1") : current.link.track;
     const std::string& nextTrack = song.tracks[(size_t) std::clamp (track, 0, (int) song.tracks.size() - 1)].name;
+    auto updatedLink = bank.getSongLink();
     if (! nextTrack.empty() && casal::validPartName (nextTrack) && nextTrack != prevTrack)
     {
-        auto updatedLink = bank.getSongLink();
         const bool hasBackingSong = ! updatedLink.path.empty() || ! updatedLink.factory.empty();
         if (hasBackingSong)
         {
@@ -1800,12 +1787,38 @@ juce::String CasalProcessor::applyLivePatch (const casal::LoadedSong& song, int 
                 renameFrom.clear();
         }
         updatedLink.track = nextTrack;
-        bank.setSongLink (std::move (updatedLink));
         if (bank.getWantedTrack().empty() || bank.getWantedTrack() == prevTrack)
             bank.setWantedTrack (nextTrack);
         lastHostTrackName.clear();
         changed.add ("Track " + juce::String::fromUTF8 (nextTrack.c_str()));
     }
+    // The project keeps the song's name and header in the link; the working copy, which also has them, is not saved.
+    auto songName = songInfoOf (song.root).name;
+    if (songName.size() > (size_t) kMaxSongPath)
+        songName.clear();
+    // A song of another name is another song: the file (or factory song) of the previous one is not its own, so Save asks for a new
+    // one instead of writing over it. Compared with what the pull said.
+    if (songName != songInfoOf (songRootToWrite()).name
+        && (! updatedLink.path.empty() || ! updatedLink.factory.empty()))
+    {
+        updatedLink.path.clear();
+        updatedLink.factory.clear();
+        renameFrom.clear();
+    }
+    if (songName != updatedLink.name)
+    {
+        updatedLink.name = songName;
+        if (updatedLink.track.empty())
+            updatedLink.track = prevTrack; // a state with a song name and no track is not valid
+        changed.add ("Song name");
+    }
+    updatedLink.header = songHeaderOf (song.root);
+    if (! updatedLink.header.empty() && updatedLink.track.empty())
+        updatedLink.track = prevTrack;
+    if (updatedLink.header != songHeaderOf (songRootToWrite())) // against the song it had: a project saved without header is no change
+        changed.add ("Song info");
+    if (! (updatedLink == bank.getSongLink()))
+        bank.setSongLink (std::move (updatedLink));
     if (songMode && *songMode != bank.getSongMode())
     {
         bank.setSongMode (*songMode);

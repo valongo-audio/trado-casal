@@ -190,7 +190,7 @@ TradoEditor::TradoEditor (TradoProcessor& p)
     exportHandle.onMenu = [this] { buildExportMenu().showMenuAsync (juce::PopupMenu::Options().withTargetComponent (exportHandle)); };
     addAndMakeVisible (exportHandle);
     exportDirectory = juce::File::getSpecialLocation (juce::File::userDocumentsDirectory);
-    songFileDirectory = exportDirectory;
+    songFileDirectory = songDirectory;
     updateSongBar();
 
     grooveButton.setTooltip ("Groove of the selected part: swing, humanize, beat emphasis, accent velocity, note length and flam time; every part has its own. Lit while any of them is not at its default");

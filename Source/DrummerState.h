@@ -9,6 +9,7 @@
 
 #include "DrumMap.h"
 #include "Roles.h"
+#include "SongMetaFields.h"
 #include "TrackSettings.h"
 
 #include <algorithm>
@@ -169,6 +170,12 @@ struct DrummerState : DrummerLimits
         std::string name;                   // empty = none (a new project, New song)
         bool factory = false;               // a factory one is never overwritten
         std::uint64_t savedFingerprint = 0; // what the project held when it was loaded or saved: a different one = unsaved changes
+        bool unfiled = false;               // sent by Pazo over Link: no file holds it yet, whatever files have its name
+        songfile::SongMeta meta {};         // what the song says about itself: a song sent over Link has no file to read it from
+        std::string file {};                // full path of the file it was opened from or saved to (empty = none): what Save writes
+
+        /** Save writes over the song's own file without asking; otherwise it asks where (Save as). */
+        bool savesToItsFile() const noexcept { return ! file.empty() && ! factory && ! unfiled; }
     };
 
     CurrentSong song;

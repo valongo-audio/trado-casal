@@ -301,6 +301,8 @@ public:
     // from or what was imported (the editor's songText uses it too).
     juce::String songBaseText() const;
     juce::var factorySongRoot() const; // the factory song the link names, else songBase
+    juce::var keptSongRoot() const;    // what the project kept of a song with no file (name and header), else void
+    juce::var songRootToWrite() const; // songBaseText() parsed, else keptSongRoot()
 
 private:
     static BusesProperties buses();

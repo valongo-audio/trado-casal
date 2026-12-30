@@ -1,6 +1,7 @@
 #include "check.h"
 #include "CasalProcessor.h"
 #include "CasalSong.h"
+#include "CasalState.h"
 
 #include "TestPlatform.h"
 
@@ -116,6 +117,113 @@ TEST (casal_live_removing_playing_last_song_part_switches_now)
     CHECK (rig.processor.getLiveNotice().state == casal::live::Notice::applied);
 }
 
+// The name of a song Pazo writes over Link is kept in the project: it was only in the working copy, which the state does not save.
+TEST (casal_live_patch_song_name_survives_save_and_reopen)
+{
+    for (const auto* track : { "Track 1", "Bass" }) // the default track name and another one
+    {
+        SongLiveRig rig;
+        const auto patch = juce::String (R"({"format":"casal-song","version":1,"name":"Cobre en movimiento",
+            "parts":[{"name":"Intro","bars":4}],
+            "tracks":[{"name":"TRACK","active":1,"patterns":[{"lanes":{"gate":{"steps":[1,0,0,0]}}}]}]})").replace ("TRACK", track);
+        const auto ack = rig.push (juce::JSON::parse (patch));
+        CHECK (ack["status"].toString() == "applied");
+        CHECK (rig.processor.getBank().getSongLink().name == "Cobre en movimiento");
+
+        juce::MemoryBlock state;
+        rig.processor.getStateInformation (state);
+        CasalProcessor reopened;
+        reopened.setStateInformation (state.getData(), (int) state.getSize());
+        const auto& link = reopened.getBank().getSongLink();
+        CHECK (link.name == "Cobre en movimiento");
+        CHECK (link.track == track);
+        CHECK (reopened.getBank().partName (0) == "Intro");
+        CHECK (reopened.getBank().partBars (0) == 4);
+        CHECK (reopened.getBank().slot (0).hasNotes());
+
+        // The next pull of the reopened instance still says the name, so a later patch does not drop it.
+        const auto pulled = casal::readSongFile (reopened.liveSongText());
+        CHECK (pulled.has_value());
+        if (pulled)
+            CHECK (casal::songInfoOf (pulled->root).name == "Cobre en movimiento");
+    }
+}
+
+// The rest of what a song says about itself (key, tempo, description, use, energy, tags) is kept too, when it has no file to read it from.
+TEST (casal_live_patch_song_header_survives_save_and_reopen)
+{
+    SongLiveRig rig;
+    const auto ack = rig.push (juce::JSON::parse (R"({"format":"casal-song","version":1,"name":"Afterglow","description":"Night drive",
+        "use":"video","bpm":122,"energy":4,"tags":["house","dark"],"key":{"root":"A","scale":"Natural minor"},
+        "parts":[{"name":"Intro","bars":4},{"name":"Lift","bars":4,"key":{"root":"C","scale":"Major"}}],
+        "tracks":[{"name":"Bass","active":1,"patterns":[{"lanes":{"gate":{"steps":[1,0,0,0]}}},{"lanes":{"gate":{"steps":[1,0,0,0]}}}]}]})"));
+    CHECK (ack["status"].toString() == "applied");
+
+    juce::MemoryBlock state;
+    rig.processor.getStateInformation (state);
+    CasalProcessor reopened;
+    reopened.setStateInformation (state.getData(), (int) state.getSize());
+
+    const auto pulled = casal::readSongFile (reopened.liveSongText());
+    CHECK (pulled.has_value());
+    if (! pulled)
+        return;
+    const auto info = casal::songInfoOf (pulled->root);
+    CHECK (info.name == "Afterglow");
+    CHECK (info.description == "Night drive");
+    CHECK (info.use == "video");
+    CHECK (info.bpm == 122);
+    CHECK (info.energy == 4);
+    CHECK ((info.tags == std::vector<std::string> { "house", "dark" }));
+    CHECK (pulled->root["key"]["root"].toString() == "A");
+    CHECK (pulled->root["key"]["scale"].toString() == "Natural minor");
+    // every part keeps its own tonality, whatever the song's key is
+    CHECK (pulled->root["parts"][0]["key"]["root"].toString() == "A");
+    CHECK (pulled->root["parts"][1]["key"]["root"].toString() == "C");
+
+    // and a second save and reopen keeps it: the header does not depend on the working copy
+    juce::MemoryBlock again;
+    reopened.getStateInformation (again);
+    CasalProcessor twice;
+    twice.setStateInformation (again.getData(), (int) again.getSize());
+    const auto second = casal::readSongFile (twice.liveSongText());
+    CHECK (second.has_value());
+    if (second)
+        CHECK (casal::songInfoOf (second->root).bpm == 122);
+}
+
+// A project saved before the header was kept has no "songHeader": it opens as it did.
+TEST (casal_state_without_song_header_still_loads)
+{
+    SongLiveRig rig;
+    const auto ack = rig.push (juce::JSON::parse (R"({"format":"casal-song","version":1,"name":"Old","bpm":100,
+        "tracks":[{"name":"Bass","active":1,"patterns":[{"lanes":{"gate":{"steps":[1,0,0,0]}}}]}]})"));
+    CHECK (ack["status"].toString() == "applied");
+    auto xml = casal::writeState (rig.processor.getBank().snapshot());
+    xml->removeAttribute ("songHeader");
+    const auto read = casal::readState (xml.get());
+    CHECK (read.has_value());
+    if (! read)
+        return;
+    CHECK (read->link.name == "Old");
+    CHECK (read->link.header.empty());
+}
+
+// A base that is only the kept header has no parts: each part in use writes its own key, also the ones noted as synced.
+TEST (casal_song_written_from_the_kept_header_keeps_every_part_key)
+{
+    const std::unique_ptr<casal::BankSnapshot> bank (casal::newBankSnapshot());
+    bank->names[0] = "Intro";
+    bank->patterns[0].root = 0;
+    std::array<std::string, casal::kPatterns> chords, keys;
+    keys[0] = casal::keyKey (bank->patterns[0]);
+    const auto base = casal::songRootNamed ("Song", R"({"bpm":122,"key":{"root":"A","scale":"Natural minor"}})");
+    const auto written = juce::JSON::parse (casal::writeSongFile (base, "Bass", false, *bank, *casal::factoryLibrary(), chords, keys));
+    CHECK (written["key"]["root"].toString() == "A");
+    CHECK ((int) written["bpm"] == 122);
+    CHECK (written["parts"][0]["key"]["root"].toString() == "C");
+}
+
 TEST (casal_song_track_change_keeps_the_active_part_when_it_exists)
 {
     const auto song = casal::readSongFile (R"({"format":"casal-song","version":1,
@@ -153,4 +261,30 @@ TEST (casal_song_track_change_keeps_the_active_part_when_it_exists)
     processor.selectPart (2);
     processor.applySong (*shorter, 1, {}, true);
     CHECK (bank.getActive() == 0); // when the part is gone, retain the existing fallback to the stored part
+}
+
+// Save writes to the file of the link: a different song sent over Link must not stay linked to the previous song's file.
+TEST (casal_live_patch_of_another_song_leaves_the_previous_file_alone)
+{
+    SongLiveRig rig;
+    const juce::String text (R"({"format":"casal-song","version":1,"name":"Funk lento",
+        "parts":[{"name":"Intro","bars":4}],
+        "tracks":[{"name":"Bass","active":1,"patterns":[{"lanes":{"gate":{"steps":[1,0,0,0]}}}]}]})");
+    const auto file = rig.dir.getChildFile ("Funk lento.casalsong");
+    CHECK (file.replaceWithText (text));
+    const auto song = casal::readSongFile (text);
+    CHECK (song.has_value());
+    if (! song)
+        return;
+    rig.processor.applySong (*song, 0, file);
+    CHECK (! rig.processor.getBank().getSongLink().path.empty());
+
+    // an edit of the same song keeps its file
+    CHECK (rig.push (juce::JSON::parse (text.replace ("[1,0,0,0]", "[1,0,1,0]")))["status"].toString() == "applied");
+    CHECK (rig.processor.getBank().getSongLink().path == file.getFullPathName().toStdString());
+
+    const auto ack = rig.push (juce::JSON::parse (text.replace ("Funk lento", "Cobre en movimiento")));
+    CHECK (ack["status"].toString() == "applied");
+    CHECK (rig.processor.getBank().getSongLink().name == "Cobre en movimiento");
+    CHECK (rig.processor.getBank().getSongLink().path.empty());
 }

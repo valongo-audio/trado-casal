@@ -1758,7 +1758,7 @@ void CasalEditor::askBeforeReplacing (const juce::String& title, const juce::Str
                                            juce::ModalCallbackFunction::create ([safe, apply = std::move (apply)] (int r)
                                            {
                                                if (safe == nullptr) return;
-                                               if (r == 1) safe->saveSong (safe->songFile() == juce::File(), apply);
+                                               if (r == 1) safe->saveSong (false, apply);
                                                else if (r == 2) apply();
                                            }));
 }
@@ -1950,7 +1950,7 @@ juce::var CasalEditor::ensureWorkingSong()
         link.track = "Track 1";
         bank.setSongLink (link);
     }
-    const auto base = juce::JSON::parse (songText());
+    const auto base = casalProcessor.songRootToWrite();
     casalProcessor.songWorking = writeSongFile (base, link.track, link.ownHarmony, bank.snapshot(), *library, syncedChords, syncedKeys, renameFrom);
     renameFrom.clear();
     return juce::JSON::parse (casalProcessor.songWorking);
@@ -2261,17 +2261,23 @@ void CasalEditor::watchSongFile()
 
 void CasalEditor::saveSong (bool ask, std::function<void()> then)
 {
-    if (! ask && songFile() != juce::File())
+    // Save writes the song's own file; a new song, a factory one, one from Pazo or the clipboard, or one whose file is gone, asks where.
+    if (! ask && songFile().existsAsFile())
         return (void) saveSongTo (songFile(), false, std::move (then));
-    if (! pendingInfo) // a new file (Save song... of an unlinked song, or Save song as...): say what it is first, as Trado's Save song as
-        return songInfoDialog ([safe = juce::Component::SafePointer<CasalEditor> (this), then] { if (safe != nullptr) safe->saveSong (true, then); });
-    // A new song starts in the user's songs folder, so it appears as "Yours" in the Presets window.
-    const auto songsDir = userSongsDirectory();
-    if (songFile() == juce::File())
+    auto start = songFile();
+    if (! start.existsAsFile())
+    {
+        const auto songsDir = userSongsDirectory(); // so it shows as "Yours" in the Presets window
         songsDir.createDirectory();
-    chooser = std::make_unique<juce::FileChooser> ("Save song", songFile() != juce::File() ? songFile() : songsDir,
-                                                   juce::String ("*") + kPresetExtension);
-    chooser->launchAsync (juce::FileBrowserComponent::saveMode | juce::FileBrowserComponent::canSelectFiles,
+        auto title = songTitle();
+        if (title.isEmpty())
+            title = "Casal song";
+        else if (! bank.getSongLink().factory.empty())
+            title << " copy";
+        start = songsDir.getChildFile (juce::File::createLegalFileName (title) + kPresetExtension);
+    }
+    chooser = std::make_unique<juce::FileChooser> ("Save song as", start, juce::String ("*") + kPresetExtension);
+    chooser->launchAsync (juce::FileBrowserComponent::saveMode | juce::FileBrowserComponent::canSelectFiles | juce::FileBrowserComponent::warnAboutOverwriting,
                           [safe = juce::Component::SafePointer<CasalEditor> (this), then] (const juce::FileChooser& fc)
                           {
                               auto file = fc.getResult();
@@ -2281,19 +2287,45 @@ void CasalEditor::saveSong (bool ask, std::function<void()> then)
                           });
 }
 
-bool CasalEditor::saveSongTo (juce::File file, bool confirmed, std::function<void()> then)
+bool CasalEditor::saveSongTo (juce::File file, bool confirmed, std::function<void()> then, Existing existing)
 {
     const auto fail = [&] (const juce::String& why) { juce::AlertWindow::showMessageBoxAsync (juce::MessageBoxIconType::WarningIcon, "Song not saved", why); return false; };
     auto link = bank.getSongLink();
 
-    // The song to write into: the working copy when there is one and the target is this song's file (or a new file), so the edits of the
-    // other tracks are saved too; otherwise the file as it is now (another instance may have written it): only this track and what it
-    // changed are rewritten.
+    // The song to write into. Its own file: the working copy when there is one (the edits of the other tracks are saved too), otherwise the file
+    // as it is now (another instance may have written it). Another file is a copy of this song and replaces what was there, unless that is a
+    // song with other tracks and the user adds this one to it (several instances share one song file).
     const bool hasWork = casalProcessor.songWorking.isNotEmpty();
     const bool targetIsLinked = file.getFullPathName().toStdString() == link.path;
     if (then && ! targetIsLinked && file.existsAsFile())
         return fail ("Choose a new file to save this song before loading another one.");
-    const bool useWorking = hasWork && (targetIsLinked || ! file.existsAsFile());
+    if (! targetIsLinked && file.existsAsFile() && existing == Existing::ask)
+    {
+        juce::String why;
+        const auto song = readSongFile (file.loadFileAsString(), &why);
+        if (! song)
+            return fail (file.getFileName() + " is not a Casal song that can be read, so it is not overwritten: " + why);
+        juce::StringArray others;
+        for (const auto& t : song->tracks)
+            if (t.name != link.track)
+                others.add (juce::String::fromUTF8 (t.name.c_str()));
+        if (! others.isEmpty())
+        {
+            juce::AlertWindow::showYesNoCancelBox (juce::MessageBoxIconType::WarningIcon, "Save song as",
+                                                   file.getFileName() + " has other tracks (" + others.joinIntoString (", ")
+                                                       + "). Replace the file with this song, or add this track to it?",
+                                                   "Replace", "Add track", "Cancel", nullptr,
+                                                   juce::ModalCallbackFunction::create ([safe = juce::Component::SafePointer<CasalEditor> (this), file, confirmed, then] (int r)
+                                                   {
+                                                       if (r != 0 && safe != nullptr)
+                                                           safe->saveSongTo (file, confirmed, then, r == 1 ? Existing::replace : Existing::addTrack);
+                                                   }));
+            return false;
+        }
+        existing = Existing::replace;
+    }
+    const bool addTrack = ! targetIsLinked && file.existsAsFile() && existing == Existing::addTrack;
+    const bool useWorking = hasWork && ! addTrack;
     if (useWorking && targetIsLinked && diskChanged && ! confirmed) // another instance saved since: this would overwrite it
     {
         juce::AlertWindow::showOkCancelBox (juce::MessageBoxIconType::WarningIcon, "Save song",
@@ -2306,16 +2338,9 @@ bool CasalEditor::saveSongTo (juce::File file, bool confirmed, std::function<voi
                                             }));
         return false;
     }
-    juce::var base = baseOfSong();
+    juce::var base;
     std::vector<std::string> taken;
-    if (useWorking)
-    {
-        base = juce::JSON::parse (casalProcessor.songWorking);
-        if (const auto song = readSongFile (casalProcessor.songWorking))
-            for (const auto& t : song->tracks)
-                taken.push_back (t.name);
-    }
-    else if (file.existsAsFile())
+    if ((targetIsLinked && ! useWorking && file.existsAsFile()) || addTrack)
     {
         juce::String why;
         const auto song = readSongFile (file.loadFileAsString(), &why);
@@ -2325,11 +2350,19 @@ bool CasalEditor::saveSongTo (juce::File file, bool confirmed, std::function<voi
         for (const auto& t : song->tracks)
             taken.push_back (t.name);
     }
-    else if (! base.isVoid())
-        if (const auto song = readSongFile (juce::JSON::toString (base, true)))
+    else if (const auto text = casalProcessor.songBaseText(); text.isNotEmpty()) // the whole song as this session knows it
+    {
+        base = juce::JSON::parse (text);
+        if (const auto song = readSongFile (text))
             for (const auto& t : song->tracks)
                 taken.push_back (t.name);
+    }
 
+    if (base.isVoid()) // reopened, no file: the song keeps the name and header the project kept
+        base = casalProcessor.keptSongRoot();
+
+    // A copy under a new file goes by that file's name, unless Song info named it.
+    const bool takesFileName = ! targetIsLinked && ! addTrack && ! (pendingInfo && ! pendingInfo->name.empty());
     if (pendingInfo)
     {
         if (! preset::isJsonObject (base) || base["format"].toString() != kPresetFormat)
@@ -2343,10 +2376,23 @@ bool CasalEditor::saveSongTo (juce::File file, bool confirmed, std::function<voi
             base = juce::JSON::parse (juce::JSON::toString (base, true));
         applySongInfo (base, *pendingInfo);
     }
+    if (takesFileName)
+    {
+        if (! preset::isJsonObject (base) || base["format"].toString() != kPresetFormat)
+        {
+            auto* o = new juce::DynamicObject();
+            o->setProperty ("format", kPresetFormat);
+            o->setProperty ("version", kPresetVersion);
+            base = juce::var (o);
+        }
+        else
+            base = juce::JSON::parse (juce::JSON::toString (base, true));
+        base.getDynamicObject()->setProperty ("name", file.getFileNameWithoutExtension());
+    }
     const bool otherFile = file.getFullPathName().toStdString() != link.path;
     if (link.track.empty())
         link.track = freeTrackName (taken, "Track 1");
-    else if (otherFile && file.existsAsFile() && std::find (taken.begin(), taken.end(), link.track) != taken.end())
+    else if (addTrack && std::find (taken.begin(), taken.end(), link.track) != taken.end())
         link.track = freeTrackName (taken, link.track); // another file already has a track of this name: do not replace it
     if (otherFile)
         renameFrom.clear();
@@ -2360,6 +2406,7 @@ bool CasalEditor::saveSongTo (juce::File file, bool confirmed, std::function<voi
     link.name = songInfoOf (juce::JSON::parse (text)).name;
     if (link.name.size() > (size_t) kMaxSongPath)
         link.name.clear();
+    link.header = songHeaderOf (juce::JSON::parse (text));
     bank.setSongLink (link);
     if (! hasWork || useWorking) // saved into another existing file, the working copy still holds the unsaved edits of the song
     {
@@ -2390,7 +2437,7 @@ bool CasalEditor::saveSongTo (juce::File file, bool confirmed, std::function<voi
 
 void CasalEditor::loadSongFile()
 {
-    chooser = std::make_unique<juce::FileChooser> ("Load song", songFile() != juce::File() ? songFile() : juce::File::getSpecialLocation (juce::File::userDocumentsDirectory),
+    chooser = std::make_unique<juce::FileChooser> ("Open song", songFile().existsAsFile() ? songFile() : userSongsDirectory(),
                                                    juce::String ("*") + kPresetExtension + ";*.json");
     chooser->launchAsync (juce::FileBrowserComponent::openMode | juce::FileBrowserComponent::canSelectFiles,
                           [safe = juce::Component::SafePointer<CasalEditor> (this)] (const juce::FileChooser& fc)
@@ -2452,6 +2499,8 @@ void CasalEditor::songInfoDialog (std::function<void()> then)
     if (! pendingInfo)
     {
         juce::var root = baseOfSong();
+        if (root.isVoid())
+            root = casalProcessor.keptSongRoot();
         if (const auto f = songFile(); f.existsAsFile())
             root = juce::JSON::parse (f.loadFileAsString());
         start = songInfoOf (root);
@@ -2480,9 +2529,11 @@ void CasalEditor::songInfoDialog (std::function<void()> then)
     window->getComboBoxComponent ("energy")->setSelectedItemIndex (std::clamp (start.energy, 0, 5), juce::dontSendNotification);
     window->addButton ("OK", 1, juce::KeyPress (juce::KeyPress::returnKey));
     window->addButton ("Cancel", 0, juce::KeyPress (juce::KeyPress::escapeKey));
+    infoWindow = window;
+    infoSongMark = songMark();
     window->enterModalState (true, juce::ModalCallbackFunction::create ([safe = juce::Component::SafePointer<CasalEditor> (this), window, then] (int r)
     {
-        if (r != 1 || safe == nullptr)
+        if (r != 1 || safe == nullptr || safe->songMark() != safe->infoSongMark)
             return;
         SongInfo info;
         info.name = window->getTextEditorContents ("name").trim().toStdString();
@@ -2656,7 +2707,7 @@ std::optional<casal::LoadedSong> CasalEditor::songForExport (juce::String& why, 
     if (link.track.empty())
         link.track = "Track 1";
     trackName = link.track;
-    const auto text = writeSongFile (juce::JSON::parse (songText()), link.track, link.ownHarmony, bank.snapshot(), *library, syncedChords, syncedKeys, renameFrom);
+    const auto text = writeSongFile (casalProcessor.songRootToWrite(), link.track, link.ownHarmony, bank.snapshot(), *library, syncedChords, syncedKeys, renameFrom);
     return readSongFile (text, &why);
 }
 
@@ -2908,18 +2959,17 @@ void CasalEditor::dragAllTracksMidiToHost (juce::Component* source)
 void CasalEditor::fileMenu()
 {
     juce::PopupMenu m;
-    const bool linked = songFile() != juce::File();
     // The same order and names as Trado's File menu: the song loaded, save, import, the .mid files, the folders; then what is Casal's own.
     const auto title = songTitle();
     m.addItem (100, title.isEmpty() ? juce::String ("No song loaded") : "Song: " + title + (bank.getSongLink().factory.empty() ? "" : " (factory)"), false, false);
     m.addSeparator();
     m.addItem (20, "New song");
+    m.addItem (2, "Open...");
     m.addSeparator();
-    m.addItem (1, linked ? "Save song" : "Save song...");
-    m.addItem (9, "Save song as...", linked);
-    m.addItem (10, "Reload song", songFile().existsAsFile());
+    m.addItem (1, "Save");
+    m.addItem (9, "Save as...");
     m.addSeparator();
-    m.addItem (2, "Import song from file...");
+    m.addItem (17, "Song info...");
     m.addItem (4, "Import song from clipboard");
     juce::PopupMenu folders;
     folders.addItem (16, "Songs");
@@ -2936,7 +2986,6 @@ void CasalEditor::fileMenu()
     m.addSeparator();
     m.addItem (12, "Own harmony (this track keeps its chord lanes)", true, bank.getSongLink().ownHarmony);
     m.addItem (13, "Transpose song...");
-    m.addItem (17, "Song info...");
     m.addItem (18, "Randomize all lanes (no style)");
     m.addSeparator();
     m.addItem (14, "Browse presets...");
@@ -2952,8 +3001,6 @@ void CasalEditor::fileMenu()
                              safe->saveSong (true);
                          else if (r == 2)
                              safe->loadSongFile();
-                         else if (r == 10)
-                             safe->reloadSong();
                          else if (r == 12)
                          {
                              auto link = safe->bank.getSongLink();
@@ -4345,6 +4392,11 @@ void CasalEditor::absorbReceivedHarmony()
 void CasalEditor::timerCallback()
 {
     updateOctaveControl(); // host automation can change the parameter while the editor is open
+    if (infoWindow != nullptr && songMark() != infoSongMark) // another song, or Pazo changed this one
+    {
+        infoWindow->exitModalState (0);
+        infoWindow = nullptr;
+    }
     if (const auto loads = casalProcessor.getStateLoads(); loads != shownLoads)
     {
         shownLoads = loads;

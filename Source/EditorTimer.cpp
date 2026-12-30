@@ -9,6 +9,12 @@ void TradoEditor::timerCallback()
 {
     rateBox.syncFromPattern();
 
+    if (infoWindow != nullptr && songMark() != infoSongMark) // another song, or Pazo changed this one
+    {
+        infoWindow->exitModalState (0);
+        infoWindow = nullptr;
+    }
+
     if (clearUndoHistoryIfStateChanged())
     {
         afterRowsChanged(); // the host may have loaded other rows

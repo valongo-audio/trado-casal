@@ -140,7 +140,7 @@ This walkthrough loads one of the 34 factory songs so you can hear Song Mode, Dr
 4. **Inspect the generated steps.** Switch back to **Sequencer** and click the small triangle on the **CH** track strip to open its **Velocity** sub-row. Drummer does not write flat velocities — every hit is an ordinary editable cell with musical dynamics.
 5. **Edit by hand and lock a guide.** Toggle an extra **BD** step on the grid. A small black dot appears in the bottom-right corner (**cell lock**), protecting that hit from Drummer and Generate. To keep the whole kick, switch to **Drummer** and lock the **Kick** card: Drummer plays around it instead of overwriting it.
 6. **Add micro-timing feel.** Click **Tracks** in the grid bar and drag **SD → Offset** up to **+12 ms** for a laid-back snare. Double-click any Tracks value to reset it.
-7. **Save as your own song.** Open **File (≡) → Save song as…**, give it a name and tags (genre, use, energy, BPM, feel), and save. It now appears in **Presets** with `Yours` in the Source column.
+7. **Save as your own song.** Open **File (≡) → Song info…** to tag it (genre, use, energy, BPM, feel), then **File (≡) → Save as…** and name the file. Saved in the Songs folder, it appears in **Presets** with `Yours` in the Source column.
 8. **Turn on Song Mode or drag MIDI out.** Open the gear icon (**Settings**) and switch **SONG → Loop | Song** to **Song** to hear all nine parts play end-to-end automatically. When you are ready to print to your DAW timeline, drag **Part** or **Song** from the top bar's export control directly onto your drum track.
 
 ## Interface
@@ -428,7 +428,7 @@ Click **Presets** in the top bar to browse the **34 factory songs** alongside yo
 
 - Click a song once to read its description, BPM, styles, and part list without touching your current project. **Double-click** or click **Apply** to load it. (Loading a multi-part song replaces the part bank and is not undoable — save first if needed.)
 - Star rows to mark **Favorites** and show them with the **Favorites** chip, or right-click a row to add it to a custom **List**. **Clear all** empties the search and every filter.
-- If your current song has unsaved changes and you load a whole song, Trado asks: **Save, then load**, **Discard changes**, or **Cancel**. A factory or unnamed song is saved as a new user song; cancelling or failing to save leaves your current work in place.
+- If your current song has unsaved changes and you load a whole song, Trado asks: **Save, then load**, **Discard changes**, or **Cancel**. A song without a file (new, factory or from Pazo) is saved through **Save as…**; cancelling or failing to save leaves your current work in place.
 - **Single-part library:** use **File (≡) → Save part as song…** (or **Save part as song** in Presets) to store a favorite groove or fill as a 1-part `.tradosong`. When you load a 1-part song into a modified project, Trado offers **Replace part N** (loads into the selected part only and **is undoable** with `Cmd+Z`) or **Whole song**.
 
 ### Way 4: Generate a custom song with Pazo
@@ -436,8 +436,8 @@ Click **Presets** in the top bar to browse the **34 factory songs** alongside yo
 **Pazo is the recommended way to create a custom `.tradosong` from a musical brief.** Describe the groove and arrangement in plain language to an AI assistant connected to Pazo. The assistant uses Pazo to write and validate the song file, and you can fine-tune the resulting parts in Trado. [Connect your AI assistant](#pazo).
 
 1. Give Pazo the style, BPM, time signature, feel, bar count for each section, and where you want fills. For example, “Create a `.tradosong` at 118 BPM in 4/4 with a straight indie-rock feel, a 4-bar intro, an 8-bar verse, and an 8-bar chorus. Add a short fill before the chorus.”
-2. In Trado, choose **File (≡) → Import song from file…** and select the generated file. You can also drag the file onto Trado or paste its JSON using **File (≡) → Import song from clipboard**.
-3. Set the tempo in your DAW, switch **Settings → SONG → Loop | Song** to **Song**, and press Play. Adjust the steps or Drummer settings in Trado, then choose **File (≡) → Save song as…** to keep your version.
+2. In Trado, choose **File (≡) → Open…** and select the generated file. You can also drag the file onto Trado or paste its JSON using **File (≡) → Import song from clipboard**.
+3. Set the tempo in your DAW, switch **Settings → SONG → Loop | Song** to **Song**, and press Play. Adjust the steps or Drummer settings in Trado, then choose **File (≡) → Save as…** to keep your version.
 
 For more examples, follow the [Pazo guide to full Song Mode arrangements](https://valongoaudio.com/docs/pazo/#full-song-mode-arrangements) or try the [example prompts](https://valongoaudio.com/docs/pazo/#example-prompts), including writing drums around an existing demo and creating a reusable Drummer style.
 
@@ -451,9 +451,9 @@ For more examples, follow the [Pazo guide to full Song Mode arrangements](https:
 
 ### Save, organize and share `.tradosong` files
 
-- **File (≡) → Save song** overwrites the current user song directly (or prompts for a name if you started from a factory song or blank project).
-- **File (≡) → Save song as…** saves a new user song into `Valongo Audio/Trado/Songs/` in your user data folder with optional **metadata** (description, genre, use, energy `1–5`, BPM, feel tags) that immediately powers the **Presets** filters.
-- **Presets → Save file…** writes a standalone `.tradosong` anywhere on disk for backup or sharing.
+- **File (≡) → Save** overwrites the current song's file without asking, wherever it is. Without a file (a new, factory, pasted or Pazo song) it is **Save as…**. **File (≡) → Open…** loads a `.tradosong` from any folder, and **Save** then writes back to it.
+- **File (≡) → Save as…** opens your system's file window, starting in `Valongo Audio/Trado/Songs/`; the new file becomes the current song. Songs in that folder show in **Presets**. Description, genre, use, energy `1–5`, BPM and feel tags, which drive the **Presets** filters, are in **File (≡) → Song info…**.
+- **Presets → Save as…** is the same command as in the File menu.
 - **Portable and kit-independent:** every `.tradosong` embeds the styles its recipes use and maps hits by **Piece** role (or row name if unmapped), never hardcoding your DAW kit's MIDI notes. If you open a 16-row song on an 8-row kit, unmapped instruments stay silent without being lost when you re-save.
 
 ### Inside a `.tradosong` file (JSON format)
@@ -562,7 +562,7 @@ If your DAW has an MCP server connected to your AI app, Pazo can use it to add t
 
 Connect your own AI app (Claude, Codex, LM Studio and others) to **Pazo**, the free local MCP server and CLI, to develop editable drum arrangements in conversation, then shape them directly in Trado. Ask for music the way you would brief a drummer or a producer:
 
-- **A full drum song.** *"Write a 118 BPM indie song in Song Mode: 4-bar intro on hat and rim, tight verses, a snare build into an open-hat chorus, a half-time bridge and a 1-bar tom fill."* Pazo writes a validated `.tradosong` you open with **File (≡) → Import song from file…**.
+- **A full drum song.** *"Write a 118 BPM indie song in Song Mode: 4-bar intro on hat and rim, tight verses, a snare build into an open-hat chorus, a half-time bridge and a 1-bar tom fill."* Pazo writes a validated `.tradosong` you open with **File (≡) → Open…**.
 - **A feel you can keep playing.** Describe an era or a drummer's pocket and get a custom Drummer `.style` that still moves on the XY pad and with Reroll.
 - **Your kit, mapped.** Share a screenshot of your Drum Rack or Battery pads and Pazo stages a verified note map under **Your note maps**.
 - **The rest of the band.** Chords, bass, arps and melodies in Casal that follow your drums part by part, and original Vital and Surge XT presets to play them. Add the tracks you want in your DAW, and Pazo fills the open Trado, Casal and Reza instances live.

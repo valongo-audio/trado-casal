@@ -49,6 +49,7 @@ public:
 
 #if TRADO_UI_SNAPSHOT
     /** Highlights a step without waiting for the timer (used by the UI snapshot tool). */
+    void tickForSnapshot() { timerCallback(); }
     void setPlayingStepForSnapshot (int step)
     {
         grid.setPlayingStep (step);
@@ -317,24 +318,31 @@ private:
     void loadKit (const juce::File& dir, const juce::String& name);
     void saveKitDialog();
     // Songs (D87, D94, EditorPresets.cpp): the only preset, of 1 to 32 parts, one.tradosong JSON format.
-    void saveSongDialog();                                      // asks a name, saves every part
+    void saveSongDialog (std::function<void()> then = {});      // Save: writes the song's own file; without one, Save as
+    void songInfoDialog();                                      // what the song says about itself (description, genre, use, energy, tempo, tags)
+    juce::Component::SafePointer<juce::AlertWindow> infoWindow; // Song info while it is open
+    std::pair<unsigned, unsigned> infoSongMark;                 // songMark() when it opened
+    // Moves when the host loads a state or a Pazo patch writes the song: what Song info shows is then out of date.
+    std::pair<unsigned, unsigned> songMark() const { return { processorRef.editorMemory.stateLoads.load(), processorRef.getLivePatchWrites() }; }
+    juce::File currentSongFile() const;                         // the file Save writes (File() when the song has none)
     void savePartAsSongDialog();                                // asks a name, saves the selected part as a song of 1 part
     trado::songfile::UserStyles userStyles() const { return { &drummerPanel.getLibrary(), trado::style::defaultUserDirectory() }; } // what a saved song embeds
     bool saveSongNamed (const juce::String& name, int slot, const trado::songfile::SongMeta* meta = nullptr);   // slot -1: every part; refreshes an open picker and says what went in and where
     /** Loads a song from the list: a song of several parts replaces every part after asking when there are steps; a song of 1 part asks "Replace part N" /
         "Whole song" / Cancel. */
-    void confirmReplaceWholeSong (const trado::songfile::SongFile& t, const juce::String& name, const juce::String& note, int libraryIndex);
+    void confirmReplaceWholeSong (const trado::songfile::SongFile& t, const juce::String& name, const juce::String& note, int libraryIndex, const juce::File& file);
     void loadPresetEntry (const PresetPicker::Entry& e);
     void stepSong (int direction); // the < > beside the song button: loads like the Presets window does
-    void loadSongFile (const juce::File& file, const juce::String& label);  // Load file... or a drop: read like what a chat returned (importSongText)
+    void loadSongFile (const juce::File& file, const juce::String& label);  // Open... or a drop: read like what a chat returned (importSongText)
     std::unique_ptr<juce::AlertWindow> createSongChoiceWindow (const juce::String& label, int partNumber); // the three buttons: 1 part, 2 whole, 0 cancel
     std::unique_ptr<juce::AlertWindow> createSongConfirmWindow (const juce::String& name, int parts);      // Load (1) / Cancel (0)
-    void askLoadSong (const trado::songfile::SongFile& t, const juce::String& name, const juce::String& note = {}, int libraryIndex = -1); // asks when it is needed, then applies
+    void askLoadSong (const trado::songfile::SongFile& t, const juce::String& name, const juce::String& note = {}, int libraryIndex = -1, const juce::File& file = {}); // asks when it is needed, then applies
     void openDataFolder (const juce::File& dir, const juce::String& what); // File > Open folder (bug 15): creates it when missing and shows it in Finder
     const trado::songfile::SongEntry* currentSongEntry();   // the library entry of the current song (read again from disk), or null
+    trado::songfile::SongMeta currentSongMeta();   // what the current song says about itself: what the instance holds, over its file
     void saveSongLists();                         // writes songLists to SongLists.xml and refreshes the open Presets window
     juce::PopupMenu songRowMenu (const PresetPicker::Entry& e); // right-click on a song: favourite and lists (bug 22)
-    void saveSongAsDialog (std::function<void()> then = {});                      // "Save song as...": always asks the name (bug 10)
+    void saveSongAsDialog (std::function<void()> then = {});                      // "Save as...": the system's dialog; the new file is the song's from then on
     std::uint64_t songFingerprint() const;       // a hash of the parts (cells, lengths, names): to tell unsaved changes
     bool songUnchanged() const;                  // a song is named and the project is as it was loaded or saved (no *): replacing it loses nothing
     void markSongSaved();                        // the project as it is now is the saved one
@@ -346,16 +354,15 @@ private:
     void createGuidedSong();                      // Create song: builds the song of the sheet, sets the kit, loads it
     void loadGuidedSong (const trado::newsong::Built& built, const trado::ui::KitChoice* kit, bool alsoCasal, int casalRoot, bool casalMinor);
     void newSong();                               // one empty part, no recipe, default groove and track settings; not undoable
-    bool applyWholeSong (const trado::songfile::SongFile& t, const juce::String& note = {}, int libraryIndex = -1); // every part replaced; not undoable; says what was loaded in the status line
+    bool applyWholeSong (const trado::songfile::SongFile& t, const juce::String& note = {}, int libraryIndex = -1, const juce::File& file = {}); // every part replaced; not undoable; says what was loaded in the status line
     bool applyPartSong (const trado::songfile::SongFile& t, int slot, const juce::String& label, const juce::String& note = {}); // one undo step of that part
     void songNotLoaded (const juce::String& label, const juce::String& reason);
     void importSongFromClipboard();                      // the text a chat returned, from the clipboard
-    void importSongText (const juce::String& text, const juce::String& label); // reads it (SongFileImport.h), says what is wrong or applies it
+    void importSongText (const juce::String& text, const juce::String& label, const juce::File& file = {}); // reads it (SongFileImport.h), says what is wrong or applies it
     trado::songlists::Lists songLists;               // the favourites and lists of songs, read again with every listing (bug 22)
     trado::songfile::SongLibrary songLibrary;       // what the Presets list showed last (an entry's index points into it)
-    void loadSongFileDialog();                    // "Load file..." in Presets and File > "Import song from file...", any.tradosong
-    void saveSongFileDialog();                    // "Save file...", the whole song to a file of your choice
-    bool saveSongToFile (const juce::File& file); // says where it went in the status line
+    void loadSongFileDialog();                    // File > "Open..." and "Open..." in Presets, any .tradosong
+    bool saveSongToFile (const juce::File& file); // writes it there and makes it the song's file; says where it went in the status line
     juce::PopupMenu buildFileMenu();   // Save song, Import, Export, and the actions of this part
     void showFileMenu() { buildFileMenu().showMenuAsync (juce::PopupMenu::Options().withTargetComponent (fileButton)); }
     void renamePattern (int slot);
@@ -426,7 +433,7 @@ private:
     juce::File exportDirectory;                       // last folder used by "Save"; the Documents folder to begin with
     juce::uint32 lastSongCheckMs = 0;
     juce::File songDirectory; // the library of songs (D87; the snapshot tool points it at a temporary one)
-    juce::File songFileDirectory; // last folder of "Load file..." / "Save file..."; the Documents folder to begin with
+    juce::File songFileDirectory; // last folder of "Open..." / "Save as..."; the Songs folder to begin with
     juce::File kitDirectory;  // kits: note maps
     juce::File lastNoteMapFile;                       // the last map chosen, for new instances
     trado::presets::LastNoteMap lastNoteMap;          // ... and to name the current one when two maps share the notes
