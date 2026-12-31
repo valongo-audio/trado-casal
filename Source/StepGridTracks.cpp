@@ -375,12 +375,12 @@ void StepGrid::showTrackResetMenu (int voice, TrackColumn c)
     juce::PopupMenu menu;
     menu.addItem (1, "Reset value (default)");
     juce::Component::SafePointer<StepGrid> safe (this);
-    menu.showMenuAsync (juce::PopupMenu::Options().withTargetScreenArea (localAreaToGlobal (trackValueBounds (voice, c).toNearestInt())),
-                        [safe, voice, c] (int result)
-                        {
-                            if (safe != nullptr && result == 1)
-                                safe->setTrackValueToDefault (voice, c);
-                        });
+    trado::ui::menus::show (menu, *this, juce::PopupMenu::Options().withTargetScreenArea (localAreaToGlobal (trackValueBounds (voice, c).toNearestInt())),
+                                         [safe, voice, c] (int result)
+                                         {
+                                             if (safe != nullptr && result == 1)
+                                                 safe->setTrackValueToDefault (voice, c);
+                                         });
 }
 
 void StepGrid::setTrackValueToDefault (int voice, TrackColumn c)
@@ -566,12 +566,12 @@ void StepGrid::applyTrackMenuChoice (int voice, TrackColumn c, int id)
 void StepGrid::showTrackValueMenu (int voice, TrackColumn c)
 {
     juce::Component::SafePointer<StepGrid> safe (this);
-    buildTrackValueMenu (voice, c).showMenuAsync (juce::PopupMenu::Options().withTargetScreenArea (localAreaToGlobal (trackValueBounds (voice, c).toNearestInt())),
-                                                  [safe, voice, c] (int result)
-                                                  {
-                                                      if (safe != nullptr)
-                                                          safe->applyTrackMenuChoice (voice, c, result);
-                                                  });
+    trado::ui::menus::show (buildTrackValueMenu (voice, c), *this, juce::PopupMenu::Options().withTargetScreenArea (localAreaToGlobal (trackValueBounds (voice, c).toNearestInt())),
+                                                                   [safe, voice, c] (int result)
+                                                                   {
+                                                                       if (safe != nullptr)
+                                                                           safe->applyTrackMenuChoice (voice, c, result);
+                                                                   });
 }
 
 juce::String StepGrid::chokeHint (int voice) const

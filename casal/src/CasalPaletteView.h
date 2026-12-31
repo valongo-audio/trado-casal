@@ -1,11 +1,9 @@
 #pragma once
 
-// Collapsible Chord Palette drawer: sits between KEY and the CHORDS bar.
-// 4 tabs (In key | Color | Borrowed | Next) with tactile chord pads:
-// - Left-click press & hold: auditions the chord in Stop through the active Voice (release sends noteOff).
-// - '+' corner button or double-click: appends the chord to the Chord lane.
-// - Alt+click: replaces the currently selected chord block in the Chord lane.
-#include "CasalLookAndFeel.h"
+// The Chord Palette of the Harmony block: three tabs of cards (Degrees | Borrowed | Ideas). A press plays the card's chord and picks it; the two
+// buttons at the top say what they would do with it ("Add Bb after Eb", "Replace Eb with Bb"). A double click adds it and Alt+click replaces the
+// chosen chord, without the buttons. Every card of a tab is shown: they share the width.
+#include "CasalHarmonyWidgets.h"
 #include "CasalMidiBind.h"
 #include "CasalPalette.h"
 
@@ -20,94 +18,48 @@ namespace casal::ui
 class PaletteView : public juce::Component
 {
 public:
-    static constexpr int kHeight = 98;
-    static constexpr int kHeaderHeight = 26;
-    static constexpr int kMaxVisibleCards = 12;
+    static constexpr int kHeaderHeight = 24, kCardHeight = 56;
+    static constexpr int kHeight = kHeaderHeight + 6 + kCardHeight;
 
     PaletteView()
     {
-        for (int i = 0; i < palette::kNumTabs; ++i)
-        {
-            auto& b = tabButtons[(size_t) i];
-            b.setButtonText (palette::tabLabel (static_cast<palette::Tab> (i)));
-            b.setClickingTogglesState (true);
-            b.setRadioGroupId (7401);
-            b.setColour (juce::TextButton::buttonColourId, cell);
-            b.setColour (juce::TextButton::buttonOnColourId, accent);
-            b.setColour (juce::TextButton::textColourOffId, dim);
-            b.setColour (juce::TextButton::textColourOnId, bg);
-            b.onClick = [this, i]
-            {
-                const auto next = static_cast<palette::Tab> (i);
-                if (tab != next)
-                {
-                    tab = next;
-                    scrollOffset = 0;
-                    if (onTabChanged)
-                        onTabChanged();
-                }
-            };
-            addAndMakeVisible (b);
-        }
-        tabButtons[0].setToggleState (true, juce::dontSendNotification);
-
-        prevBtn.setButtonText (juce::String::fromUTF8 ("\xe2\x97\x80"));
-        nextBtn.setButtonText (juce::String::fromUTF8 ("\xe2\x96\xb6"));
-        for (auto* nav : { &prevBtn, &nextBtn })
-        {
-            nav->setColour (juce::TextButton::buttonColourId, cell);
-            nav->setColour (juce::TextButton::textColourOffId, ink);
-            addChildComponent (*nav);
-        }
-        prevBtn.onClick = [this] { scrollBy (-4); };
-        nextBtn.onClick = [this] { scrollBy (+4); };
+        addButton.setTooltip ("Add the card's chord after the chosen one, with the default length. Also: double-click the card");
+        replaceButton.setTooltip ("Put the card's chord in the place of the chosen one, which keeps its length. Also: Alt+click the card");
+        addButton.onClick = [this] { if (const auto* card = pickedCard(); card != nullptr && onAdd) onAdd (palette::Card (*card)); };
+        replaceButton.onClick = [this] { if (const auto* card = pickedCard(); card != nullptr && onReplace) onReplace (palette::Card (*card)); };
+        addAndMakeVisible (addButton);
+        addAndMakeVisible (replaceButton);
+        updateButtons();
     }
 
-    ~PaletteView() override
-    {
-        stopPressedAudition();
-    }
+    ~PaletteView() override { stopAudition(); }
+
+    std::function<void (const palette::Card&)> onAuditionStart;
+    std::function<void()> onAuditionStop;
+    std::function<void (const palette::Card&)> onAdd, onReplace;
+    std::function<void()> onTabChanged;
 
     palette::Tab activeTab() const noexcept { return tab; }
     const std::vector<palette::Card>& cards() const noexcept { return cardList; }
 
-#if CASAL_UI_SNAPSHOT
-    void setTabForSnapshot (palette::Tab next)
+    /** The cards of the tab, and the name of the chosen chord of the lane, which the buttons say. */
+    void setCards (std::vector<palette::Card> nextCards, const juce::String& chosenChord, bool roomForMore)
     {
-        const int idx = std::clamp (static_cast<int> (next), 0, palette::kNumTabs - 1);
-        tabButtons[(size_t) idx].setToggleState (true, juce::dontSendNotification);
-        if (tab != next)
-        {
-            tab = next;
-            scrollOffset = 0;
-            if (onTabChanged)
-                onTabChanged();
-        }
+        cardList = std::move (nextCards);
+        chosen = chosenChord;
+        canAdd = roomForMore;
+        if (pickedCard() == nullptr)
+            clearPick();
+        updateButtons();
         repaint();
     }
-    juce::Rectangle<int> tabBoundsForSnapshot (int idx) const
+
+    void clearPick()
     {
-        if (idx < 0 || idx >= palette::kNumTabs)
-            return {};
-        return tabButtons[(size_t) idx].getBounds();
-    }
-    juce::Rectangle<float> cardBoundsForSnapshot (int cardIdx) const
-    {
-        const int vis = visibleCount();
-        const int end = std::min ((int) cardList.size(), scrollOffset + vis);
-        if (cardIdx < scrollOffset || cardIdx >= end)
-            return {};
-        return cardBounds (cardIdx - scrollOffset, end - scrollOffset);
-    }
-    void setHoverForSnapshot (int cardIdx, bool pressed = false, bool onPlus = false)
-    {
-        hoveredIndex = cardIdx;
-        hoveredPlus = onPlus;
-        pressedIndex = pressed ? cardIdx : -1;
-        pressedOnPlus = pressed && onPlus;
+        pickDegree = pickQuality = -1;
+        updateButtons();
         repaint();
     }
-#endif
 
     void setShowBindKeys (bool on)
     {
@@ -118,303 +70,290 @@ public:
         }
     }
 
-    void setCards (std::vector<palette::Card> nextCards)
+#if CASAL_UI_SNAPSHOT
+    void setTabForSnapshot (palette::Tab next) { chooseTab (next); }
+    juce::Rectangle<int> tabBoundsForSnapshot (int idx) const { return tabBounds (idx).toNearestInt(); }
+    juce::Rectangle<float> cardBoundsForSnapshot (int cardIdx) const
     {
-        cardList = std::move (nextCards);
-        const int maxOffset = std::max (0, (int) cardList.size() - visibleCount());
-        scrollOffset = std::clamp (scrollOffset, 0, maxOffset);
-        updateNavButtons();
+        return cardIdx >= 0 && cardIdx < (int) cardList.size() ? layoutOf().cards[(size_t) cardIdx] : juce::Rectangle<float>();
+    }
+    void setHoverForSnapshot (int cardIdx, bool pressed = false)
+    {
+        hovered = cardIdx;
+        if (pressed && cardIdx >= 0 && cardIdx < (int) cardList.size())
+            pick (cardList[(size_t) cardIdx], cardIdx);
         repaint();
     }
+    juce::String addTextForSnapshot() const { return addButton.isEnabled() ? addButton.getButtonText() : juce::String(); }
+    juce::String replaceTextForSnapshot() const { return replaceButton.isEnabled() ? replaceButton.getButtonText() : juce::String(); }
+    void addForSnapshot() { addButton.onClick(); }
+    void replaceForSnapshot() { replaceButton.onClick(); }
+#endif
 
-    void resized() override
-    {
-        auto r = getLocalBounds().reduced (10, 5);
-        auto top = r.removeFromTop (kHeaderHeight - 4);
-        top.removeFromLeft (94); // aligns with the header column ("PALETTE")
-        for (int i = 0; i < palette::kNumTabs; ++i)
-        {
-            tabButtons[(size_t) i].setBounds (top.removeFromLeft (78));
-            top.removeFromLeft (4);
-        }
-        nextBtn.setBounds (top.removeFromRight (22));
-        top.removeFromRight (4);
-        prevBtn.setBounds (top.removeFromRight (22));
-        top.removeFromRight (8);
-        hintBox = top;
-        updateNavButtons();
-    }
+    void resized() override { placeButtons(); }
 
     void paint (juce::Graphics& g) override
     {
-        g.setColour (panel);
-        g.fillRoundedRectangle (getLocalBounds().toFloat(), 8.0f);
+        g.setColour (captionColour());
+        g.setFont (juce::FontOptions (11.2f, juce::Font::bold));
+        g.drawText ("PALETTE", 0, 0, 56, kHeaderHeight, juce::Justification::centredLeft);
 
-        g.setColour (dim);
-        g.setFont (juce::FontOptions (10.0f, juce::Font::bold));
-        g.drawText ("PALETTE", 10, 6, 86, 18, juce::Justification::centredLeft);
-
-        if (hintBox.getWidth() >= 180)
+        const auto box = tabsBox();
+        g.setColour (cellOff);
+        g.fillRoundedRectangle (box, 6.0f);
+        g.setColour (line);
+        g.drawRoundedRectangle (box.reduced (0.5f), 6.0f, 1.0f);
+        for (int i = 0; i < palette::kNumTabs; ++i)
         {
-            g.setColour (dim.withAlpha (0.85f));
-            g.setFont (juce::FontOptions (10.5f));
-            g.drawText (juce::String::fromUTF8 ("Click: audition  \xc2\xb7  + / 2x click: add  \xc2\xb7  Alt+click: replace"),
-                        hintBox, juce::Justification::centredRight, true);
+            const bool on = (int) tab == i;
+            const auto b = tabBounds (i);
+            if (on)
+            {
+                g.setColour (accent);
+                g.fillRoundedRectangle (b, 4.0f);
+            }
+            g.setColour (on ? bg : dim);
+            g.setFont (juce::FontOptions (HarmonyButton::kFont, on ? juce::Font::bold : juce::Font::plain));
+            g.drawText (palette::tabLabel ((palette::Tab) i), b.toNearestInt(), juce::Justification::centred, false);
+        }
+        const int hintLeft = (int) box.getRight() + 10;
+        if (const int room = addButton.getX() - 8 - hintLeft; room >= 200)
+        {
+            g.setColour (dim);
+            g.setFont (juce::FontOptions (HarmonyButton::kSmallFont));
+            g.drawText ("Click a card to hear and choose it", hintLeft, 0, room, kHeaderHeight, juce::Justification::centredRight, true);
         }
 
-        const auto area = padsArea();
         if (cardList.empty())
         {
             g.setColour (dim);
-            g.setFont (juce::FontOptions (12.0f));
-            g.drawText ("No suggestions for this key", area, juce::Justification::centred);
+            g.setFont (juce::FontOptions (HarmonyButton::kFont));
+            g.drawText ("No suggestions for this key", getLocalBounds().withTrimmedTop (kHeaderHeight + 6), juce::Justification::centred);
             return;
         }
-
-        const int vis = visibleCount();
-        const int end = std::min ((int) cardList.size(), scrollOffset + vis);
-        for (int i = scrollOffset; i < end; ++i)
+        const auto layout = layoutOf();
+        for (const auto& title : layout.titles)
         {
-            const auto& card = cardList[(size_t) i];
-            const auto b = cardBounds (i - scrollOffset, end - scrollOffset);
-            const bool isPressed = (pressedIndex == i);
-            const bool isHovered = (hoveredIndex == i);
-
-            g.setColour (isPressed ? cell.brighter (0.18f) : (isHovered ? cell.brighter (0.08f) : cell));
-            g.fillRoundedRectangle (b, 5.0f);
-
-            // Left stripe: blue accent for borrowed/secondary, teal melodyA for diatonic.
-            g.setColour (card.borrowed ? accent.withAlpha (0.85f) : melodyA.withAlpha (0.55f));
-            g.fillRoundedRectangle (b.withWidth (3.0f), 1.5f);
-
-            if (isPressed)
-            {
-                g.setColour (ink);
-                g.drawRoundedRectangle (b.reduced (0.75f), 5.0f, 1.5f);
-            }
-            else if (card.current)
-            {
-                g.setColour (accent.withAlpha (0.75f));
-                g.drawRoundedRectangle (b.reduced (0.75f), 5.0f, 1.2f);
-            }
-            else
-            {
-                g.setColour (line);
-                g.drawRoundedRectangle (b.reduced (0.5f), 5.0f, 1.0f);
-            }
-
-            // '+' quick-append pill in top-right corner.
-            const auto plus = plusButtonBounds (b);
-            const bool plusHot = (isHovered && hoveredPlus);
-            g.setColour (plusHot ? accent : bg.withAlpha (0.65f));
-            g.fillRoundedRectangle (plus, 3.5f);
-            g.setColour (plusHot ? bg : ink);
-            g.setFont (juce::FontOptions (12.5f, juce::Font::bold));
-            g.drawText ("+", plus.toNearestInt(), juce::Justification::centred, false);
-
-            // Text: Roman numeral, chord name, short contextual hint.
-            auto text = b.reduced (7.0f, 4.0f);
-            auto topRow = text.removeFromTop (16.0f);
-            topRow.removeFromRight (plus.getWidth() + 3.0f);
-            g.setColour (ink);
-            g.setFont (juce::FontOptions (12.5f, juce::Font::bold));
-            g.drawText (juce::String::fromUTF8 (card.roman.c_str()), topRow.toNearestInt(), juce::Justification::centredLeft, true);
-
-            auto midRow = text.removeFromTop (17.0f);
-            g.setColour (card.borrowed ? accent : melodyA);
-            g.setFont (juce::FontOptions (12.0f, juce::Font::bold));
-            g.drawText (juce::String::fromUTF8 (card.name.c_str()), midRow.toNearestInt(), juce::Justification::centredLeft, true);
-
-            if (! card.hint.empty() && text.getHeight() >= 10.0f)
-            {
-                auto botRow = text;
-                if (showBindKeys && i < kMaxBindPads)
-                {
-                    char keyBuf[8] {};
-                    formatWhiteKeyLabel (i, keyBuf);
-                    const auto keyBadge = botRow.removeFromRight (24.0f).withHeight (13.0f);
-                    g.setColour (accent.withAlpha (0.22f));
-                    g.fillRoundedRectangle (keyBadge, 3.0f);
-                    g.setColour (accent);
-                    g.setFont (juce::FontOptions (9.0f, juce::Font::bold));
-                    g.drawText (keyBuf, keyBadge.toNearestInt(), juce::Justification::centred, false);
-                    botRow.removeFromRight (2.0f);
-                }
-                g.setColour (dim);
-                g.setFont (juce::FontOptions (9.5f));
-                g.drawText (juce::String::fromUTF8 (card.hint.c_str()), botRow.toNearestInt(), juce::Justification::centredLeft, true);
-            }
-            else if (showBindKeys && i < kMaxBindPads && text.getHeight() >= 10.0f)
-            {
-                char keyBuf[8] {};
-                formatWhiteKeyLabel (i, keyBuf);
-                const auto keyBadge = text.removeFromRight (24.0f).withHeight (13.0f);
-                g.setColour (accent.withAlpha (0.22f));
-                g.fillRoundedRectangle (keyBadge, 3.0f);
-                g.setColour (accent);
-                g.setFont (juce::FontOptions (9.0f, juce::Font::bold));
-                g.drawText (keyBuf, keyBadge.toNearestInt(), juce::Justification::centred, false);
-            }
+            g.setColour (dim);
+            g.setFont (juce::FontOptions (11.8f));
+            g.drawFittedText (title.text, title.box, juce::Justification::centredLeft, 3, 0.85f);
         }
+        for (int i = 0; i < (int) cardList.size(); ++i)
+            paintCard (g, layout.cards[(size_t) i], cardList[(size_t) i], i);
     }
 
     void mouseMove (const juce::MouseEvent& e) override
     {
-        bool onPlus = false;
-        const int idx = hitCard (e.position, onPlus);
-        if (idx != hoveredIndex || onPlus != hoveredPlus)
+        if (const int idx = hitCard (e.position); idx != hovered)
         {
-            hoveredIndex = idx;
-            hoveredPlus = onPlus;
+            hovered = idx;
             repaint();
         }
     }
 
     void mouseExit (const juce::MouseEvent&) override
     {
-        if (hoveredIndex >= 0)
-        {
-            hoveredIndex = -1;
-            hoveredPlus = false;
-            repaint();
-        }
+        hovered = -1;
+        repaint();
     }
 
     void mouseDown (const juce::MouseEvent& e) override
     {
         if (e.mods.isPopupMenu())
             return;
-        bool onPlus = false;
-        const int idx = hitCard (e.position, onPlus);
-        if (idx < 0 || idx >= (int) cardList.size())
+        for (int i = 0; i < palette::kNumTabs; ++i)
+            if (tabBounds (i).contains (e.position))
+                return chooseTab ((palette::Tab) i);
+        const int idx = hitCard (e.position);
+        if (idx < 0)
             return;
-
-        pressedIndex = idx;
-        pressedOnPlus = onPlus;
-        const auto card = cardList[(size_t) idx];
+        const auto card = cardList[(size_t) idx]; // a copy: replacing the chord makes the cards again
+        sounding = true;
         if (onAuditionStart)
             onAuditionStart (card);
-        if (onPlus)
+        if (e.mods.isAltDown())
         {
-            if (onAppend)
-                onAppend (card);
+            if (onReplace)
+                onReplace (card);
         }
-        else if (e.mods.isAltDown())
-        {
-            if (onReplaceSelected)
-                onReplaceSelected (card);
-        }
-        repaint();
+        else
+            pick (card, idx);
     }
 
     void mouseDoubleClick (const juce::MouseEvent& e) override
     {
         if (e.mods.isPopupMenu() || e.mods.isAltDown())
             return;
-        bool onPlus = false;
-        const int idx = hitCard (e.position, onPlus);
-        if (idx < 0 || idx >= (int) cardList.size() || onPlus)
-            return;
-        if (onAppend)
-            onAppend (cardList[(size_t) idx]);
+        if (const int idx = hitCard (e.position); idx >= 0 && canAdd && onAdd)
+            onAdd (palette::Card (cardList[(size_t) idx]));
     }
 
-    void mouseUp (const juce::MouseEvent&) override
-    {
-        stopPressedAudition();
-    }
-
-    std::function<void (const palette::Card&)> onAuditionStart;
-    std::function<void ()> onAuditionStop;
-    std::function<void (const palette::Card&)> onAppend;
-    std::function<void (const palette::Card&)> onReplaceSelected;
-    std::function<void ()> onTabChanged;
+    void mouseUp (const juce::MouseEvent&) override { stopAudition(); }
 
 private:
-    void stopPressedAudition()
+    struct Title { juce::String text; juce::Rectangle<int> box; };
+    struct Layout
     {
-        if (pressedIndex >= 0)
-        {
-            pressedIndex = -1;
-            pressedOnPlus = false;
-            if (onAuditionStop)
-                onAuditionStop();
-            repaint();
-        }
-    }
+        std::vector<juce::Rectangle<float>> cards;
+        std::vector<Title> titles;
+    };
 
-    juce::Rectangle<int> padsArea() const
-    {
-        return getLocalBounds().reduced (10, 6).withTrimmedTop (kHeaderHeight);
-    }
+    static juce::Colour captionColour() { return dim.brighter (0.12f); }
 
-    int visibleCount() const
-    {
-        const int w = std::max (1, padsArea().getWidth());
-        return std::clamp (w / 92, 5, kMaxVisibleCards);
-    }
+    juce::Rectangle<float> tabsBox() const { return { 60.0f, 0.0f, 76.0f * (float) palette::kNumTabs + 4.0f, (float) kHeaderHeight }; }
+    juce::Rectangle<float> tabBounds (int i) const { return tabsBox().reduced (2.0f).withWidth (76.0f).translated (76.0f * (float) i, 0.0f); }
 
-    juce::Rectangle<float> cardBounds (int slot, int shownCount) const
+    void chooseTab (palette::Tab next)
     {
-        const auto area = padsArea().toFloat();
-        const int n = std::max (shownCount, 1);
-        const float gap = 6.0f;
-        const float maxCardW = 166.0f;
-        const float w = std::min (maxCardW, (area.getWidth() - gap * (float) (n - 1)) / (float) n);
-        return { area.getX() + (w + gap) * (float) slot, area.getY(), w, area.getHeight() };
-    }
-
-    static juce::Rectangle<float> plusButtonBounds (const juce::Rectangle<float>& card)
-    {
-        return { card.getRight() - 22.0f, card.getY() + 4.0f, 18.0f, 18.0f };
-    }
-
-    int hitCard (juce::Point<float> pos, bool& onPlus) const
-    {
-        onPlus = false;
-        const int vis = visibleCount();
-        const int end = std::min ((int) cardList.size(), scrollOffset + vis);
-        for (int i = scrollOffset; i < end; ++i)
-        {
-            const auto b = cardBounds (i - scrollOffset, end - scrollOffset);
-            if (b.contains (pos))
-            {
-                onPlus = plusButtonBounds (b).contains (pos);
-                return i;
-            }
-        }
-        return -1;
-    }
-
-    void scrollBy (int delta)
-    {
-        const int maxOffset = std::max (0, (int) cardList.size() - visibleCount());
-        scrollOffset = std::clamp (scrollOffset + delta, 0, maxOffset);
-        updateNavButtons();
+        if (tab == next)
+            return;
+        tab = next;
+        clearPick();
+        if (onTabChanged)
+            onTabChanged();
         repaint();
     }
 
-    void updateNavButtons()
+    // The cards of a group share a heading at their left; every card of the tab has the same width.
+    Layout layoutOf() const
     {
-        const int vis = visibleCount();
-        const bool scrollable = (int) cardList.size() > vis;
-        prevBtn.setVisible (scrollable);
-        nextBtn.setVisible (scrollable);
-        prevBtn.setEnabled (scrollOffset > 0);
-        nextBtn.setEnabled (scrollOffset + vis < (int) cardList.size());
+        Layout out;
+        const int n = (int) cardList.size();
+        if (n == 0)
+            return out;
+        int groups = 1, headed = cardList[0].group.empty() ? 0 : 1;
+        for (int i = 1; i < n; ++i)
+            if (cardList[(size_t) i].group != cardList[(size_t) i - 1].group)
+                ++groups, ++headed;
+        const float titleW = 58.0f, gap = 5.0f, groupGap = 10.0f;
+        const float w = ((float) getWidth() - titleW * (float) headed - gap * (float) (n - 1) - groupGap * (float) (groups - 1)) / (float) n;
+        float x = 0.0f;
+        const float y = (float) (kHeaderHeight + 6);
+        for (int i = 0; i < n; ++i)
+        {
+            const bool first = i == 0 || cardList[(size_t) i].group != cardList[(size_t) i - 1].group;
+            if (first && i > 0)
+                x += groupGap;
+            if (first && ! cardList[(size_t) i].group.empty())
+            {
+                out.titles.push_back ({ juce::String::fromUTF8 (cardList[(size_t) i].group.c_str()), juce::Rectangle<float> (x, y, titleW - 4.0f, (float) kCardHeight).toNearestInt() });
+                x += titleW;
+            }
+            out.cards.push_back ({ x, y, w, (float) kCardHeight });
+            x += w + gap;
+        }
+        return out;
     }
 
-    palette::Tab tab = palette::Tab::InKey;
-    std::array<juce::TextButton, palette::kNumTabs> tabButtons;
-    juce::TextButton prevBtn, nextBtn;
-    juce::Rectangle<int> hintBox;
+    int hitCard (juce::Point<float> pos) const
+    {
+        const auto layout = layoutOf();
+        for (int i = 0; i < (int) layout.cards.size(); ++i)
+            if (layout.cards[(size_t) i].contains (pos))
+                return i;
+        return -1;
+    }
+
+    bool isPicked (const palette::Card& c) const { return c.degree == pickDegree && c.quality == pickQuality; }
+
+    const palette::Card* pickedCard() const
+    {
+        for (const auto& c : cardList)
+            if (isPicked (c))
+                return &c;
+        return nullptr;
+    }
+
+    void pick (const palette::Card& card, int index)
+    {
+        pickDegree = card.degree;
+        pickQuality = card.quality;
+        pickIndex = index;
+        updateButtons();
+        repaint();
+    }
+
+    void stopAudition()
+    {
+        if (! sounding)
+            return;
+        sounding = false;
+        if (onAuditionStop)
+            onAuditionStop();
+    }
+
+    void updateButtons()
+    {
+        const auto* card = pickedCard();
+        const auto name = card != nullptr ? juce::String::fromUTF8 (card->name.c_str()) : juce::String();
+        addButton.setButtonText (card != nullptr ? "Add " + name + " after " + chosen : "Add after " + chosen);
+        replaceButton.setButtonText (card != nullptr ? "Replace " + chosen + " with " + name : "Replace " + chosen);
+        addButton.setEnabled (card != nullptr && canAdd);
+        replaceButton.setEnabled (card != nullptr);
+        addButton.setLook (card != nullptr && canAdd ? HarmonyButton::Look::filled : HarmonyButton::Look::plain);
+        placeButtons();
+    }
+
+    void placeButtons()
+    {
+        auto top = getLocalBounds().removeFromTop (kHeaderHeight);
+        replaceButton.setBounds (top.removeFromRight (std::max (148, replaceButton.idealWidth (9))));
+        top.removeFromRight (4);
+        addButton.setBounds (top.removeFromRight (std::max (148, addButton.idealWidth (9))));
+        repaint (getLocalBounds().removeFromTop (kHeaderHeight));
+    }
+
+    void paintCard (juce::Graphics& g, juce::Rectangle<float> b, const palette::Card& card, int index) const
+    {
+        const bool picked = isPicked (card) && (pickIndex == index || ! pickIndexHolds());
+        g.setColour (picked ? juce::Colour (0xff343b4b) : index == hovered ? cell.brighter (0.06f) : cell);
+        g.fillRoundedRectangle (b, 5.0f);
+        g.setColour (card.borrowed ? accent : melodyA.withAlpha (0.5f));
+        g.fillRoundedRectangle (b.withWidth (3.0f), 1.5f);
+        g.setColour (picked ? ink : line);
+        g.drawRoundedRectangle (b.reduced (picked ? 1.0f : 0.5f), 5.0f, picked ? 2.0f : 1.0f);
+
+        auto text = b.withTrimmedLeft (9.0f).withTrimmedRight (5.0f).reduced (0.0f, 4.0f);
+        auto top = text.removeFromTop (17.0f);
+        if (card.current)
+        {
+            g.setColour (accent);
+            g.setFont (juce::FontOptions (10.6f, juce::Font::bold));
+            g.drawText ("now", top.removeFromRight (24.0f).toNearestInt(), juce::Justification::centredRight, false);
+        }
+        const bool key = showBindKeys && index < kMaxBindPads;
+        const juce::Font romanFont (juce::FontOptions (14.0f, juce::Font::bold));
+        const auto roman = juce::String::fromUTF8 (card.roman.c_str());
+        const float romanW = std::min (juce::GlyphArrangement::getStringWidth (romanFont, roman) + 1.0f, top.getWidth() - (key ? 18.0f : 0.0f));
+        g.setColour (ink);
+        g.setFont (romanFont);
+        g.drawFittedText (roman, top.removeFromLeft (romanW).toNearestInt(), juce::Justification::centredLeft, 1, 0.6f);
+        if (key)
+        {
+            char keyName[8] {};
+            formatWhiteKeyLabel (index, keyName);
+            g.setColour (accent);
+            g.setFont (juce::FontOptions (10.6f, juce::Font::bold));
+            g.drawText (keyName, top.withTrimmedLeft (top.getWidth() > 24.0f ? 5.0f : 1.0f).toNearestInt(), juce::Justification::centredLeft, false);
+        }
+        g.setColour (melodyA);
+        g.setFont (juce::FontOptions (14.0f, juce::Font::bold));
+        g.drawFittedText (juce::String::fromUTF8 (card.name.c_str()), text.removeFromTop (16.0f).toNearestInt(), juce::Justification::centredLeft, 1, 0.7f);
+        g.setColour (dim);
+        g.setFont (juce::FontOptions (11.2f));
+        g.drawFittedText (juce::String::fromUTF8 (card.hint.c_str()), text.toNearestInt(), juce::Justification::centredLeft, 1, 0.7f);
+    }
+
+    // The card clicked is the one marked, although the same chord can be in two groups; when the cards change under it, any that is that chord.
+    bool pickIndexHolds() const { return pickIndex >= 0 && pickIndex < (int) cardList.size() && isPicked (cardList[(size_t) pickIndex]); }
+
+    palette::Tab tab = palette::Tab::Degrees;
     std::vector<palette::Card> cardList;
-    int scrollOffset = 0;
-    int hoveredIndex = -1;
-    bool hoveredPlus = false;
-    int pressedIndex = -1;
-    bool pressedOnPlus = false;
-    bool showBindKeys = false;
+    juce::String chosen;
+    bool canAdd = true;
+    HarmonyButton addButton, replaceButton;
+    int hovered = -1, pickIndex = -1, pickDegree = -1, pickQuality = -1;
+    bool sounding = false, showBindKeys = false;
 };
 
 } // namespace casal::ui

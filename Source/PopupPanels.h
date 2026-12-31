@@ -4,6 +4,8 @@
 // frame of the style window (WindowLayer.h).
 
 #include "PluginProcessor.h"
+#include "GrooveUndo.h"
+#include "GrooveSlider.h"
 #include "PresetList.h"
 #include "ExploreFilters.h"
 #include "Theme.h"
@@ -17,17 +19,24 @@
     The seven sliders in three groups (layout C of E22.5): Timing (swing, humanize timing), Velocity (humanize velocity, beat emphasis, accent
     velocity) and Notes (note length F18, flam time F19); on the right the control touched last (what it does, its range, where else it lives).
     The title row names the part and has "Apply to all parts" and Close; when the selection changes while it is open (a control note, say) it follows it.
-    The sliders write straight into that part's atomics (the audio thread reads them once per block); like the other settings they are not part
-    of undo, nor is "Apply to all parts". Double-click resets a slider. */
+    The sliders write straight into that part's atomics (the audio thread reads them once per block); explicit UI writes form one undo step per gesture. "Apply to all parts" records one step in each changed destination. Double-click resets a slider. */
 class GroovePanel : public trado::ui::WindowLayer,
                     private juce::Timer
 {
 public:
     explicit GroovePanel (trado::Pattern&, TradoProcessor* = nullptr);
-    ~GroovePanel() override { stopTimer(); }
+    ~GroovePanel() override { onEdited = {}; endEdit(); stopTimer(); }
 
     /** Moves the sliders to the pattern's current values without writing anything back. */
     void sync();
+    std::function<void()> onEdited;
+    bool isEditing() const noexcept { return edit.isOpen(); }
+#if TRADO_UI_SNAPSHOT
+    juce::Slider& sliderForSnapshot (int row) { return rows[static_cast<std::size_t> (row)].slider; }
+    juce::Button& applyAllForSnapshot() { return applyAllButton; }
+#endif
+    void cancelEdit() { edit.cancel(); }
+    void finishEdit() { endEdit(); }
 
     /** True when any groove value differs from its default (what the Groove button lights up for). */
     static bool isActive (const trado::Pattern&);
@@ -43,13 +52,17 @@ private:
         const char* name;
         const char* tip;
         const char* perTrack; // where a track can have its own value, or nullptr
-        juce::Slider slider { juce::Slider::LinearHorizontal, juce::Slider::TextBoxRight };
+        trado::ui::GrooveSlider slider { juce::Slider::LinearHorizontal, juce::Slider::TextBoxRight };
         juce::String rangeText, defaultText;
     };
 
     static constexpr int kRowHeight = 40, kHeadingHeight = 32, kLabelWidth = 170;
 
     void timerCallback() override;
+    void beginEdit();
+    void endEdit (bool joinPrevious = false);
+    void setValue (trado::undo::GrooveField, int);
+    trado::undo::GrooveGesture edit;
     void touch (int row); // the detail column speaks about this control
     juce::String partText() const;
 

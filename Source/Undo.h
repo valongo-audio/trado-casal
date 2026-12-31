@@ -3,7 +3,7 @@
 // Undo / redo as pure data: an edit is the list of values a gesture really changed, found by comparing a snapshot
 // taken when the gesture began with the pattern when it ended. No JUCE; message thread only (it allocates).
 // Covers the cells (all bits, reserved ones included) and the per-track note, rotation, rate, direction, choke group, note length, level, length, swing, MIDI channel  and time offset (E33; the step offset is in the cell bits). It does not cover
-// mute / solo, visibility, the pattern length or other global settings. A change of the ROWS themselves (applying a note map: which rows exist, their
+// mute / solo, visibility or the pattern length. Explicit part groove writes use Kind::partGroove, not snapshot differences. A change of the ROWS themselves (applying a note map: which rows exist, their
 // names, icons, roles, ids, and every part's cells with them, D70) is one Change of kind `rows` that holds the whole layout before and after.
 // Cells belong to one pattern slot; the per-track settings are shared by every part. capture / diff / apply take the slot explicitly; the
 // overloads without one use the slot selected at the moment of the call (the behaviour before SPEC-v3 §3.4). A gesture that must stay in the
@@ -11,6 +11,7 @@
 // recipe of its part when it changed (Kind::recipe, D81): undoing it gives the part its cells AND its recipe back.
 
 #include "Pattern.h"
+#include "GrooveFields.h"
 #include "Rows.h"
 #include "UndoHistory.h"
 
@@ -30,7 +31,7 @@ namespace trado::undo
 enum class Kind : std::uint8_t
 {
     cell, note, rotation, rate, direction, choke, noteLength, level, trackLength, swing, offset, channel, rows, rowInfo, recipe,
-    ccValue, ccEnabled, ccNumber, ccChannel, ccMode, ccLength
+    ccValue, ccEnabled, ccNumber, ccChannel, ccMode, ccLength, partGroove
 };
 
 /** The layout of the rows before and after a change of rows (Rows.h): undoing restores the first, redoing the second. */
@@ -259,6 +260,7 @@ inline void apply (Pattern& pattern, int slot, const Edit& edit, bool undo, drum
 
         switch (c.kind)
         {
+            case Kind::partGroove: writeGroove (pattern, slot, static_cast<GrooveField> (c.voice), static_cast<int> (value)); break;
             case Kind::cell:      pattern.setRawAt (slot, c.voice, c.step, value); break;
             case Kind::note:      pattern.setNote (c.voice, static_cast<int> (value)); break;
             case Kind::rotation:  pattern.setRotation (c.voice, static_cast<int> (value)); break;
@@ -371,6 +373,7 @@ public:
     void begin (const Pattern& pattern, int slot, const drummer::DrummerState* drummerState = nullptr)
     {
         section = isValidPatternSlot (slot) ? slot : -1;
+        explicitGroove.clear();
         tracksRecipe = section >= 0 && drummerState != nullptr;
 
         if (section >= 0)
@@ -378,6 +381,18 @@ public:
 
         if (tracksRecipe)
             recipeBefore = drummerState->recipe (section);
+    }
+
+    /** A style gesture may write groove as well as cells. Record only those explicit writes, never automation. */
+    void setGroove (Pattern& pattern, GrooveField field, int value)
+    {
+        if (! isOpen()) return;
+        const int was = grooveValue (pattern.getGrooveAt (section), field);
+        if (was == value || ! writeGroove (pattern, section, field, value)) return;
+        const auto found = std::find_if (explicitGroove.begin(), explicitGroove.end(), [=] (const Change& c) { return c.voice == static_cast<int> (field); });
+        if (found != explicitGroove.end()) found->after = static_cast<std::uint32_t> (value);
+        else explicitGroove.push_back ({ Kind::partGroove, static_cast<int> (field), 0,
+                                        static_cast<std::uint32_t> (was), static_cast<std::uint32_t> (value) });
     }
 
     /** Starts a gesture in the pattern selected now. */
@@ -409,6 +424,9 @@ public:
         section = -1;
         auto edit = diff (before, pattern, s);
         editedRows = cellRows (edit);
+        for (const auto& change : explicitGroove)
+            if (change.before != change.after) edit.push_back (change);
+        explicitGroove.clear();
 
         // A Drummer gesture: the recipe of the part as it was at begin() and as it is now, when they differ.
         if (tracksRecipe && drummerState != nullptr && drummerState->recipe (s) != recipeBefore)
@@ -418,11 +436,12 @@ public:
     }
 
     /** Drops the gesture without recording it. */
-    void cancel() noexcept { section = -1; }
+    void cancel() noexcept { section = -1; explicitGroove.clear(); }
 
 private:
     int section = -1;
     Snapshot before;
+    Edit explicitGroove;
     bool tracksRecipe = false;
     drummer::Recipe recipeBefore; // the part's recipe at begin(), when the gesture tracks it
 };

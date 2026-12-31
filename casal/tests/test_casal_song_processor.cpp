@@ -320,3 +320,85 @@ TEST (casal_processor_midi_transpose_is_off_by_default_and_input_off_clears_it)
     play (-1);
     CHECK (processor.getMidiTranspose() == 0); // the latch is gone
 }
+
+// A key for the whole song goes over Link to the other instances in every part, whoever keeps its own chords (C98, C153).
+TEST (casal_link_a_key_of_the_whole_song_reaches_instances_with_own_harmony)
+{
+    const juce::String text (R"({"format":"casal-song","version":1,"name":"Two keys",
+        "key":{"root":"C","scale":"Natural minor"},
+        "parts":[{"name":"Verse"},{"name":"Chorus","key":{"root":"G","scale":"Natural minor"}},{"name":"Bridge"}],
+        "tracks":[
+          {"name":"Chords","active":1,"patterns":[
+            {"chord":{"cells":[{"degree":0},{"degree":5}]},"lanes":{"gate":{"steps":[1,0,0,0]}}},
+            {"chord":{"cells":[{"degree":0},{"degree":3}]},"lanes":{"gate":{"steps":[1,0,0,0]}}},
+            {"lanes":{"gate":{"steps":[1,0,0,0]}}}]},
+          {"name":"Bass","active":1,"ownHarmony":true,"patterns":[
+            {"chord":{"cells":[{"degree":0},{"degree":6},{"degree":4}]},"lanes":{"gate":{"steps":[1,0,1,0]}}},
+            {"chord":{"cells":[{"degree":2}]},"lanes":{"gate":{"steps":[1,0,1,0]}}},
+            {"lanes":{"gate":{"steps":[1,0,1,0]}}}]}]})");
+    juce::String error;
+    const auto song = casal::readSongFile (text, &error);
+    if (! song)
+        std::printf ("    %s\n", error.toRawUTF8());
+    CHECK (song.has_value());
+    if (! song)
+        return;
+
+    for (const bool fromOwn : { false, true }) // the change is made in the shared track, then in the one with its own chords
+    {
+        const auto dir = juce::File::getSpecialLocation (juce::File::tempDirectory).getNonexistentChildFile ("casal-key-test", "");
+        dir.createDirectory();
+        const auto segment = "/casalkeytest" + std::to_string (testProcessId());
+        linkbus::unlinkSegment (segment.c_str());
+        const auto file = dir.getChildFile ("keys.casalsong"); // Link only names a song that has a file (or a factory one)
+        CHECK (file.replaceWithText (text));
+        {
+            CasalProcessor chords, bass;
+            for (auto* p : { &chords, &bass })
+            {
+                p->startLinkForTests (dir.getChildFile ("link.json"), segment.c_str());
+                p->applySong (*song, p == &chords ? 0 : 1, file);
+                p->getBank().setLinkOn (true);
+            }
+            const auto ticks = [&] (int ms)
+            {
+                const auto until = juce::Time::getMillisecondCounter() + (juce::uint32) ms;
+                while (juce::Time::getMillisecondCounter() < until)
+                {
+                    chords.runLinkTimerStep();
+                    bass.runLinkTimerStep();
+                    juce::Thread::sleep (10);
+                }
+            };
+            ticks (100);
+            auto& from = (fromOwn ? bass : chords).getBank();
+            auto& to = (fromOwn ? chords : bass).getBank();
+            CHECK (bass.getBank().getSongLink().ownHarmony && ! chords.getBank().getSongLink().ownHarmony);
+            const auto lanes = [] (const casal::PatternBank& b)
+            {
+                std::vector<casal::link::ChordLane> out;
+                for (int i = 0; i < 3; ++i)
+                    out.push_back (casal::link::chordOf (b.slot (i).snapshot()));
+                return out;
+            };
+            const auto lanesFrom = lanes (from), lanesTo = lanes (to);
+
+            const auto keys = casal::songInKey (casal::songKeysOf (from), 0, { 2, 1 }); // C minor -> D minor, as the editor writes it
+            for (int i = 0; i < casal::kPatterns; ++i)
+                from.slot (i).setRoot (keys[(size_t) i].root), from.slot (i).setMode (keys[(size_t) i].mode);
+            const auto deadline = juce::Time::getMillisecondCounter() + 5000u;
+            while (to.slot (0).getRoot() != 2 && juce::Time::getMillisecondCounter() < deadline)
+                ticks (20);
+            ticks (400); // and nothing comes back
+
+            using casal::SongKey;
+            const auto got = casal::songKeysOf (to);
+            CHECK (got[0] == (SongKey { 2, 1 }) && got[2] == (SongKey { 2, 1 }));
+            CHECK (got[1] == (SongKey { 9, 1 }));                                       // the Chorus modulated: G minor -> A minor
+            CHECK (casal::songKeysOf (from) == keys);
+            CHECK (lanes (to) == lanesTo && lanes (from) == lanesFrom);                 // each one keeps its chords, as degrees
+        }
+        linkbus::unlinkSegment (segment.c_str());
+        dir.deleteRecursively();
+    }
+}

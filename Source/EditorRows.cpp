@@ -250,5 +250,5 @@ void TradoEditor::showRowMenu (int voice)
         menu.addSeparator();
         menu.addSubMenu ("Add row for song instrument", add);
     }
-    menu.showMenuAsync (juce::PopupMenu::Options());
+    trado::ui::menus::show (menu, *this, juce::PopupMenu::Options());
 }

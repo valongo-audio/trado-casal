@@ -1,7 +1,7 @@
 #pragma once
 
-// The lists the selectors of the Key strip and the Voice row open in the browser: the keys (tonic and scale), the default length,
-// the chord types, the spreads (voicings), the strums and the passing chords, as `browser::Entry` rows with a category (the data's folder, or a
+// The lists the selectors of the Harmony block and the Voice row open in the browser: the keys (tonic and scale), the length and the type of the
+// chords (the lane's defaults, or those of one chord), the spreads (voicings), the strums and the passing chords, as `browser::Entry` rows with a category (the data's folder, or a
 // grouping made here when the data has none) for the filter. The entry index is always the id of the hidden model minus one, so the editor writes
 // the choice with `setSelectedId (index + 1)`. Pure: no window, no editor. Message thread only.
 #include "BrowserFilter.h"
@@ -16,10 +16,13 @@
 
 namespace casal::fieldlist
 {
-enum class Field { Key, Length, Shape, Voicing, Strum, Passing, kCount };
+enum class Field { Key, Length, Shape, Voicing, Strum, Passing, ChordType, ChordLength, kCount };
 
-/** The kind the favourites and the saved view use for each field. */
-inline constexpr const char* kFieldNames[(int) Field::kCount] = { "key", "length", "shape", "voicing", "strum", "passing" };
+/** The kind the favourites use for each field. The type and the length of one chord are the lists of the defaults: they share the stars. */
+inline constexpr const char* kFieldNames[(int) Field::kCount] = { "key", "length", "shape", "voicing", "strum", "passing", "shape", "length" };
+
+/** The field whose saved view (the search and the filters it was left with) a field uses. */
+inline constexpr Field viewOf (Field f) { return f == Field::ChordType ? Field::Shape : f == Field::ChordLength ? Field::Length : f; }
 
 inline std::string middleDot() { return " \xc2\xb7 "; }
 
@@ -30,10 +33,11 @@ inline std::string scaleId (std::string name)
     return name;
 }
 
-/** The tag of a tonic for the filter: both spellings of a black key, since each scale spells it its own way ("C#/Db"). */
+/** The tag of a tonic for the filter: both spellings of a black key, since each scale spells it its own way ("C#/Db"). F# has one: the filters
+    the user left are saved by tag. */
 inline std::string tonicTag (int t)
 {
-    const std::string sharp = pitchClassName (t, false), flat = pitchClassName (t, true);
+    const std::string sharp = pitchClassName (t, false), flat = tonicName (t);
     return sharp == flat ? sharp : sharp + "/" + flat;
 }
 
@@ -64,10 +68,22 @@ inline const char* lengthCategory (int steps)
     return "Drifts";
 }
 
-/** 1..kMaxStepsPerChord steps, index = steps - 1. */
-inline std::vector<browser::Entry> lengthEntries()
+/** A leading entry that is not one of the table: "In key", "Auto", "Default". */
+inline browser::Entry leadingEntry (const char* id, const std::string& name, const char* group)
+{
+    browser::Entry e;
+    e.id = id;
+    e.name = name;
+    e.group = group;
+    return e;
+}
+
+/** 1..kMaxStepsPerChord steps, index = steps - 1. With `byDefault` (the text of "Default", for one chord) that one leads: index = steps. */
+inline std::vector<browser::Entry> lengthEntries (const std::string& byDefault = {})
 {
     std::vector<browser::Entry> out;
+    if (! byDefault.empty())
+        out.push_back (leadingEntry ("default", byDefault, "Default"));
     for (int n = 1; n <= kMaxStepsPerChord; ++n)
     {
         browser::Entry e;
@@ -106,8 +122,9 @@ inline std::vector<browser::Entry> namedEntries (const DataNames& names, const D
     return out;
 }
 
-/** The chord types: the table has no folders, so they are grouped by how many notes they have. */
-inline std::vector<browser::Entry> shapeEntries (const QualityTable& table, const QualityTable& factory)
+/** The chord types: the table has no folders, so they are grouped by how many notes they have. The first entry is the natural chord of each
+    degree ("In key" for the lane's default, "Auto" for one chord), so index = 0 for it and the type of the table plus one for the others. */
+inline std::vector<browser::Entry> shapeEntries (const QualityTable& table, const QualityTable& factory, const char* natural)
 {
     const auto known = [&factory] (const std::string& id)
     {
@@ -117,6 +134,7 @@ inline std::vector<browser::Entry> shapeEntries (const QualityTable& table, cons
         return false;
     };
     std::vector<browser::Entry> out;
+    out.push_back (leadingEntry ("in-key", natural, natural));
     for (int q = 0; q < table.size; ++q)
     {
         const auto& item = table.items[(size_t) q];

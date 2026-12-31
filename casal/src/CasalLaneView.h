@@ -4,6 +4,7 @@
 // the signed lanes Octave and Transpose), the lane's own length, a dice and a reset. Right-click (or Alt-click) a cell to lock it:
 // a locked cell shows an amber dot and survives the dice and the reset.
 #include "CasalCcNames.h"
+#include "CasalComposeState.h"
 #include "CasalHarmony.h"
 #include "CasalLaneIndex.h"
 #include "CasalLookAndFeel.h"
@@ -50,17 +51,17 @@ protected:
         g.setColour (down ? rhythm : over ? cell.brighter (0.15f) : cell);
         g.fillRoundedRectangle (r, 4.0f);
         g.setColour (down ? bg : ink);
-        // An open circular arrow: three quarters of a circle with an arrow head at its end.
-        const auto c = r.getCentre();
-        const float rad = r.getWidth() * 0.27f;
-        juce::Path arc;
-        arc.addCentredArc (c.x, c.y, rad, rad, 0.0f, juce::MathConstants<float>::pi * 0.25f, juce::MathConstants<float>::pi * 1.75f, true);
-        g.strokePath (arc, juce::PathStrokeType (1.6f));
-        juce::Path head;
-        const auto tip = juce::Point<float> (c.x + rad * std::sin (juce::MathConstants<float>::pi * 0.25f),
-                                             c.y - rad * std::cos (juce::MathConstants<float>::pi * 0.25f));
-        head.addTriangle (tip.x - 4.0f, tip.y - 2.0f, tip.x + 3.0f, tip.y - 3.0f, tip.x + 1.0f, tip.y + 4.0f);
-        g.fillPath (head);
+        juce::Path eraser;
+        const auto point = [r] (float x, float y) { return r.getRelativePoint (x, y); };
+        eraser.startNewSubPath (point (0.58f, 0.20f));
+        eraser.lineTo (point (0.86f, 0.48f));
+        eraser.lineTo (point (0.50f, 0.84f));
+        eraser.lineTo (point (0.30f, 0.84f));
+        eraser.lineTo (point (0.13f, 0.67f));
+        eraser.closeSubPath();
+        g.strokePath (eraser, juce::PathStrokeType (1.4f));
+        g.drawLine ({ point (0.35f, 0.43f), point (0.64f, 0.71f) }, 1.4f);
+        g.drawLine ({ point (0.28f, 0.94f), point (0.86f, 0.94f) }, 1.4f);
     }
 };
 
@@ -92,7 +93,7 @@ class SegmentedToggle : public juce::Component,
 public:
     std::function<void (int)> onChoose; // 0 = left, 1 = right
 
-    SegmentedToggle (juce::String left, juce::String right) : labels { std::move (left), std::move (right) } {}
+    SegmentedToggle (juce::String left, juce::String right, float font = 12.5f) : labels { std::move (left), std::move (right) }, fontHeight (font) {}
 
     void setChosen (int index)
     {
@@ -117,7 +118,7 @@ public:
                 g.fillRoundedRectangle (half, 4.0f);
             }
             g.setColour (i == chosen ? bg : dim);
-            g.setFont (juce::FontOptions (12.5f, i == chosen ? juce::Font::bold : juce::Font::plain));
+            g.setFont (juce::FontOptions (fontHeight, i == chosen ? juce::Font::bold : juce::Font::plain));
             g.drawText (labels[(size_t) i], half, juce::Justification::centred);
         }
     }
@@ -131,12 +132,110 @@ public:
 
 private:
     juce::String labels[2];
+    float fontHeight;
     int chosen = 0;
+};
+
+class LanePlaybackPanel : public juce::Component
+{
+public:
+    LanePlaybackPanel (PatternBank& b, int l, juce::String title, std::function<void()> changed)
+        : bank (b), lane (l), heading (std::move (title)), onEdited (std::move (changed))
+    {
+        const char* const names[] = { "Forward", "Reverse", "Ping-pong", "Random" };
+        for (int i = 0; i < kNumDirections; ++i)
+        {
+            auto& button = directions[(size_t) i];
+            button.setButtonText (names[i]);
+            button.onClick = [this, i] { bank.current().setDirection (lane, i); edited(); };
+            addAndMakeVisible (button);
+        }
+        directions[DirRandom].setTooltip ("Random, repeatable: the same position always reads the same step.");
+        rotation.setSliderStyle (juce::Slider::IncDecButtons);
+        rotation.setRange (-kMaxRotation, kMaxRotation, 1);
+        rotation.setTextBoxStyle (juce::Slider::TextBoxLeft, false, 52, 24);
+        rotation.onValueChange = [this] { bank.current().setRotation (lane, (int) rotation.getValue()); edited(); };
+        addAndMakeVisible (rotation);
+        const char* const rates[] = { "÷4", "÷2", "×1", "×2", "×4" };
+        for (int i = 0; i < 5; ++i)
+        {
+            auto& button = speeds[(size_t) i];
+            button.setButtonText (juce::String::fromUTF8 (rates[i]));
+            button.onClick = [this, i] { bank.current().setRateShift (lane, i - 2); edited(); };
+            addChildComponent (button);
+            button.setVisible (canRateLane (lane));
+        }
+        normal.onClick = [this]
+        {
+            bank.current().setDirection (lane, DirForward);
+            bank.current().setRotation (lane, 0);
+            bank.current().setRateShift (lane, 0);
+            edited();
+        };
+        addAndMakeVisible (normal);
+        setSize (250, canRateLane (lane) ? 212 : 180);
+        sync();
+    }
+
+    void resized() override
+    {
+        auto r = getLocalBounds().reduced (10);
+        r.removeFromTop (44);
+        auto row = r.removeFromTop (24);
+        for (int i = 0; i < 2; ++i) directions[(size_t) i].setBounds (row.removeFromLeft (115).reduced (2, 0));
+        r.removeFromTop (4);
+        row = r.removeFromTop (24);
+        for (int i = 2; i < 4; ++i) directions[(size_t) i].setBounds (row.removeFromLeft (115).reduced (2, 0));
+        r.removeFromTop (8);
+        row = r.removeFromTop (24);
+        rotation.setBounds (row.removeFromRight (110));
+        if (canRateLane (lane))
+        {
+            r.removeFromTop (8);
+            row = r.removeFromTop (24).withTrimmedLeft (60);
+            for (auto& button : speeds) button.setBounds (row.removeFromLeft (34).reduced (1, 0));
+        }
+        normal.setBounds (r.removeFromBottom (26));
+    }
+
+    void paint (juce::Graphics& g) override
+    {
+        g.fillAll (panel);
+        g.setColour (ink);
+        g.setFont (juce::FontOptions (12.0f, juce::Font::bold));
+        g.drawText (heading + juce::String::fromUTF8 (" · playback"), 10, 6, 230, 20, juce::Justification::centredLeft);
+        g.setColour (dim);
+        g.setFont (juce::FontOptions (9.5f, juce::Font::bold));
+        g.drawText ("DIRECTION", 10, 30, 230, 18, juce::Justification::centredLeft);
+        g.drawText ("ROTATE", 10, 114, 70, 24, juce::Justification::centredLeft);
+        if (canRateLane (lane)) g.drawText ("SPEED", 10, 146, 60, 24, juce::Justification::centredLeft);
+    }
+
+private:
+    void sync()
+    {
+        const auto& p = bank.current();
+        for (int i = 0; i < kNumDirections; ++i) directions[(size_t) i].setToggleState (p.getDirection (lane) == i, juce::dontSendNotification);
+        for (int i = 0; i < 5; ++i) speeds[(size_t) i].setToggleState (p.getRateShift (lane) == i - 2, juce::dontSendNotification);
+        rotation.setValue (p.getRotation (lane), juce::dontSendNotification);
+        normal.setEnabled (p.getDirection (lane) != DirForward || p.getRotation (lane) != 0 || p.getRateShift (lane) != 0);
+    }
+    void edited() { sync(); if (onEdited) onEdited(); }
+    PatternBank& bank;
+    int lane;
+    juce::String heading;
+    std::function<void()> onEdited;
+    std::array<juce::TextButton, kNumDirections> directions;
+    std::array<juce::TextButton, 5> speeds;
+    juce::Slider rotation;
+    juce::TextButton normal { "Back to normal" };
 };
 
 class LaneView : public juce::Component
 {
 public:
+    static constexpr int headerWidth() { return kHeaderWidth; }
+
     LaneView (PatternBank& b, int laneIndex, juce::String laneName, juce::String laneSub, juce::Colour colour, std::function<void()> onDice)
         : bank (b), lane (laneIndex), name (std::move (laneName)), sub (std::move (laneSub)), col (colour)
     {
@@ -168,7 +267,7 @@ public:
         }
 
         more.setButtonText (juce::String::fromUTF8 ("\xe2\x8b\xaf")); // the three dots of a lane's menu: direction and rotation
-        more.setTooltip ("How this lane walks its steps: its direction (forward, reverse, ping-pong, random) and a rotation. It does not change the Gate or the other lanes.");
+        more.setTooltip ("Direction, rotation and speed of this lane. Back to normal restores its playback, keeping every step.");
         more.onClick = [this] { showWalkMenu(); };
         addAndMakeVisible (more);
         addAndMakeVisible (dice);
@@ -198,6 +297,15 @@ public:
             syncMode();
         if (isCcLane (lane) && (ccShown != pattern().ccNumber (lane) || profileShown != activeProfile()))
             syncController();
+        const auto walk = walkSummary();
+        if (walk != walkShown) { walkShown = walk; repaint(); }
+        const int voice = (pattern().getVoiceMode() == VoiceChord ? 1 : 0) | (pattern().getVoiceLeading() ? 2 : 0);
+        if (voice != voiceShown)
+        {
+            voiceShown = voice;
+            modeToggle.setAlpha (pattern().getVoiceMode() == VoiceChord ? 0.4f : 1.0f);
+            repaint();
+        }
         const int pos = globalStep < 0 ? -1 : laneStepIndex (pattern(), lane, globalStep);
         const uint64_t guideSig = chordGuideSignature();
         if (pos != playPos || (isPitch() && globalStep != stepShown) || guideSig != lastChordGuideSig)
@@ -218,7 +326,7 @@ public:
         dice.setBounds (tail.removeFromRight (26).withSizeKeepingCentre (24, 24));
         length.setBounds (tail.reduced (2, 0).withSizeKeepingCentre (tail.getWidth() - 2, 24));
         modeToggle.setBounds (10, getHeight() - 30, kHeaderWidth - 22, 22);
-        ccButton.setBounds (8, 22, kHeaderWidth - 18, 16);
+        ccButton.setBounds (8, 20, kHeaderWidth - 18, 16);
     }
 
     void paint (juce::Graphics& g) override
@@ -232,20 +340,22 @@ public:
 
         g.setColour (ink);
         g.setFont (juce::FontOptions (13.0f, juce::Font::bold));
-        g.drawText (name, 12, 6, kHeaderWidth - 14, 18, juce::Justification::centredLeft);
-        if (pattern().getDirection (lane) != DirForward || pattern().getRotation (lane) != 0 || pattern().getRateShift (lane) != 0) // this lane does not walk its steps the normal way
-        {
-            g.setColour (accent);
-            g.fillEllipse ((float) kHeaderWidth - 14.0f, 10.0f, 6.0f, 6.0f);
-            g.setColour (ink);
-        }
+        const auto status = walkSummary();
+        const int statusW = status.isEmpty() ? 0 : (int) juce::GlyphArrangement::getStringWidth (juce::Font (juce::FontOptions (9.0f, juce::Font::bold)), status) + 6;
+        const auto title = isCcLane (lane) ? "CC " + (pattern().ccNumber (lane) == kCcOff ? juce::String::fromUTF8 ("–") : juce::String (pattern().ccNumber (lane))) : name;
+        g.drawText (title, 12, 3, kHeaderWidth - 18 - statusW, 16, juce::Justification::centredLeft, true);
+        g.setColour (rhythm);
+        g.setFont (juce::FontOptions (9.0f, juce::Font::bold));
+        g.drawText (status, kHeaderWidth - 8 - statusW, 3, statusW, 16, juce::Justification::centredRight, true);
         g.setColour (dim.brighter (0.16f));
-        g.setFont (juce::FontOptions (10.0f));
-        if (! isCcLane (lane))
-            g.drawText (isPitch() ? (modeShown == PitchChord ? "follows chords" : "ignores chords") : sub, 12, 22, kHeaderWidth - 14, 14, juce::Justification::centredLeft);
+        g.setFont (juce::FontOptions (9.5f));
+        if (! isCcLane (lane) || dragStep >= 0)
+            g.drawText (dragStep >= 0 ? dragReadout() : laneSubtitle(), 12, 20, kHeaderWidth - 16, 13, juce::Justification::centredLeft, true);
         g.setColour (line);
         g.fillRect (kHeaderWidth, 0, 1, getHeight());
 
+        juce::Graphics::ScopedSaveState gridState (g);
+        g.beginTransparencyLayer (laneIsAutomatic (pattern().playedSnapshot(), lane) ? 0.35f : 1.0f);
         const int len = pattern().length (lane);
         for (int i = 0; i < kMaxSteps; ++i)
         {
@@ -333,6 +443,7 @@ public:
                 g.fillRect (c.getX() - 1.5f, c.getY(), 1.5f, c.getHeight());
             }
         }
+        g.endTransparencyLayer();
     }
 
     void mouseDown (const juce::MouseEvent& e) override
@@ -355,6 +466,44 @@ public:
         apply (e);
     }
     void mouseDrag (const juce::MouseEvent& e) override { if (! lockClick) apply (e); }
+    void mouseUp (const juce::MouseEvent&) override
+    {
+        dragStep = -1;
+        if (isCcLane (lane)) ccButton.setVisible (true);
+        repaint();
+    }
+
+#if CASAL_UI_SNAPSHOT
+    juce::String readoutForSnapshot() const { return dragStep >= 0 ? dragReadout() : laneSubtitle(); }
+#endif
+
+    juce::String laneSubtitle() const
+    {
+        if (laneIsAutomatic (pattern().playedSnapshot(), lane)) return juce::String::fromUTF8 ("Auto · Smooth");
+        if (isPitch())
+            return pattern().getVoiceMode() == VoiceChord ? "inversion" : modeShown == PitchChord ? "follows the chords" : "ignores the chords";
+        return sub;
+    }
+
+    juce::String walkSummary() const
+    {
+        juce::StringArray bits;
+        const char* const dir[] = { "", "Rev", "Ping", "Rnd" };
+        if (pattern().getDirection (lane) != DirForward) bits.add (dir[pattern().getDirection (lane)]);
+        const int rate = pattern().getRateShift (lane), rot = pattern().getRotation (lane);
+        if (rate != 0) bits.add (juce::String::fromUTF8 (rate < 0 ? "÷" : "×") + juce::String (1 << std::abs (rate)));
+        if (rot != 0) bits.add ((rot > 0 ? "+" : "") + juce::String (rot));
+        return bits.joinIntoString (" ");
+    }
+
+    void showPlaybackPanel()
+    {
+        auto content = std::make_unique<LanePlaybackPanel> (bank, lane, name,
+            [safe = juce::Component::SafePointer<LaneView> (this)] { if (safe != nullptr) safe->repaint(); });
+        auto* parent = getTopLevelComponent();
+        auto& box = juce::CallOutBox::launchAsynchronously (std::move (content), parent->getLocalArea (&more, more.getLocalBounds()), parent);
+        box.setDismissalMouseClicksAreAlwaysConsumed (true);
+    }
 
 private:
     uint64_t chordGuideSignature() const
@@ -369,52 +518,24 @@ private:
         return h;
     }
 
-    static constexpr int kHeaderWidth = 104, kTailWidth = 148;
+    static constexpr int kHeaderWidth = 134, kTailWidth = 148;
 
     bool isPitch() const { return lane == PitchA || lane == PitchB; }
     bool isToggle() const { return laneMax (lane) == 1; }                // Gate, Hold
     bool isSigned() const { return lane == Octave || lane == Transpose || lane == Offset || lane == Bend; }
 
-    // The lane's menu: how it walks its steps. A dot beside the name says it is not the normal way.
-    void showWalkMenu()
+    void showWalkMenu() { showPlaybackPanel(); }
+
+    juce::String dragReadout() const
     {
-        juce::PopupMenu menu, rotate;
-        const int direction = pattern().getDirection (lane), rotation = pattern().getRotation (lane);
-        const char* names[kNumDirections] = { "Forward", "Reverse", "Ping-pong", "Random (repeatable)" };
-        for (int d = 0; d < kNumDirections; ++d)
-            menu.addItem (100 + d, names[d], true, d == direction);
-        for (int r : { 0, 1, 2, 3, 4, 5, 6, 7, 8, 12, 16, 24, -1, -2, -3, -4, -5, -6, -7, -8, -12, -16, -24 })
-            rotate.addItem (1000 + r, r == 0 ? juce::String ("0 (no rotation)") : (r > 0 ? "+" : "") + juce::String (r), true, r == rotation);
-        menu.addSeparator();
-        menu.addSubMenu ("Rotate by steps", rotate);
-        if (canRateLane (lane)) // the lanes that modulate can run slower or faster than the steps
-        {
-            juce::PopupMenu speed;
-            const char* speedNames[5] = { "Divided by 4", "Divided by 2", "As the steps", "Times 2", "Times 4" };
-            for (int i = 0; i < 5; ++i)
-                speed.addItem (2000 + i, speedNames[i], true, i - 2 == pattern().getRateShift (lane));
-            menu.addSubMenu ("Speed", speed);
-        }
-        menu.addItem (1, "Back to normal", direction != DirForward || rotation != 0 || pattern().getRateShift (lane) != 0);
-        menu.showMenuAsync (juce::PopupMenu::Options().withTargetComponent (&more),
-                            [safe = juce::Component::SafePointer<LaneView> (this)] (int result)
-                            {
-                                if (safe == nullptr || result == 0)
-                                    return;
-                                if (result == 1)
-                                {
-                                    safe->pattern().setDirection (safe->lane, DirForward);
-                                    safe->pattern().setRotation (safe->lane, 0);
-                                    safe->pattern().setRateShift (safe->lane, 0);
-                                }
-                                else if (result >= 2000)
-                                    safe->pattern().setRateShift (safe->lane, result - 2002);
-                                else if (result >= 900)
-                                    safe->pattern().setRotation (safe->lane, result - 1000);
-                                else if (result >= 100 && result < 200)
-                                    safe->pattern().setDirection (safe->lane, result - 100);
-                                safe->repaint();
-                            });
+        const int v = pattern().step (lane, dragStep);
+        juce::String value = juce::String (v);
+        if (isToggle()) value = v == 0 ? "off" : "on";
+        else if (lane == Octave) value = juce::String (v - 2);
+        else if (lane == Transpose) value = juce::String (v - 24) + " st";
+        else if (lane == Offset) value = juce::String (v - 63) + " ms";
+        else if (lane == Length || lane == Chance || lane == ProbAB) value += " %";
+        return "Step " + juce::String (dragStep + 1) + juce::String::fromUTF8 (" · ") + value;
     }
 
     std::function<const synth::Profile*()> profile;
@@ -455,15 +576,15 @@ private:
             all.addSubMenu (juce::String (group * 32) + " - " + juce::String (group * 32 + 31), numbers);
         }
         menu.addSubMenu ("All numbers", all);
-        menu.showMenuAsync (juce::PopupMenu::Options().withTargetComponent (&ccButton),
-                            [safe = juce::Component::SafePointer<LaneView> (this)] (int r)
-                            {
-                                if (safe == nullptr || r < 1000)
-                                    return;
-                                ccnames::assign (safe->pattern(), safe->lane, r - 1000, safe->activeProfile()); // number and neutral: one edit for the history
-                                safe->syncController();
-                                safe->repaint();
-                            });
+        trado::ui::menus::show (menu, *this, juce::PopupMenu::Options().withTargetComponent (&ccButton),
+                                             [safe = juce::Component::SafePointer<LaneView> (this)] (int r)
+                                             {
+                                                 if (safe == nullptr || r < 1000)
+                                                     return;
+                                                 ccnames::assign (safe->pattern(), safe->lane, r - 1000, safe->activeProfile()); // number and neutral: one edit for the history
+                                                 safe->syncController();
+                                                 safe->repaint();
+                                             });
     }
 
     void syncMode()
@@ -493,6 +614,8 @@ private:
         const int i = indexAt (e.x);
         if (i < 0)
             return;
+        dragStep = i;
+        if (isCcLane (lane)) ccButton.setVisible (false);
         if (isToggle())
             pattern().setStep (lane, i, paintOn ? 1 : 0);
         else
@@ -517,8 +640,8 @@ private:
     juce::TextButton ccButton, more;
     int ccShown = -1;
     const synth::Profile* profileShown = nullptr; // the profile the header was last labelled with (a change relabels it)
-    juce::String ccTooltip;
-    int modeShown = PitchScale;
+    juce::String ccTooltip, walkShown;
+    int modeShown = PitchScale, voiceShown = -1, dragStep = -1;
     int playPos = -1;
     long long stepShown = -1;
     uint64_t lastChordGuideSig = 0;

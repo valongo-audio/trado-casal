@@ -227,7 +227,7 @@ private:
             m.addItem (1, "No note maps of yours yet", false);
         for (int i = 0; i < (int) maps.size(); ++i)
             m.addItem (i + 1, juce::String::fromUTF8 (maps[(size_t) i].name.c_str()));
-        m.showMenuAsync (juce::PopupMenu::Options().withTargetComponent (&links), [safe = juce::Component::SafePointer<NewSongSheet> (this), &maps, user] (int id)
+        trado::ui::menus::show (m, *this, juce::PopupMenu::Options().withTargetComponent (&links), [safe = juce::Component::SafePointer<NewSongSheet> (this), &maps, user] (int id)
         {
             if (safe == nullptr || id < 1 || id > (int) maps.size())
                 return;
@@ -257,7 +257,7 @@ private:
         for (int minor = 1; minor >= 0; --minor)
             for (int r = 0; r < 12; ++r)
                 m.addItem (minor * 100 + r + 1, juce::String (names[r]) + (minor != 0 ? " minor" : " major"), true, r == keyRoot && (minor != 0) == keyMinor);
-        m.showMenuAsync (juce::PopupMenu::Options().withTargetComponent (&keyButton), [safe = juce::Component::SafePointer<NewSongSheet> (this)] (int id)
+        trado::ui::menus::show (m, *this, juce::PopupMenu::Options().withTargetComponent (&keyButton), [safe = juce::Component::SafePointer<NewSongSheet> (this)] (int id)
         {
             if (safe == nullptr || id <= 0)
                 return;

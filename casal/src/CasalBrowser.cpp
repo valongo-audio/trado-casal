@@ -229,7 +229,7 @@ void Browser::rebuild()
         if (explore && group >= 0)
             exploreGroups[static_cast<std::size_t> (group)].items.push_back ({ std::string (group == 1 ? "g:" : group == 0 ? "t:" : "c:") + t.tag,
                                                                             t.tag, t.count, t.ticked });
-        else if (! explore || t.facet != "Role")
+        else
         {
             if (title != lastTitle)
                 items.push_back ({ true, title, 0, false }), lastTitle = title;

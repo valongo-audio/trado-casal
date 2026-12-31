@@ -1,11 +1,13 @@
 #pragma once
 
-// The Chord lane (docs/CASAL.md §4 bis; layout chosen by the user: named blocks). One block per chord, as wide as its steps,
-// with the roman numeral on top and the chord as played below. Click a block: its degree and quality. The lane shows its own
-// cycle from step 0, like every other lane; the scale is the grid's (a step is as wide as in the lanes below) unless the cycle
-// is longer than 32 steps, then the whole cycle is squeezed in.
+#include "CasalComposeState.h"
+
+// The chords of the Harmony block (docs/CASAL.md §4 bis; layout chosen by the user: named blocks). One block per chord, as wide as its steps,
+// with the roman numeral on top and the chord as played below. A click selects and plays a block; its right edge drags its length; Edit on the
+// selected one (also a double click or a right click on any) opens its row in the block (CasalHarmonyBlock.h). The lane shows its own cycle from
+// step 0, like every other lane; the scale is the grid's (a step is as wide as in the lanes below) unless the cycle is longer than 32 steps, then
+// the whole cycle is squeezed in.
 #include "CasalChords.h"
-#include "CasalChordAnalysis.h"
 #include "CasalLookAndFeel.h"
 #include "CasalPattern.h"
 
@@ -14,33 +16,13 @@ namespace casal::ui
 class ChordLaneView : public juce::Component
 {
 public:
-    explicit ChordLaneView (PatternBank& b) : bank (b), table (&factoryQualities())
-    {
-        length.setSliderStyle (juce::Slider::IncDecButtons);
-        length.setRange (1, kMaxChords, 1);
-        length.setIncDecButtonsMode (juce::Slider::incDecButtonsDraggable_Vertical);
-        length.setTextBoxStyle (juce::Slider::TextBoxLeft, false, 28, 22);
-        length.setTooltip ("Number of chords in the progression");
-        length.setValue (pattern().chordLength(), juce::dontSendNotification);
-        length.onValueChange = [this] { pattern().setChordLength ((int) length.getValue()); repaint(); };
-        addAndMakeVisible (length);
-    }
+    explicit ChordLaneView (PatternBank& b) : bank (b), table (&factoryQualities()) {}
 
-    // The qualities the chord names and the quality menu come from (the instance's library, C26). The pointer must outlive the view.
+    // The qualities the chord names come from (the instance's library, C26). The pointer must outlive the view.
     void setTable (const QualityTable* newTable)
     {
         table = newTable;
         repaint();
-    }
-
-    // The chord the user is playing, named ("Dm7/F", "?" when the table has no name for it); empty = nothing held.
-    void setHeldName (const juce::String& name)
-    {
-        if (name != heldName)
-        {
-            heldName = name;
-            repaint (0, 0, kHeaderWidth, getHeight());
-        }
     }
 
     int getSelectedBlock() const
@@ -60,33 +42,30 @@ public:
         }
     }
 
+    /** The Edit row of the selected chord is open: its button is lit. */
+    void setEditing (bool on)
+    {
+        if (on != editing)
+        {
+            editing = on;
+            repaint();
+        }
+    }
+
     std::function<void (int)> onSelectBlock;
+    std::function<void (int)> onEdit;       // the Edit button of the selected chord: open its row, or close it
+    std::function<void (int)> onOpenEdit;   // a double click or a right click: open the row of that chord
     std::function<void (int)> onAuditionBlockStart;
     std::function<void ()> onAuditionBlockStop;
 
 #if CASAL_UI_SNAPSHOT
-    void openMenuForSnapshot (int cellIndex)
-    {
-        setSelectedBlock (cellIndex);
-        openMenu (cellIndex);
-    }
     juce::Rectangle<float> blockBoundsForSnapshot (int i) const { return blockBounds (i); }
-    juce::Rectangle<float> menuIconBoundsForSnapshot (int i) const { return menuIconBounds (blockBounds (i)); }
-    void setHoverForSnapshot (int block, int menuBlock)
-    {
-        hoverBlock = block;
-        hoverMenuBlock = menuBlock;
-        repaint();
-    }
+    juce::Rectangle<float> editBoundsForSnapshot (int i) const { return editBounds (blockBounds (i)); }
 #endif
 
     // Editor timer: the playing global step (-1 stopped). Repaints when the playing chord or anything shown changes.
     void tick (long long globalStep)
     {
-        const int len = pattern().chordLength();
-        if ((int) length.getValue() != len)
-            length.setValue (len, juce::dontSendNotification);
-
         const long long cycle = chordLaneSteps (pattern());
         const int pos = globalStep < 0 ? -1 : (int) (globalStep % cycle);
         const auto sig = signature();
@@ -98,43 +77,15 @@ public:
         }
     }
 
-    void resized() override
-    {
-        auto r = getLocalBounds().reduced (4, 4);
-        auto tail = r.removeFromRight (kTailWidth);
-        length.setBounds (tail.getX() + 2, r.getY() + 2, tail.getWidth() - 4, 24); // the Progression button goes below (the editor places it)
-    }
-
     void paint (juce::Graphics& g) override
     {
-        g.setColour (panel);
-        g.fillRoundedRectangle (getLocalBounds().toFloat(), 8.0f);
-        g.setColour (ink);
-        g.setFont (juce::FontOptions (13.0f, juce::Font::bold));
-        g.drawText ("Chord", 10, 6, kHeaderWidth - 12, 18, juce::Justification::centredLeft);
-        g.setColour (dim);
-        g.setFont (juce::FontOptions (10.0f));
-        if (heldName.isNotEmpty()) // what the user is playing (Chord follow, Capture), named
-        {
-            g.setColour (accent);
-            g.setFont (juce::FontOptions (11.0f, juce::Font::bold));
-            g.drawText (juce::String::fromUTF8 ("\xe2\x99\xaa ") + heldName, 10, 22, kHeaderWidth - 12, 14, juce::Justification::centredLeft);
-        }
-        else
-        {
-            if (! chordsAreHeard())
-                g.setColour (accent); // the chords sound in nothing: said again in the strip over the stage
-            g.drawText (! chordsAreHeard() ? "not heard" : pattern().getHarmonize() == FixedShape ? "same shape" : "in key", 10, 22, kHeaderWidth - 12, 14,
-                        juce::Justification::centredLeft);
-        }
-        g.setColour (line);
-        g.fillRect (kHeaderWidth, 0, 1, getHeight());
-
         const int len = pattern().chordLength();
         const auto area = stage();
         {
             juce::Graphics::ScopedSaveState clip (g);
             g.reduceClipRegion (area);
+            g.setColour (cellOff);
+            g.fillRoundedRectangle (area.toFloat(), 4.0f);
             int start = 0; // first step of chord i
             for (int i = 0; i < len; ++i)
             {
@@ -144,7 +95,7 @@ public:
                 start += steps;
                 g.setColour (cell);
                 g.fillRoundedRectangle (b, 4.0f);
-                g.setColour (isChromaticDegree (pattern().chordDegree (i)) ? accent.withAlpha (0.75f) : melodyA.withAlpha (0.22f));
+                g.setColour (isChromaticDegree (pattern().chordDegree (i)) ? accent : melodyA.withAlpha (0.5f));
                 g.fillRoundedRectangle (b.withWidth (3.0f), 1.5f);
                 if (i == dragBlock)
                 {
@@ -158,19 +109,12 @@ public:
                 }
                 else if (i == getSelectedBlock())
                 {
-                    g.setColour (accent.withAlpha (0.65f));
-                    g.drawRoundedRectangle (b.reduced (0.75f), 4.0f, 1.25f);
+                    g.setColour (accent);
+                    g.drawRoundedRectangle (b.reduced (0.75f), 4.0f, 1.5f);
                 }
 
-                if ((i == hoverBlock || i == getSelectedBlock()) && b.getWidth() >= 44.0f)
-                {
-                    const auto mb = menuIconBounds (b);
-                    g.setColour (i == hoverMenuBlock ? accent : bg.withAlpha (0.55f));
-                    g.fillRoundedRectangle (mb, 3.0f);
-                    g.setColour (i == hoverMenuBlock ? bg : dim);
-                    g.setFont (juce::FontOptions (11.0f, juce::Font::bold));
-                    g.drawText (juce::String::fromUTF8 ("\xe2\x8b\xaf"), mb.toNearestInt(), juce::Justification::centred, false);
-                }
+                if (i == getSelectedBlock() && hasEditButton (b))
+                    paintEditButton (g, b);
 
                 if (i == hoverEdge || i == dragBlock)
                 {
@@ -184,32 +128,33 @@ public:
                 const auto label = chordLabel (*table, pattern().getRoot(), pattern().getMode(), pattern().chordDegree (i),
                                                pattern().chordQuality (i), pattern().getHarmonize(), pattern().getShape(),
                                                prefersFlats (pattern().getRoot(), pattern().getMode()));
-                auto text = b.reduced (5.0f, 3.0f);
-                auto topRow = text.removeFromTop (text.getHeight() * 0.55f);
+                const bool narrow = b.getWidth() < 44.0f, ownSteps = pattern().chordSteps (i) > 0, ownType = pattern().chordQuality (i) > 0;
+                auto text = b.withTrimmedLeft (narrow ? 5.0f : 10.0f).withTrimmedRight (narrow ? 2.0f : 8.0f).reduced (0.0f, 5.0f);
+                auto topRow = text.removeFromTop (20.0f);
                 if (b.getWidth() >= 52.0f)
                 {
-                    const bool customSteps = pattern().chordSteps (i) > 0;
-                    const auto badge = topRow.removeFromRight (22.0f);
-                    g.setColour (customSteps ? accent : dim);
-                    g.setFont (juce::FontOptions (10.5f, customSteps ? juce::Font::bold : juce::Font::plain));
+                    const auto badge = topRow.removeFromRight (20.0f);
+                    g.setColour (ownSteps ? accent : dim);
+                    g.setFont (juce::FontOptions (12.4f, ownSteps ? juce::Font::bold : juce::Font::plain));
                     g.drawText (juce::String (steps), badge.toNearestInt(), juce::Justification::centredRight, false);
                 }
                 g.setColour (ink);
-                g.setFont (juce::FontOptions (b.getWidth() < 44.0f ? 12.0f : 15.0f, juce::Font::bold));
-                g.drawText (juce::String::fromUTF8 (label.roman.c_str()), topRow.toNearestInt(),
-                            juce::Justification::centredLeft, true);
+                g.setFont (juce::FontOptions (narrow ? 12.0f : 17.0f, juce::Font::bold));
+                g.drawFittedText (juce::String::fromUTF8 (label.roman.c_str()), topRow.toNearestInt(), juce::Justification::centredLeft, 1, 0.75f);
+                auto nameRow = text.removeFromBottom (18.0f);
+                if (i == getSelectedBlock() && hasEditButton (b) && nameRow.getBottom() > editBounds (b).getY())
+                    nameRow.setRight (std::max (nameRow.getX() + 12.0f, editBounds (b).getX() - 3.0f));
+                const auto name = juce::String::fromUTF8 (label.name.c_str());
+                const juce::Font nameFont (juce::FontOptions (narrow ? 11.0f : 14.0f));
                 g.setColour (melodyA);
-                g.setFont (juce::FontOptions (11.0f));
-                g.drawText (juce::String::fromUTF8 (label.name.c_str()), text.toNearestInt(), juce::Justification::centredLeft, true);
-            }
-
-            // The rest of the stage (the cycle is shorter than 32 steps): the same dim cells as a short lane.
-            const auto end = blockBounds (len - 1).getRight();
-            if (end < (float) area.getRight() - 2.0f)
-            {
-                g.setColour (cellOff);
-                g.fillRoundedRectangle ((float) end + 2.0f, (float) area.getY(), (float) area.getRight() - end - 2.0f,
-                                        (float) area.getHeight(), 4.0f);
+                g.setFont (nameFont);
+                g.drawFittedText (name, nameRow.toNearestInt(), juce::Justification::centredLeft, 1, 0.75f);
+                const float dotX = nameRow.getX() + juce::GlyphArrangement::getStringWidth (nameFont, name) + 5.0f;
+                if (ownType && dotX + 4.0f <= nameRow.getRight()) // it has its own type
+                {
+                    g.setColour (accent);
+                    g.fillEllipse (dotX, nameRow.getCentreY() - 1.5f, 4.0f, 4.0f);
+                }
             }
 
             // Floating step readout while dragging a block's right edge.
@@ -237,10 +182,14 @@ public:
             g.fillRoundedRectangle (area.toFloat(), 4.0f);
             const auto strip = hintStrip().toFloat();
             g.setColour (panel);
-            g.fillRoundedRectangle (strip, 4.0f);
+            g.fillRoundedRectangle (strip, 5.0f);
             g.setColour (accent);
-            g.setFont (juce::FontOptions (11.5f, juce::Font::bold));
-            g.drawText ("No lane reads these chords. Click here to make Pitch A follow them.", strip, juce::Justification::centred);
+            g.drawRoundedRectangle (strip.reduced (0.5f), 5.0f, 1.0f);
+            g.setFont (juce::FontOptions (13.0f, juce::Font::bold));
+            g.drawFittedText ("Nothing plays these chords. Click: Pitch A follows them", strip.reduced (6.0f, 0.0f).toNearestInt(), juce::Justification::centred, 1, 0.7f);
+            const int sel = getSelectedBlock();
+            if (const auto b = blockBounds (sel); hasEditButton (b)) // over the strip and its veil: it still works
+                paintEditButton (g, b);
         }
     }
 
@@ -248,32 +197,17 @@ public:
     // the chord row changes nothing in the output.
     bool chordsAreHeard() const
     {
-        return pattern().getVoiceMode() == VoiceChord || pattern().getPitchMode (PitchA) == PitchChord || pattern().getPitchMode (PitchB) == PitchChord;
+        return casal::ui::chordsAreHeard (pattern().playedSnapshot());
     }
 
     void mouseMove (const juce::MouseEvent& e) override
     {
         const int edge = edgeAt (e.position);
-        int blk = -1, menuBlk = -1;
-        if (edge < 0)
-        {
-            for (int i = 0; i < pattern().chordLength(); ++i)
-            {
-                const auto b = blockBounds (i);
-                if (b.contains (e.position))
-                {
-                    blk = i;
-                    if (b.getWidth() >= 44.0f && menuIconBounds (b).contains (e.position))
-                        menuBlk = i;
-                    break;
-                }
-            }
-        }
-        if (edge != hoverEdge || blk != hoverBlock || menuBlk != hoverMenuBlock)
+        const bool onEditButton = edge < 0 && overEdit (e.position);
+        if (edge != hoverEdge || onEditButton != hoverEdit)
         {
             hoverEdge = edge;
-            hoverBlock = blk;
-            hoverMenuBlock = menuBlk;
+            hoverEdit = onEditButton;
             setMouseCursor (hoverEdge >= 0 ? juce::MouseCursor::LeftRightResizeCursor : juce::MouseCursor::NormalCursor);
             repaint();
         }
@@ -281,11 +215,10 @@ public:
 
     void mouseExit (const juce::MouseEvent&) override
     {
-        if ((hoverEdge >= 0 || hoverBlock >= 0 || hoverMenuBlock >= 0) && dragBlock < 0)
+        if ((hoverEdge >= 0 || hoverEdit) && dragBlock < 0)
         {
             hoverEdge = -1;
-            hoverBlock = -1;
-            hoverMenuBlock = -1;
+            hoverEdit = false;
             setMouseCursor (juce::MouseCursor::NormalCursor);
             repaint();
         }
@@ -293,6 +226,8 @@ public:
 
     void mouseDoubleClick (const juce::MouseEvent& e) override
     {
+        if (overEdit (e.position) || overHint (e.getPosition()))
+            return; // two clicks on a button
         if (const int edge = edgeAt (e.position); edge >= 0)
         {
             dragBlock = -1;
@@ -304,14 +239,21 @@ public:
         for (int i = 0; i < pattern().chordLength(); ++i)
             if (blockBounds (i).contains (e.position))
             {
-                openMenu (i);
+                if (onOpenEdit)
+                    onOpenEdit (i);
                 return;
             }
     }
 
     void mouseDown (const juce::MouseEvent& e) override
     {
-        if (! chordsAreHeard() && hintStrip().contains (e.getPosition()))
+        if (overEdit (e.position))
+        {
+            if (onEdit)
+                onEdit (getSelectedBlock());
+            return;
+        }
+        if (overHint (e.getPosition()))
         {
             pattern().editPitchMode (PitchA, PitchChord); // Play as: Chord notes
             repaint();
@@ -339,10 +281,10 @@ public:
                 if (onSelectBlock)
                     onSelectBlock (i);
                 repaint();
-                const bool hitMenuIcon = b.getWidth() >= 44.0f && menuIconBounds (b).contains (e.position);
-                if (e.mods.isPopupMenu() || hitMenuIcon)
+                if (e.mods.isPopupMenu())
                 {
-                    openMenu (i);
+                    if (onOpenEdit)
+                        onOpenEdit (i);
                 }
                 else
                 {
@@ -399,14 +341,51 @@ public:
     }
 
 private:
-    static constexpr int kHeaderWidth = 104, kTailWidth = 122;
-
-    juce::Rectangle<int> hintStrip() const { return stage().removeFromBottom (22).reduced (6, 2); }
-
-    juce::Rectangle<int> stage() const
+    // "Nothing plays these chords": over the middle of the lane, only while no lane reads it.
+    juce::Rectangle<int> hintStrip() const
     {
-        return { kHeaderWidth + 4, 4, getWidth() - kHeaderWidth - kTailWidth - 12, getHeight() - 8 };
+        const int side = getWidth() / 5;
+        return { side, getHeight() - 27, getWidth() - side * 2, 22 };
     }
+    bool overHint (juce::Point<int> pos) const { return ! chordsAreHeard() && hintStrip().contains (pos); }
+
+    // The button of the selected chord: "Edit", or a pencil when the block is narrow. It rises while the strip above takes its place.
+    static bool hasEditButton (const juce::Rectangle<float>& b) { return b.getWidth() >= 30.0f; }
+    static bool narrowEdit (const juce::Rectangle<float>& b) { return b.getWidth() < 110.0f; }
+    juce::Rectangle<float> editBounds (const juce::Rectangle<float>& b) const
+    {
+        const float w = narrowEdit (b) ? 21.0f : 42.0f;
+        const float bottom = chordsAreHeard() ? b.getBottom() - 6.0f : (float) hintStrip().getY() - 1.0f;
+        return { b.getRight() - w - (narrowEdit (b) ? 5.0f : 7.0f), bottom - 20.0f, w, 20.0f };
+    }
+    bool overEdit (juce::Point<float> pos) const
+    {
+        const auto b = blockBounds (getSelectedBlock());
+        return hasEditButton (b) && editBounds (b).contains (pos);
+    }
+    void paintEditButton (juce::Graphics& g, const juce::Rectangle<float>& block) const
+    {
+        const auto r = editBounds (block);
+        g.setColour (cell);
+        g.fillRoundedRectangle (r, 5.0f);
+        g.setColour (editing ? accent : accent.withAlpha (hoverEdit ? 0.30f : 0.16f));
+        g.fillRoundedRectangle (r, 5.0f);
+        g.setColour (accent);
+        g.drawRoundedRectangle (r.reduced (0.5f), 5.0f, 1.0f);
+        g.setColour (editing ? bg : ink);
+        if (! narrowEdit (block))
+        {
+            g.setFont (juce::FontOptions (12.4f, juce::Font::bold));
+            g.drawText ("Edit", r.toNearestInt(), juce::Justification::centred, false);
+            return;
+        }
+        juce::Path pencil; // a body and its point, turned 45 degrees
+        pencil.addRectangle (-1.8f, -6.0f, 3.6f, 8.5f);
+        pencil.addTriangle (-1.8f, 3.2f, 1.8f, 3.2f, 0.0f, 6.6f);
+        g.fillPath (pencil, juce::AffineTransform::rotation (juce::MathConstants<float>::pi * 0.25f).translated (r.getCentreX(), r.getCentreY()));
+    }
+
+    juce::Rectangle<int> stage() const { return getLocalBounds(); }
 
     // Steps drawn across the stage: 32, or the whole cycle when it is longer. Frozen while dragging a block edge.
     float pixelsPerStep() const
@@ -460,224 +439,14 @@ private:
         return h;
     }
 
-    // Degrees at the top (one click), qualities in a submenu. Only the degrees of the scale are offered.
-    void openMenu (int cellIndex)
-    {
-        const int degree = pattern().chordDegree (cellIndex), quality = pattern().chordQuality (cellIndex);
-        const int degrees = std::min (scaleDef (pattern().getMode()).size, kMaxChordDegree + 1);
-
-        juce::PopupMenu menu;
-        for (int d = 0; d < degrees; ++d)
-        {
-            const auto label = chordLabel (*table, pattern().getRoot(), pattern().getMode(), d, quality, pattern().getHarmonize(),
-                                           pattern().getShape(), prefersFlats (pattern().getRoot(), pattern().getMode()));
-            menu.addItem (1 + d, juce::String::fromUTF8 ((label.roman + "     " + label.name).c_str()), true, d == degree);
-        }
-
-        // Borrowed chords (modal interchange) and secondary dominants / subV in a clean submenu  so 1-click diatonic degrees stay uncluttered.
-        const auto borrowedOpts = analysis::borrowedMenuOptions (pattern().snapshot(), cellIndex, *table);
-        if (! borrowedOpts.empty())
-        {
-            juce::PopupMenu borrowedMenu;
-            bool addedModal = false, addedSecondary = false;
-            for (size_t i = 0; i < borrowedOpts.size(); ++i)
-            {
-                const auto& opt = borrowedOpts[i];
-                if (! opt.secondary && ! addedModal)
-                {
-                    borrowedMenu.addSectionHeader ("Modal interchange");
-                    addedModal = true;
-                }
-                else if (opt.secondary && ! addedSecondary)
-                {
-                    if (addedModal)
-                        borrowedMenu.addSeparator();
-                    borrowedMenu.addSectionHeader ("Secondary dominants / subV");
-                    addedSecondary = true;
-                }
-                const bool active = opt.degree == degree && opt.quality == quality;
-                borrowedMenu.addItem (kBorrowedBase + (int) i,
-                                      juce::String::fromUTF8 ((opt.roman + "     " + opt.name).c_str()), true, active);
-            }
-            menu.addSeparator();
-            menu.addSubMenu ("Borrowed / Secondary", borrowedMenu);
-        }
-        menu.addSeparator();
-
-        juce::PopupMenu qualities;
-        qualities.addItem (kQualityBase, pattern().getHarmonize() == FixedShape ? "Follow the mode (same shape)" : "Follow the mode (in key)", true,
-                           quality == 0);
-        qualities.addSeparator();
-        for (int q = 0; q < table->size; ++q)
-            qualities.addItem (kQualityBase + 1 + q, juce::String::fromUTF8 (table->items[(size_t) q].name.c_str()), true,
-                               quality == q + 1);
-        menu.addSubMenu ("Quality", qualities);
-
-        // How long the chord lasts: the lane's default, the usual lengths, or any length 1-64 via Other...
-        juce::PopupMenu lengths;
-        const int own = pattern().chordSteps (cellIndex);
-        lengths.addItem (kLengthBase, "Default (" + juce::String (pattern().stepsPerChord()) + " steps)", true, own == 0);
-        lengths.addSeparator();
-        bool listed = own == 0;
-        for (const int n : kChordLengths)
-        {
-            lengths.addItem (kLengthBase + n, juce::String (n) + (n == 1 ? " step" : " steps"), true, own == n);
-            listed = listed || own == n;
-        }
-        if (! listed)
-            lengths.addItem (kLengthBase + own, juce::String (own) + " steps", true, true);
-        lengths.addSeparator();
-        lengths.addItem (kLengthOther, "Other...");
-        menu.addSubMenu ("Length", lengths);
-
-        // Other chords for this cell: diatonic substitutions at the top, borrowed / secondary grouped in a clean submenu.
-        const auto suggestions = analysis::substitutions (pattern().snapshot(), cellIndex, *table);
-        if (! suggestions.empty())
-        {
-            juce::PopupMenu suggest;
-            juce::PopupMenu suggestBorrowed;
-            int diatonicCount = 0, borrowedCount = 0;
-            for (size_t i = 0; i < suggestions.size(); ++i)
-            {
-                if (suggestions[i].borrowed)
-                {
-                    suggestBorrowed.addItem (kSuggestBase + (int) i, juce::String::fromUTF8 (suggestions[i].label.c_str()));
-                    ++borrowedCount;
-                }
-                else
-                {
-                    suggest.addItem (kSuggestBase + (int) i, juce::String::fromUTF8 (suggestions[i].label.c_str()));
-                    ++diatonicCount;
-                }
-            }
-            if (borrowedCount > 0)
-            {
-                if (diatonicCount > 0)
-                    suggest.addSeparator();
-                suggest.addSubMenu ("Borrowed / Secondary", suggestBorrowed);
-            }
-            menu.addSubMenu ("Suggest", suggest);
-        }
-
-        // Structural block edits: insert, duplicate block/progression, move left/right, delete.
-        const int len = pattern().chordLength();
-        juce::PopupMenu blockMenu;
-        blockMenu.addItem (kBlockInsertBefore, "Insert before", len < kMaxChords);
-        blockMenu.addItem (kBlockInsertAfter, "Insert after", len < kMaxChords);
-        blockMenu.addSeparator();
-        blockMenu.addItem (kBlockDup, "Duplicate block", len < kMaxChords);
-        blockMenu.addItem (kBlockDupAll, "Duplicate progression (x2)", len * 2 <= kMaxChords);
-        blockMenu.addSeparator();
-        blockMenu.addItem (kBlockMoveLeft, "Move left", cellIndex > 0);
-        blockMenu.addItem (kBlockMoveRight, "Move right", cellIndex + 1 < len);
-        blockMenu.addSeparator();
-        blockMenu.addItem (kBlockDelete, "Delete block", len > 1);
-        menu.addSeparator();
-        menu.addSubMenu ("Block", blockMenu);
-
-        auto menuOpts = juce::PopupMenu::Options().withTargetScreenArea (localAreaToGlobal (blockBounds (cellIndex).toNearestInt()));
-#if CASAL_UI_SNAPSHOT
-        if (auto* top = getTopLevelComponent())
-            menuOpts = menuOpts.withParentComponent (top);
-#endif
-        menu.showMenuAsync (menuOpts,
-                            [safe = juce::Component::SafePointer<ChordLaneView> (this), cellIndex, suggestions, borrowedOpts] (int result)
-                            {
-                                if (safe == nullptr || result == 0)
-                                    return;
-                                auto& p = safe->pattern();
-                                if (result == kLengthOther)
-                                {
-                                    safe->askLengthDialog (cellIndex);
-                                    return;
-                                }
-                                if (result >= kBorrowedBase && result < kBorrowedBase + (int) borrowedOpts.size())
-                                {
-                                    const auto& opt = borrowedOpts[(size_t) (result - kBorrowedBase)];
-                                    p.setChord (cellIndex, opt.degree, opt.quality);
-                                    safe->repaint();
-                                    return;
-                                }
-                                if (result >= kBlockBase)
-                                {
-                                    auto snap = p.snapshot();
-                                    bool ok = false;
-                                    if (result == kBlockInsertBefore)
-                                        ok = insertChord (snap, cellIndex);
-                                    else if (result == kBlockInsertAfter)
-                                        ok = insertChord (snap, cellIndex + 1);
-                                    else if (result == kBlockDup)
-                                        ok = duplicateChords (snap, cellIndex, 1);
-                                    else if (result == kBlockDupAll)
-                                        ok = duplicateChords (snap, 0, snap.chordLength);
-                                    else if (result == kBlockMoveLeft)
-                                        ok = moveChord (snap, cellIndex, cellIndex - 1);
-                                    else if (result == kBlockMoveRight)
-                                        ok = moveChord (snap, cellIndex, cellIndex + 1);
-                                    else if (result == kBlockDelete)
-                                        ok = removeChord (snap, cellIndex);
-                                    if (ok)
-                                    {
-                                        p.load (snap);
-                                        safe->length.setValue (p.chordLength(), juce::dontSendNotification);
-                                        safe->repaint();
-                                    }
-                                    return;
-                                }
-                                if (result >= kSuggestBase && result < kSuggestBase + (int) suggestions.size())
-                                    p.setChord (cellIndex, suggestions[(size_t) (result - kSuggestBase)].degree, suggestions[(size_t) (result - kSuggestBase)].quality);
-                                else if (result >= kLengthBase)
-                                    p.setChordSteps (cellIndex, result - kLengthBase);
-                                else if (result >= kQualityBase)
-                                    p.setChord (cellIndex, p.chordDegree (cellIndex), result - kQualityBase);
-                                else
-                                    p.setChord (cellIndex, result - 1, p.chordQuality (cellIndex));
-                                safe->repaint();
-                            });
-    }
-
-    void askLengthDialog (int cellIndex)
-    {
-        auto* window = new juce::AlertWindow ("Chord length", "Duration of this chord in steps (1 to " + juce::String (kMaxStepsPerChord) + ").",
-                                              juce::MessageBoxIconType::NoIcon);
-        window->addTextEditor ("steps", juce::String (chordCellSteps (pattern(), cellIndex)));
-        window->getTextEditor ("steps")->setInputRestrictions (2, "0123456789");
-        window->addButton ("OK", 1, juce::KeyPress (juce::KeyPress::returnKey));
-        window->addButton ("Cancel", 0, juce::KeyPress (juce::KeyPress::escapeKey));
-        window->enterModalState (true, juce::ModalCallbackFunction::create ([safe = juce::Component::SafePointer<ChordLaneView> (this), window, cellIndex] (int r)
-        {
-            if (r == 1 && safe != nullptr && cellIndex < safe->pattern().chordLength())
-            {
-                const int n = window->getTextEditorContents ("steps").trim().getIntValue();
-                if (n >= 1 && n <= kMaxStepsPerChord)
-                {
-                    safe->pattern().setChordSteps (cellIndex, n);
-                    safe->repaint();
-                }
-            }
-        }), true);
-    }
-
-    static constexpr int kQualityBase = 100, kLengthBase = 300, kLengthOther = 500, kSuggestBase = 700, kBlockBase = 900, kBorrowedBase = 1100;
-    static constexpr int kBlockInsertBefore = kBlockBase + 1, kBlockInsertAfter = kBlockBase + 2,
-                         kBlockDup = kBlockBase + 3, kBlockDupAll = kBlockBase + 4,
-                         kBlockMoveLeft = kBlockBase + 5, kBlockMoveRight = kBlockBase + 6, kBlockDelete = kBlockBase + 7;
-    static constexpr int kChordLengths[] = { 1, 2, 4, 8, 12, 16, 24, 32, 48, 64 };
-
     PatternBank& bank;
     Pattern& pattern() const { return bank.current(); } // the active pattern: what plays and what the editor shows
     const QualityTable* table;
-    juce::Slider length;
     int playPos = -1;
-    juce::String heldName;
     uint64_t lastSignature = 0;
-    static juce::Rectangle<float> menuIconBounds (const juce::Rectangle<float>& b)
-    {
-        return { b.getRight() - 22.0f, b.getBottom() - 18.0f, 18.0f, 15.0f };
-    }
 
     int selectedBlock = 0;
-    int hoverBlock = -1, hoverMenuBlock = -1;
+    bool editing = false, hoverEdit = false;
     bool auditioningBlock = false;
     int hoverEdge = -1, dragBlock = -1, dragStartSteps = 0;
     float dragStartX = 0.0f, dragPixelsPerStep = 0.0f;

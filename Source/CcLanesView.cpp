@@ -988,12 +988,12 @@ void CcLanesView::showCcMenu (int lane)
     const auto self = juce::Component::SafePointer<CcLanesView> (this);
     const auto target = localAreaToGlobal (l.ccPill.toNearestInt());
 
-    buildCcMenu (lane).showMenuAsync (juce::PopupMenu::Options().withTargetScreenArea (target),
-                                      [self, lane] (int id)
-                                      {
-                                          if (self != nullptr && id != 0)
-                                              self->applyCcMenuChoice (lane, id);
-                                      });
+    trado::ui::menus::show (buildCcMenu (lane), *this, juce::PopupMenu::Options().withTargetScreenArea (target),
+                                                       [self, lane] (int id)
+                                                       {
+                                                           if (self != nullptr && id != 0)
+                                                               self->applyCcMenuChoice (lane, id);
+                                                       });
 }
 
 void CcLanesView::showChannelMenu (int lane)
@@ -1002,12 +1002,12 @@ void CcLanesView::showChannelMenu (int lane)
     const auto self = juce::Component::SafePointer<CcLanesView> (this);
     const auto target = localAreaToGlobal (l.channelPill.toNearestInt());
 
-    buildChannelMenu (lane).showMenuAsync (juce::PopupMenu::Options().withTargetScreenArea (target),
-                                           [self, lane] (int id)
-                                           {
-                                               if (self != nullptr && id != 0)
-                                                   self->applyChannelMenuChoice (lane, id);
-                                           });
+    trado::ui::menus::show (buildChannelMenu (lane), *this, juce::PopupMenu::Options().withTargetScreenArea (target),
+                                                            [self, lane] (int id)
+                                                            {
+                                                                if (self != nullptr && id != 0)
+                                                                    self->applyChannelMenuChoice (lane, id);
+                                                            });
 }
 
 void CcLanesView::showLengthMenu (int lane)
@@ -1016,24 +1016,24 @@ void CcLanesView::showLengthMenu (int lane)
     const auto self = juce::Component::SafePointer<CcLanesView> (this);
     const auto target = localAreaToGlobal (l.lengthPill.toNearestInt());
 
-    buildLengthMenu (lane).showMenuAsync (juce::PopupMenu::Options().withTargetScreenArea (target),
-                                          [self, lane] (int id)
-                                          {
-                                              if (self != nullptr && id != 0)
-                                                  self->applyLengthMenuChoice (lane, id);
-                                          });
+    trado::ui::menus::show (buildLengthMenu (lane), *this, juce::PopupMenu::Options().withTargetScreenArea (target),
+                                                           [self, lane] (int id)
+                                                           {
+                                                               if (self != nullptr && id != 0)
+                                                                   self->applyLengthMenuChoice (lane, id);
+                                                           });
 }
 
 void CcLanesView::showLaneContextMenu (int lane, juce::Point<int> screenPos)
 {
     const auto self = juce::Component::SafePointer<CcLanesView> (this);
 
-    buildLaneContextMenu (lane).showMenuAsync (juce::PopupMenu::Options().withTargetScreenArea ({ screenPos.x, screenPos.y, 1, 1 }),
-                                               [self, lane] (int id)
-                                               {
-                                                   if (self != nullptr && id != 0)
-                                                       self->applyLaneContextChoice (lane, id);
-                                               });
+    trado::ui::menus::show (buildLaneContextMenu (lane), *this, juce::PopupMenu::Options().withTargetScreenArea ({ screenPos.x, screenPos.y, 1, 1 }),
+                                                                [self, lane] (int id)
+                                                                {
+                                                                    if (self != nullptr && id != 0)
+                                                                        self->applyLaneContextChoice (lane, id);
+                                                                });
 }
 
 juce::String CcLanesView::getTooltip()

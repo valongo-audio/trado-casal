@@ -186,6 +186,7 @@ struct HostLoopInfo
     bool looping = false;
     double loopBeats = 0.0;   // > 0 when host is looping with valid loop points
     double beatsPerBar = 4.0; // host time signature length in quarter notes (> 0)
+    double endPpq = 0.0;     // absolute loop end, for the chord named by the UI warning
 
     bool valid() const noexcept { return looping && loopBeats > FreeClock::kJumpEps && beatsPerBar > 0.0; }
     double loopBars() const noexcept { return valid() ? loopBeats / beatsPerBar : 0.0; }
@@ -194,7 +195,8 @@ struct HostLoopInfo
     {
         return looping == o.looping
             && std::abs (loopBeats - o.loopBeats) <= 1e-6
-            && std::abs (beatsPerBar - o.beatsPerBar) <= 1e-6;
+            && std::abs (beatsPerBar - o.beatsPerBar) <= 1e-6
+            && std::abs (endPpq - o.endPpq) <= 1e-6;
     }
     bool operator!= (const HostLoopInfo& o) const noexcept { return ! (*this == o); }
 };
@@ -211,19 +213,22 @@ public:
         const double bpb = (std::isfinite (beatsPerBar) && beatsPerBar > 0.0) ? beatsPerBar : 4.0;
         loopBeats.store (span, std::memory_order_relaxed);
         barBeats.store (bpb, std::memory_order_relaxed);
+        endPpq.store (span > 0.0 ? host.loopEnd : 0.0, std::memory_order_relaxed);
         looping.store (span > 0.0, std::memory_order_release);
     }
 
     HostLoopInfo read() const noexcept
     {
         const bool on = looping.load (std::memory_order_acquire);
-        return { on, on ? loopBeats.load (std::memory_order_relaxed) : 0.0, barBeats.load (std::memory_order_relaxed) };
+        return { on, on ? loopBeats.load (std::memory_order_relaxed) : 0.0, barBeats.load (std::memory_order_relaxed),
+                 on ? endPpq.load (std::memory_order_relaxed) : 0.0 };
     }
 
 private:
     std::atomic<bool> looping { false };
     std::atomic<double> loopBeats { 0.0 };
     std::atomic<double> barBeats { 4.0 };
+    std::atomic<double> endPpq { 0.0 };
     static_assert (std::atomic<double>::is_always_lock_free, "std::atomic<double> must be lock-free");
 };
 } // namespace casal

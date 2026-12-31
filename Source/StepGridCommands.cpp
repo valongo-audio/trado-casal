@@ -185,12 +185,12 @@ void StepGrid::showConditionMenu (int voice, int step)
     }
 
     juce::Component::SafePointer<StepGrid> safe (this);
-    menu.showMenuAsync (juce::PopupMenu::Options(),
-                        [safe, voice, range] (int result)
-                        {
-                            if (safe != nullptr && result > 0)
-                                safe->setConditionOfRange (voice, range, result - 1);
-                        });
+    trado::ui::menus::show (menu, *this, juce::PopupMenu::Options(),
+                                         [safe, voice, range] (int result)
+                                         {
+                                             if (safe != nullptr && result > 0)
+                                                 safe->setConditionOfRange (voice, range, result - 1);
+                                         });
 }
 
 void StepGrid::toggleLockOfSelectedTrack()
@@ -436,36 +436,36 @@ void StepGrid::showEditMenu (const juce::PopupMenu::Options& options, std::optio
                      ops, param.has_value() && any);
 
     juce::Component::SafePointer<StepGrid> safe (this);
-    menu.showMenuAsync (options,
-                        [safe, param] (int result)
-                        {
-                            if (safe == nullptr || result == 0)
-                                return;
+    trado::ui::menus::show (menu, *this, options,
+                                         [safe, param] (int result)
+                                         {
+                                             if (safe == nullptr || result == 0)
+                                                 return;
 
-                            switch (result)
-                            {
-                                case copy:       safe->copySteps(); break;
-                                case cut:        safe->cutSteps(); break;
-                                case paste:      safe->pasteSteps(); break;
-                                case duplicate:  safe->duplicateSteps(); break;
-                                case clear:      safe->clearSteps(); break;
-                                case selectAll:  safe->selectAllSteps(); break;
-                                case selectNone: safe->clearSelection(); break;
-                                case accent:     safe->toggleAccentOfSelection(); break;
-                                case flamItem:   safe->toggleFlamOfSelection(); break;
-                                case lock:       safe->toggleLockOfSelectedTrack(); break;
-                                default:
-                                    if (result >= condBase && result < condBase + trado::condition::kCount)
-                                    {
-                                        if (safe->hasSelection())
-                                            safe->setConditionOfRange (safe->getSelectedVoice(), safe->getSelection(), result - condBase);
+                                             switch (result)
+                                             {
+                                                 case copy:       safe->copySteps(); break;
+                                                 case cut:        safe->cutSteps(); break;
+                                                 case paste:      safe->pasteSteps(); break;
+                                                 case duplicate:  safe->duplicateSteps(); break;
+                                                 case clear:      safe->clearSteps(); break;
+                                                 case selectAll:  safe->selectAllSteps(); break;
+                                                 case selectNone: safe->clearSelection(); break;
+                                                 case accent:     safe->toggleAccentOfSelection(); break;
+                                                 case flamItem:   safe->toggleFlamOfSelection(); break;
+                                                 case lock:       safe->toggleLockOfSelectedTrack(); break;
+                                                 default:
+                                                     if (result >= condBase && result < condBase + trado::condition::kCount)
+                                                     {
+                                                         if (safe->hasSelection())
+                                                             safe->setConditionOfRange (safe->getSelectedVoice(), safe->getSelection(), result - condBase);
 
-                                        break;
-                                    }
+                                                         break;
+                                                     }
 
-                                    if (param && result >= opBase && result < opBase + kRangeOps)
-                                        safe->applyRangeOp (static_cast<RangeOp> (result - opBase), *param);
-                                    break;
-                            }
-                        });
+                                                     if (param && result >= opBase && result < opBase + kRangeOps)
+                                                         safe->applyRangeOp (static_cast<RangeOp> (result - opBase), *param);
+                                                     break;
+                                             }
+                                         });
 }

@@ -116,8 +116,8 @@ inline const QualityTable& factoryQualities()
     return table;
 }
 
-// Display names of a chord cell, for the UI (message thread). `roman` is the degree as a numeral, lower case when the third
-// is minor; `name` is the chord as played: root, "m" for a minor third, then the quality suffix (C, Dm, G7, Bdim ...).
+// Display names of a chord cell, for the UI (message thread). `roman` is the degree as a numeral counted from the major scale (bIII, bVI and
+// bVII in minor, as the progressions write them), lower case when the third is minor; `name` is the chord as played: root, "m" for a minor third, then the quality suffix (C, Dm, G7, Bdim ...).
 struct ChordLabel
 {
     std::string roman, name;
@@ -125,7 +125,8 @@ struct ChordLabel
 
 inline ChordLabel chordLabel (const QualityTable& table, int rootNote, int mode, int degree, int quality, int harmonize, int shape, bool flats = false)
 {
-    static const char* const kRoman[12] = { "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII" };
+    static const char* const kRoman[7] = { "I", "II", "III", "IV", "V", "VI", "VII" };
+    static constexpr int kMajor[7] = { 0, 2, 4, 5, 7, 9, 11 };
     static const char* const kChromaticRoman[12] = { "I", "bII", "II", "bIII", "III", "IV", "#IV", "V", "bVI", "VI", "bVII", "VII" };
 
     const auto shapes = table.shapes();
@@ -150,11 +151,17 @@ inline ChordLabel chordLabel (const QualityTable& table, int rootNote, int mode,
         const int semi = chromaticSemitones (degree);
         roman = kChromaticRoman[std::clamp (semi, 0, 11)];
         // Flat-side modal interchange roots (bII, bIII, bVI, bVII) spell cleanly as flats even in sharp/neutral keys (Bb instead of A# in C major).
-        useFlats = flats || semi == 1 || semi == 3 || semi == 8 || semi == 10;
+        // #IV is written with a sharp in every key (F#, not Gb, in C minor).
+        useFlats = semi != 6 && (flats || semi == 1 || semi == 3 || semi == 8 || semi == 10);
+    }
+    else if (const auto& sc = scaleDef (mode); sc.size == 7)
+    {
+        const int d = std::clamp (degree, 0, kMaxChordDegree) % 7, away = sc.semis[d] - kMajor[d];
+        roman = std::string (away < 0 ? "b" : away > 0 ? "#" : "") + kRoman[d];
     }
     else
     {
-        roman = kRoman[std::clamp (degree, 0, 11)];
+        roman = kChromaticRoman[((degreeToSemitones (mode, degree) % 12) + 12) % 12]; // no seven degrees to count: the distance to the tonic
     }
     if (minorThird)
         for (auto& ch : roman)

@@ -22,11 +22,12 @@ using namespace casal::ui;
 namespace
 {
 constexpr int kMinHeight = 620, kMaxAutoHeight = 800, kScrollBar = 12;
-constexpr int kTop = 40, kBottom = 150, kChordHeight = 64;
+constexpr int kTop = 40;
+constexpr int kTransportWidth = 248; // transport and MIDI output, in the header of Live phrase
 constexpr int kSongInfoWidth = 236; // the song's name, key and tempo between the song buttons and Compose | Lanes
-constexpr int kKeyHeight = 40, kChordBarHeight = 34, kChipsHeight = 30, kLaneRulerHeight = 16, kCompactHeight = 40, kVoiceHeight = 100, kGenerateHeight = 194;
-constexpr int kLaneHeights[kLanes] = { 52, 92, 56, 92, kCompactHeight, kCompactHeight, kCompactHeight, kCompactHeight,
-                                       kCompactHeight, kCompactHeight, kCompactHeight, kCompactHeight, kCompactHeight, kCompactHeight, kCompactHeight, kCompactHeight, kCompactHeight };
+constexpr int kLaneHeaderHeight = 28, kLaneRulerHeight = 18, kCompactHeight = 32, kLanesPanelHeight = 184;
+constexpr int kLaneHeights[kLanes] = { 40, 72, 40, 72, kCompactHeight, kCompactHeight, kCompactHeight, kCompactHeight,
+                                       kCompactHeight, kCompactHeight, kCompactHeight, kCompactHeight, kCompactHeight, kCompactHeight, 40, 40, 40 };
 const char* const kRateNames[kNumRates] = { "1/4", "1/8", "1/16", "1/32", "1/8 triplet", "1/16 triplet" };
 } // namespace
 
@@ -144,18 +145,48 @@ CasalEditor::CasalEditor (CasalProcessor& p)
 
     setLookAndFeel (&look);
 
-    chordLane = std::make_unique<ChordLaneView> (bank);
-    chordLane->onSelectBlock = [this] (int) { shownPaletteSig = 0; refreshPalette(); };
-    chordLane->onAuditionBlockStart = [this] (int cellIndex)
+    // The Harmony block: one component, that both views place.
+    harmony = std::make_unique<HarmonyBlock> (bank);
+    harmony->onKeyStep = [this] (int d) { changeKey (steppedKey (keyOf (pattern().snapshot()), d)); };
+    harmony->onKeyOpen = [this] { openBrowser (BrowserKind::Key); };
+    harmony->onKeyScope = [this] (bool wholeSong) { setKeyScope (wholeSong); };
+    harmony->onKeyNote = [this] (int pc) { casalProcessor.auditionNote (kBaseNote + pc); };
+    harmony->onAudition = [this] (int degree, int quality, int before) { casalProcessor.auditionChord (degree, quality, before); };
+    harmony->onSilence = [this] { casalProcessor.stopAudition(); };
+    harmony->onProgressionStep = [this] (int d) { stepProgression (d); };
+    harmony->onProgressionOpen = [this] { openBrowser (BrowserKind::Progression); };
+    harmony->onProgressionSave = [this] { saveProgressionDialog(); };
+    harmony->onCapture = [this] (bool on) { setCapture (on); };
+    harmony->onFromMidi = [this] { detectChordsDialog(); };
+    harmony->onBind = [this] (bool on)
     {
-        const auto& pat = pattern();
-        if (cellIndex >= 0 && cellIndex < pat.chordLength())
-            casalProcessor.auditionChord (pat.chordDegree (cellIndex), pat.chordQuality (cellIndex), cellIndex - 1);
+        bank.setBindOn (on);
+        if (on)
+        {
+            bank.setTransposeOn (false);
+            bank.setFollowOn (false);
+        }
+        refreshControls();
     };
-    chordLane->onAuditionBlockStop = [this] { casalProcessor.stopAudition(); };
-    addAndMakeVisible (*chordLane);
+    harmony->onOwnChords = [this] { toggleOwnChords(); };
+    harmony->onTypeOpen = [this] { openBrowser (BrowserKind::Shape); };
+    harmony->onLengthOpen = [this] { openBrowser (BrowserKind::Length); };
+    harmony->onChordTypeOpen = [this] (int cell) { openBrowser (BrowserKind::ChordType, cell); };
+    harmony->onChordLengthOpen = [this] (int cell) { openBrowser (BrowserKind::ChordLength, cell); };
+    harmony->onChanged = [this] { updateProgressionButton(); repaint(); };
+    harmony->onLayoutChanged = [this] { layoutAfterHarmony(); };
+    harmony->onCards = [this] (const std::vector<casal::palette::Card>& cards) // what the white keys of MIDI Bind play
+    {
+        std::array<casal::BindPad, casal::kMaxBindPads> pads {};
+        const int count = std::min ((int) cards.size(), casal::kMaxBindPads);
+        for (int i = 0; i < count; ++i)
+            pads[(size_t) i] = { (uint8_t) cards[(size_t) i].degree, (uint8_t) cards[(size_t) i].quality, true };
+        casalProcessor.setMidiBindPads (pads.data(), count);
+    };
+    harmony->setKeyScope (casalProcessor.editorKeyWholeSong.load());
+    addAndMakeVisible (*harmony);
 
-    // Compose | Lanes view toggle: UI-only preference, New song enters Compose + Palette.
+    // Compose | Lanes view toggle: UI-only preference. New song enters Compose with the Palette open.
     const int savedView = casalProcessor.editorViewMode.load (std::memory_order_relaxed);
     composeView = (savedView < 0) ? loadComposePref() : (savedView == 0);
     viewToggle.setChosen (composeView ? 0 : 1);
@@ -171,32 +202,15 @@ CasalEditor::CasalEditor (CasalProcessor& p)
     openLanesButton.setVisible (composeView);
     addChildComponent (openLanesButton);
 
-    roleChips.onSelect = [this] (const std::string& role) { applyComposeRoleFilter (role); };
-    addChildComponent (roleChips);
+    styleFilter.facets.erase ("Role"); // discard the retired, hidden facet in existing instances too
 
     addChildComponent (transportPill);
-
-    moreHarmonyButton.setButtonText (juce::String::fromUTF8 ("\xc2\xb7\xc2\xb7\xc2\xb7"));
-    moreHarmonyButton.setTooltip ("More harmony actions: MIDI Bind, Rotate chords, Default chord length, Save progression, and Cycle details.");
-    moreHarmonyButton.onClick = [this] { showHarmonyMoreMenu(); };
-    addChildComponent (moreHarmonyButton);
 
     inspectorTabs.onSelect = [this] (casal::ui::ComposeTab tab) { selectComposeTab (tab); };
     addChildComponent (inspectorTabs);
 
     composeCycleCard.onClick = [this] { openCycleWindow(); };
     addChildComponent (composeCycleCard);
-
-    composeClockToggle.setTooltip ("Clock mode (instance setting, saved with the project, C106): Host follows the DAW position and loop. Free runs its own counter across DAW loop wraps.");
-    composeClockToggle.onChoose = [this] (int index)
-    {
-        bank.setClockMode (index == 1 ? ClockFree : ClockHost);
-        clockModeButton.setFree (index == 1);
-        updateLoopWarning();
-        updateComposeStatus();
-        repaint (inspectorBox);
-    };
-    addChildComponent (composeClockToggle);
 
     composeSynthProfileBox.setTooltip ("The synth behind this instance. Picking one sets Slide mode and Pitch bend range to what that synth expects and names its controllers in the CC lanes.");
     composeSynthProfileBox.onChange = [this]
@@ -227,116 +241,28 @@ CasalEditor::CasalEditor (CasalProcessor& p)
         addChildComponent (*ccRows[(size_t) i]);
     }
 
-    // Collapsible Chord Palette: tactile audition, append and replace between KEY and CHORDS.
-    paletteOpen = casalProcessor.editorPaletteOpen.load (std::memory_order_relaxed);
-    paletteView = std::make_unique<PaletteView>();
-    paletteView->onAuditionStart = [this] (const casal::palette::Card& card)
-    {
-        const int prev = chordLane != nullptr ? chordLane->getSelectedBlock() : -1;
-        casalProcessor.auditionChord (card.degree, card.quality, prev);
-    };
-    paletteView->onAuditionStop = [this] { casalProcessor.stopAudition(); };
-    paletteView->onAppend = [this] (const casal::palette::Card& card) { appendChordFromPalette (card); };
-    paletteView->onReplaceSelected = [this] (const casal::palette::Card& card) { replaceSelectedChordFromPalette (card); };
-    paletteView->onTabChanged = [this] { shownPaletteSig = 0; refreshPalette(); };
-    paletteView->setVisible (paletteOpen);
-    addChildComponent (*paletteView);
-
-    paletteToggle.setClickingTogglesState (true);
-    paletteToggle.setToggleState (paletteOpen, juce::dontSendNotification);
-    paletteToggle.setButtonText (paletteOpen ? juce::String::fromUTF8 ("Palette \xe2\x96\xb4")
-                                             : juce::String::fromUTF8 ("Palette \xe2\x96\xbe"));
-    paletteToggle.setColour (juce::TextButton::buttonColourId, cell);
-    paletteToggle.setColour (juce::TextButton::buttonOnColourId, accent);
-    paletteToggle.setColour (juce::TextButton::textColourOffId, ink);
-    paletteToggle.setColour (juce::TextButton::textColourOnId, bg);
-    paletteToggle.setTooltip ("Show or hide the Chord Palette (audition in Stop, click + or double-click to add, Alt+click to replace).");
-    paletteToggle.onClick = [this] { setPaletteOpen (paletteToggle.getToggleState()); };
-    addAndMakeVisible (paletteToggle);
-
-    midiBindToggle.setClickingTogglesState (true);
-    midiBindToggle.setToggleState (bank.getBindOn(), juce::dontSendNotification);
-    midiBindToggle.setColour (juce::TextButton::buttonColourId, cell);
-    midiBindToggle.setColour (juce::TextButton::buttonOnColourId, accent);
-    midiBindToggle.setColour (juce::TextButton::textColourOffId, ink);
-    midiBindToggle.setColour (juce::TextButton::textColourOnId, bg);
-    midiBindToggle.setTooltip ("MIDI Bind (1-finger chords): maps white keys starting at C2 (C2, D2, E2...) to the Chord Palette pads. Works with Voice and Capture.");
-    midiBindToggle.onClick = [this]
-    {
-        const bool on = midiBindToggle.getToggleState();
-        bank.setBindOn (on);
-        if (on)
-        {
-            bank.setTransposeOn (false);
-            bank.setFollowOn (false);
-        }
-        if (paletteView != nullptr)
-            paletteView->setShowBindKeys (on);
-        shownPaletteSig = 0;
-        refreshPalette();
-        refreshControls();
-    };
-    addAndMakeVisible (midiBindToggle);
-    if (paletteView != nullptr)
-        paletteView->setShowBindKeys (bank.getBindOn());
-
-    rotateChordsButton.setButtonText (juce::String::fromUTF8 ("\xe2\x86\xbb Rotate"));
-    rotateChordsButton.setTooltip ("Rotate the Chord lane blocks one step forward (Shift+click rotates back).");
-    rotateChordsButton.onClick = [this]
-    {
-        rotateChordLane (juce::ModifierKeys::currentModifiers.isShiftDown() ? -1 : +1);
-    };
-    addAndMakeVisible (rotateChordsButton);
-
-    saveProgButton.setButtonText ("Save prog...");
-    saveProgButton.setTooltip ("Save the current Chord lane as a reusable progression in your data folder (same as File > Save chord lane as progression).");
-    saveProgButton.onClick = [this] { saveProgressionDialog(); };
-    addAndMakeVisible (saveProgButton);
-
     saveStyleButton.setButtonText ("Save as style...");
-    saveStyleButton.setTooltip ("Save the current pattern and voice as a reusable style in your data folder (same as File > Save part as style).");
+    saveStyleButton.setTooltip ("Save the current pattern and voice as a reusable style in your data folder.");
     saveStyleButton.onClick = [this] { saveStyleDialog(); };
     addAndMakeVisible (saveStyleButton);
 
     laneViewport.setViewedComponent (&laneHolder, false);
     laneViewport.setScrollBarsShown (true, false);
+    laneViewport.getVerticalScrollBar().setAutoHide (false);
     laneViewport.setScrollBarThickness (kScrollBar - 2);
     laneViewport.setSingleStepSizes (0, 40);
     addAndMakeVisible (laneViewport);
-    laneHolder.onPaint = [this] (juce::Graphics& g)
+    foldPanels.setTooltip ("Fold or open Style, Voice and Groove");
+    foldPanels.onClick = [this]
     {
-        // Compact 32-step ruler above Gate (Lanes Option A).
-        if (laneHolder.getWidth() > 260)
-        {
-            const float x0 = 104.0f + 4.0f;
-            const float gridW = (float) (laneHolder.getWidth() - 104 - 148 - 12);
-            const float cw = gridW / (float) kMaxSteps;
-            g.setColour (dim.brighter (0.12f));
-            g.setFont (juce::FontOptions (9.5f, juce::Font::bold));
-            g.drawText ("LANE", 12, 0, 88, kLaneRulerHeight, juce::Justification::centredLeft);
-            g.drawText ("STEPS / TOOLS", laneHolder.getWidth() - 148, 0, 140, kLaneRulerHeight, juce::Justification::centredRight);
-            g.setFont (juce::FontOptions (9.5f));
-            for (int i = 0; i < kMaxSteps; ++i)
-            {
-                const int step1 = i + 1;
-                if (step1 == 1 || step1 % 4 == 0 || step1 % 4 == 1)
-                {
-                    g.setColour (step1 <= pattern().length (Gate) ? dim.brighter (0.15f) : dim.withAlpha (0.45f));
-                    g.drawText (juce::String (step1), juce::Rectangle<float> (x0 + cw * (float) i, 0.0f, cw, (float) kLaneRulerHeight),
-                                juce::Justification::centred, false);
-                }
-            }
-        }
-
-        int activeOpt = 0;
-        for (int l = Hold; l < kLanes; ++l)
-            if (pattern().laneOn (l))
-                ++activeOpt;
-        const int totalOpt = kLanes - Hold;
-        g.setColour (dim.brighter (0.12f));
-        g.setFont (juce::FontOptions (10.0f, juce::Font::bold));
-        g.drawText ("LANES  " + juce::String (activeOpt) + "/" + juce::String (totalOpt), chipsLabelBox, juce::Justification::centredLeft);
+        lanesFolded = ! lanesPanelIsFolded();
+        resized();
+        repaint();
     };
+    addChildComponent (foldPanels);
+    foldedVoice.onClick = foldedGroove.onClick = [this] { lanesFolded = false; resized(); repaint(); };
+    addChildComponent (foldedVoice);
+    addChildComponent (foldedGroove);
 
     struct Def { int lane; const char* name; const char* sub; juce::Colour col; };
     const Def defs[kLanes] = { { Gate, "Gate", "on / off", rhythm }, { PitchA, "Pitch A", "scale degree", melodyA },
@@ -374,13 +300,14 @@ CasalEditor::CasalEditor (CasalProcessor& p)
             chip.setClickingTogglesState (true);
             chip.setColour (juce::TextButton::buttonOnColourId, d.col);
             chip.getProperties().set ("laneChip", true);
+            chip.getProperties().set ("compactLaneChip", true);
             chip.setTooltip (juce::String ("Show or hide the ") + d.name + " lane. A hidden lane is not played: it has its neutral value.");
             chip.onClick = [this, lane = d.lane]
             {
                 casalProcessor.setLaneOnFromEditor (lane, chips[(size_t) lane].getToggleState());
                 applyLaneVisibility();
             };
-            laneHolder.addAndMakeVisible (chip);
+            addAndMakeVisible (chip);
         }
     }
 
@@ -457,9 +384,8 @@ CasalEditor::CasalEditor (CasalProcessor& p)
 
     loopWarnButton.onClick = [this]
     {
-        const int next = bank.getClockMode() == ClockFree ? ClockHost : ClockFree;
-        bank.setClockMode (next);
-        clockModeButton.setFree (next == ClockFree);
+        bank.setClockMode (ClockFree);
+        clockModeButton.setFree (true);
         updateLoopWarning();
     };
     addChildComponent (loopWarnButton);
@@ -479,32 +405,8 @@ CasalEditor::CasalEditor (CasalProcessor& p)
         addAndMakeVisible (chip);
     }
     // Tonic and scale are one selector, "C · Natural minor" (12 x 34): root and mode stay as its hidden models.
-    root.onChange = [this] { pattern().setRoot (root.getSelectedId() - 1); repaint (keysArea()); updateSelectors(); };
-    mode.onChange = [this] { pattern().setMode (mode.getSelectedId() - 1); repaint (keysArea()); updateSelectors(); };
-    keySel.setHelp ("The key of this part: the tonic and the scale in one. Click to choose one of the 12 tonics with any of the 34 scales. Every chord and note follows it.",
-                    "The previous key of the list: the scales of a tonic, then the scales of the tonic below",
-                    "The next key of the list: the scales of a tonic, then the scales of the tonic above");
-    keySel.onStep = [this] (int d)
-    {
-        const int total = 12 * kNumModes, at = (pattern().getRoot() * kNumModes + pattern().getMode() + d + total) % total;
-        setKey (at / kNumModes, at % kNumModes);
-    };
-    keySel.onOpen = [this] { openBrowser (BrowserKind::Key); };
-    addAndMakeVisible (keySel);
-
-
-    harmonize.addItem ("In key", 1);
-    harmonize.addItem ("Same shape", 2);
-    harmonize.setTooltip ("In key: each degree gives its own natural chord (major, minor, diminished). Same shape: one chord type moves in parallel to every degree.");
-    harmonizeToggle.setTooltip (harmonize.getTooltip());
-    harmonizeToggle.onChoose = [this] (int index) { harmonize.setSelectedId (index + 1, juce::sendNotificationSync); };
-    harmonize.onChange = [this] { pattern().setHarmonize (harmonize.getSelectedId() - 1); shapeSel.setVisible (pattern().getHarmonize() == FixedShape); updateSelectors(); resized(); };
-    shapeSel.setHelp ("The chord type used on every degree (for the chords set to Follow the mode)");
-    shape.onChange = [this] { pattern().setShape (shape.getSelectedId() - 1); updateSelectors(); };
-    bindSelector (shapeSel, shape, BrowserKind::Shape);
-    addAndMakeVisible (harmonizeToggle);
-    addAndMakeVisible (shapeSel);
-
+    root.onChange = [this] { pattern().setRoot (root.getSelectedId() - 1); updateSelectors(); };
+    mode.onChange = [this] { pattern().setMode (mode.getSelectedId() - 1); updateSelectors(); };
     // Voice strip (docs/CASAL.md §4 bis): the chord voice and what shapes it. All names come from the data tables.
     const char* const playAsNames[3] = { "Chords", "Arpeggio", "Notes" };
     const char* const playAsTips[3] = {
@@ -520,7 +422,7 @@ CasalEditor::CasalEditor (CasalProcessor& p)
         chip.setRadioGroupId (12);
         chip.setColour (juce::TextButton::buttonOnColourId, rhythm);
         chip.setColour (juce::TextButton::textColourOnId, bg);
-        chip.onClick = [this, i] { setPlayAs (pattern(), i); updateVoiceEnabled(); refreshControls(); updateSongBar(); repaint (voiceBox); };
+        chip.onClick = [this, i] { setPlayAs (pattern(), i); updateVoiceEnabled(); refreshControls(); updateSongBar(); repaint (inspectorBox); };
         addAndMakeVisible (chip);
     }
     voicingSel.setHelp ("How the chord is spread over its notes (a list of chord note indices in voicings.json). Click to choose from the list.");
@@ -557,8 +459,30 @@ CasalEditor::CasalEditor (CasalProcessor& p)
     bindSelector (passingSel, passing, BrowserKind::Passing);
     for (auto* c : { &voicingSel, &strumSel, &passingSel }) addAndMakeVisible (*c);
     addAndMakeVisible (voiceLeading);
-    voiceLockButton.onClick = [this] { bank.cycleVoiceLock(); refreshControls(); repaint(); };
+    voiceLockButton.onClick = [this]
+    {
+        juce::PopupMenu menu;
+        const char* labels[] = { "Per part", "All parts", "Pinned" };
+        for (int i = 0; i < 3; ++i)
+            menu.addItem (i + 1, labels[i], true, (int) bank.lockState() == i);
+        trado::ui::menus::show (menu, *this, juce::PopupMenu::Options().withTargetComponent (&voiceLockButton),
+                                             [safe = juce::Component::SafePointer<CasalEditor> (this)] (int choice)
+                                             {
+                                                 if (safe == nullptr || choice < 1 || choice > 3) return;
+                                                 casal::ui::setVoiceScope (safe->bank, (PatternBank::LockState) (choice - 1));
+                                                 safe->refreshControls();
+                                                 safe->repaint();
+                                             });
+    };
     addAndMakeVisible (voiceLockButton);
+    velocityLaneButton.setColour (juce::TextButton::textColourOffId, rhythm);
+    velocityLaneButton.setTooltip ("Velocity is controlled by its lane. Open that lane in Lanes.");
+    velocityLaneButton.onClick = [this]
+    {
+        setComposeView (false, true);
+        laneViewport.setViewPosition (0, lanes[(size_t) Velocity]->getY());
+    };
+    addChildComponent (velocityLaneButton);
 
     // MIDI panel: pattern recall and live transpose from input notes.
     const auto noteName = [] (int n) { return juce::String (noteNameBase (n)) + juce::String (noteOctave (n)); };
@@ -594,11 +518,6 @@ CasalEditor::CasalEditor (CasalProcessor& p)
         bank.setBindOn (bind);
         bank.setTransposeOn (! bind && id >= 2);
         bank.setFollowOn (! bind && id == 3);
-        midiBindToggle.setToggleState (bind, juce::dontSendNotification);
-        if (paletteView != nullptr)
-            paletteView->setShowBindKeys (bind);
-        shownPaletteSig = 0;
-        refreshPalette();
     };
     advance.addItem ("Advance: Clock", AdvClock + 1);
     advance.addItem ("Advance: MIDI notes", AdvMidi + 1);
@@ -611,17 +530,6 @@ CasalEditor::CasalEditor (CasalProcessor& p)
     addAndMakeVisible (advance);
     for (auto* c : { &recallMode, &recallNote, &transposeLow, &transposeHigh }) addAndMakeVisible (*c);
     addAndMakeVisible (inputMode);
-
-    styleSlider (stepsPerChord, "", "", 1, kMaxStepsPerChord);
-    trado::ui::styleValueSlider (stepsPerChord, 46);
-    removeChildComponent (&stepsPerChord); // only the model of the Default length selector now
-    stepsPerChord.onValueChange = [this] { pattern().setStepsPerChord ((int) stepsPerChord.getValue()); updateSelectors(); };
-    // Default length is a selector of values; the slider stays as its hidden model: ◀ ▶ move it one step, the name opens the usual values.
-    lengthSel.setHelp ("Length of each chord in steps. The harmony drifts against the lanes when it does not divide them. Click for the usual values.",
-                       "One step less per chord", "One step more per chord");
-    lengthSel.onStep = [this] (int d) { stepsPerChord.setValue (juce::jlimit (1, kMaxStepsPerChord, (int) stepsPerChord.getValue() + d), juce::sendNotificationSync); };
-    lengthSel.onOpen = [this] { openBrowser (BrowserKind::Length); };
-    addAndMakeVisible (lengthSel);
 
     styleSlider (swing, "", " %", 50, 75);        // the labels are drawn beside them
     styleSlider (velocity, "", "", 1, 127);
@@ -685,7 +593,7 @@ CasalEditor::CasalEditor (CasalProcessor& p)
     midiHandle.onDragPart = [this] { dragMidiToHost(); };
     midiHandle.onClickSong = [this] { exportSongMidiDialog (false); };
     midiHandle.onDragSong = [this] { dragSongMidiToHost(); };
-    midiHandle.onMenu = [this] { buildExportMenu().showMenuAsync (juce::PopupMenu::Options().withTargetComponent (&midiHandle)); };
+    midiHandle.onMenu = [this] { trado::ui::menus::show (buildExportMenu(), *this, juce::PopupMenu::Options().withTargetComponent (&midiHandle)); };
     addAndMakeVisible (fileButton);
     addAndMakeVisible (midiHandle);
     // Randomize all lanes is in the File menu now; the button only holds its action.
@@ -738,11 +646,7 @@ CasalEditor::CasalEditor (CasalProcessor& p)
                      (juce::Component*) &genSeedLabel })
         addAndMakeVisible (*c);
 
-    progressionButton.setTooltip ("The progression in the chord lane (dimmed when the lane is your own). Click to browse the progressions and replace the chord lane with one. The scale it suggests is shown but never applied. Undo takes it back.");
-    progressionButton.onClick = [this] { openBrowser (BrowserKind::Progression); };
-    progressionPrev.setTooltip ("The previous progression of the list the browser shows (with its search and tags)");
-    progressionNext.setTooltip ("The next progression of the list the browser shows (with its search and tags)");
-    undoButton.setTooltip ("Undo the last edit of this part (Cmd+Z). Each part has its own history");
+    undoButton.setTooltip ("Undo the last edit of this part (Cmd+Z). Each part has its own history; a change of key of the whole song is undone in every part");
     redoButton.setTooltip ("Redo what was undone in this part (Shift+Cmd+Z)");
     undoButton.onClick = [this] { undoPart(); };
     redoButton.onClick = [this] { redoPart(); };
@@ -751,8 +655,6 @@ CasalEditor::CasalEditor (CasalProcessor& p)
     addAndMakeVisible (undoButton);
     addAndMakeVisible (redoButton);
     setWantsKeyboardFocus (true);
-    progressionPrev.onClick = [this] { stepProgression (-1); };
-    progressionNext.onClick = [this] { stepProgression (1); };
     songsButton.setTooltip ("The song loaded in this instance (Presets when there is none). Click to browse the presets: complete songs with named parts, chords and a track for each instrument");
     songsButton.setStyleName ("Presets", false);
     songsButton.onClick = [this] { openBrowser (BrowserKind::Song); };
@@ -769,20 +671,11 @@ CasalEditor::CasalEditor (CasalProcessor& p)
     styleNext.setTooltip ("The next style of the list the style browser shows (with its search and tags). Cmd+Right");
     stylePrev.onClick = [this] { stepStyle (-1); };
     styleNext.onClick = [this] { stepStyle (1); };
-    for (auto* b : { (juce::Component*) &progressionPrev, (juce::Component*) &progressionNext, (juce::Component*) &styleBrowse,
-                     (juce::Component*) &stylePrev, (juce::Component*) &styleNext })
+    for (auto* b : { (juce::Component*) &styleBrowse, (juce::Component*) &stylePrev, (juce::Component*) &styleNext })
         addAndMakeVisible (*b);
-    addAndMakeVisible (progressionButton);
-
-    captureButton.setClickingTogglesState (true);
-    captureButton.setColour (juce::TextButton::buttonOnColourId, juce::Colour (0xffff7a7a));
-    captureButton.setTooltip ("Play chords on the input: each one you let go of is written into the chord lane as the next chord (degree and "
-                              "quality in the scale of the part). Stops at 64 chords or when you click again. A chord with no name is skipped.");
-    captureButton.onClick = [this] { setCapture (captureButton.getToggleState()); };
-    addAndMakeVisible (captureButton);
 
     library = casalProcessor.getLibrary();
-    chordLane->setTable (&library->qualities);
+    harmony->setTable (&library->qualities);
     fillLibraryControls();
     styleBox.setSelectedId (0, juce::dontSendNotification); // empty until the part shows a recipe (syncRecipeControls)
     updateStyleButton();
@@ -798,14 +691,12 @@ CasalEditor::CasalEditor (CasalProcessor& p)
     followTradoToggle.onChoose = [this] (int index) { bank.setFollowTrado (index == 1); followTradoToggle.setChosen (index); updateSongBar(); };
     settingsButton.onClick = [this] { openSettingsWindow(); };
     addAndMakeVisible (settingsButton);
-    shapeSel.setVisible (false); // only in Fixed shape; refreshControls shows it
 
     // The width and the height are the user's: 1260 to 2000 wide (1260 to start with), at least 620 high (the lanes scroll).
     setResizeLimits (casal::windowsize::kMinWidth, kMinHeight, casal::windowsize::kMaxWidth, 4000);
     setResizable (true, true);
 
     shownMask = -1; // force the first layout
-    syncRoleChipsFromFilter();
     updateComposeVisibility();
     onActivePatternChanged();
     refreshPartNames();
@@ -825,27 +716,25 @@ CasalEditor::~CasalEditor()
     setLookAndFeel (nullptr);
 }
 
-// The height of the scrolling stack: the step ruler, the lanes that are on and the chip row.
+// Only the rows belong to the scrolling stack; the switches and ruler are fixed.
 int CasalEditor::laneContentHeight() const
 {
-    int h = kLaneRulerHeight + 4 + kChipsHeight + 6;
+    int h = 0;
     for (int l = 0; l < kLanes; ++l)
         if (pattern().laneOn (l))
-            h += kLaneHeights[l] + 6;
+            h += kLaneHeights[l] + 4;
     return h;
 }
 
 // The height that shows everything (what fits the lanes that are on, or the compact 2-column Compose workspace).
 int CasalEditor::desiredHeight() const
 {
-    const int palH = paletteOpen ? (PaletteView::kHeight + 6) : 0;
+    // Edit takes its line from what is below; the Palette makes the window grow.
+    const int harmonyH = HarmonyBlock::kClosedHeight + (harmony->isPaletteOpen() ? HarmonyBlock::kPaletteHeight : 0);
+    const int top = kTop + trado::ui::SongBarView::kHeightCompact + 6 + harmonyH;
     if (composeView)
-    {
-        const int harmonyH = 40 + 6 + palH + kChordHeight + 12;
-        return kTop + trado::ui::SongBarView::kHeightCompact + 6 + harmonyH + 8 + 501 + 10;
-    }
-    const int topChrome = kTop + trado::ui::SongBarView::kHeightCompact + 6 + kKeyHeight + 6 + palH + kChordBarHeight + 6 + kChordHeight + 6;
-    return topChrome + kVoiceHeight + 6 + 6 + kGenerateHeight + 8 + laneContentHeight(); // one footer row
+        return top + 8 + 501 + 10;
+    return top + 6 + kLaneHeaderHeight + kLaneRulerHeight + (hasLoopWarning ? 24 : 0) + 14 + kLanesPanelHeight + 8 + 6 + laneContentHeight();
 }
 
 // Shows the lanes that are on, syncs the chips and resizes the window to fit (a hidden lane takes no room).
@@ -894,9 +783,7 @@ void CasalEditor::onActivePatternChanged()
     refreshPartNames();
     refreshControls();
     applyLaneVisibility();
-    chordLane->repaint();
-    shownPaletteSig = 0;
-    refreshPalette();
+    harmony->refresh();
     for (auto& l : lanes)
         l->repaint();
     repaint();
@@ -1308,25 +1195,25 @@ void CasalEditor::songViewCellAction (int slot, int track, casal::ui::CellAction
             }
         if (! any)
             menu.addItem (1, "No other part of this track has notes", false);
-        menu.showMenuAsync (juce::PopupMenu::Options().withTargetScreenArea (area),
-                            [safe, slot, name, own, from = std::make_shared<const BankSnapshot> (*bankNow)] (int r)
-                            {
-                                if (safe == nullptr || r < 100 || r >= 100 + kPatterns)
-                                    return;
-                                const auto src = from->patterns[(size_t) (r - 100)];
-                                const auto srcRec = from->recipes[(size_t) (r - 100)];
-                                safe->editCell (slot, name, [src, srcRec, own] (Snapshot& s, Recipe& rec, const Library&)
-                                {
-                                    auto copy = src;
-                                    copy.root = s.root; // the key of a part is the song's; the chords too, unless the track keeps its own
-                                    copy.mode = s.mode;
-                                    if (! own)
-                                        copyChord (copy, s);
-                                    s = copy;
-                                    rec = srcRec;
-                                    return true;
-                                });
-                            });
+        trado::ui::menus::show (menu, *this, juce::PopupMenu::Options().withTargetScreenArea (area),
+                                             [safe, slot, name, own, from = std::make_shared<const BankSnapshot> (*bankNow)] (int r)
+                                             {
+                                                 if (safe == nullptr || r < 100 || r >= 100 + kPatterns)
+                                                     return;
+                                                 const auto src = from->patterns[(size_t) (r - 100)];
+                                                 const auto srcRec = from->recipes[(size_t) (r - 100)];
+                                                 safe->editCell (slot, name, [src, srcRec, own] (Snapshot& s, Recipe& rec, const Library&)
+                                                 {
+                                                     auto copy = src;
+                                                     copy.root = s.root; // the key of a part is the song's; the chords too, unless the track keeps its own
+                                                     copy.mode = s.mode;
+                                                     if (! own)
+                                                         copyChord (copy, s);
+                                                     s = copy;
+                                                     rec = srcRec;
+                                                     return true;
+                                                 });
+                                             });
     }
     else // Style, or "+ Generate…" of an empty cell: the styles that fit the role of the track, by genre
     {
@@ -1349,18 +1236,18 @@ void CasalEditor::songViewCellAction (int slot, int track, casal::ui::CellAction
             menu.addItem (1000000, "No style fits this track", false);
         const uint32_t startSeed = bankNow && bankNow->recipes[(size_t) slot].has() ? bankNow->recipes[(size_t) slot].seed : (uint32_t) (1 + slot);
         const auto recipeNow = bankNow ? bankNow->recipes[(size_t) slot] : Recipe {};
-        menu.showMenuAsync (juce::PopupMenu::Options().withTargetScreenArea (area),
-                            [safe, slot, name, startSeed, recipeNow, ids = lib.styles.names.id] (int r)
-                            {
-                                if (safe == nullptr || r < 1 || r > (int) ids.size())
-                                    return;
-                                const auto id = ids[(size_t) (r - 1)];
-                                const int x = recipeNow.has() ? recipeNow.x : 50, y = recipeNow.has() ? recipeNow.y : 50;
-                                safe->editCell (slot, name, [id, startSeed, x, y] (Snapshot& s, Recipe& rec, const Library& l)
-                                {
-                                    return restyleCell (s, rec, l, id, startSeed, x, y);
-                                });
-                            });
+        trado::ui::menus::show (menu, *this, juce::PopupMenu::Options().withTargetScreenArea (area),
+                                             [safe, slot, name, startSeed, recipeNow, ids = lib.styles.names.id] (int r)
+                                             {
+                                                 if (safe == nullptr || r < 1 || r > (int) ids.size())
+                                                     return;
+                                                 const auto id = ids[(size_t) (r - 1)];
+                                                 const int x = recipeNow.has() ? recipeNow.x : 50, y = recipeNow.has() ? recipeNow.y : 50;
+                                                 safe->editCell (slot, name, [id, startSeed, x, y] (Snapshot& s, Recipe& rec, const Library& l)
+                                                 {
+                                                     return restyleCell (s, rec, l, id, startSeed, x, y);
+                                                 });
+                                             });
     }
 }
 
@@ -1543,8 +1430,8 @@ void CasalEditor::movePartInSong (int slot, int direction)
 
 void CasalEditor::renamePartDialog (int slot)
 {
-    auto* window = new juce::AlertWindow ("Rename part " + juce::String (slot + 1), "Name of the part (Verse, Chorus...). Empty = just the number.",
-                                          juce::MessageBoxIconType::NoIcon);
+    auto* window = new trado::ui::menus::Dialog (casal::ui::menuColours, "Rename part " + juce::String (slot + 1), "Name of the part (Verse, Chorus...). Empty = just the number.",
+                                                                         juce::MessageBoxIconType::NoIcon);
     window->addTextEditor ("name", juce::String::fromUTF8 (bank.partName (slot).c_str()));
     window->getTextEditor ("name")->setInputRestrictions (kMaxPartName);
     window->addButton ("OK", 1, juce::KeyPress (juce::KeyPress::returnKey));
@@ -1571,8 +1458,8 @@ void CasalEditor::setPartBarsInSong (int slot, int bars)
 
 void CasalEditor::askPartBarsDialog (int slot)
 {
-    auto* window = new juce::AlertWindow ("Bars of part " + juce::String (slot + 1),
-                                          "Bars this part lasts in Song mode (1 to " + juce::String (songbar::kMaxPartBars) + ").", juce::MessageBoxIconType::NoIcon);
+    auto* window = new trado::ui::menus::Dialog (casal::ui::menuColours, "Bars of part " + juce::String (slot + 1),
+                                                                         "Bars this part lasts in Song mode (1 to " + juce::String (songbar::kMaxPartBars) + ").", juce::MessageBoxIconType::NoIcon);
     window->addTextEditor ("bars", juce::String (songBarPartOf (slot).bars));
     window->getTextEditor ("bars")->setInputRestrictions (2, "0123456789");
     window->addButton ("OK", 1, juce::KeyPress (juce::KeyPress::returnKey));
@@ -1607,8 +1494,8 @@ void CasalEditor::showPartContextMenu (int slot, juce::Rectangle<int> screenArea
     m.addItem (6, "Delete...", total > 1);
     if (screenArea.isEmpty())
         screenArea = songBar.localAreaToGlobal (songBar.blockBounds (slot).toNearestInt());
-    m.showMenuAsync (juce::PopupMenu::Options().withTargetScreenArea (screenArea),
-                     [this, slot, safe = juce::Component::SafePointer<CasalEditor> (this)] (int r)
+    trado::ui::menus::show (m, *this, juce::PopupMenu::Options().withTargetScreenArea (screenArea),
+                                      [this, slot, safe = juce::Component::SafePointer<CasalEditor> (this)] (int r)
     {
         if (safe == nullptr || r == 0)
             return;
@@ -1743,7 +1630,7 @@ void CasalEditor::newSong()
     refreshLibrary();
     refreshTracks();
     setComposeView (true, false); // New song opens in Compose with the Chord Palette open
-    setPaletteOpen (true);
+    harmony->setPaletteOpen (true);
     onActivePatternChanged();
 }
 
@@ -1858,7 +1745,7 @@ void CasalEditor::loadGuidedSong (const casal::newsong::Built& built, const casa
     applySong (std::move (*song), 0, file, false, std::string());
     casalProcessor.linkSongLoaded(); // the user's load: the Link tells the others
     setComposeView (true, false);
-    setPaletteOpen (true);
+    harmony->setPaletteOpen (true);
     if (alsoTrado) // the same parts for Trado, in its folder of songs: it finds them in its Presets window
     {
         songcompanion::Info info;
@@ -2025,40 +1912,37 @@ void CasalEditor::showTrackMenu()
     menu.addItem (1002, "Duplicate track", (int) trackNames.size() < kMaxTracks);
     menu.addItem (1004, "Move earlier", curIdx > 0);
     menu.addItem (1005, "Move later", curIdx >= 0 && curIdx + 1 < (int) trackNames.size());
-    menu.addItem (1007, "Own harmony (independent chords)", true, ownHarm);
+    menu.addItem (1007, "Own chords (this track keeps its own)", true, ownHarm);
     menu.addSeparator();
     menu.addItem (1006, "Delete track...", trackNames.size() > 1);
 
-    menu.showMenuAsync (juce::PopupMenu::Options().withTargetScreenArea (songBar.localAreaToGlobal (songBar.trackBounds())),
-                        [safe = juce::Component::SafePointer<CasalEditor> (this)] (int r)
-                        {
-                            if (safe == nullptr || r == 0)
-                                return;
-                            if (r >= 2000 && r < 2000 + kMaxTracks)
-                            {
-                                if (r - 2000 < (int) safe->trackNames.size() && safe->trackNames[(size_t) (r - 2000)] != safe->currentTrackName())
-                                    safe->switchTrack (safe->trackNames[(size_t) (r - 2000)]);
-                            }
-                            else if (r == 1002)
-                                safe->duplicateCurrentTrack();
-                            else if (r == 1003)
-                                safe->renameTrackDialog();
-                            else if (r == 1004)
-                                safe->moveCurrentTrack (-1);
-                            else if (r == 1005)
-                                safe->moveCurrentTrack (1);
-                            else if (r == 1006)
-                                safe->askDeleteTrack();
-                            else if (r == 1007)
-                            {
-                                auto l = safe->bank.getSongLink();
-                                l.ownHarmony = ! l.ownHarmony;
-                                safe->bank.setSongLink (l);
-                                safe->refreshTracks();
-                            }
-                            else
-                                safe->addTrackChoice (r);
-                        });
+    trado::ui::menus::show (menu, *this, juce::PopupMenu::Options().withTargetScreenArea (songBar.localAreaToGlobal (songBar.trackBounds())),
+                                         [safe = juce::Component::SafePointer<CasalEditor> (this)] (int r)
+                                         {
+                                             if (safe == nullptr || r == 0)
+                                                 return;
+                                             if (r >= 2000 && r < 2000 + kMaxTracks)
+                                             {
+                                                 if (r - 2000 < (int) safe->trackNames.size() && safe->trackNames[(size_t) (r - 2000)] != safe->currentTrackName())
+                                                     safe->switchTrack (safe->trackNames[(size_t) (r - 2000)]);
+                                             }
+                                             else if (r == 1002)
+                                                 safe->duplicateCurrentTrack();
+                                             else if (r == 1003)
+                                                 safe->renameTrackDialog();
+                                             else if (r == 1004)
+                                                 safe->moveCurrentTrack (-1);
+                                             else if (r == 1005)
+                                                 safe->moveCurrentTrack (1);
+                                             else if (r == 1006)
+                                                 safe->askDeleteTrack();
+                                             else if (r == 1007)
+                                             {
+                                                 safe->toggleOwnChords();
+                                             }
+                                             else
+                                                 safe->addTrackChoice (r);
+                                         });
 }
 
 void CasalEditor::showAddTrackRoleMenu (juce::Rectangle<int> targetArea)
@@ -2066,12 +1950,12 @@ void CasalEditor::showAddTrackRoleMenu (juce::Rectangle<int> targetArea)
     if ((int) trackNames.size() >= kMaxTracks)
         return;
     auto menu = addTrackRoleItems();
-    menu.showMenuAsync (juce::PopupMenu::Options().withTargetScreenArea (targetArea),
-                        [safe = juce::Component::SafePointer<CasalEditor> (this)] (int r)
-                        {
-                            if (safe != nullptr && r != 0)
-                                safe->addTrackChoice (r);
-                        });
+    trado::ui::menus::show (menu, *this, juce::PopupMenu::Options().withTargetScreenArea (targetArea),
+                                         [safe = juce::Component::SafePointer<CasalEditor> (this)] (int r)
+                                         {
+                                             if (safe != nullptr && r != 0)
+                                                 safe->addTrackChoice (r);
+                                         });
 }
 
 void CasalEditor::addTrackByRole (casal::roles::TrackRole role, bool takeIt)
@@ -2113,8 +1997,8 @@ void CasalEditor::addTrackDialog()
     if ((int) trackNames.size() >= kMaxTracks)
         return;
     const auto suggested = freeTrackName (trackNames, "Track " + std::to_string (trackNames.size() + 1));
-    auto* window = new juce::AlertWindow ("Add track", "Name of the new track (Bass, Lead, Pad...). It starts with empty lanes and shares the song's parts and chords.",
-                                          juce::MessageBoxIconType::NoIcon);
+    auto* window = new trado::ui::menus::Dialog (casal::ui::menuColours, "Add track", "Name of the new track (Bass, Lead, Pad...). It starts with empty lanes and shares the song's parts and chords.",
+                                                                         juce::MessageBoxIconType::NoIcon);
     window->addTextEditor ("name", juce::String::fromUTF8 (suggested.c_str()));
     window->getTextEditor ("name")->setInputRestrictions (kMaxPartName);
     window->addButton ("Add", 1, juce::KeyPress (juce::KeyPress::returnKey));
@@ -2520,8 +2404,8 @@ void CasalEditor::songInfoDialog (std::function<void()> then)
     for (size_t i = 1; i < start.tags.size(); ++i)
         more.add (juce::String::fromUTF8 (start.tags[i].c_str()));
 
-    auto* window = new juce::AlertWindow ("Song info", "What the Presets window shows and filters by. Every field is optional; the tempo is only information "
-                                                       "(Casal follows the host's).", juce::MessageBoxIconType::NoIcon);
+    auto* window = new trado::ui::menus::Dialog (casal::ui::menuColours, "Song info", "What the Presets window shows and filters by. Every field is optional; the tempo is only information "
+                                                                                      "(Casal follows the host's).", juce::MessageBoxIconType::NoIcon);
     window->addTextEditor ("name", juce::String::fromUTF8 (start.name.c_str()), "Name");
     window->addTextEditor ("description", juce::String::fromUTF8 (start.description.c_str()), "Description");
     window->addTextEditor ("genre", start.tags.empty() ? juce::String() : juce::String::fromUTF8 (start.tags.front().c_str()), "Genre (one word: rock, house...)");
@@ -2565,8 +2449,8 @@ void CasalEditor::songInfoDialog (std::function<void()> then)
 void CasalEditor::renameTrackDialog()
 {
     const auto cur = currentTrackName();
-    auto* window = new juce::AlertWindow ("Rename track", "The name of the track this instance plays in the song (Bass, Chords, Violin...).",
-                                          juce::MessageBoxIconType::NoIcon);
+    auto* window = new trado::ui::menus::Dialog (casal::ui::menuColours, "Rename track", "The name of the track this instance plays in the song (Bass, Chords, Violin...).",
+                                                                         juce::MessageBoxIconType::NoIcon);
     window->addTextEditor ("name", juce::String::fromUTF8 (cur.c_str()));
     window->getTextEditor ("name")->setInputRestrictions (kMaxPartName);
     window->addButton ("OK", 1, juce::KeyPress (juce::KeyPress::returnKey));
@@ -2594,33 +2478,6 @@ void CasalEditor::renameTrackDialog()
         safe->bank.setSongLink (link);
         safe->bank.setWantedTrack (name); // the chosen track has a new name
         safe->refreshTracks();
-    }), true);
-}
-
-// The one control that transposes the song: every part's root moves by the same interval. The other instances follow when this one
-// saves and they reload (the key of a part is common to the tracks).
-void CasalEditor::transposeSongDialog()
-{
-    auto* window = new juce::AlertWindow ("Transpose song", "Move the key of every part of this track by some semitones (the scales stay). "
-                                          "Save the song and Reload the other tracks to move them too.", juce::MessageBoxIconType::NoIcon);
-    juce::StringArray options;
-    for (int n = -12; n <= 12; ++n)
-        options.add ((n > 0 ? "+" : "") + juce::String (n) + (n == 1 || n == -1 ? " semitone" : " semitones"));
-    window->addComboBox ("by", options, "By");
-    window->getComboBoxComponent ("by")->setSelectedItemIndex (12 + 1, juce::dontSendNotification); // +1
-    window->addButton ("Transpose", 1, juce::KeyPress (juce::KeyPress::returnKey));
-    window->addButton ("Cancel", 0, juce::KeyPress (juce::KeyPress::escapeKey));
-    window->enterModalState (true, juce::ModalCallbackFunction::create ([safe = juce::Component::SafePointer<CasalEditor> (this), window] (int r)
-    {
-        if (r != 1 || safe == nullptr)
-            return;
-        const int semitones = window->getComboBoxComponent ("by")->getSelectedItemIndex() - 12;
-        auto b = safe->bank.snapshot();
-        transposeSong (b, semitones);
-        for (int i = 0; i < kPatterns; ++i)
-            safe->bank.slot (i).setRoot (b.patterns[(size_t) i].root);
-        safe->refreshControls();
-        safe->repaint();
     }), true);
 }
 
@@ -2875,9 +2732,9 @@ void CasalEditor::exportTrackSongMidiDialog (int trackIndex)
 
 void CasalEditor::customExportDialog()
 {
-    auto* window = new juce::AlertWindow ("Custom MIDI export",
-                                          "Override bar length and tempo. Bars = 0 uses each part's real bars.",
-                                          juce::MessageBoxIconType::NoIcon);
+    auto* window = new trado::ui::menus::Dialog (casal::ui::menuColours, "Custom MIDI export",
+                                                                         "Override bar length and tempo. Bars = 0 uses each part's real bars.",
+                                                                         juce::MessageBoxIconType::NoIcon);
     window->addTextEditor ("bars", "0", "Bars per part (0 = auto, 1-64)");
     window->addTextEditor ("tempo", juce::String (defaultExportBpm(), 2), "Tempo in BPM (20-400)");
     window->addButton ("Active part...", 1, juce::KeyPress (juce::KeyPress::returnKey));
@@ -2986,71 +2843,49 @@ void CasalEditor::fileMenu()
     m.addSeparator();
     m.addItem (8, "Import a .mid into this part...");
     m.addSubMenu ("Export .mid", buildExportMenu());
-    m.addItem (23, "Save chord lane as progression...");
-    m.addItem (24, "Save part as style...");
-    m.addItem (19, "Detect chords from .mid...");
     m.addSeparator();
-    m.addItem (12, "Own harmony (this track keeps its chord lanes)", true, bank.getSongLink().ownHarmony);
-    m.addItem (13, "Transpose song...");
     m.addItem (18, "Randomize all lanes (no style)");
     m.addSeparator();
     m.addItem (14, "Browse presets...");
     m.addItem (15, "Settings...");
-    m.showMenuAsync (juce::PopupMenu::Options().withTargetComponent (&fileButton),
-                     [safe = juce::Component::SafePointer<CasalEditor> (this)] (int r)
-                     {
-                         if (safe == nullptr || r == 0 || r == 100)
-                             return;
-                         if (r == 1)
-                             safe->saveSong (false);
-                         else if (r == 9)
-                             safe->saveSong (true);
-                         else if (r == 2)
-                             safe->loadSongFile();
-                         else if (r == 12)
-                         {
-                             auto link = safe->bank.getSongLink();
-                             link.ownHarmony = ! link.ownHarmony;
-                             if (link.track.empty())
-                                 link.track = "Track 1";
-                             safe->bank.setSongLink (link);
-                             safe->refreshTracks();
-                         }
-                         else if (r == 13)
-                             safe->transposeSongDialog();
-                         else if (r == 14)
-                             safe->openBrowser (BrowserKind::Song);
-                         else if (r == 15)
-                             safe->openSettingsWindow();
-                         else if (r == 4)
-                             safe->importSongFromClipboard();
-                         else if (r == 6)
-                             safe->openUserDataFolder();
-                         else if (r == 16)
-                             safe->openSongsFolder();
-                         else if (r == 17)
-                             safe->songInfoDialog();
-                         else if (r == 7)
-                             safe->showUserDataDiscards();
-                         else if (r == 8)
-                             safe->importMidiDialog();
-                         else if (r == 18)
-                             safe->randomizeAll();
-                         else if (r == 19)
-                             safe->detectChordsDialog();
-                         else if (r == 20)
-                             safe->openNewSongSheet();
-                         else if (r == 21)
-                             safe->exportSongMidiDialog (false);
-                         else if (r == 22)
-                             safe->exportSongMidiDialog (true);
-                         else if (r == 23)
-                             safe->saveProgressionDialog();
-                         else if (r == 24)
-                             safe->saveStyleDialog();
-                         else if (r == 3)
-                             safe->exportMidiDialog();
-                     });
+    trado::ui::menus::show (m, *this, juce::PopupMenu::Options().withTargetComponent (&fileButton),
+                                      [safe = juce::Component::SafePointer<CasalEditor> (this)] (int r)
+                                      {
+                                          if (safe == nullptr || r == 0 || r == 100)
+                                              return;
+                                          if (r == 1)
+                                              safe->saveSong (false);
+                                          else if (r == 9)
+                                              safe->saveSong (true);
+                                          else if (r == 2)
+                                              safe->loadSongFile();
+                                          else if (r == 14)
+                                              safe->openBrowser (BrowserKind::Song);
+                                          else if (r == 15)
+                                              safe->openSettingsWindow();
+                                          else if (r == 4)
+                                              safe->importSongFromClipboard();
+                                          else if (r == 6)
+                                              safe->openUserDataFolder();
+                                          else if (r == 16)
+                                              safe->openSongsFolder();
+                                          else if (r == 17)
+                                              safe->songInfoDialog();
+                                          else if (r == 7)
+                                              safe->showUserDataDiscards();
+                                          else if (r == 8)
+                                              safe->importMidiDialog();
+                                          else if (r == 18)
+                                              safe->randomizeAll();
+                                          else if (r == 20)
+                                              safe->openNewSongSheet();
+                                          else if (r == 21)
+                                              safe->exportSongMidiDialog (false);
+                                          else if (r == 22)
+                                              safe->exportSongMidiDialog (true);
+                                          else if (r == 3)
+                                              safe->exportMidiDialog();
+                                      });
 }
 
 // The user's data folder: created with its table folders on the first request, so there is a place to drop files in.
@@ -3104,7 +2939,10 @@ void CasalEditor::closeLayer()
             bank.setRecipe (liveVisitSlot, liveVisitBefore.recipe);
             onActivePatternChanged();
         }
+        if (liveVisitKeys)
+            writeSongKeys (*liveVisitKeys);
     }
+    liveVisitKeys.reset();
     layer->setVisible (false);
     removeChildComponent (layer.get());
     juce::MessageManager::callAsync ([owned = std::shared_ptr<trado::ui::WindowLayer> (std::move (layer))] {}); // it may be closing from its own callback
@@ -3157,10 +2995,10 @@ void CasalEditor::updateProgressionButton()
         if (matches (i))
             found = i;
     if (found >= 0)
-        progressionButton.setStyleName (juce::String::fromUTF8 (table.names.name[(size_t) found].c_str())
+        harmony->setProgressionName (juce::String::fromUTF8 (table.names.name[(size_t) found].c_str())
                                             + (table.items[(size_t) found].simplified ? " (simplified)" : ""), true);
     else
-        progressionButton.setStyleName ("Progression...", false);
+        harmony->setProgressionName ("Progression...", false);
 }
 
 // The songs of the Presets window as browser entries (the factory ones, then the user's); fills `songItems`, which the window and the arrows index.
@@ -3260,7 +3098,7 @@ void CasalEditor::useSongTemplate (int index)
     askBeforeReplacing ("Load song \"" + name + "\"", "\"" + name + "\"", apply, item.yours ? item.file : juce::File());
 }
 
-void CasalEditor::openBrowser (BrowserKind kind)
+void CasalEditor::openBrowser (BrowserKind kind, int cell)
 {
     const bool same = layer != nullptr && dynamic_cast<casal::ui::Browser*> (layer.get()) != nullptr;
     closeLayer();
@@ -3280,7 +3118,13 @@ void CasalEditor::openBrowser (BrowserKind kind)
     casal::ui::Browser::Options options;
     std::vector<browser::Entry> entries;
     std::function<casal::ui::Browser::Detail (int)> detail;
-    browser::Filter* filter = kind >= BrowserKind::Key ? &casalProcessor.browserViews[(size_t) (casal::browserviews::key + (int) kind - (int) BrowserKind::Key)] : nullptr;
+    browser::Filter* filter = nullptr;
+    if (kind >= BrowserKind::Key)
+    {
+        const auto view = casal::fieldlist::viewOf ((casal::fieldlist::Field) ((int) kind - (int) BrowserKind::Key));
+        filter = &casalProcessor.browserViews[(size_t) (casal::browserviews::key + (int) view)];
+    }
+    cell = std::clamp (cell, 0, std::max (snap.chordLength, 1) - 1);
     std::function<void (int)> use;
     int currentStyle = -1;
     const auto lib = library; // the window may outlive a change of library: it keeps this one
@@ -3414,7 +3258,7 @@ void CasalEditor::openBrowser (BrowserKind kind)
         options.groupTitle = "Genre";
         options.columns = { { "Type", 84 }, { "Energy", 76 }, { "Variants", 64 } };
         options.facetOrder = { { "Type", { "Chords", "Strum", "Arpeggio", "Bass", "Melody", "Pad" } },
-                               { "Character", {} }, { "Role", { "chords", "arpeggio", "bass", "melody", "pad" } },
+                               { "Character", {} },
                                { "Energy", { "1 calm", "2 easy", "3 medium", "4 driving", "5 intense" } },
                                { "Variants", { "1 pattern", "several variants" } },
                                { "Voicing", {} }, { "Strum", {} }, { "Passing chord", {} } };
@@ -3502,7 +3346,7 @@ void CasalEditor::openBrowser (BrowserKind kind)
         {
             case fl::Field::Key:
             {
-                options.title = "Keys";
+                options.title = casalProcessor.editorKeyWholeSong.load() ? "Key of the whole song" : "Key of this part";
                 options.noun = "key";
                 options.groupTitle = "Scale";
                 browser::Facet tonics { "Tonic", {} };
@@ -3511,24 +3355,68 @@ void CasalEditor::openBrowser (BrowserKind kind)
                 options.facetOrder.push_back (tonics);
                 entries = fl::keyEntries();
                 currentStyle = snap.root * kNumModes + snap.mode;
-                use = [this] (int i) { setKey (i / kNumModes, i % kNumModes); };
+                if (casalProcessor.editorKeyWholeSong.load())
+                {
+                    settleEveryPart();
+                    liveVisitKeys = songKeysOf (bank);
+                }
+                use = [this] (int i)
+                {
+                    const SongKey key { i / kNumModes, i % kNumModes };
+                    if (liveVisitKeys) // always from the keys there were: trying several never joins two parts that modulate
+                        writeSongKeys (songInKey (*liveVisitKeys, liveVisitSlot, key));
+                    else
+                        setKey (key.root, key.mode);
+                };
                 break;
             }
             case fl::Field::Length:
-                options.title = "Default length";
+                options.title = "Length of every chord";
                 options.noun = "length";
                 options.groupTitle = "Fit";
                 entries = fl::lengthEntries();
-                currentStyle = (int) stepsPerChord.getValue() - 1;
-                use = [this] (int i) { stepsPerChord.setValue (i + 1, juce::sendNotificationSync); };
+                currentStyle = snap.stepsPerChord - 1;
+                use = [this] (int i) { pattern().setStepsPerChord (i + 1); harmony->refresh(); };
                 break;
             case fl::Field::Shape:
-                options.title = "Chord types";
+                options.title = "Type of every chord";
                 options.noun = "chord type";
                 options.groupTitle = "Size";
-                entries = fl::shapeEntries (lib->qualities, factoryLib.qualities);
-                currentStyle = shape.getSelectedId() - 1;
-                use = [this] (int i) { shape.setSelectedId (i + 1, juce::sendNotificationSync); };
+                entries = fl::shapeEntries (lib->qualities, factoryLib.qualities, "In key");
+                currentStyle = chordedit::defaultType (snap);
+                use = [this] (int i)
+                {
+                    auto s = pattern().snapshot();
+                    chordedit::setDefaultType (s, i);
+                    pattern().load (s);
+                    harmony->refresh();
+                };
+                break;
+            case fl::Field::ChordType: // the type and the length of one chord: the same lists, with Auto or Default first
+                options.title = "Type of chord " + juce::String (cell + 1);
+                options.noun = "chord type";
+                options.groupTitle = "Size";
+                entries = fl::shapeEntries (lib->qualities, factoryLib.qualities, "Auto");
+                currentStyle = snap.chordQuality[(size_t) cell];
+                use = [this, cell] (int i)
+                {
+                    if (cell < pattern().chordLength())
+                        pattern().setChord (cell, pattern().chordDegree (cell), i);
+                    harmony->refresh();
+                };
+                break;
+            case fl::Field::ChordLength:
+                options.title = "Length of chord " + juce::String (cell + 1);
+                options.noun = "length";
+                options.groupTitle = "Fit";
+                entries = fl::lengthEntries ("Default" + fl::middleDot() + std::to_string (snap.stepsPerChord) + (snap.stepsPerChord == 1 ? " step" : " steps"));
+                currentStyle = snap.chordSteps[(size_t) cell];
+                use = [this, cell] (int i)
+                {
+                    if (cell < pattern().chordLength())
+                        pattern().setChordSteps (cell, i);
+                    harmony->refresh();
+                };
                 break;
             case fl::Field::Voicing:
                 options.title = "Spread";
@@ -3552,7 +3440,7 @@ void CasalEditor::openBrowser (BrowserKind kind)
                 use = [this] (int i) { passing.setSelectedId (i + 1, juce::sendNotificationSync); };
                 break;
         }
-        detail = [lib, snap, field, spell] (int i) -> casal::ui::Browser::Detail
+        detail = [lib, snap, field, spell, cell] (int i) -> casal::ui::Browser::Detail
         {
             namespace fl = casal::fieldlist;
             casal::ui::Browser::Detail d;
@@ -3582,8 +3470,9 @@ void CasalEditor::openBrowser (BrowserKind kind)
                     break;
                 }
                 case fl::Field::Length:
+                case fl::Field::ChordLength:
                 {
-                    const int n = i + 1;
+                    const int n = field == fl::Field::Length ? i + 1 : i > 0 ? i : snap.stepsPerChord;
                     const std::string fit = fl::lengthCategory (n);
                     d.line = fit == "Fits 16" ? "Fits the 16-step lanes" : fit == "Triplet" ? "A triplet length" : "Drifts against the lanes";
                     d.paint = [text, n] (juce::Graphics& g, juce::Rectangle<int> area)
@@ -3596,16 +3485,27 @@ void CasalEditor::openBrowser (BrowserKind kind)
                     break;
                 }
                 case fl::Field::Shape:
+                case fl::Field::ChordType:
                 {
-                    const auto& q = lib->qualities.items[(size_t) i];
-                    d.line = juce::String (q.count) + " notes" + trado::ui::dot() + (q.suffix.empty() ? juce::String ("no suffix") : "suffix " + juce::String::fromUTF8 (q.suffix.c_str()));
-                    d.paint = [text, lib, snap, spell, i] (juce::Graphics& g, juce::Rectangle<int> area)
+                    // The chord it gives: on the tonic for the default of the lane, on its own degree for one chord (where Auto follows the default).
+                    const bool one = field == fl::Field::ChordType;
+                    const int degree = one ? snap.chordDegree[(size_t) cell] : 0;
+                    const int natural = one ? snap.harmonize : (int) Diatonic;
+                    const auto chord = resolveChord (lib->shapes, snap.root, snap.mode, degree, i, natural, snap.shape);
+                    const auto name = juce::String::fromUTF8 (chordLabel (lib->qualities, snap.root, snap.mode, degree, i, natural, snap.shape, prefersFlats (snap.root, snap.mode)).name.c_str());
+                    if (i == 0)
+                        d.line = one ? "Follows Type, the default of the lane" : "Each degree gives its natural chord";
+                    else
                     {
-                        const auto& q = lib->qualities.items[(size_t) i];
-                        juce::StringArray notes;
-                        for (int k = 0; k < q.count; ++k)
-                            notes.add (spell (snap.root + q.intervals[(size_t) k]));
-                        text (g, area, "ON " + juce::String (tonicName (snap.root, snap.mode)).toUpperCase(), notes.joinIntoString ("   "), 2);
+                        const auto& q = lib->qualities.items[(size_t) (i - 1)];
+                        d.line = juce::String (q.count) + " notes" + trado::ui::dot() + (q.suffix.empty() ? juce::String ("no suffix") : "suffix " + juce::String::fromUTF8 (q.suffix.c_str()));
+                    }
+                    juce::StringArray notes;
+                    for (int k = 0; k < chord.count; ++k)
+                        notes.add (spell (chord.root + chord.offset[(size_t) k]));
+                    d.paint = [text, name, notes] (juce::Graphics& g, juce::Rectangle<int> area)
+                    {
+                        text (g, area, "THE NOTES OF " + name, notes.joinIntoString ("   "), 2);
                     };
                     break;
                 }
@@ -3727,6 +3627,11 @@ void CasalEditor::openBrowser (BrowserKind kind)
         {
             apply (i);
             liveVisit = false; // kept
+            if (liveVisitKeys)
+            {
+                undoHistory.recordSong (songKeysOf (bank));
+                liveVisitKeys.reset();
+            }
         };
     }
 
@@ -3754,10 +3659,10 @@ void CasalEditor::openBrowser (BrowserKind kind)
     {
         const auto option = kind == BrowserKind::Progression ? casal::ui::PreviewOption::Progression
                                                              : (casal::ui::PreviewOption) ((int) kind - (int) BrowserKind::Key + 1);
-        browserWindow->onPoint = [preview, snap, lib, option] (int i)
+        browserWindow->onPoint = [preview, snap, lib, option, cell] (int i)
         {
             auto copy = snap; // a copy of the part: the part itself is not touched
-            casal::ui::applyPreviewOption (copy, option, i, &lib->progressions);
+            casal::ui::applyPreviewOption (copy, option, i, &lib->progressions, cell);
             preview->data = casal::ui::buildPreview (copy, lib->shapes);
             preview->index = i;
         };
@@ -3771,7 +3676,7 @@ void CasalEditor::openBrowser (BrowserKind kind)
     {
         *filter = f;
         if (filter == &styleFilter)
-            syncRoleChipsFromFilter();
+            updateStyleButton();
         if (casalProcessor.keepBrowserViews)
             browserviews::save (casalProcessor.browserViews); // a failure only loses it for the next instance
     };
@@ -3792,7 +3697,6 @@ void CasalEditor::applyProgression (int index)
     applyProgressionCells (s, p);
     pattern().load (s);
     refreshControls();
-    chordLane->repaint();
     updateProgressionButton();
 }
 
@@ -3830,29 +3734,44 @@ void CasalEditor::resetUndo()
     redoButton.setEnabled (false);
 }
 
+void CasalEditor::settleEveryPart()
+{
+    for (int i = 0; i < kPatterns; ++i)
+        for (int look = 0; look < 2; ++look) // seen twice: settled
+            undoHistory.settle (i, PartState { bank.slot (i).snapshot(), bank.recipe (i) }, false);
+}
+
 void CasalEditor::undoPart()
 {
     absorbReceivedHarmony();
+    if (! liveVisit)
+        settleEveryPart(); // the last edit may be of the whole song: what another part has just changed stays on top of it
     const int slot = bank.getActive();
-    const auto* before = undoHistory.undo (slot, PartState { bank.slot (slot).snapshot(), bank.recipe (slot) });
-    if (before == nullptr)
-        return;
-    bank.slot (slot).load (before->snap);
-    bank.setRecipe (slot, before->recipe);
-    onActivePatternChanged();
-    settleUndo();
+    loadFromHistory (undoHistory.undo (slot, PartState { bank.slot (slot).snapshot(), bank.recipe (slot) }));
 }
 
 void CasalEditor::redoPart()
 {
     absorbReceivedHarmony();
-    const int slot = bank.getActive();
-    const auto* after = undoHistory.redo (slot);
-    if (after == nullptr)
+    if (! liveVisit)
+        settleEveryPart();
+    loadFromHistory (undoHistory.redo (bank.getActive()));
+}
+
+void CasalEditor::loadFromHistory (const PartState* state)
+{
+    if (state == nullptr)
         return;
-    bank.slot (slot).load (after->snap);
-    bank.setRecipe (slot, after->recipe);
+    const int slot = bank.getActive();
+    bank.slot (slot).load (state->snap);
+    bank.setRecipe (slot, state->recipe);
+    for (const int other : undoHistory.otherParts()) // a change of key of the whole song: only the key of the others moves
+    {
+        bank.slot (other).setMode (undoHistory.state (other).snap.mode);
+        bank.slot (other).setRoot (undoHistory.state (other).snap.root);
+    }
     onActivePatternChanged();
+    updateSongBar();
     settleUndo();
 }
 
@@ -3884,14 +3803,13 @@ void CasalEditor::setCapture (bool on)
     captured.clear();
     captureSession.reset();
     casalProcessor.setCapturing (on);
-    captureButton.setToggleState (on, juce::dontSendNotification);
-    captureButton.setButtonText (on ? juce::String::fromUTF8 ("\xe2\x97\x8f listening") : juce::String ("Capture"));
+    harmony->setCapturing (on);
 }
 
 // Reads the queued notes; every chord that closes with a name is appended to the lane (written at once, so the blocks appear as you play).
 void CasalEditor::pumpCapture()
 {
-    if (! captureButton.getToggleState())
+    if (! harmony->isCapturing())
         return;
     int note = 0;
     bool on = false;
@@ -3910,8 +3828,7 @@ void CasalEditor::pumpCapture()
     applyCapturedProgression (s, captured.data(), (int) captured.size(), s.stepsPerChord);
     pattern().load (s);
     refreshControls();
-    chordLane->repaint();
-    captureButton.setButtonText (juce::String::fromUTF8 ("\xe2\x97\x8f ") + juce::String ((int) captured.size()) + " / " + juce::String (kMaxChords));
+    harmony->setCapturing (true, (int) captured.size());
     if (captured.size() >= (size_t) kMaxChords)
         setCapture (false); // the lane is full
 }
@@ -4017,9 +3934,6 @@ void CasalEditor::importMidiDialog()
 void CasalEditor::fillLibraryControls()
 {
     const auto& lib = *library;
-    shape.clear (juce::dontSendNotification);
-    for (int q = 0; q < lib.qualities.size; ++q)
-        shape.addItem (juce::String::fromUTF8 (lib.qualities.items[(size_t) q].name.c_str()), q + 1);
     voicing.clear (juce::dontSendNotification);
     // The blocks the song brought (not in the factory tables) come last, under their own heading.
     const auto& base = factoryLibrary()->music;
@@ -4067,6 +3981,11 @@ void CasalEditor::updateSelectors()
         sel.setName (text.isNotEmpty() ? text : juce::String (placeholder), text.isNotEmpty());
     };
     show (voicingSel, voicing, "Spread...");
+    if (const int i = voicing.getSelectedId() - 1; i >= 0 && i < library->music.voicingShapes.size)
+    {
+        const int voices = library->music.voicingShapes.count[(size_t) i];
+        voicingSel.setName (voicing.getText() + trado::ui::dot() + juce::String (voices) + (voices == 1 ? " voice" : " voices"));
+    }
     show (strumSel, strum, "Strum...");
     show (passingSel, passing, "Passing chord...");
     {   // an edited selector says what the style brings
@@ -4076,12 +3995,7 @@ void CasalEditor::updateSelectors()
         strumSel.setHelp ("Spreads the notes of the chord in time: the order and the delays come from strums.json. Click to choose from the list." + edited (edits.strum, edits.strumName));
         passingSel.setHelp ("In the last steps of each chord another chord is played, built from the next one (passing.json). Click to choose from the list." + edited (edits.passing, edits.passingName));
     }
-    show (shapeSel, shape, "Chord type...");
-    const int tonic = pattern().getRoot(), scale = pattern().getMode();
-    keySel.setName (juce::String (tonicName (tonic, scale)) + juce::String::fromUTF8 (" \xc2\xb7 ") + scaleDef (scale).name);
-    const int steps = (int) stepsPerChord.getValue();
-    lengthSel.setName (juce::String (steps) + (steps == 1 ? " step" : " steps"));
-    harmonizeToggle.setChosen (harmonize.getSelectedId() - 1);
+    harmony->refresh();
 }
 
 // ◀ ▶ walk the model's items without opening anything; the name opens the list in the browser.
@@ -4103,9 +4017,55 @@ void CasalEditor::setKey (int tonic, int scale)
         root.setSelectedId (tonic + 1, juce::sendNotificationSync);
 }
 
+void CasalEditor::setKeyScope (bool wholeSong)
+{
+    casalProcessor.editorKeyWholeSong.store (wholeSong);
+    harmony->setKeyScope (wholeSong);
+}
+
+void CasalEditor::writeSongKeys (const SongKeys& keys)
+{
+    for (int i = 0; i < kPatterns; ++i)
+    {
+        auto& slot = bank.slot (i);
+        if (slot.getMode() != keys[(size_t) i].mode)
+            slot.setMode (keys[(size_t) i].mode);
+        if (slot.getRoot() != keys[(size_t) i].root)
+            slot.setRoot (keys[(size_t) i].root);
+    }
+    refreshControls();
+    updateSongBar();
+    repaint();
+}
+
+void CasalEditor::changeKey (SongKey key)
+{
+    if (! casalProcessor.editorKeyWholeSong.load())
+        return setKey (key.root, key.mode);
+    absorbReceivedHarmony();
+    settleEveryPart();
+    writeSongKeys (songInKey (songKeysOf (bank), bank.getActive(), key));
+    undoHistory.recordSong (songKeysOf (bank));
+    settleUndo();
+}
+
 void CasalEditor::updateStyleButton()
 {
     styleBrowse.setStyleName (styleBox.getText().isNotEmpty() ? styleBox.getText() : juce::String ("Style..."), styleBox.getText().isNotEmpty());
+    styleFilterSummary.clear();
+    const auto& f = styleFilter;
+    if (! f.search.empty() || f.favorites || f.factory || f.yours || f.song || f.fitsKey || f.forPartOnly
+        || ! f.groups.empty() || ! f.tags.empty() || ! f.facets.empty())
+    {
+        const auto entries = styleEntries();
+        const auto filtered = browser::apply (entries, styleFilter);
+        const auto current = std::find (filtered.begin(), filtered.end(), (size_t) std::max (0, styleBox.getSelectedId() - 1));
+        const int position = current == filtered.end() ? 0 : (int) std::distance (filtered.begin(), current) + 1;
+        styleFilterSummary = "Filter " + juce::String (position) + " / " + juce::String ((int) filtered.size());
+        if (const auto type = f.facets.find ("Type"); type != f.facets.end())
+            for (const auto& value : type->second)
+                styleFilterSummary += trado::ui::dot() + juce::String::fromUTF8 (value.c_str());
+    }
     repaint (styleSummaryBox);
 }
 
@@ -4116,10 +4076,9 @@ void CasalEditor::refreshLibrary()
     if (current == library)
         return;
     library = current;
-    chordLane->setTable (&library->qualities);
+    harmony->setTable (&library->qualities);
     fillLibraryControls();
     refreshControls();
-    chordLane->repaint();
 }
 
 // A library that only adds entries at the end of its tables: the parts and what plays stay as they are. Null = nothing to do.
@@ -4149,10 +4108,8 @@ std::vector<browser::Entry> CasalEditor::styleEntries() const
         for (const auto& v : s.variants)
             e.text += v.name + " ";
         e.text += s.description;
-        // As Trado's style window: Genre is the folder, and the role, the energy and the number of variants are groups of tags and columns.
+        // As Trado's style window: Genre is the folder; Type, energy and the number of variants are facets and columns.
         const std::string role = s.kind >= 0 ? kFigureKinds[s.kind] : std::string(), energy = songfacets::energyLabel (s.energy);
-        if (! role.empty())
-            e.facets.push_back ({ "Role", { role } });
         std::vector<std::string> types;
         if (! role.empty())
         {
@@ -4224,7 +4181,7 @@ void CasalEditor::syncRecipeControls()
     if (r != shownRecipe)
     {
         shownRecipe = r;
-        repaint (recipeBox); // "what the recipe did" follows it
+        repaint (generateBox); // the description and Variant follow the recipe
         updateSelectors();   // and the "edited" marks of the voice
     }
     if (r.has())
@@ -4254,7 +4211,6 @@ void CasalEditor::clearRecipe()
 {
     bank.setRecipe (bank.getActive(), {});
     syncRecipeControls();
-    syncRoleChipsFromFilter();
     updateComposeStatus();
 }
 
@@ -4307,31 +4263,16 @@ void CasalEditor::refreshControls()
     const auto lockState = bank.lockState();
     voiceLockButton.setToggleState (lockState != PatternBank::LockState::Open, juce::dontSendNotification);
     voiceLockButton.setPinned (lockState == PatternBank::LockState::Pinned);
-    voiceLockButton.setTooltip (lockState == PatternBank::LockState::Open
-                                    ? "Voice: each part has its own. Click to lock it in the song: every part of this track plays this row (Play as, with "
-                                      "Pitch A's Scale / Chord, Spread, Range, Smooth, Strum and Passing chord), and what you change here changes in all of "
-                                      "them. A style no longer changes it. Not part of Undo."
-                                : lockState == PatternBank::LockState::InSong
-                                    ? "Voice locked in this song: every part plays this row. Click to pin it, so it stays when you load another song."
-                                    : "Voice pinned: this instance plays this row in every part of any song you load, and no song saves it. Click to open the "
-                                      "lock: each part is back to its own, and the lock of this song opens too.");
+    voiceLockButton.setScopeLabel (lockState == PatternBank::LockState::Open ? "Per part" : lockState == PatternBank::LockState::InSong ? "All parts" : "Pinned");
+    voiceLockButton.setTooltip ("Voice scope: Per part keeps each part's voice; All parts uses this voice throughout the song; Pinned also keeps it when loading another song. Outside Undo.");
     sync.setToggleState (casalProcessor.getSyncParameter().get(), juce::dontSendNotification);
     clockModeButton.setFree (bank.getClockMode() == ClockFree);
-    composeClockToggle.setChosen (bank.getClockMode() == ClockFree ? 1 : 0);
     linkButton.setToggleState (bank.getLinkOn(), juce::dontSendNotification);
     updateLoopWarning();
     for (int i = 0; i < kNumRates; ++i)
         rateChips[(size_t) i].setToggleState (i == pattern().getRate(), juce::dontSendNotification);
     root.setSelectedId (pattern().getRoot() + 1, juce::dontSendNotification);
     mode.setSelectedId (pattern().getMode() + 1, juce::dontSendNotification);
-    harmonize.setSelectedId (pattern().getHarmonize() + 1, juce::dontSendNotification);
-    shape.setSelectedId (pattern().getShape() + 1, juce::dontSendNotification);
-    if (const bool fixed = pattern().getHarmonize() == FixedShape; shapeSel.isVisible() != fixed) // the shape only exists in Fixed shape
-    {
-        shapeSel.setVisible (fixed);
-        resized();
-    }
-    stepsPerChord.setValue (pattern().stepsPerChord(), juce::dontSendNotification);
     updateSelectors();
     swing.setValue (pattern().getSwing(), juce::dontSendNotification);
     velocity.setValue (pattern().getVelocity(), juce::dontSendNotification);
@@ -4352,13 +4293,9 @@ void CasalEditor::refreshControls()
     songModeToggle.setChosen (bank.getSongMode() ? 1 : 0);
     followTradoToggle.setChosen (bank.getFollowTrado() ? 1 : 0);
     inputMode.setSelectedId (bank.getBindOn() ? 4 : bank.getFollowOn() ? 3 : bank.getTransposeOn() ? 2 : 1, juce::dontSendNotification);
-    midiBindToggle.setToggleState (bank.getBindOn(), juce::dontSendNotification);
-    if (paletteView != nullptr)
-        paletteView->setShowBindKeys (bank.getBindOn());
     transposeLow.setSelectedId (bank.getTransposeLow() + 1, juce::dontSendNotification);
     transposeHigh.setSelectedId (bank.getTransposeHigh() + 1, juce::dontSendNotification);
     syncRecipeControls();
-    syncRoleChipsFromFilter();
     updateComposeStatus();
 }
 
@@ -4367,6 +4304,7 @@ void CasalEditor::refreshControls()
 void CasalEditor::takeInLoadedSong()
 {
     liveVisit = false;
+    liveVisitKeys.reset();
     closeLayer();
     pendingInfo.reset();
     resetUndo();
@@ -4390,7 +4328,13 @@ void CasalEditor::absorbReceivedHarmony()
             undoHistory.rewrite (i, take);
             if (liveVisit && i == liveVisitSlot)
                 take (liveVisitBefore);
+            if (liveVisitKeys && (fields & link::KeyField) != 0)
+                (*liveVisitKeys)[(size_t) i] = now[(size_t) i].key;
         }
+    std::array<bool, kPatterns> used {};
+    for (size_t i = 0; i < used.size(); ++i)
+        used[i] = now[i].used;
+    undoHistory.dropSpentSongEdits (used);
     refreshLibrary(); // a chord quality may have come with them
     onActivePatternChanged();
 }
@@ -4471,9 +4415,6 @@ void CasalEditor::timerCallback()
     sync.setTempo (casalProcessor.getHostBpm(), ticksSinceBlock < 10);
     refreshLibrary(); // a state loaded by the host can bring other tables
     const auto step = casalProcessor.getDisplayStep();
-    chordLane->tick (step);
-    if (paletteOpen || bank.getBindOn())
-        refreshPalette();
     {
         // The chord the user is playing, named: the input notes Chord follow or Capture read, from the audio thread's two sets.
         std::array<int, 16> held {};
@@ -4492,7 +4433,7 @@ void CasalEditor::timerCallback()
             const auto found = identifyChord (held.data(), count, library->qualities);
             name = found ? juce::String (chordNameText (*found, library->qualities, prefersFlats (pattern().getRoot(), pattern().getMode()))) : juce::String ("?");
         }
-        chordLane->setHeldName (name);
+        harmony->tick (step, name);
     }
     for (auto& l : lanes)
         if (l->isVisible())
@@ -4502,10 +4443,9 @@ void CasalEditor::timerCallback()
         shownComposeStep = step;
         repaint (composePreviewBox);
     }
-    if (composeView)
-        updateComposeStatus();
+    updateComposeStatus();
     if (! (voicing.isPopupActive()
-          || strum.isPopupActive() || passing.isPopupActive() || advance.isPopupActive() || recallMode.isPopupActive() || channelBox.isPopupActive() || recallNote.isPopupActive() || transposeLow.isPopupActive() || transposeHigh.isPopupActive() || inputMode.isPopupActive() || root.isPopupActive() || mode.isPopupActive() || harmonize.isPopupActive() || shape.isPopupActive()))
+          || strum.isPopupActive() || passing.isPopupActive() || advance.isPopupActive() || recallMode.isPopupActive() || channelBox.isPopupActive() || recallNote.isPopupActive() || transposeLow.isPopupActive() || transposeHigh.isPopupActive() || inputMode.isPopupActive() || root.isPopupActive() || mode.isPopupActive()))
         refreshControls(); // picks up a state loaded by the host
     const auto loopNow = casalProcessor.getHostLoop();
     const int clockNow = bank.getClockMode();
@@ -4528,13 +4468,6 @@ void CasalEditor::timerCallback()
             applyLaneVisibility();
         updateSongBarStatus(); // the part that sounds, the one that waits and the progress line
     }
-}
-
-juce::Rectangle<int> CasalEditor::keysArea() const
-{
-    if (composeView)
-        return composeKeysBox;
-    return keyBox.withTrimmedLeft (370).withWidth (170).reduced (0, 6); // the pitch classes of the scale, right of the Key selector
 }
 
 void CasalEditor::paint (juce::Graphics& g)
@@ -4569,8 +4502,6 @@ void CasalEditor::paint (juce::Graphics& g)
             const auto snap = pattern().snapshot();
             const juce::String modeName (scaleDef (snap.mode).name);
             juce::String key = juce::String (tonicName (snap.root, snap.mode)) + " " + (modeName == "Natural minor" ? juce::String ("minor") : modeName.toLowerCase());
-            if (const int bpm = (int) std::lround (casalProcessor.getHostBpm()); bpm > 0)
-                key += juce::String::fromUTF8 (" \xc2\xb7 ") + juce::String (bpm) + " BPM";
             auto in = box.reduced (14.0f, 0.0f);
             g.setFont (juce::FontOptions (13.5f, juce::Font::bold));
             g.setColour (name.isNotEmpty() ? ink : dim);
@@ -4584,174 +4515,31 @@ void CasalEditor::paint (juce::Graphics& g)
     }
 
 
-    for (auto* box : { &clockBox, &keyBox, &chordBarBox, &generateBox })
-    {
-        if (composeView)
-            break;
-        g.setColour (panel);
-        g.fillRoundedRectangle (box->toFloat(), 8.0f);
-    }
-    if (composeView)
-    {
+    if (composeView || ! lanesPanelIsFolded())
         paintComposeStudioSplit (g);
-    }
     else
     {
-    g.setColour (panel);
-    g.fillRoundedRectangle (voiceBox.toFloat(), 8.0f);
-    g.setColour (ink);
-    g.setFont (juce::FontOptions (13.0f, juce::Font::bold));
-    g.drawText ("Voice", voiceBox.getX() + 10, voiceBox.getY() + 3, 90, 18, juce::Justification::centredLeft);
-    g.setColour (dim);
-    g.setFont (juce::FontOptions (10.0f));
-    g.drawText ((pattern().getVoiceMode() == VoiceChord ? "follows chords" : pattern().getPitchMode (PitchA) == PitchChord ? "follows chords" : "ignores chords"), voiceBox.getX() + 10, voiceBox.getY() + 20, 90, 14, juce::Justification::centredLeft);
-    g.setColour (line);
-    g.fillRect (voiceBox.getX() + 104, voiceBox.getY(), 1, voiceBox.getHeight());
-    g.setColour (dim);
-    g.setFont (juce::FontOptions (9.5f, juce::Font::bold));
-    g.drawText ("PLAY AS", playAsLabelBox, juce::Justification::centredLeft);
-    g.drawText ("SPREAD", voicingLabelBox, juce::Justification::centredLeft);
-    g.drawText ("RANGE", registerLabelBox, juce::Justification::centredLeft);
-    g.drawText ("OCTAVE", octaveLabelBox, juce::Justification::centredLeft);
-    g.drawText ("CHORD CHANGES", smoothLabelBox, juce::Justification::centredLeft);
-    g.drawText ("STRUM", strumLabelBox, juce::Justification::centredLeft);
-    g.drawText ("PASSING CHORD", passingLabelBox, juce::Justification::centredLeft);
-    {   // "edited": this selector no longer says what the style of the recipe wrote; the tooltip says what the style brings
-        const auto edits = voiceEdits();
-        const auto mark = [&] (bool on, const juce::String& label, juce::Rectangle<int> box)
-        {
-            if (! on || box.isEmpty())
-                return;
-            juce::GlyphArrangement glyphs;
-            glyphs.addLineOfText (juce::FontOptions (9.5f, juce::Font::bold), label, 0.0f, 0.0f);
-            const auto pill = juce::Rectangle<float> ((float) box.getX() + glyphs.getBoundingBox (0, -1, false).getWidth() + 8.0f,
-                                                      (float) box.getCentreY() - 6.5f, 46.0f, 13.0f);
-            g.setColour (accent);
-            g.fillRoundedRectangle (pill, 6.5f);
-            g.setColour (bg);
-            g.setFont (juce::FontOptions (9.5f, juce::Font::bold));
-            g.drawText ("edited", pill, juce::Justification::centred);
-        };
-        mark (edits.voicing, "SPREAD", voicingLabelBox);
-        mark (edits.strum, "STRUM", strumLabelBox);
-        mark (edits.passing, "PASSING CHORD", passingLabelBox);
-    }
-
-    g.setColour (dim);
-    g.setFont (juce::FontOptions (10.0f, juce::Font::bold));
-    g.drawText ("CLOCK", clockBox.reduced (10, 6).removeFromTop (14), juce::Justification::centredLeft);
-    g.drawText ("KEY", keyBox.getX() + 10, keyBox.getY(), 40, keyBox.getHeight(), juce::Justification::centredLeft);
-    g.drawText ("CHORDS", harmonyLabelBox, juce::Justification::centredLeft);
-    g.drawText ("STEP LENGTH", rateLabelBox, juce::Justification::centredLeft);
-    g.setFont (juce::FontOptions (11.0f));
-    g.drawText ("Default length", stepsLabelBox, juce::Justification::centredLeft);
-    g.setFont (juce::FontOptions (10.0f, juce::Font::bold));
-    g.drawText ("HUMANIZE", humanizeCaptionBox, juce::Justification::centredLeft);
-    g.setFont (juce::FontOptions (11.0f));
-    g.drawText ("Swing", swingLabelBox, juce::Justification::centredLeft);
-    g.drawText ("Velocity", velocityLabelBox, juce::Justification::centredLeft);
-    g.drawText ("Time", humanTimeLabelBox, juce::Justification::centredLeft);
-    g.drawText ("Velocity", humanVelocityLabelBox, juce::Justification::centredLeft);
-    g.setFont (juce::FontOptions (10.0f, juce::Font::bold));
-    g.drawText ("GENERATE", generateBox.reduced (10, 6).removeFromTop (14), juce::Justification::centredLeft);
-    {
-        // As Trado's Drummer panel: a small caption over the style button and a line of data under it (genre, how many variants, energy).
-        const auto caption = styleSummaryBox.withY (styleBrowse.getY() - 14).withHeight (12);
+        g.setColour (panel);
+        g.fillRoundedRectangle (foldedPanelBox.toFloat(), 8.0f);
+        g.setColour (rhythm);
         g.setFont (juce::FontOptions (9.5f, juce::Font::bold));
-        g.drawText ("STYLE", caption, juce::Justification::centredLeft);
-        const int index = styleBox.getSelectedId() - 1;
-        if (index >= 0 && index < library->styles.size())
-        {
-            const auto& style = library->styles.items[(size_t) index];
-            juce::String line = juce::String::fromUTF8 (library->styles.names.category[(size_t) index].c_str());
-            line = line.substring (0, 1).toUpperCase() + line.substring (1);
-            line << trado::ui::dot() << style.numFigures() << (style.numFigures() == 1 ? " pattern" : " variants");
-            if (style.energy > 0)
-                line << trado::ui::dot() << songfacets::energyLabel (style.energy);
-            g.setFont (juce::FontOptions (11.0f));
-            g.setColour (dim);
-            g.drawText (line, styleSummaryBox, juce::Justification::centredLeft);
-        }
+        g.drawText ("STYLE", foldedPanelBox.withTrimmedLeft (10).withWidth (42), juce::Justification::centredLeft);
     }
-    paintCycle (g);
-    paintRecipe (g);
+    if (! composeView)
+    {
+        g.setColour (rhythm);
+        g.setFont (juce::FontOptions (9.5f, juce::Font::bold));
+        g.drawText ("LANES", lanesHeaderBox.withWidth (42), juce::Justification::centredLeft);
+        if (hasLoopWarning)
+        {
+            g.setColour (juce::Colour (0xffe9b653));
+            g.setFont (juce::FontOptions (10.5f));
+            g.drawText (loopWarningText, loopWarningBox, juce::Justification::centredLeft, true);
+        }
+        paintLaneRuler (g);
     }
     if (composeView)
         paintComposePreview (g);
-
-    // Twelve keys, the pitch classes of the scale lit; clicking a key auditions it in Stop.
-    const auto keys = keysArea();
-    const float kw = (float) keys.getWidth() / 12.0f;
-    for (int pc = 0; pc < 12; ++pc)
-    {
-        const bool black = pc == 1 || pc == 3 || pc == 6 || pc == 8 || pc == 10;
-        const bool on = inScale (pattern().getRoot(), pattern().getMode(), pc);
-        const bool pressed = (pc == auditionKeyPc);
-        const auto kr = juce::Rectangle<float> ((float) keys.getX() + kw * (float) pc + 1.0f, (float) keys.getY() + (black ? 0.0f : 8.0f),
-                                                kw - 2.0f, (float) keys.getHeight() - (black ? 14.0f : 8.0f));
-        g.setColour (pressed ? accent : (on ? melodyA.withAlpha (black ? 0.6f : 1.0f) : black ? bg : cell));
-        g.fillRoundedRectangle (kr, 3.0f);
-    }
-}
-
-// The cycle after which the visible lanes and the chord lane line up again (CasalCycle.h, C22): a number in the title and a panel that
-// says, for each lane, how long it is and when it meets Gate. It only informs.
-// The title bar says after how many bars the lanes line up again; a click on it opens the Cycle window.
-void CasalEditor::paintCycle (juce::Graphics& g)
-{
-    const auto snap = pattern().snapshot();
-    const auto steps = cycleSteps (snap);
-    const auto bars = cycleBars (snap);
-    const auto barsText = steps >= kCycleCap ? juce::String ("practically never")
-                                             : (bars == std::floor (bars) ? juce::String ((int) bars) : juce::String (bars, 2)) + (bars == 1.0 ? " bar" : " bars");
-    g.setColour (accent);
-    g.setFont (juce::FontOptions (12.0f));
-    g.drawText ("cycle " + barsText, cycleTitleBox, juce::Justification::centredRight);
-}
-
-// What the recipe of the shown part did: the figure the seed chose from the style's group, and the voice settings the style brings.
-// Read-only text beside the pad, so moving the pad or rolling the dice can be understood.
-void CasalEditor::paintRecipe (juce::Graphics& g)
-{
-    auto r = recipeBox;
-    if (r.getWidth() < 120)
-        return;
-    g.setColour (dim);
-    g.setFont (juce::FontOptions (10.0f, juce::Font::bold));
-    g.drawText ("THE RECIPE OF THIS PART", r.removeFromTop (16), juce::Justification::centredLeft);
-
-    const auto& recipe = bank.recipe (bank.getActive());
-    const int index = recipe.has() ? library->styles.names.indexOf (recipe.style) : -1;
-    if (index < 0)
-    {
-        g.setFont (juce::FontOptions (12.0f));
-        g.drawFittedText (recipe.has() ? "The style of this part is not in the library." : "No recipe: move the pad, pick a style or reroll.",
-                          r.removeFromTop (36), juce::Justification::topLeft, 2, 1.0f);
-        return;
-    }
-    const auto& style = library->styles.items[(size_t) index];
-    const int variantIndex = pickStyleFigure (style, recipe.seed);
-    const auto& figure = style.variants[(size_t) variantIndex];
-    const auto name = [] (const DataNames& names, int i) { return juce::String::fromUTF8 (names.name[(size_t) i].c_str()); };
-
-    const auto line = [&] (const juce::String& label, const juce::String& value)
-    {
-        auto row = r.removeFromTop (18);
-        g.setColour (dim);
-        g.setFont (juce::FontOptions (11.5f));
-        g.drawText (label, row.removeFromLeft (74), juce::Justification::centredLeft);
-        g.setColour (ink);
-        g.drawText (value, row, juce::Justification::centredLeft, true);
-    };
-    line ("Pattern", (figure.name.empty() ? juce::String ("variant ") + juce::String (variantIndex + 1) : juce::String::fromUTF8 (figure.name.c_str()))
-                         + (style.kind >= 0 ? juce::String (" (") + kFigureKinds[style.kind] + ")" : juce::String())
-                         + " " + juce::String::fromUTF8 ("\xe2\x80\x94") + " 1 of " + juce::String (style.numFigures()));
-    line ("Complexity", juce::String (recipe.x) + " / 100");
-    line ("Intensity", juce::String (recipe.y) + (recipe.y < 50 ? " (softer than written)" : recipe.y == 50 ? " (as written)" : " (harder)"));
-    // Voice and Rate are not repeated here: the Spread, Strum and Passing chord selectors and the Rate buttons show what the part plays.
-    // The passing chord is the exception when the style has one: only here is it said from which intensity it comes in.
-    if (style.passing >= 0)
-        line ("Passing", name (library->music.passing, style.passing) + (recipe.y >= style.passingFrom ? " (on)" : " (from intensity " + juce::String (style.passingFrom) + ")"));
 }
 
 // The voice the style of the recipe writes at the pad's point (`generate`: voicing and strum when the style says one, the passing chord only from its
@@ -4778,39 +4566,6 @@ CasalEditor::VoiceEdits CasalEditor::voiceEdits()
     return e;
 }
 
-void CasalEditor::mouseDown (const juce::MouseEvent& e)
-{
-    if (cycleTitleBox.contains (e.getPosition()))
-    {
-        openCycleWindow();
-        return;
-    }
-    if (composeView && composePreviewBox.contains (e.getPosition()) && ! e.mods.isPopupMenu())
-    {
-        setComposeView (false, true);
-        return;
-    }
-    if (! e.mods.isPopupMenu() && keysArea().contains (e.getPosition()))
-    {
-        const auto keys = keysArea();
-        const float kw = (float) keys.getWidth() / 12.0f;
-        const int pc = std::clamp ((int) ((e.position.x - (float) keys.getX()) / kw), 0, 11);
-        auditionKeyPc = pc;
-        casalProcessor.auditionNote (kBaseNote + pc);
-        repaint (keys);
-    }
-}
-
-void CasalEditor::mouseUp (const juce::MouseEvent&)
-{
-    if (auditionKeyPc >= 0)
-    {
-        auditionKeyPc = -1;
-        casalProcessor.stopAudition();
-        repaint (keysArea());
-    }
-}
-
 void CasalEditor::setComposeView (bool on, bool persist)
 {
     const bool changed = (composeView != on);
@@ -4819,6 +4574,8 @@ void CasalEditor::setComposeView (bool on, bool persist)
     if (persist)
         saveComposePref (on);
     viewToggle.setChosen (on ? 0 : 1);
+    if (changed)
+        harmony->closeBoth(); // a view opens with Edit and the Palette closed
     updateComposeVisibility();
     updateLoopWarning();
     updateComposeStatus();
@@ -4845,36 +4602,18 @@ void CasalEditor::paintComposePreview (juce::Graphics& g)
     g.drawRoundedRectangle (composePreviewBox.toFloat().reduced (0.5f), 6.0f, 1.0f);
 
     auto area = composePreviewBox.reduced (8, 5);
-    auto hdr = area.removeFromTop (18);
+    auto hdr = area.removeFromTop (22);
     g.setColour (dim.brighter (0.12f));
     g.setFont (juce::FontOptions (9.5f, juce::Font::bold));
     const auto titleBox = hdr.removeFromLeft (80);
     g.drawText ("LIVE PHRASE", titleBox, juce::Justification::centredLeft);
-
     const auto& pat = pattern();
-    const auto snap = pat.snapshot();
-    const auto* activeSynth = casal::synth::active (bank, synthTable);
-    const juce::String synthLabel = activeSynth != nullptr ? juce::String::fromUTF8 (activeSynth->name.c_str()) : juce::String ("MIDI Out");
-    const auto badgeText = synthLabel + juce::String::fromUTF8 (" \xc2\xb7 Ch ") + juce::String (pat.getChannel());
-    g.setColour (melodyA.withAlpha (0.90f));
-    g.setFont (juce::FontOptions (10.5f));
-    const int badgeW = std::min (hdr.getWidth() - 120, juce::roundToInt (trado::ui::SongBarView::textWidth (badgeText, 10.5f, false)) + 10);
-    if (badgeW > 20)
-        g.drawText (badgeText, hdr.removeFromLeft (badgeW), juce::Justification::centredLeft, true);
-
-    // Compact loop-length pill ("Gate 8 · Pitch 16") beside MIDI Out (Compose Option B).
-    const juce::String loopPillText = "Gate " + juce::String (snap.length[Gate]) + juce::String::fromUTF8 (" \xc2\xb7 Pitch ") + juce::String (snap.length[PitchA]);
-    const int pillW = juce::roundToInt (trado::ui::SongBarView::textWidth (loopPillText, 9.5f, false)) + 14;
-    if (hdr.getWidth() - 116 >= pillW)
+    const auto snap = pat.playedSnapshot();
+    if (hasLoopWarning)
     {
-        const auto pill = hdr.removeFromLeft (pillW).reduced (0, 1).toFloat();
-        g.setColour (cell);
-        g.fillRoundedRectangle (pill, 4.0f);
-        g.setColour (line);
-        g.drawRoundedRectangle (pill.reduced (0.5f), 4.0f, 1.0f);
-        g.setColour (dim.brighter (0.14f));
-        g.setFont (juce::FontOptions (9.5f));
-        g.drawText (loopPillText, pill, juce::Justification::centred, false);
+        g.setColour (juce::Colour (0xffe9b653));
+        g.setFont (juce::FontOptions (10.5f));
+        g.drawFittedText (loopWarningText, loopWarningBox, juce::Justification::centredLeft, 1, 0.85f);
     }
 
     const int steps = std::clamp (std::max (snap.length[Gate], snap.length[PitchA]), 1, kMaxSteps);
@@ -4885,27 +4624,47 @@ void CasalEditor::paintComposePreview (juce::Graphics& g)
         const float cellW = (float) beatRow.getWidth() / (float) steps;
         const int beats = std::max (1, (steps + 3) / 4);
         const bool flats = prefersFlats (snap.root, snap.mode);
+        const auto beatText = [] (int b) { return "Beat " + juce::String (b + 1); };
+        const auto beatWidth = [&] (int b) { return trado::ui::SongBarView::textWidth (beatText (b), 9.5f, false) + 4.0f; };
+        const auto alphaAt = [&] (int step) { return step < snap.length[Gate] ? 0.90f : 0.45f; };
+        const auto entries = library != nullptr ? casal::ui::chordEntries (snap, steps) : std::vector<casal::ui::ChordEntry> {};
         for (int b = 0; b < beats; ++b)
         {
             const float bx = (float) beatRow.getX() + cellW * (float) (b * 4);
-            const float bw = cellW * (float) std::min (4, steps - b * 4);
-            const float beatAlpha = b * 4 < snap.length[Gate] ? 0.90f : 0.45f;
-            const juce::String beatTxt = "Beat " + juce::String (b + 1);
-            const float beatW = trado::ui::SongBarView::textWidth (beatTxt, 9.5f, false) + 4.0f;
-            g.setColour (dim.withAlpha (beatAlpha));
+            float bw = cellW * (float) std::min (4, steps - b * 4);
+            for (const auto& e : entries) // a chord that enters inside the beat keeps its place
+                if (e.step > b * 4 && e.step < b * 4 + 4)
+                {
+                    bw = cellW * (float) (e.step - b * 4);
+                    break;
+                }
+            if (bw < beatWidth (b))
+                continue;
+            g.setColour (dim.withAlpha (alphaAt (b * 4)));
             g.setFont (juce::FontOptions (9.5f));
-            g.drawText (beatTxt, juce::Rectangle<float> (bx + 2.0f, (float) beatRow.getY(), std::min (beatW, bw - 4.0f), (float) beatRow.getHeight()),
+            g.drawText (beatText (b), juce::Rectangle<float> (bx + 2.0f, (float) beatRow.getY(), bw - 2.0f, (float) beatRow.getHeight()),
                         juce::Justification::centredLeft, false);
-            if (library != nullptr && b < snap.chordLength && bw > beatW + 20.0f)
-            {
-                const auto cname = chordLabel (library->qualities, snap.root, snap.mode, snap.chordDegree[(size_t) b],
-                                               snap.chordQuality[(size_t) b], snap.harmonize, snap.shape, flats).name;
-                g.setColour (melodyA.withAlpha (beatAlpha));
-                g.setFont (juce::FontOptions (9.5f, juce::Font::bold));
-                g.drawText (juce::String::fromUTF8 ("\xc2\xb7 ") + juce::String::fromUTF8 (cname.c_str()),
-                            juce::Rectangle<float> (bx + beatW + 4.0f, (float) beatRow.getY(), std::max (12.0f, bw - beatW - 10.0f), (float) beatRow.getHeight()),
-                            juce::Justification::centredLeft, true);
-            }
+        }
+        // Each chord at the step it enters, up to the next beat number or the next chord.
+        for (size_t i = 0; i < entries.size(); ++i)
+        {
+            const auto& e = entries[i];
+            const float left = (float) beatRow.getX() + cellW * (float) e.step;
+            const bool onBeat = e.step % 4 == 0;
+            int end = std::min (steps, (e.step / 4 + 1) * 4);
+            if (i + 1 < entries.size())
+                end = std::min (end, entries[i + 1].step);
+            const float right = (float) beatRow.getX() + cellW * (float) end;
+            const bool besideBeat = onBeat && right - left >= beatWidth (e.step / 4);
+            const float x = left + (besideBeat ? beatWidth (e.step / 4) + 4.0f : 2.0f);
+            if (right - x < 12.0f)
+                continue;
+            const auto cname = chordLabel (library->qualities, snap.root, snap.mode, snap.chordDegree[(size_t) e.cell],
+                                           snap.chordQuality[(size_t) e.cell], snap.harmonize, snap.shape, flats).name;
+            g.setColour (melodyA.withAlpha (alphaAt (e.step)));
+            g.setFont (juce::FontOptions (9.5f, juce::Font::bold));
+            g.drawText ((besideBeat ? juce::String::fromUTF8 ("\xc2\xb7 ") : juce::String()) + juce::String::fromUTF8 (cname.c_str()),
+                        juce::Rectangle<float> (x, (float) beatRow.getY(), right - x, (float) beatRow.getHeight()), juce::Justification::centredLeft, true);
         }
         area.removeFromTop (2);
     }
@@ -5020,132 +4779,37 @@ void CasalEditor::paintPatternRows (juce::Graphics& g, juce::Rectangle<int> area
         }
 }
 
-void CasalEditor::setPaletteOpen (bool open)
+// Edit or the Palette opened or closed. A window with the height it gave itself follows; one the user sized keeps it.
+void CasalEditor::layoutAfterHarmony()
 {
-    const bool changed = (paletteOpen != open);
-    paletteOpen = open;
-    casalProcessor.editorPaletteOpen.store (open, std::memory_order_relaxed);
-    paletteToggle.setToggleState (open, juce::dontSendNotification);
-    paletteToggle.setButtonText (open ? juce::String::fromUTF8 ("Palette \xe2\x96\xb4")
-                                      : juce::String::fromUTF8 ("Palette \xe2\x96\xbe"));
-    if (paletteView != nullptr)
-        paletteView->setVisible (open);
-    if (open)
+    const int fit = std::clamp (desiredHeight(), kMinHeight, kMaxAutoHeight);
+    if (getHeight() == lastAutoHeight)
     {
-        shownPaletteSig = 0;
-        refreshPalette();
+        lastAutoHeight = fit;
+        setSize (getWidth(), fit);
     }
-    if (changed)
-    {
-        const int fit = std::clamp (desiredHeight(), kMinHeight, kMaxAutoHeight);
-        if (getHeight() == lastAutoHeight)
-        {
-            lastAutoHeight = fit;
-            setSize (getWidth(), fit);
-        }
-        resized();
-        repaint();
-    }
-}
-
-void CasalEditor::refreshPalette()
-{
-    if (paletteView == nullptr || library == nullptr)
-        return;
-    const auto snap = pattern().snapshot();
-    const int sel = chordLane != nullptr ? chordLane->getSelectedBlock() : 0;
-    uint64_t h = 1469598103934665603ull;
-    const auto mix = [&h] (int v) { h = (h ^ (uint64_t) (v + 1)) * 1099511628211ull; };
-    mix (snap.root); mix (snap.mode); mix (snap.harmonize); mix (snap.shape);
-    mix (snap.chordLength); mix (sel); mix ((int) paletteView->activeTab());
-    mix (library->qualities.size);
-    for (int i = 0; i < snap.chordLength; ++i)
-    {
-        mix (snap.chordDegree[(size_t) i]);
-        mix (snap.chordQuality[(size_t) i]);
-    }
-    if (h == shownPaletteSig)
-        return;
-    shownPaletteSig = h;
-    auto cards = casal::palette::buildTab (paletteView->activeTab(), snap, library->qualities, sel);
-    // Publish active palette cards into the processor's wait-free MIDI Bind table.
-    std::array<casal::BindPad, casal::kMaxBindPads> pads {};
-    const int nPads = std::min ((int) cards.size(), casal::kMaxBindPads);
-    for (int i = 0; i < nPads; ++i)
-        pads[(size_t) i] = { (uint8_t) cards[(size_t) i].degree, (uint8_t) cards[(size_t) i].quality, true };
-    casalProcessor.setMidiBindPads (pads.data(), nPads);
-    paletteView->setCards (std::move (cards));
-}
-
-void CasalEditor::appendChordFromPalette (const casal::palette::Card& card)
-{
-    auto snap = pattern().snapshot();
-    if (snap.chordLength >= kMaxChords)
-        return;
-    const int idx = snap.chordLength;
-    snap.chordDegree[(size_t) idx] = (uint8_t) card.degree;
-    snap.chordQuality[(size_t) idx] = (uint8_t) card.quality;
-    snap.chordSteps[(size_t) idx] = 0;
-    snap.chordLength = idx + 1;
-    pattern().load (snap);
-    if (chordLane != nullptr)
-        chordLane->setSelectedBlock (idx);
-    shownPaletteSig = 0;
-    refreshControls();
-    refreshPalette();
-    updateProgressionButton();
+    resized();
     repaint();
 }
 
-void CasalEditor::replaceSelectedChordFromPalette (const casal::palette::Card& card)
+// Shared chords | Own chords, from the Harmony block and from the menu of the track.
+void CasalEditor::toggleOwnChords()
 {
-    const int sel = chordLane != nullptr ? chordLane->getSelectedBlock() : 0;
-    if (sel < 0 || sel >= pattern().chordLength())
-        return;
-    pattern().setChord (sel, card.degree, card.quality);
-    shownPaletteSig = 0;
-    if (chordLane != nullptr)
-        chordLane->repaint();
-    refreshPalette();
-    updateProgressionButton();
-    repaint();
+    auto link = bank.getSongLink();
+    link.ownHarmony = ! link.ownHarmony;
+    if (link.track.empty())
+        link.track = "Track 1";
+    bank.setSongLink (link);
+    refreshTracks();
+    harmony->refresh();
 }
 
-void CasalEditor::rotateChordLane (int direction)
-{
-    auto snap = pattern().snapshot();
-    const int len = snap.chordLength;
-    if (len <= 1)
-        return;
-    const auto deg = snap.chordDegree;
-    const auto qual = snap.chordQuality;
-    const auto st = snap.chordSteps;
-    for (int i = 0; i < len; ++i)
-    {
-        const int src = ((i - direction) % len + len) % len;
-        snap.chordDegree[(size_t) i] = deg[(size_t) src];
-        snap.chordQuality[(size_t) i] = qual[(size_t) src];
-        snap.chordSteps[(size_t) i] = st[(size_t) src];
-    }
-    pattern().load (snap);
-    if (chordLane != nullptr)
-    {
-        const int sel = ((chordLane->getSelectedBlock() + direction) % len + len) % len;
-        chordLane->setSelectedBlock (sel);
-        chordLane->repaint();
-    }
-    shownPaletteSig = 0;
-    refreshPalette();
-    updateProgressionButton();
-    repaint();
-}
-
-// File > Save chord lane as progression...: the name, then `saveUserEntry` (the check, the file, the library).
+// Save... of the Harmony block: the name, then `saveUserEntry` (the check, the file, the library).
 void CasalEditor::saveProgressionDialog()
 {
-    auto* window = new juce::AlertWindow ("Save chord lane as progression",
-                                          "Save the Chord lane of this part as a progression in your data folder (progressions/user), to pick it from Progression.",
-                                          juce::MessageBoxIconType::NoIcon);
+    auto* window = new trado::ui::menus::Dialog (casal::ui::menuColours, "Save chord lane as progression",
+                                                                         "Save the Chord lane of this part as a progression in your data folder (progressions/user), to pick it from Progression.",
+                                                                         juce::MessageBoxIconType::NoIcon);
     const auto& pat = pattern();
     window->addTextEditor ("name", juce::String (tonicName (pat.getRoot(), pat.getMode())) + " " + scaleDef (pat.getMode()).name + " prog", "Name:");
     window->addButton ("Save", 1, juce::KeyPress (juce::KeyPress::returnKey));
@@ -5255,18 +4919,18 @@ void CasalEditor::showAddPartMenu (juce::Rectangle<int> screenArea)
 
     if (screenArea.isEmpty())
         screenArea = songBar.localAreaToGlobal (songBar.addBounds());
-    menu.showMenuAsync (juce::PopupMenu::Options().withTargetScreenArea (screenArea).withMinimumWidth (330),
-                        [safe = juce::Component::SafePointer<CasalEditor> (this), chosen] (int r)
-                        {
-                            if (safe == nullptr || r == 0)
-                                return;
-                            if (r == 1)
-                                safe->addPartInSong (chosen);
-                            else if (r >= 2 && r <= 4)
-                                safe->derivePartPreset (r, chosen);
-                            else if (r >= 100 && r < 100 + kPatterns)
-                                safe->copyPartInSong (r - 100, chosen);
-                        });
+    trado::ui::menus::show (menu, *this, juce::PopupMenu::Options().withTargetScreenArea (screenArea).withMinimumWidth (330),
+                                         [safe = juce::Component::SafePointer<CasalEditor> (this), chosen] (int r)
+                                         {
+                                             if (safe == nullptr || r == 0)
+                                                 return;
+                                             if (r == 1)
+                                                 safe->addPartInSong (chosen);
+                                             else if (r >= 2 && r <= 4)
+                                                 safe->derivePartPreset (r, chosen);
+                                             else if (r >= 100 && r < 100 + kPatterns)
+                                                 safe->copyPartInSong (r - 100, chosen);
+                                         });
 }
 
 // A copy of `sourceSlot` right behind `afterSlot`, named with the next number ("Verse 2"). The song operations only copy next to the source, so the copy
@@ -5319,8 +4983,8 @@ void CasalEditor::derivePartPreset (int preset, int srcSlot)
     // Optional harmonic rotation for Bridge.
     if (preset == 4)
     {
-        rotateChordLane (+1);
-        setPaletteOpen (true); // the chords are the point of a bridge: the Palette is there to change them
+        harmony->rotate (+1);
+        harmony->setPaletteOpen (true); // the chords are the point of a bridge: the Palette is there to change them
     }
 
     const int dx = preset == 2 ? 15 : (preset == 3 ? -25 : 0);
@@ -5363,12 +5027,12 @@ void CasalEditor::derivePartPreset (int preset, int srcSlot)
     repaint();
 }
 
-// File > Save part as style...: the name, then `saveUserEntry`.
+// Save as style... on the Style panel: the name, then `saveUserEntry`.
 void CasalEditor::saveStyleDialog()
 {
-    auto* window = new juce::AlertWindow ("Save part as style",
-                                          "Save the pattern and voice of this part, with the weights of its Gate, as a style in your data folder (styles/user), to pick it from Style.",
-                                          juce::MessageBoxIconType::NoIcon);
+    auto* window = new trado::ui::menus::Dialog (casal::ui::menuColours, "Save part as style",
+                                                                         "Save the pattern and voice of this part, with the weights of its Gate, as a style in your data folder (styles/user), to pick it from Style.",
+                                                                         juce::MessageBoxIconType::NoIcon);
     const auto partName = bank.partName (bank.getActive());
     window->addTextEditor ("name", partName.empty() ? juce::String ("My style") : juce::String::fromUTF8 (partName.c_str()), "Style name:");
     window->addButton ("Save", 1, juce::KeyPress (juce::KeyPress::returnKey));
@@ -5455,31 +5119,28 @@ void CasalEditor::updateLoopWarning()
     const bool isFree = bank.getClockMode() == ClockFree;
     shownLoop = loop;
     shownClockMode = bank.getClockMode();
-    hasLoopWarning = mismatch.active;
+    const bool wasVisible = hasLoopWarning;
+    hasLoopWarning = mismatch.active && ! isFree;
     if (! mismatch.active)
     {
         loopWarnButton.setVisible (false);
+        if (wasVisible && ! composeView) resized();
+        repaint (loopWarningBox);
         return;
     }
-    const auto loopStr = formatBarsCount (mismatch.loopBars);
-    const auto chordStr = formatBarsCount (mismatch.chordBars);
-    if (isFree)
+    const auto cut = casal::ui::loopCut (snap, loop.endPpq);
+    const auto label = chordLabel (library->qualities, snap.root, snap.mode, snap.chordDegree[(size_t) cut.cell],
+                                    snap.chordQuality[(size_t) cut.cell], snap.harmonize, snap.shape, prefersFlats (snap.root, snap.mode));
+    const auto text = "DAW loop ends before " + juce::String::fromUTF8 (label.name.c_str()) + " (step " + juce::String (cut.step + 1) + ")";
+    if (text != loopWarningText)
     {
-        const double rounded = std::round (mismatch.loopBars);
-        const auto compactLoop = std::abs (mismatch.loopBars - rounded) < 1e-3
-            ? juce::String ((int) rounded)
-            : juce::String (mismatch.loopBars, 2).trimCharactersAtEnd ("0").trimCharactersAtEnd (".");
-        loopWarnButton.setDisplay ("Free " + trado::ui::dot() + " ignores " + compactLoop + "-bar loop", true);
-        loopWarnButton.setTooltip ("Free clock is active: the " + chordStr + " chord cycle advances across the " + loopStr
-                                   + " host loop. Click to switch back to Host clock.");
+        loopWarningText = text;
+        repaint();
     }
-    else
-    {
-        loopWarnButton.setDisplay ("loop " + loopStr + " " + trado::ui::dot() + " chords " + chordStr, false);
-        loopWarnButton.setTooltip ("Host loop (" + loopStr + ") is not a multiple of the chord cycle (" + chordStr
-                                   + "): the later chords will not finish. Click to switch to Free clock.");
-    }
-    loopWarnButton.setVisible (! composeView || activeComposeTab == casal::ui::ComposeTab::Groove);
+    loopWarnButton.setDisplay ("Use Free", false);
+    loopWarnButton.setTooltip (loopWarningText + ". Use Free to continue across the DAW loop.");
+    loopWarnButton.setVisible (hasLoopWarning);
+    if (wasVisible != hasLoopWarning) { if (! composeView) resized(); repaint(); }
 }
 
 void CasalEditor::openCycleWindow()
@@ -5508,7 +5169,7 @@ void CasalEditor::resized()
     auto r = getLocalBounds().reduced (10, 0);
     auto top = r.removeFromTop (kTop);
     // The right end reads as Trado's: the gear last, Sync next to it (Casal adds Host | Free and Link at its left), then the .mid grip and Undo / Redo.
-    // Cycle and the loop-vs-chords warning live at the right end of the Key strip below.
+    // Cycle and the loop warning live in Live phrase (Compose) or the fixed Lanes header.
     namespace bars = topbar::layout; // shared with Trado (common/TopBarLayout.h)
     bars::takeGearAndSync (top, settingsButton, 3, sync, topbar::SyncButton::kWidth, 5); // the gear: MIDI output, recall and input notes
     top.removeFromRight (6);
@@ -5546,6 +5207,107 @@ void CasalEditor::resized()
     songBar.setBounds (r.removeFromTop (trado::ui::SongBarView::kHeightCompact));
     r.removeFromTop (6);
 
+    if (composeView)
+    {
+        harmony->setBounds (r.removeFromTop (harmony->height()));
+        r.removeFromTop (8);
+        r.removeFromBottom (10);
+
+        // Live phrase always owns the full width, including at the 620 px floor.
+        const int previewH = getHeight() < 700 || r.getHeight() < 310 ? 76 : 110;
+        composePreviewBox = r.removeFromBottom (previewH);
+        r.removeFromBottom (8);
+        auto previewHeader = composePreviewBox.reduced (8, 5).removeFromTop (22);
+        previewHeader.removeFromLeft (80);
+        transportPill.setBounds (previewHeader.removeFromLeft (kTransportWidth));
+        previewHeader.removeFromLeft (6);
+        composeCycleCard.setBounds (previewHeader.removeFromLeft (202));
+        previewHeader.removeFromLeft (10);
+        openLanesButton.setBounds (previewHeader.removeFromRight (126));
+        previewHeader.removeFromRight (8);
+        loopWarnButton.setBounds (previewHeader.removeFromRight (64));
+        previewHeader.removeFromRight (6);
+        loopWarningBox = previewHeader;
+
+        compactCompose = r.getHeight() < 240;
+        layoutStudioPanels (r, compactCompose);
+    }
+    else
+    {
+        composePreviewBox = {};
+        harmony->setBounds (r.removeFromTop (harmony->height()));
+        r.removeFromTop (6);
+        lanesHeaderBox = r.removeFromTop (kLaneHeaderHeight);
+        auto header = lanesHeaderBox;
+        header.removeFromLeft (42);
+        transportPill.setBounds (header.removeFromLeft (210));
+        header.removeFromLeft (4);
+        composeCycleCard.setBounds (header.removeFromLeft (70).reduced (0, 3));
+        header.removeFromLeft (8);
+        const juce::Font font (juce::FontOptions (10.5f, juce::Font::bold));
+        int totalWidth = 0;
+        for (int l = Hold; l < kLanes; ++l)
+            totalWidth += (int) std::ceil (juce::GlyphArrangement::getStringWidth (font, chips[(size_t) l].getButtonText())) + 24;
+        const float factor = (float) header.getWidth() / std::max (1, totalWidth);
+        for (int l = Hold; l < kLanes; ++l)
+        {
+            const int width = (int) ((std::ceil (juce::GlyphArrangement::getStringWidth (font, chips[(size_t) l].getButtonText())) + 24) * factor);
+            chips[(size_t) l].setBounds (header.removeFromLeft (width).reduced (2, 3));
+        }
+        loopWarningBox = {};
+        if (hasLoopWarning)
+        {
+            auto warning = r.removeFromTop (24);
+            loopWarnButton.setBounds (warning.removeFromRight (64).reduced (0, 1));
+            loopWarningBox = warning.withTrimmedLeft (42).withTrimmedRight (8);
+        }
+        laneRulerBox = r.removeFromTop (kLaneRulerHeight);
+        r.removeFromBottom (8);
+        const bool folded = lanesPanelIsFolded();
+        auto panels = r.removeFromBottom (folded ? 36 : kLanesPanelHeight);
+        auto handle = r.removeFromBottom (14);
+        foldPanels.setBounds (handle.withSizeKeepingCentre (64, 12));
+        foldPanels.setButtonText (juce::String::fromUTF8 (folded ? "⌃" : "⌄"));
+        r.removeFromBottom (6);
+        laneViewport.setBounds (r);
+        laneHolder.setSize (r.getWidth() - laneViewport.getScrollBarThickness(), laneContentHeight());
+        auto stack = laneHolder.getLocalBounds();
+        for (int l = 0; l < kLanes; ++l)
+            if (pattern().laneOn (l))
+            {
+                lanes[(size_t) l]->setBounds (stack.removeFromTop (kLaneHeights[l]));
+                stack.removeFromTop (4);
+            }
+        foldedPanelBox = folded ? panels : juce::Rectangle<int>();
+        compactCompose = true;
+        // Layout the same controls even while folded, then show just the summary row.
+        layoutStudioPanels (panels.withHeight (kLanesPanelHeight), true);
+        if (folded)
+        {
+            auto row = panels.reduced (10, 5);
+            row.removeFromLeft (42);
+            stylePrev.setBounds (row.removeFromLeft (22)); row.removeFromLeft (4);
+            styleBrowse.setBounds (row.removeFromLeft (170)); row.removeFromLeft (4);
+            styleNext.setBounds (row.removeFromLeft (22)); row.removeFromLeft (8);
+            genDice.setBounds (row.removeFromLeft (90)); row.removeFromLeft (12);
+            foldedVoice.setBounds (row.removeFromLeft ((row.getWidth() - 12) / 2));
+            row.removeFromLeft (12);
+            foldedGroove.setBounds (row);
+        }
+    }
+    updateComposeVisibility();
+}
+
+bool CasalEditor::lanesPanelIsFolded() const
+{
+    const int room = getHeight() - kTop - trado::ui::SongBarView::kHeightCompact - 6 - harmony->height()
+                     - 6 - kLaneHeaderHeight - kLaneRulerHeight - (hasLoopWarning ? 24 : 0) - 8 - 14 - 6 - kLanesPanelHeight;
+    return room < 32 || lanesFolded.value_or (getHeight() < 700 || room < 240);
+}
+
+void CasalEditor::layoutStudioPanels (juce::Rectangle<int> r, bool compact)
+{
+    compactCompose = compact;
     const auto column = [] (juce::Rectangle<int>& row, int width, juce::Rectangle<int>& caption)
     {
         auto col = row.removeFromLeft (width);
@@ -5554,404 +5316,191 @@ void CasalEditor::resized()
         return col.withHeight (24);
     };
 
-    const auto placeOctave = [this, &column] (juce::Rectangle<int>& row)
+    if (compactCompose)
     {
-        auto bounds = column (row, 150, octaveLabelBox);
+        // The compact Lanes panels of the approved minimum-height mockup.
+        const int styleW = (r.getWidth() - 20) * 28 / 100;
+        const int voiceW = (r.getWidth() - 20) * 38 / 100;
+        generateBox = r.removeFromLeft (styleW);
+        r.removeFromLeft (10);
+        inspectorBox = r.removeFromLeft (voiceW);
+        r.removeFromLeft (10);
+        grooveBox = r;
+    }
+    else
+    {
+        generateBox = r.removeFromLeft ((r.getWidth() - 10) * 42 / 100);
+        r.removeFromLeft (10);
+        inspectorBox = r;
+        grooveBox = inspectorBox.removeFromBottom (94);
+        inspectorBox.removeFromBottom (8);
+    }
+
+    auto style = generateBox.reduced (12, 10);
+    auto styleHeader = style.removeFromTop (18);
+    saveStyleButton.setBounds (styleHeader.removeFromRight (100));
+    styleCaptionBox = styleHeader;
+    style.removeFromTop (6);
+    if (compactCompose)
+    {
+        pad.setBounds (style.removeFromLeft (std::min (114, style.getWidth() / 3)));
+        style.removeFromLeft (10);
+    }
+    auto styleRow = style.removeFromTop (compactCompose ? 26 : 34);
+    const int arrowW = compactCompose ? 22 : 28;
+    stylePrev.setBounds (styleRow.removeFromLeft (arrowW));
+    styleRow.removeFromLeft (4);
+    styleNext.setBounds (styleRow.removeFromRight (arrowW));
+    styleRow.removeFromRight (4);
+    styleBrowse.setBounds (styleRow);
+    styleBrowse.setCompact (compactCompose ? 11.0f : 13.0f);
+    style.removeFromTop (6);
+    styleSummaryBox = style.removeFromTop (compactCompose ? 32 : 16);
+    style.removeFromTop (compactCompose ? 4 : 6);
+    if (compactCompose)
+    {
+        genDice.setBounds (style.removeFromBottom (28));
+        style.removeFromBottom (4);
+        variantBox = style.removeFromBottom (18);
+        styleDescriptionBox = {};
+    }
+    else
+    {
+        auto footer = style.removeFromBottom (34);
+        genDice.setBounds (footer.removeFromLeft (footer.getWidth() / 2));
+        footer.removeFromLeft (8);
+        variantBox = footer;
+        style.removeFromBottom (8);
+        styleDescriptionBox = style.removeFromTop (32);
+        style.removeFromTop (4);
+        pad.setBounds (style);
+    }
+    genSeedLabel.setBounds ({});
+    genDice.setFilled (true);
+
+    auto insp = inspectorBox.reduced (12, 10);
+    auto header = insp.removeFromTop (26);
+    voiceLockButton.setBounds (header.removeFromRight (100));
+    header.removeFromRight (8);
+    inspectorTabs.setBounds (header.removeFromLeft (std::min (242, header.getWidth())));
+    insp.removeFromTop (6);
+    inspectorBodyBox = insp;
+    const auto placeOct = [this] (juce::Rectangle<int> bounds)
+    {
+        octaveLabelBox = bounds.removeFromTop (14);
+        bounds = bounds.withHeight (24);
         octaveDown.setBounds (bounds.removeFromLeft (24));
         octaveUp.setBounds (bounds.removeFromRight (24));
         octaveValue.setBounds (bounds);
     };
-
-    if (composeView)
+    if (compactCompose)
     {
-        const int palH = (paletteOpen && paletteView != nullptr) ? (PaletteView::kHeight + 6) : 0;
-        const int harmonyH = 40 + 6 + palH + kChordHeight + 12;
-        harmonyCardBox = r.removeFromTop (harmonyH);
-        r.removeFromTop (8);
-
-        {
-            auto h = harmonyCardBox.reduced (10, 6);
-            auto hTop = h.removeFromTop (34);
-            harmonyLabelBox = hTop.removeFromLeft (60);
-            moreHarmonyButton.setBounds (hTop.removeFromRight (32).reduced (0, 3));
-            hTop.removeFromRight (6);
-
-            const int extraW = std::max (0, hTop.getWidth() - 1080);
-            const int keyW = 204 + std::min (40, extraW / 4);
-            const int keysW = 108 + std::min (28, extraW / 6);
-            const int shapeW = shapeSel.isVisible() ? 114 : 0;
-            const int progW = 152 + std::min (76, extraW / 3) - (shapeSel.isVisible() ? 16 : 0);
-            const int pillW = std::clamp (174 + extraW / 4 - (shapeSel.isVisible() ? 16 : 0), 154, 240);
-
-            keySel.setBounds (hTop.removeFromLeft (keyW).reduced (0, 3));
-            hTop.removeFromLeft (6);
-            composeKeysBox = hTop.removeFromLeft (keysW).reduced (0, 3);
-            hTop.removeFromLeft (6);
-            paletteToggle.setBounds (hTop.removeFromLeft (78).reduced (0, 3));
-            hTop.removeFromLeft (6);
-            progressionPrev.setBounds (hTop.removeFromLeft (24).reduced (0, 3));
-            hTop.removeFromLeft (3);
-            progressionButton.setBounds (hTop.removeFromLeft (progW).reduced (0, 3));
-            hTop.removeFromLeft (3);
-            progressionNext.setBounds (hTop.removeFromLeft (24).reduced (0, 3));
-            hTop.removeFromLeft (6);
-            captureButton.setBounds (hTop.removeFromLeft (58).reduced (0, 4));
-            hTop.removeFromLeft (6);
-            harmonizeToggle.setBounds (hTop.removeFromLeft (134).reduced (0, 3));
-            hTop.removeFromLeft (6);
-            if (shapeSel.isVisible())
-            {
-                shapeSel.setBounds (hTop.removeFromLeft (shapeW).reduced (0, 3));
-                hTop.removeFromLeft (6);
-            }
-            transportPill.setBounds (hTop.removeFromRight (std::min (pillW, hTop.getWidth())).reduced (0, 3));
-
-            h.removeFromTop (6);
-            if (paletteOpen && paletteView != nullptr)
-            {
-                paletteView->setBounds (h.removeFromTop (PaletteView::kHeight));
-                h.removeFromTop (6);
-            }
-            chordLane->setBounds (h.removeFromTop (kChordHeight));
-        }
-
-        // Studio Split: Left ~58% Play & Generate, Right ~42% Tabbed Inspector + fixed Quick Feel footer.
-        r.removeFromBottom (10);
-        const int leftW = (int) std::round ((float) (r.getWidth() - 10) * 0.58f);
-        generateBox = r.removeFromLeft (leftW);
-        r.removeFromLeft (10);
-        auto rightCol = r;
-
-        {
-            auto gb = generateBox.reduced (12, 10);
-            auto roleRow = gb.removeFromTop (26);
-            roleLabelBox = roleRow.removeFromLeft (42);
-            saveStyleButton.setBounds (roleRow.removeFromRight (104));
-            roleRow.removeFromRight (8);
-            roleChips.setBounds (roleRow);
-            gb.removeFromTop (10);
-
-            composePreviewBox = gb.removeFromBottom (110);
-            openLanesButton.setBounds (composePreviewBox.getRight() - 112, composePreviewBox.getY() + 4, 104, 18);
-            gb.removeFromBottom (10);
-
-            const int padSide = std::clamp (std::min (gb.getHeight() - 18, (int) ((float) gb.getWidth() * 0.48f)), 184, 318);
-            auto padCol = gb.removeFromLeft (padSide);
-            padCaptionBox = padCol.removeFromTop (18);
-            pad.setBounds (padCol.removeFromTop (padSide));
-            gb.removeFromLeft (14);
-
-            auto controls = gb;
-            controls.removeFromTop (18);
-            auto styleRow = controls.removeFromTop (34);
-            styleNext.setBounds (styleRow.removeFromRight (28));
-            styleRow.removeFromRight (4);
-            stylePrev.setBounds (styleRow.removeFromLeft (28));
-            styleRow.removeFromLeft (4);
-            styleBrowse.setBounds (styleRow);
-            controls.removeFromTop (6);
-            styleSummaryBox = controls.removeFromTop (22);
-            controls.removeFromTop (8);
-            auto diceRow = controls.removeFromBottom (32);
-            controls.removeFromBottom (8);
-            recipeBox = controls;
-            genDice.setBounds (diceRow.removeFromRight (118));
-            diceRow.removeFromRight (8);
-            genSeedLabel.setJustificationType (juce::Justification::centredRight);
-            genSeedLabel.setBounds (diceRow.removeFromRight (64));
-        }
-
-        quickFeelBox = rightCol.removeFromBottom (96);
-        rightCol.removeFromBottom (8);
-        inspectorBox = rightCol;
-        {
-            auto qf = quickFeelBox.reduced (12, 10);
-            auto qfHeader = qf.removeFromTop (16);
-            quickFeelSummaryBox = qfHeader.withTrimmedLeft (90);
-            qf.removeFromTop (6);
-            auto swingRow = qf.removeFromTop (24);
-            swingLabelBox = swingRow.removeFromLeft (62);
-            swing.setBounds (swingRow);
-            qf.removeFromTop (6);
-            auto velRow = qf.removeFromTop (24);
-            velocityLabelBox = velRow.removeFromLeft (62);
-            velocity.setBounds (velRow);
-        }
-        {
-            auto insp = inspectorBox.reduced (12, 10);
-            auto tabHeader = insp.removeFromTop (30);
-            voiceLockButton.setBounds (tabHeader.removeFromRight (casal::ui::LockButton::kWidth).withSizeKeepingCentre (casal::ui::LockButton::kWidth, casal::ui::LockButton::kHeight));
-            tabHeader.removeFromRight (8);
-            inspectorTabs.setBounds (tabHeader);
-            insp.removeFromTop (14);
-            inspectorBodyBox = insp;
-
-            // VOICE tab layout
-            {
-                auto body = inspectorBodyBox;
-                auto row1 = body.removeFromTop (38);
-                body.removeFromTop (22);
-                auto row2 = body.removeFromTop (38);
-                body.removeFromTop (22);
-                auto row3 = body.removeFromTop (38);
-                body.removeFromTop (22);
-                auto row4 = body.removeFromTop (38);
-
-                const int playAsW = std::min (198, std::max (168, row1.getWidth() - 180));
-                const int chipW = playAsW / 3;
-                auto playAs = column (row1, chipW * 3, playAsLabelBox);
-                for (auto& chip : playAsChips)
-                    chip.setBounds (playAs.removeFromLeft (chipW));
-                auto octBounds = column (row1, std::min (190, row1.getWidth()), octaveLabelBox);
-                octaveDown.setBounds (octBounds.removeFromLeft (24));
-                octaveUp.setBounds (octBounds.removeFromRight (24));
-                octaveValue.setBounds (octBounds);
-
-                registerStrip.setBounds (column (row2, row2.getWidth(), registerLabelBox));
-
-                const int halfW = (row3.getWidth() - 12) / 2;
-                voicingSel.setBounds (column (row3, halfW, voicingLabelBox));
-                voiceLeading.setBounds (column (row3, row3.getWidth(), smoothLabelBox));
-
-                strumSel.setBounds (column (row4, halfW, strumLabelBox));
-                passingSel.setBounds (column (row4, row4.getWidth(), passingLabelBox));
-            }
-            // GROOVE & CLOCK tab layout
-            {
-                auto body = inspectorBodyBox;
-                rateLabelBox = body.removeFromTop (14);
-                body.removeFromTop (4);
-                auto chipsRow = body.removeFromTop (30);
-                const int chipW = (chipsRow.getWidth() - 4 * (kNumRates - 1)) / kNumRates;
-                for (int i = 0; i < kNumRates; ++i)
-                {
-                    rateChips[(size_t) i].setBounds (chipsRow.removeFromLeft (chipW));
-                    chipsRow.removeFromLeft (4);
-                }
-                body.removeFromTop (18);
-                auto lenCycleRow = body.removeFromTop (40);
-                const int halfW = (lenCycleRow.getWidth() - 12) / 2;
-                lengthSel.setBounds (column (lenCycleRow, halfW, stepsLabelBox));
-                composeCycleCard.setBounds (column (lenCycleRow, lenCycleRow.getWidth(), cycleLabelBox));
-
-                body.removeFromTop (18);
-                humanizeCaptionBox = body.removeFromTop (14);
-                body.removeFromTop (4);
-                auto humRow = body.removeFromTop (24);
-                auto hLeft = humRow.removeFromLeft ((humRow.getWidth() - 10) / 2);
-                humRow.removeFromLeft (10);
-                humanTimeLabelBox = hLeft.removeFromLeft (36);
-                humanTime.setBounds (hLeft);
-                humanVelocityLabelBox = humRow.removeFromLeft (50);
-                humanVelocity.setBounds (humRow);
-
-                body.removeFromTop (18);
-                auto clockRow = body.removeFromTop (40);
-                composeClockToggle.setBounds (column (clockRow, 152, clockModeLabelBox));
-                clockLoopStatusBox = clockRow.withTrimmedTop (14).withHeight (24);
-                loopWarnButton.setBounds (clockLoopStatusBox);
-            }
-            // SYNTH · CC tab layout
-            {
-                auto body = inspectorBodyBox;
-                auto synthRow = body.removeFromTop (40);
-                const int halfW = (synthRow.getWidth() - 12) / 2;
-                composeSynthProfileBox.setBounds (column (synthRow, halfW, synthProfileLabelBox));
-                synthInfoValueBox = column (synthRow, synthRow.getWidth(), synthInfoLabelBox);
-
-                body.removeFromTop (16);
-                ccLanesLabelBox = body.removeFromTop (14);
-                body.removeFromTop (6);
-                for (int i = 0; i < kCcLanes; ++i)
-                {
-                    ccRows[(size_t) i]->setBounds (body.removeFromTop (48));
-                    body.removeFromTop (10);
-                }
-            }
-        }
-        updateComposeVisibility();
-        return;
+        auto row1 = insp.removeFromTop (38);
+        insp.removeFromTop (4);
+        auto row2 = insp.removeFromTop (38);
+        insp.removeFromTop (4);
+        auto row3 = insp.removeFromTop (38);
+        auto smooth = row1.removeFromRight (86);
+        voiceLeading.setBounds (column (smooth, smooth.getWidth(), smoothLabelBox));
+        row1.removeFromRight (8);
+        placeOct (row1.removeFromRight (80));
+        row1.removeFromRight (8);
+        auto play = column (row1, row1.getWidth(), playAsLabelBox);
+        const int chipW = play.getWidth() / 3;
+        for (auto& chip : playAsChips) chip.setBounds (play.removeFromLeft (chipW));
+        const int half = (row2.getWidth() - 10) / 2;
+        registerStrip.setBounds (column (row2, half, registerLabelBox));
+        voicingSel.setBounds (column (row2, row2.getWidth(), voicingLabelBox));
+        strumSel.setBounds (column (row3, half, strumLabelBox));
+        passingSel.setBounds (column (row3, row3.getWidth(), passingLabelBox));
     }
-
-    keyBox = r.removeFromTop (kKeyHeight); // the key only: tonic, scale, keys, palette toggle, and on the right the loop warning + cycle
-    r.removeFromTop (6);
+    else
     {
-        auto k = keyBox.reduced (10, 6);
-        cycleTitleBox = k.removeFromRight (92); // a click on it opens the Cycle window
-        k.removeFromRight (10);
-        loopWarnButton.setBounds (k.removeFromRight (214).reduced (0, 1));
-        k.removeFromLeft (40);
-        keySel.setBounds (k.removeFromLeft (300).withHeight (28).withY (keyBox.getCentreY() - 14));
-        // Palette drawer toggle and MIDI Bind quick button sit cleanly right of the 12-key mini-keyboard.
-        paletteToggle.setBounds (keysArea().getRight() + 12, keyBox.getY() + 7, 88, keyBox.getHeight() - 14);
-        midiBindToggle.setBounds (paletteToggle.getRight() + 8, keyBox.getY() + 7, 82, keyBox.getHeight() - 14);
+        // Two rows as in Compose; extra height is shared above and between them.
+        const int gap = std::max (0, (insp.getHeight() - 76) / 3);
+        insp.removeFromTop (gap);
+        auto row1 = insp.removeFromTop (38);
+        insp.removeFromTop (gap);
+        auto row2 = insp.removeFromTop (38);
+        placeOct (row1.removeFromRight (88));
+        row1.removeFromRight (12);
+        auto play = column (row1, std::min (212, row1.getWidth() / 2), playAsLabelBox);
+        const int chipW = play.getWidth() / 3;
+        for (auto& chip : playAsChips) chip.setBounds (play.removeFromLeft (chipW));
+        registerStrip.setBounds (column (row1, row1.getWidth(), registerLabelBox));
+        auto smooth = row2.removeFromRight (88);
+        voiceLeading.setBounds (column (smooth, smooth.getWidth(), smoothLabelBox));
+        row2.removeFromRight (10);
+        const int third = (row2.getWidth() - 24) / 3;
+        voicingSel.setBounds (column (row2, third, voicingLabelBox));
+        strumSel.setBounds (column (row2, third, strumLabelBox));
+        passingSel.setBounds (column (row2, row2.getWidth(), passingLabelBox));
     }
-    if (paletteOpen && paletteView != nullptr)
-    {
-        paletteView->setBounds (r.removeFromTop (PaletteView::kHeight));
-        r.removeFromTop (6);
-    }
-    chordBarBox = r.removeFromTop (kChordBarHeight); // what the chords are: progression, how each degree becomes a chord, how long each lasts
-    r.removeFromTop (6);
-    {
-        auto k = chordBarBox.reduced (10, 5);
-        saveProgButton.setBounds (k.removeFromRight (88));
-        k.removeFromRight (6);
-        rotateChordsButton.setBounds (k.removeFromRight (74));
-        k.removeFromRight (10);
-        harmonyLabelBox = k.removeFromLeft (92).withTrimmedLeft (0); // the caption CHORDS (aligned with the lane's name below)
-        // The progression's name gives way (250 down to 170) so the selectors on its right keep their width when the window is narrow.
-        const int fixedWidth = 30 + 4 + 4 + 30 + 16 + 190 + 6 + (shapeSel.isVisible() ? 176 : 0) + 10 + 92 + 176;
-        progressionPrev.setBounds (k.removeFromLeft (30));
-        k.removeFromLeft (4);
-        progressionButton.setBounds (k.removeFromLeft (juce::jlimit (170, 250, k.getWidth() - fixedWidth + 30)));
-        k.removeFromLeft (4);
-        progressionNext.setBounds (k.removeFromLeft (30));
-        k.removeFromLeft (16);
-        harmonizeToggle.setBounds (k.removeFromLeft (190));
-        k.removeFromLeft (6);
-        if (shapeSel.isVisible())
-        {
-            shapeSel.setBounds (k.removeFromLeft (170));
-            k.removeFromLeft (6);
-        }
-        k.removeFromLeft (10);
-        auto stepsBox = k.removeFromLeft (std::min (k.getWidth(), 270));
-        stepsLabelBox = stepsBox.removeFromLeft (92);
-        lengthSel.setBounds (stepsBox.removeFromLeft (std::min (stepsBox.getWidth(), 176)));
-    }
-    chordLane->setBounds (r.removeFromTop (kChordHeight));
-    captureButton.setBounds (chordLane->getX() + 10, chordLane->getBottom() - 26, 88, 20);
-    r.removeFromTop (6);
+    for (auto* sel : { &voicingSel, &strumSel, &passingSel })
+        sel->setCompact (20, 3, 11.0f);
 
+    // The Synth tab uses the same inspector space; Groove stays visible below/beside it.
+    auto synth = inspectorBodyBox;
+    auto synthRow = synth.removeFromTop (38);
+    composeSynthProfileBox.setBounds (column (synthRow, (synthRow.getWidth() - 12) / 2, synthProfileLabelBox));
+    synthInfoValueBox = column (synthRow, synthRow.getWidth(), synthInfoLabelBox);
+    synth.removeFromTop (4);
+    ccLanesLabelBox = synth.getHeight() >= 102 ? synth.removeFromTop (14) : juce::Rectangle<int>();
+    const int ccH = std::clamp ((synth.getHeight() - 8) / kCcLanes, 20, 48);
+    for (auto& row : ccRows) { row->setBounds (synth.removeFromTop (ccH)); synth.removeFromTop (4); }
+
+    auto groove = grooveBox.reduced (12, compactCompose ? 10 : 4);
+    auto rateRow = groove.removeFromTop (24);
+    rateLabelBox = rateRow.removeFromLeft (compactCompose ? 132 : 128);
+    const int rateW = rateRow.getWidth() / kNumRates;
+    for (auto& chip : rateChips) chip.setBounds (rateRow.removeFromLeft (rateW));
+    const auto slider = [] (juce::Rectangle<int> row, juce::Rectangle<int>& label, juce::Slider& control, int labelW)
     {
-        composePreviewBox = {};
-
-        voiceBox = r.removeFromTop (kVoiceHeight);
-        voiceLockButton.setBounds (voiceBox.getX() + 76, voiceBox.getY() + 6, casal::ui::LockButton::kWidth, casal::ui::LockButton::kHeight);
-        r.removeFromTop (6);
-        {
-            // Two lines, each control with its caption above it (14 of caption, 24 of control; 100 px in all).
-            // Top: Play as, Spread, Strum, Passing chord (wide, so no name is cut). Bottom: Range (a wide keyboard) and Chord changes.
-            auto area = voiceBox.withTrimmedLeft (112).reduced (0, 8).withTrimmedRight (14);
-            auto vTop = area.removeFromTop (38);
-            area.removeFromTop (8);
-            auto bottom = area.removeFromTop (38);
-            auto playAs = column (vTop, 3 * 66, playAsLabelBox);
-            for (auto& chip : playAsChips)
-                chip.setBounds (playAs.removeFromLeft (66));
-            const int comboWidth = std::clamp ((vTop.getWidth() - 28) / 3, 150, 300); // what is left of the line is shared by the three combos
-            voicingSel.setBounds (column (vTop, comboWidth, voicingLabelBox));
-            strumSel.setBounds (column (vTop, comboWidth, strumLabelBox));
-            passingSel.setBounds (column (vTop, comboWidth, passingLabelBox));
-            const int rangeWidth = std::clamp (bottom.getWidth() - 24 - 130 - 150, casal::ui::RangeStrip::kStripWidth + casal::ui::RangeStrip::kLabelWidth, 520);
-            registerStrip.setBounds (column (bottom, rangeWidth, registerLabelBox));
-            placeOctave (bottom);
-            voiceLeading.setBounds (column (bottom, 130, smoothLabelBox));
-        }
-        // The footer keeps its place at the bottom; what is between the voice row and the footer is the scrolling lane stack.
-        r.removeFromBottom (8);
-        auto genRow = r.removeFromBottom (kGenerateHeight); // the footer is one row now: Clock, Generate, Pattern
-        r.removeFromBottom (6);
-        const int contentHeight = laneContentHeight();
-        const bool scrolls = contentHeight > r.getHeight();
-        laneViewport.setBounds (r);
-        laneHolder.setSize (r.getWidth() - (scrolls ? kScrollBar : 0), contentHeight);
-        auto stack = laneHolder.getLocalBounds();
-        stack.removeFromTop (kLaneRulerHeight + 4); // room for the 32-step ruler painted in laneHolder.onPaint
-        const auto place = [&] (int l)
-        {
-            if (! pattern().laneOn (l))
-                return;
-            lanes[(size_t) l]->setBounds (stack.removeFromTop (kLaneHeights[l]));
-            stack.removeFromTop (6);
-        };
-        for (int l = 0; l < Hold; ++l)
-            place (l);
-
-        auto chipRow = stack.removeFromTop (kChipsHeight);
-        stack.removeFromTop (6);
-        chipsLabelBox = chipRow.removeFromLeft (112).withTrimmedLeft (10); // the label sits in the lanes' header column
-        const int chipW = chipRow.getWidth() / (kLanes - Hold);
-        for (int l = Hold; l < kLanes; ++l)
-            chips[(size_t) l].setBounds (chipRow.removeFromLeft (chipW).reduced (3, 2));
-        for (int l = Hold; l < kLanes; ++l)
-            place (l);
-        clockBox = genRow.removeFromLeft (370);
-        genRow.removeFromLeft (6);
-        generateBox = genRow; // Undo and Redo moved to the title bar
-        {
-            auto gb = generateBox.reduced (10, 0).withTrimmedTop (26).withTrimmedBottom (10);
-            pad.setBounds (gb.removeFromLeft (220));
-            gb.removeFromLeft (14);
-            auto controls = gb.removeFromLeft (std::min (gb.getWidth(), 300));
-            recipeBox = gb.withTrimmedLeft (16); // what the recipe did: the figure the seed chose and the voice of the style
-            controls.removeFromTop (14);         // the caption STYLE, as Trado's panel has it
-            auto styleRow = controls.removeFromTop (34);
-            styleNext.setBounds (styleRow.removeFromRight (28));
-            styleRow.removeFromRight (4);
-            stylePrev.setBounds (styleRow.removeFromLeft (28));
-            styleRow.removeFromLeft (4);
-            styleBrowse.setBounds (styleRow);
-            styleSummaryBox = controls.removeFromTop (18);
-            controls.removeFromTop (10);
-            auto last = controls.removeFromTop (28);
-            genDice.setBounds (last.removeFromLeft (92)); // Reroll: another seed (and perhaps another variant) of the same style
-            last.removeFromLeft (10);
-            genSeedLabel.setJustificationType (juce::Justification::centredLeft);
-            genSeedLabel.setBounds (last);
-        }
-    }
-
-    // Clock: the rate as six chips, then Swing and Velocity as labelled sliders. The channel, Advance and the MIDI input live in Settings.
-    saveStyleButton.setBounds (generateBox.getRight() - 108, generateBox.getY() + 4, 98, 18);
-    auto c = clockBox.reduced (10, 0).withTrimmedTop (22);
-    rateLabelBox = c.removeFromTop (12);                     // the caption STEP LENGTH over the six chips
-    c.removeFromTop (2);
-    auto chipsRow = c.removeFromTop (32);
-    const int chipWidth = (chipsRow.getWidth() - 4 * (kNumRates - 1)) / kNumRates;
-    for (int i = 0; i < kNumRates; ++i)
+        label = row.removeFromLeft (labelW);
+        control.setBounds (row);
+    };
+    groove.removeFromTop (4);
+    if (compactCompose)
     {
-        rateChips[(size_t) i].setBounds (chipsRow.removeFromLeft (chipWidth));
-        chipsRow.removeFromLeft (4);
+        const int rowH = std::min (32, groove.getHeight() / 4);
+        slider (groove.removeFromTop (rowH), swingLabelBox, swing, 120);
+        slider (groove.removeFromTop (rowH), velocityLabelBox, velocity, 120);
+        slider (groove.removeFromTop (rowH), humanTimeLabelBox, humanTime, 120);
+        slider (groove.removeFromTop (rowH), humanVelocityLabelBox, humanVelocity, 120);
     }
-    c.removeFromTop (8);
-    auto swingRow = c.removeFromTop (26);
-    swingLabelBox = swingRow.removeFromLeft (62);
-    swing.setBounds (swingRow);
-    c.removeFromTop (4);
-    auto velocityRow = c.removeFromTop (26);
-    velocityLabelBox = velocityRow.removeFromLeft (62);
-    velocity.setBounds (velocityRow);
-    c.removeFromTop (8);
-    humanizeCaptionBox = c.removeFromTop (12);               // the two Humanize sliders share one row: time and velocity
-    c.removeFromTop (2);
-    auto humanizeRow = c.removeFromTop (26);
-    auto left = humanizeRow.removeFromLeft ((humanizeRow.getWidth() - 8) / 2);
-    humanizeRow.removeFromLeft (8);
-    humanTimeLabelBox = left.removeFromLeft (34);
-    humanTime.setBounds (left);
-    humanVelocityLabelBox = humanizeRow.removeFromLeft (44);
-    humanVelocity.setBounds (humanizeRow);
-    updateComposeVisibility();
+    else
+    {
+        auto topRow = groove.removeFromTop (28);
+        auto left = topRow.removeFromLeft ((topRow.getWidth() - 12) / 2);
+        topRow.removeFromLeft (12);
+        slider (left, swingLabelBox, swing, 64);
+        slider (topRow, velocityLabelBox, velocity, 64);
+        auto bottom = groove.removeFromTop (28);
+        left = bottom.removeFromLeft ((bottom.getWidth() - 12) / 2);
+        bottom.removeFromLeft (12);
+        slider (left, humanTimeLabelBox, humanTime, 120);
+        slider (bottom, humanVelocityLabelBox, humanVelocity, 120);
+    }
+    velocityControlBox = velocity.getBounds();
 }
 
 void CasalEditor::updateComposeVisibility()
 {
-    const bool voice = ! composeView || activeComposeTab == casal::ui::ComposeTab::Voice;
-    const bool groove = ! composeView || activeComposeTab == casal::ui::ComposeTab::Groove;
-    const bool synth = composeView && activeComposeTab == casal::ui::ComposeTab::Synth;
+    const bool open = composeView || ! lanesPanelIsFolded();
+    const bool voice = open && activeComposeTab == casal::ui::ComposeTab::Voice;
+    const bool synth = open && activeComposeTab == casal::ui::ComposeTab::Synth;
 
     laneViewport.setVisible (! composeView);
     openLanesButton.setVisible (composeView);
-    roleChips.setVisible (composeView);
-    transportPill.setVisible (composeView);
-    moreHarmonyButton.setVisible (composeView);
-    inspectorTabs.setVisible (composeView);
-
-    midiBindToggle.setVisible (! composeView);
-    rotateChordsButton.setVisible (! composeView);
-    saveProgButton.setVisible (! composeView);
+    transportPill.setVisible (true);
+    inspectorTabs.setVisible (open);
+    foldPanels.setVisible (! composeView);
+    foldedVoice.setVisible (! open);
+    foldedGroove.setVisible (! open);
+    for (int l = Hold; l < kLanes; ++l) chips[(size_t) l].setVisible (! composeView);
+    pad.setVisible (open);
+    saveStyleButton.setVisible (open);
+    genSeedLabel.setVisible (false);
 
     for (auto& chip : playAsChips)
         chip.setVisible (voice);
@@ -5965,21 +5514,35 @@ void CasalEditor::updateComposeVisibility()
     passingSel.setVisible (voice);
 
     for (auto& chip : rateChips)
-        chip.setVisible (groove);
-    lengthSel.setVisible (groove);
-    humanTime.setVisible (groove);
-    humanVelocity.setVisible (groove);
-    composeCycleCard.setVisible (composeView && groove);
-    composeClockToggle.setVisible (composeView && groove);
-    loopWarnButton.setVisible (hasLoopWarning && groove);
+        chip.setVisible (open);
+    humanTime.setVisible (open);
+    humanVelocity.setVisible (open);
+    composeCycleCard.setVisible (true);
+    loopWarnButton.setVisible (hasLoopWarning);
+    voiceLockButton.setVisible (voice);
+    updateVelocityControl();
 
     composeSynthProfileBox.setVisible (synth);
     for (auto& row : ccRows)
         if (row != nullptr)
             row->setVisible (synth);
 
-    swing.setVisible (true);
-    velocity.setVisible (true);
+    swing.setVisible (open);
+    velocity.setVisible (open);
+    velocityLaneButton.setVisible (open && pattern().laneOn (Velocity));
+}
+
+void CasalEditor::updateVelocityControl()
+{
+    const bool lane = pattern().laneOn (Velocity);
+    velocity.setEnabled (! lane);
+    velocity.setAlpha (lane ? 0.4f : 1.0f);
+    const auto textBox = lane ? juce::Slider::NoTextBox : juce::Slider::TextBoxRight;
+    if (velocity.getTextBoxPosition() != textBox)
+        velocity.setTextBoxStyle (textBox, false, 62, 24);
+    velocity.setBounds (lane ? velocityControlBox.withTrimmedRight (64) : velocityControlBox);
+    velocityLaneButton.setBounds (velocityControlBox.withTrimmedLeft (std::max (0, velocityControlBox.getWidth() - 62)).withSizeKeepingCentre (58, 22));
+    velocityLaneButton.setVisible (lane && (composeView || ! lanesPanelIsFolded()));
 }
 
 void CasalEditor::selectComposeTab (casal::ui::ComposeTab tab)
@@ -5989,72 +5552,6 @@ void CasalEditor::selectComposeTab (casal::ui::ComposeTab tab)
     updateComposeVisibility();
     updateComposeStatus();
     repaint (inspectorBox);
-}
-
-void CasalEditor::syncRoleChipsFromFilter()
-{
-    const auto it = styleFilter.facets.find ("Role");
-    if (it == styleFilter.facets.end() || it->second.empty())
-        roleChips.setSelectedRole ({});
-    else if (it->second.size() == 1)
-        roleChips.setSelectedRole (*it->second.begin());
-    else
-        roleChips.setSelectedRole ("__multi__");
-}
-
-void CasalEditor::applyComposeRoleFilter (const std::string& role)
-{
-    if (role.empty())
-        styleFilter.facets.erase ("Role");
-    else
-        styleFilter.facets["Role"] = { role };
-    if (casalProcessor.keepBrowserViews)
-        browserviews::save (casalProcessor.browserViews);
-}
-
-void CasalEditor::showHarmonyMoreMenu()
-{
-    juce::PopupMenu menu;
-    menu.addItem (1, "MIDI Bind (1-finger chords)", true, bank.getBindOn());
-    menu.addSeparator();
-    menu.addItem (2, "Rotate chords forward");
-    menu.addItem (3, "Rotate chords backward");
-    menu.addSeparator();
-    menu.addItem (4, "Default chord length...");
-    menu.addItem (5, "Save progression...");
-    menu.addItem (6, "Cycle details...");
-    menu.showMenuAsync (juce::PopupMenu::Options().withTargetComponent (&moreHarmonyButton),
-                        [safe = juce::Component::SafePointer<CasalEditor> (this)] (int result)
-                        {
-                            if (safe == nullptr || result == 0)
-                                return;
-                            if (result == 1)
-                            {
-                                const bool next = ! safe->bank.getBindOn();
-                                safe->bank.setBindOn (next);
-                                if (next)
-                                {
-                                    safe->bank.setTransposeOn (false);
-                                    safe->bank.setFollowOn (false);
-                                }
-                                safe->midiBindToggle.setToggleState (next, juce::dontSendNotification);
-                                if (safe->paletteView != nullptr)
-                                    safe->paletteView->setShowBindKeys (next);
-                                safe->shownPaletteSig = 0;
-                                safe->refreshPalette();
-                                safe->refreshControls();
-                            }
-                            else if (result == 2)
-                                safe->rotateChordLane (+1);
-                            else if (result == 3)
-                                safe->rotateChordLane (-1);
-                            else if (result == 4)
-                                safe->openBrowser (BrowserKind::Length);
-                            else if (result == 5)
-                                safe->saveProgressionDialog();
-                            else if (result == 6)
-                                safe->openCycleWindow();
-                        });
 }
 
 void CasalEditor::showComposeCcMenu (int lane, juce::Component& target)
@@ -6085,23 +5582,20 @@ void CasalEditor::showComposeCcMenu (int lane, juce::Component& target)
         all.addSubMenu (juce::String (group * 32) + " - " + juce::String (group * 32 + 31), numbers);
     }
     menu.addSubMenu ("All numbers", all);
-    menu.showMenuAsync (juce::PopupMenu::Options().withTargetComponent (&target),
-                        [safe = juce::Component::SafePointer<CasalEditor> (this), lane] (int r)
-                        {
-                            if (safe == nullptr || r < 1000)
-                                return;
-                            ccnames::assign (safe->pattern(), lane, r - 1000, casal::synth::active (safe->bank, safe->synthTable));
-                            safe->updateComposeStatus();
-                            if (lane >= 0 && lane < kLanes && safe->lanes[(size_t) lane] != nullptr)
-                                safe->lanes[(size_t) lane]->repaint();
-                        });
+    trado::ui::menus::show (menu, *this, juce::PopupMenu::Options().withTargetComponent (&target),
+                                         [safe = juce::Component::SafePointer<CasalEditor> (this), lane] (int r)
+                                         {
+                                             if (safe == nullptr || r < 1000)
+                                                 return;
+                                             ccnames::assign (safe->pattern(), lane, r - 1000, casal::synth::active (safe->bank, safe->synthTable));
+                                             safe->updateComposeStatus();
+                                             if (lane >= 0 && lane < kLanes && safe->lanes[(size_t) lane] != nullptr)
+                                                 safe->lanes[(size_t) lane]->repaint();
+                                         });
 }
 
 void CasalEditor::updateComposeStatus()
 {
-    if (! composeView)
-        return;
-
     const auto& pat = pattern();
     const auto snap = pat.snapshot();
     const long long globalStep = casalProcessor.getDisplayStep();
@@ -6121,16 +5615,45 @@ void CasalEditor::updateComposeStatus()
     const juce::String synthName = activeSynth != nullptr ? juce::String::fromUTF8 (activeSynth->name.c_str()) : juce::String();
     transportPill.setStatus (playing, chordText, stepOneBased, gateLen, snap.channel, synthName);
 
-    const bool grooveMod = snap.rate != Rate16 || snap.humanizeTime > 0 || snap.humanizeVelocity > 0
-                        || bank.getClockMode() == ClockFree || snap.stepsPerChord != 16;
-    inspectorTabs.setGrooveModified (grooveMod);
+    uint64_t rulerSig = 1469598103934665603ull;
+    const auto mix = [&rulerSig] (int value) { rulerSig = (rulerSig ^ (uint64_t) (value + 1)) * 1099511628211ull; };
+    mix (snap.root); mix (snap.mode); mix (snap.harmonize); mix (snap.shape); mix (snap.stepsPerChord); mix (snap.chordLength);
+    for (int c = 0; c < snap.chordLength; ++c)
+    {
+        mix (snap.chordDegree[(size_t) c]); mix (snap.chordQuality[(size_t) c]); mix (snap.chordSteps[(size_t) c]);
+    }
+    if (rulerSig != shownRulerSig) { shownRulerSig = rulerSig; if (! composeView) repaint (laneRulerBox); }
+    bool relayout = false;
+    for (int lane = Cc1; lane < Cc1 + kCcLanes; ++lane)
+    {
+        const auto text = "CC " + (pat.ccNumber (lane) == kCcOff ? juce::String::fromUTF8 ("–") : juce::String (pat.ccNumber (lane)));
+        auto& chip = chips[(size_t) lane];
+        if (chip.getButtonText() != text) { chip.setButtonText (text); relayout = true; }
+    }
+    const auto playedVoice = pat.playedVoice();
+    const int v = std::max (0, voicing.getSelectedId() - 1);
+    const auto voiceName = playedVoice.voiceMode == VoiceChord ? juce::String ("Chords") : playAsChips[1].getToggleState() ? juce::String ("Arpeggio") : juce::String ("Notes");
+    foldedVoice.setButtonText ("VOICE " + voiceName + trado::ui::dot() + (playedVoice.voiceMode == VoiceChord ? voicing.getItemText (v) + trado::ui::dot() : juce::String())
+                               + juce::String (juce::MidiMessage::getMidiNoteName (playedVoice.registerLow, true, true, 3)) + " - "
+                               + juce::String (juce::MidiMessage::getMidiNoteName (playedVoice.registerHigh, true, true, 3)));
+    foldedGroove.setButtonText ("GROOVE " + juce::String (kRateNames[pat.getRate()]) + trado::ui::dot() + "swing " + juce::String (pat.getSwing()) + " %"
+                               + trado::ui::dot() + (pat.laneOn (Velocity) ? "velocity by lane" : "velocity " + juce::String (pat.getVelocity())));
+    if (relayout && ! composeView) resized();
+    int ccCount = 0;
+    for (int lane = Cc1; lane < Cc1 + kCcLanes; ++lane)
+        if (pat.laneOn (lane) && pat.ccNumber (lane) != kCcOff) ++ccCount;
+    inspectorTabs.setCcCount (ccCount);
+    updateVelocityControl();
 
     const auto steps = cycleSteps (snap);
     const auto bars = cycleBars (snap);
     const auto barsText = steps >= kCycleCap ? juce::String ("practically never")
                                              : (bars == std::floor (bars) ? juce::String ((int) bars) : juce::String (bars, 2))
                                                + (bars == 1.0 ? " bar" : " bars");
-    const auto stepsText = steps >= kCycleCap ? juce::String ("long") : juce::String (steps) + " steps";
+    juce::StringArray lengths;
+    for (int lane = 0; lane < kLanes; ++lane)
+        if (pat.laneOn (lane)) lengths.addIfNotAlreadyThere (juce::String (pat.length (lane)));
+    const auto stepsText = "Lanes " + lengths.joinIntoString (trado::ui::dot());
     composeCycleCard.setSummary (barsText, stepsText);
 
     if (activeComposeTab == casal::ui::ComposeTab::Synth)
@@ -6141,266 +5664,183 @@ void CasalEditor::updateComposeStatus()
 
 void CasalEditor::paintComposeStudioSplit (juce::Graphics& g)
 {
-    const auto drawCard = [&] (const juce::Rectangle<int>& box)
+    const auto card = [&g] (juce::Rectangle<int> box)
     {
-        if (box.isEmpty())
-            return;
         g.setColour (panel);
         g.fillRoundedRectangle (box.toFloat(), 8.0f);
         g.setColour (line);
         g.drawRoundedRectangle (box.toFloat().reduced (0.5f), 8.0f, 1.0f);
     };
-
-    drawCard (harmonyCardBox);
-    drawCard (generateBox);
-    drawCard (inspectorBox);
-    drawCard (quickFeelBox);
-
-    g.setColour (dim);
-    g.setFont (juce::FontOptions (10.0f, juce::Font::bold));
-    g.drawText ("HARMONY", harmonyLabelBox, juce::Justification::centredLeft);
-    g.drawText ("ROLE", roleLabelBox, juce::Justification::centredLeft);
-
-    // XY Pad header: Complexity x Intensity + pill-framed coordinates (Compose Option B).
-    if (! padCaptionBox.isEmpty())
+    card (generateBox);
+    card (compactCompose ? inspectorBox : inspectorBox.getUnion (grooveBox));
+    if (compactCompose) card (grooveBox);
+    else
     {
-        auto cap = padCaptionBox;
-        const auto coordPill = cap.removeFromRight (72).reduced (0, 1).toFloat();
-        g.setColour (cellOff);
-        g.fillRoundedRectangle (coordPill, 4.0f);
-        g.setColour (rhythm.withAlpha (0.45f));
-        g.drawRoundedRectangle (coordPill.reduced (0.5f), 4.0f, 1.0f);
-        g.setColour (accent);
-        g.setFont (juce::FontOptions (10.0f, juce::Font::bold));
-        g.drawText ("X " + juce::String (pad.getX()) + juce::String::fromUTF8 (" \xc2\xb7 Y ") + juce::String (pad.getY()),
-                    coordPill, juce::Justification::centred, false);
-
-        g.setColour (dim.brighter (0.10f));
-        g.setFont (juce::FontOptions (9.5f, juce::Font::bold));
-        g.drawText ("COMPLEXITY " + juce::String::fromUTF8 ("\xc3\x97") + " INTENSITY", cap, juce::Justification::centredLeft);
-    }
-
-    // Style caption + follows-chords cue + tag pills (Compose Option B).
-    {
-        const auto caption = styleSummaryBox.withY (styleBrowse.getY() - 16).withHeight (14);
-        g.setColour (dim.brighter (0.10f));
-        g.setFont (juce::FontOptions (9.5f, juce::Font::bold));
-        g.drawText ("STYLE", caption.withTrimmedRight (140), juce::Justification::centredLeft);
-
-        const bool follows = pattern().getVoiceMode() == VoiceChord || pattern().getPitchMode (PitchA) == PitchChord;
-        g.setColour (follows ? melodyA : dim);
-        g.setFont (juce::FontOptions (10.5f));
-        g.drawText (follows ? "Follows shared chords" : "Ignores chords", caption.withTrimmedLeft (56), juce::Justification::centredRight);
-
-        const int index = styleBox.getSelectedId() - 1;
-        if (index >= 0 && index < library->styles.size())
-        {
-            const auto& style = library->styles.items[(size_t) index];
-            juce::StringArray pills;
-            const juce::String cat = juce::String::fromUTF8 (library->styles.names.category[(size_t) index].c_str());
-            if (cat.isNotEmpty())
-                pills.add (cat.substring (0, 1).toUpperCase() + cat.substring (1));
-            for (const auto& t : style.tags)
-                if (pills.size() < 4)
-                    pills.add (juce::String::fromUTF8 (t.c_str()));
-            if (style.energy > 0)
-                pills.add ("Energy " + juce::String (style.energy) + "/5");
-
-            auto row = styleSummaryBox;
-            const juce::Font pillFont (juce::FontOptions (10.5f));
-            g.setFont (pillFont);
-            for (int i = 0; i < pills.size(); ++i)
-            {
-                const int w = std::min (row.getWidth(), juce::roundToInt (juce::GlyphArrangement::getStringWidth (pillFont, pills[i])) + 14);
-                if (w < 24 || row.getWidth() < w)
-                    break;
-                const auto pill = row.removeFromLeft (w).reduced (0, 1).toFloat();
-                row.removeFromLeft (5);
-                g.setColour (i == 0 ? rhythm.withAlpha (0.20f) : cell);
-                g.fillRoundedRectangle (pill, 4.5f);
-                g.setColour (i == 0 ? rhythm : dim.brighter (0.08f));
-                g.drawText (pills[i], pill, juce::Justification::centred, false);
-            }
-        }
-    }
-
-    // Unboxed Active Recipe / Description flow (Compose Option B: no double nested card borders, clean hairline divider & metadata pills).
-    if (recipeBox.getWidth() >= 120 && recipeBox.getHeight() >= 48)
-    {
-        auto r = recipeBox.reduced (2, 2);
-        auto hdr = r.removeFromTop (15);
-        g.setColour (dim.brighter (0.08f));
-        g.setFont (juce::FontOptions (9.5f, juce::Font::bold));
-        g.drawText ("ACTIVE RECIPE" + juce::String::fromUTF8 (" \xc2\xb7 PART ") + juce::String (bank.getActive() + 1),
-                    hdr, juce::Justification::centredLeft);
-
-        const auto& recipe = bank.recipe (bank.getActive());
-        const int index = recipe.has() ? library->styles.names.indexOf (recipe.style) : -1;
-        if (index < 0)
-        {
-            g.setColour (dim);
-            g.setFont (juce::FontOptions (12.0f));
-            g.drawFittedText (recipe.has() ? "The style of this part is not in the library." : "No recipe: move the pad, pick a style or reroll.",
-                              r.withTrimmedTop (4), juce::Justification::topLeft, 3, 1.0f);
-        }
-        else
-        {
-            const auto& style = library->styles.items[(size_t) index];
-            const int variantIndex = pickStyleFigure (style, recipe.seed);
-            const auto& figure = style.variants[(size_t) variantIndex];
-
-            r.removeFromTop (4);
-            if (! style.description.empty())
-            {
-                g.setColour (ink.withAlpha (0.90f));
-                g.setFont (juce::FontOptions (12.0f));
-                g.drawFittedText (juce::String::fromUTF8 (style.description.c_str()), r.removeFromTop (std::max (18, r.getHeight() - 32)),
-                                  juce::Justification::topLeft, 3, 1.0f);
-            }
-
-            // Hairline separator above the footer row (Variant + Polyrhythm pills alongside Reroll/seed).
-            g.setColour (line);
-            g.fillRect (recipeBox.getX(), recipeBox.getBottom() + 2, recipeBox.getWidth(), 1);
-
-            const juce::String varName = figure.name.empty() ? ("Var " + juce::String (variantIndex + 1)) : juce::String::fromUTF8 (figure.name.c_str());
-            const juce::String varText = "Variant " + juce::String (variantIndex + 1) + "/" + juce::String (style.numFigures())
-                                       + juce::String::fromUTF8 (" \xc2\xb7 ") + varName;
-
-            const auto& pat = pattern();
-            juce::StringArray uniqLens;
-            for (int l : { (int) Gate, (int) PitchA, (int) Velocity, (int) Length })
-                if (pat.laneOn (l))
-                {
-                    const auto s = juce::String (pat.length (l));
-                    if (uniqLens.isEmpty() || uniqLens[uniqLens.size() - 1] != s)
-                        uniqLens.add (s);
-                }
-            const juce::String polyText = (uniqLens.size() > 1 ? "Polyrhythm " : "Loop ")
-                                        + uniqLens.joinIntoString (juce::String::fromUTF8 (" \xc2\xb7 "));
-
-            const int rightLimit = genSeedLabel.getText().isNotEmpty() ? genSeedLabel.getX() : genDice.getX();
-            auto metaRow = juce::Rectangle<int> (recipeBox.getX(), genDice.getY() + 4,
-                                                 std::max (0, rightLimit - recipeBox.getX() - 8), 24);
-            const auto drawMetaPill = [&] (const juce::String& text, juce::Colour textCol)
-            {
-                const int w = std::min (metaRow.getWidth(), juce::roundToInt (trado::ui::SongBarView::textWidth (text, 10.5f, false)) + 16);
-                if (w < 28 || metaRow.getWidth() < w)
-                    return;
-                const auto p = metaRow.removeFromLeft (w).toFloat();
-                metaRow.removeFromLeft (6);
-                g.setColour (cellOff);
-                g.fillRoundedRectangle (p, 5.0f);
-                g.setColour (line);
-                g.drawRoundedRectangle (p.reduced (0.5f), 5.0f, 1.0f);
-                g.setColour (textCol);
-                g.setFont (juce::FontOptions (10.5f));
-                g.drawText (text, p, juce::Justification::centred, true);
-            };
-            drawMetaPill (varText, ink.withAlpha (0.85f));
-            drawMetaPill (polyText, rhythm);
-        }
-    }
-
-    // Active tab captions in Right Column Inspector.
-    g.setColour (dim.brighter (0.10f));
-    g.setFont (juce::FontOptions (9.5f, juce::Font::bold));
-    if (activeComposeTab == casal::ui::ComposeTab::Voice)
-    {
-        g.drawText ("PLAY AS", playAsLabelBox, juce::Justification::centredLeft);
-        g.drawText ("INSTANCE OCTAVE", octaveLabelBox, juce::Justification::centredLeft);
-        g.drawText ("REGISTER RANGE", registerLabelBox, juce::Justification::centredLeft);
-        // Subtle hairline divider between register/identity controls and the selector rows (Compose Option B).
-        const int divY = (registerStrip.getBottom() + voicingLabelBox.getY()) / 2;
+        g.setColour (panel);
+        g.fillRoundedRectangle (grooveBox.toFloat(), 8.0f);
         g.setColour (line);
-        g.fillRect (inspectorBodyBox.getX(), divY, inspectorBodyBox.getWidth(), 1);
-        g.setColour (dim.brighter (0.10f));
-        g.drawText ("VOICING / SPREAD", voicingLabelBox, juce::Justification::centredLeft);
-        g.drawText ("CHORD CHANGES", smoothLabelBox, juce::Justification::centredLeft);
-        g.drawText ("STRUM", strumLabelBox, juce::Justification::centredLeft);
-        g.drawText ("PASSING CHORD", passingLabelBox, juce::Justification::centredLeft);
-
-        const auto edits = voiceEdits();
-        const auto mark = [&] (bool on, const juce::String& label, juce::Rectangle<int> box)
-        {
-            if (! on || box.isEmpty())
-                return;
-            juce::GlyphArrangement glyphs;
-            glyphs.addLineOfText (juce::FontOptions (9.5f, juce::Font::bold), label, 0.0f, 0.0f);
-            const auto pill = juce::Rectangle<float> ((float) box.getX() + glyphs.getBoundingBox (0, -1, false).getWidth() + 8.0f,
-                                                      (float) box.getCentreY() - 6.5f, 44.0f, 13.0f);
-            g.setColour (accent);
-            g.fillRoundedRectangle (pill, 6.5f);
-            g.setColour (bg);
-            g.setFont (juce::FontOptions (9.0f, juce::Font::bold));
-            g.drawText ("edited", pill, juce::Justification::centred);
-        };
-        mark (edits.voicing, "VOICING / SPREAD", voicingLabelBox);
-        mark (edits.strum, "STRUM", strumLabelBox);
-        mark (edits.passing, "PASSING CHORD", passingLabelBox);
+        g.fillRect (grooveBox.getX() + 12, grooveBox.getY(), grooveBox.getWidth() - 24, 1);
     }
-    else if (activeComposeTab == casal::ui::ComposeTab::Groove)
+    const auto caption = [&g] (const juce::String& text, juce::Rectangle<int> box, juce::Colour colour = dim)
     {
-        g.drawText ("STEP LENGTH", rateLabelBox, juce::Justification::centredLeft);
-        g.drawText ("DEFAULT LENGTH", stepsLabelBox, juce::Justification::centredLeft);
-        g.drawText ("CYCLE", cycleLabelBox, juce::Justification::centredLeft);
-        g.drawText ("HUMANIZE", humanizeCaptionBox, juce::Justification::centredLeft);
-        g.drawText ("CLOCK MODE", clockModeLabelBox, juce::Justification::centredLeft);
-        g.setFont (juce::FontOptions (11.0f));
-        g.drawText ("Time", humanTimeLabelBox, juce::Justification::centredLeft);
-        g.drawText ("Velocity", humanVelocityLabelBox, juce::Justification::centredLeft);
-        if (! loopWarnButton.isVisible() && ! clockLoopStatusBox.isEmpty())
+        g.setColour (colour);
+        g.setFont (juce::FontOptions (9.5f, juce::Font::bold));
+        g.drawFittedText (text, box, juce::Justification::centredLeft, 1, 0.85f);
+    };
+    caption ("STYLE", styleCaptionBox, rhythm);
+
+    const int index = styleBox.getSelectedId() - 1;
+    if (index >= 0 && index < library->styles.size())
+    {
+        const auto& style = library->styles.items[(size_t) index];
+        juce::StringArray tags;
+        tags.add (juce::String::fromUTF8 (library->styles.names.category[(size_t) index].c_str()));
+        for (const auto& tag : style.tags) tags.add (juce::String::fromUTF8 (tag.c_str()));
+        if (style.energy > 0) tags.add ("energy " + juce::String (style.energy) + "/5");
+        g.setColour (dim);
+        g.setFont (juce::FontOptions (10.5f));
+        const auto summary = styleFilterSummary.isNotEmpty() ? styleFilterSummary : tags.joinIntoString (trado::ui::dot());
+        if (compactCompose) g.drawFittedText (summary, styleSummaryBox, juce::Justification::topLeft, 2, 1.0f);
+        else g.drawText (summary, styleSummaryBox, juce::Justification::centredLeft, true);
+        if (! styleDescriptionBox.isEmpty())
         {
-            g.setColour (cellOff);
-            g.fillRoundedRectangle (clockLoopStatusBox.toFloat(), 5.0f);
-            g.setColour (dim);
-            g.setFont (juce::FontOptions (11.0f));
-            g.drawText (bank.getClockMode() == ClockFree ? "Free counter across DAW loops" : "Follows DAW loop",
-                        clockLoopStatusBox.reduced (8, 0), juce::Justification::centredLeft, true);
+            g.setColour (ink);
+            g.setFont (juce::FontOptions (11.5f));
+            g.drawFittedText (juce::String::fromUTF8 (style.description.c_str()), styleDescriptionBox, juce::Justification::topLeft, 2, 1.0f);
         }
+        const auto& recipe = bank.recipe (bank.getActive());
+        const int variant = pickStyleFigure (style, recipe.has() ? recipe.seed : genSeed);
+        const auto& figure = style.variants[(size_t) variant];
+        const auto variantText = "Variant " + juce::String (variant + 1) + "/" + juce::String (style.numFigures())
+                                 + (figure.name.empty() ? juce::String() : trado::ui::dot() + juce::String::fromUTF8 (figure.name.c_str()));
+        g.setColour (cellOff);
+        g.fillRoundedRectangle (variantBox.toFloat(), 5.0f);
+        g.setColour (dim);
+        g.setFont (juce::FontOptions (10.5f));
+        g.drawText (variantText, variantBox.reduced (compactCompose ? 0 : 8, 0), juce::Justification::centredLeft, true);
     }
     else
     {
-        g.drawText ("SYNTH PROFILE", synthProfileLabelBox, juce::Justification::centredLeft);
-        g.drawText ("SLIDE & BEND", synthInfoLabelBox, juce::Justification::centredLeft);
-        g.drawText ("CC LANES", ccLanesLabelBox, juce::Justification::centredLeft);
-        if (! synthInfoValueBox.isEmpty())
+        g.setColour (dim);
+        g.setFont (juce::FontOptions (11.0f));
+        g.drawText ("Pick a style to generate", styleSummaryBox, juce::Justification::centredLeft, true);
+    }
+
+    if (activeComposeTab == casal::ui::ComposeTab::Voice)
+    {
+        caption ("PLAY AS", playAsLabelBox);
+        // Both views and the chord lane use exactly the same criterion, including Pitch B.
+        const bool follows = casal::ui::chordsAreHeard (pattern().playedSnapshot());
+        g.setFont (juce::FontOptions (9.5f));
+        g.setColour (follows ? melodyA : dim);
+        g.drawFittedText (follows ? "follows the chords" : "ignores the chords", playAsLabelBox.withTrimmedLeft (47), juce::Justification::centredLeft, 1, 0.8f);
+        caption ("RANGE", registerLabelBox);
+        caption ("OCTAVE", octaveLabelBox);
+        caption ("SPREAD", voicingLabelBox);
+        caption ("STRUM", strumLabelBox);
+        caption ("PASSING CHORD", passingLabelBox);
+        caption ("CHORD CHANGES", smoothLabelBox);
+        const auto edits = voiceEdits();
+        const auto mark = [&] (bool on, juce::Rectangle<int> box)
         {
-            g.setColour (cellOff);
-            g.fillRoundedRectangle (synthInfoValueBox.toFloat(), 5.0f);
-            g.setColour (line);
-            g.drawRoundedRectangle (synthInfoValueBox.toFloat().reduced (0.5f), 5.0f, 1.0f);
-            const juce::String slideText = bank.getSlideMode() == 0 ? "Pitch bend" : "Portamento";
-            const juce::String bendText = juce::String::fromUTF8 ("\xc2\xb1") + juce::String (bank.getBendRange()) + " st";
-            g.setColour (ink);
-            g.setFont (juce::FontOptions (11.5f));
-            g.drawText (slideText + juce::String::fromUTF8 (" \xc2\xb7 ") + bendText,
-                        synthInfoValueBox.reduced (8, 0), juce::Justification::centredLeft, true);
+            if (! on) return;
+            caption ("edited", box.removeFromRight (35), accent);
+        };
+        mark (edits.voicing, voicingLabelBox);
+        mark (edits.strum, strumLabelBox);
+        mark (edits.passing, passingLabelBox);
+    }
+    else
+    {
+        caption ("SYNTH PROFILE", synthProfileLabelBox);
+        caption ("SLIDE & BEND", synthInfoLabelBox);
+        caption ("CC LANES", ccLanesLabelBox);
+        g.setColour (dim);
+        g.setFont (juce::FontOptions (11.0f));
+        g.drawText ((bank.getSlideMode() == 0 ? "Pitch bend" : "Portamento") + trado::ui::dot()
+                    + juce::String::fromUTF8 ("\xc2\xb1") + juce::String (bank.getBendRange()) + " st",
+                    synthInfoValueBox, juce::Justification::centredLeft, true);
+    }
+    caption (juce::String::fromUTF8 ("GROOVE \xc2\xb7 THIS PART"), rateLabelBox.withTrimmedRight (26));
+    g.setColour (dim);
+    g.setFont (juce::FontOptions (10.0f));
+    g.drawText ("Rate", rateLabelBox.withTrimmedLeft (rateLabelBox.getWidth() - 24), juce::Justification::centredLeft);
+    g.setFont (juce::FontOptions (11.0f));
+    g.setColour (ink);
+    g.drawText ("Swing", swingLabelBox, juce::Justification::centredLeft);
+    g.drawText ("Humanize timing", humanTimeLabelBox, juce::Justification::centredLeft);
+    g.drawText ("Humanize velocity", humanVelocityLabelBox, juce::Justification::centredLeft);
+    g.setColour (velocity.isEnabled() ? ink : dim.withAlpha (0.5f));
+    g.drawText ("Velocity", velocityLabelBox, juce::Justification::centredLeft);
+}
+
+void CasalEditor::paintLaneRuler (juce::Graphics& g)
+{
+    const float x0 = (float) laneViewport.getX() + casal::ui::LaneView::headerWidth() + 4.0f;
+    const float cellW = (float) (laneHolder.getWidth() - casal::ui::LaneView::headerWidth() - 148 - 12) / kMaxSteps;
+    for (int i = 0; i < kMaxSteps; ++i)
+    {
+        auto box = juce::Rectangle<float> (x0 + cellW * i, (float) laneRulerBox.getY(), cellW, (float) laneRulerBox.getHeight());
+        if (i % 4 == 0)
+        {
+            g.setColour (dim);
+            g.setFont (juce::FontOptions (9.0f));
+            g.drawText (juce::String (i + 1), box, juce::Justification::centredLeft);
+        }
+        const auto span = chordSpanAt (pattern(), i);
+        if (span.pos == 0)
+        {
+            const auto label = chordLabel (library->qualities, pattern().getRoot(), pattern().getMode(),
+                                          pattern().chordDegree (span.cell), pattern().chordQuality (span.cell),
+                                          pattern().getHarmonize(), pattern().getShape(), prefersFlats (pattern().getRoot(), pattern().getMode()));
+            g.setColour (melodyA);
+            g.setFont (juce::FontOptions (9.5f, juce::Font::bold));
+            const float offset = i % 4 == 0 ? juce::GlyphArrangement::getStringWidth (juce::Font (juce::FontOptions (9.0f)), juce::String (i + 1)) + 4.0f : 2.0f;
+            g.drawText (juce::String::fromUTF8 (label.name.c_str()), box.translated (offset, 0).withWidth (std::max (0.0f, std::min (90.0f, cellW * std::min (span.len, 4 - i % 4) - offset))), juce::Justification::centredLeft, true);
         }
     }
-
-    // Quick Feel footer.
-    {
-        auto qfHeader = quickFeelBox.reduced (12, 8).removeFromTop (16);
-        g.setColour (dim);
-        g.setFont (juce::FontOptions (10.0f, juce::Font::bold));
-        g.drawText ("QUICK FEEL", qfHeader.removeFromLeft (86), juce::Justification::centredLeft);
-
-        const auto snap = pattern().snapshot();
-        juce::String summary = "Rate " + juce::String (preset::kRates[snap.rate]);
-        if (snap.humanizeTime > 0 || snap.humanizeVelocity > 0)
-            summary += juce::String::fromUTF8 (" \xc2\xb7 Humanize ")
-                     + (snap.humanizeTime > 0 ? juce::String (snap.humanizeTime) + " ms"
-                                              : juce::String::fromUTF8 ("\xc2\xb1") + juce::String (snap.humanizeVelocity) + " vel");
-        const auto bars = cycleBars (snap);
-        summary += juce::String::fromUTF8 (" \xc2\xb7 Cycle ") + (bars == std::floor (bars) ? juce::String ((int) bars) : juce::String (bars, 1))
-                 + (bars == 1.0 ? " bar" : " bars");
-        g.setFont (juce::FontOptions (10.5f));
-        g.setColour (dim);
-        g.drawText (summary, quickFeelSummaryBox, juce::Justification::centredRight, true);
-
-        g.setColour (ink.withAlpha (0.88f));
-        g.setFont (juce::FontOptions (11.5f));
-        g.drawText ("Swing", swingLabelBox, juce::Justification::centredLeft);
-        g.drawText ("Velocity", velocityLabelBox, juce::Justification::centredLeft);
-    }
+    g.setColour (dim);
+    g.setFont (juce::FontOptions (9.0f));
+    g.drawText ("Steps", laneRulerBox.withTrimmedLeft (laneHolder.getWidth() - 148), juce::Justification::centredLeft);
 }
+
+// The green reference is the style's suggestion; changing Swing does not move it.
+void CasalEditor::paintOverChildren (juce::Graphics& g)
+{
+    if (! swing.isVisible()) return;
+    const int index = styleBox.getSelectedId() - 1;
+    if (index < 0 || index >= library->styles.size()) return;
+    const int suggestion = library->styles.items[(size_t) index].suggested.swing;
+    if (suggestion < 50 || suggestion > 75) return;
+    const auto track = swing.getBounds().withTrimmedRight (62 + 4).reduced (8, 0);
+    g.setColour (juce::Colour (0xff80c995));
+    g.fillEllipse ((float) track.getX() + (float) (suggestion - 50) / 25.0f * (float) track.getWidth() - 2.5f,
+                   (float) swing.getY() - 1.0f, 5.0f, 5.0f);
+}
+
+#if CASAL_UI_SNAPSHOT
+bool CasalEditor::lanesFitForSnapshot (bool five)
+{
+    const auto fail = [] (const char* why) { std::printf ("Lanes: %s\n", why); return false; };
+    if (composeView || ! studioFitsForSnapshot()) return fail ("panel controls");
+    if (! laneViewport.getVerticalScrollBar().isVisible() || laneViewport.getHeight() < 32) return fail ("viewport / scrollbar");
+    if (harmony->getBottom() > lanesHeaderBox.getY() || lanesHeaderBox.getBottom() > laneRulerBox.getY()
+        || laneRulerBox.getBottom() > laneViewport.getY() || laneViewport.getBottom() > foldPanels.getY()) return fail ("fixed frame");
+    if (hasLoopWarning && (loopWarningBox.isEmpty() || ! loopWarnButton.isVisible()
+        || loopWarningBox.getBottom() > laneRulerBox.getY())) return fail ("loop warning");
+    if (lanesPanelIsFolded() && (foldedVoice.getButtonText().isEmpty() || foldedGroove.getButtonText().isEmpty())) return fail ("folded summaries");
+    for (int l = Hold; l < kLanes; ++l)
+    {
+        const auto& chip = chips[(size_t) l];
+        if (! chip.isVisible() || ! lanesHeaderBox.contains (chip.getBounds())) return fail ("optional switches");
+        if (l > Hold && chip.getX() < chips[(size_t) l - 1].getRight()) return fail ("overlapping switches");
+    }
+    for (const auto* c : harmony->getChildren())
+        if (c->isVisible() && ! harmony->getLocalBounds().contains (c->getBounds())) return fail ("Harmony bounds");
+    int full = 0;
+    const auto visible = laneViewport.getViewArea();
+    for (const auto& lane : lanes)
+        if (lane->isVisible() && visible.contains (lane->getBounds())) ++full;
+    return ! five || full >= 5 || fail ("fewer than five whole rows");
+}
+#endif

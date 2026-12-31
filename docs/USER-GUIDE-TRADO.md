@@ -45,7 +45,7 @@ Trado makes no sound of its own — it is the hands, and your drum instrument is
 | **Step** | One grid cell. At the default `1/16` Rate, each step is a sixteenth note: 4 steps = 1 quarter-note beat, 16 steps = one 4/4 bar. |
 | **Part** | One section of your arrangement (Intro, Verse, Chorus, Fill, Outro…), up to 32 parts. Only one part plays at a time. Each part stores its own steps, length, Rate, Groove, bar count, and optional Drummer recipe. |
 | **Piece (role)** | The drum role assigned to a row (`kick`, `snare`, `hat`, `hat_open`, `tom1`–`tom6`, `ride`, `crash`…). Drummer writes to rows with matching roles, and `.tradosong` files remap cleanly across kits using roles. |
-| **Style & Recipe** | A **style** is a drummer vocabulary (81 built in, plus your own). A **recipe** saves a part's chosen style, XY pad position, seed, enabled pieces, Ways, and Fills. |
+| **Style & Recipe** | A **style** is a drummer vocabulary (81 built in, plus your own). A **recipe** saves a part's chosen style, XY pad position, take, enabled pieces, Ways, and Fills. |
 | **Song (`.tradosong`)** | Trado's portable preset format: 1 to 32 parts plus their steps, Groove, Rate, recipes, embedded styles, and musical track settings. |
 | **Offset** | Micro-timing shift in milliseconds (`−63` to `+63 ms`). Negative pushes a hit earlier; positive lays it back behind the beat. |
 
@@ -128,18 +128,18 @@ If you have never used Trado before, build one bar by hand first so every contro
 3. **Shape the dynamics.** Switch to **Velocity** mode, then drag down on the even-numbered **CH** steps (2, 4, 6, 8…) to make the offbeats softer than the pulses. Hold **Shift** while dragging for fine control.
 4. **Add an accent and a ghost note.** Return to **Step** mode. `Cmd`-click step **1** on **BD** to mark it as an accent (amber corner wedge — fires at Groove's *Accent velocity*). Turn on step **8** on **SD**, switch to **Velocity**, and drag it down to around **35** for a quiet ghost snare.
 5. **Give it pocket.** Click **Groove** on the right side of the grid bar. Raise **Swing** to **56%**, **Humanize velocity** to **6**, and **Humanize timing** to **3 ms**.
-6. **No sound?** Check the two small lights on the right of the grid bar (**MIDI** and **blocks**) and jump to [Troubleshooting — No sound](#no-sound).
+6. **No sound?** In **Sequencer** view, check the two small lights on the right of the grid bar (**blocks** and **MIDI**) and jump to [Troubleshooting — No sound](#no-sound).
 
 ### Guided tour: ten minutes with a factory song
 
 This walkthrough loads one of the 34 factory songs so you can hear Song Mode, Drummer, locks, feel, and MIDI export working together.
 
-1. **Load a factory song.** Click **Presets** in the top bar. In the left sidebar filter by **Genre → rock** and select **Rock · Live Band (120)**. A single click previews its description and nine parts (*Count-In, Verse, Pre-Chorus, Stop Pickup, Chorus, Tom Break, Solo, Final Chorus, Half-Time Outro*) without replacing your session. Double-click or click **Apply**, then set your DAW tempo to **120 BPM** (songs do not override host tempo).
+1. **Load a factory song.** Click **Presets** in the top bar. Type `rock` in the search box, or open **Explore filters** and pick it under **Genre**, and select **Rock · Live Band (120)**. A single click previews its description and nine parts (*Count-In, Verse, Pre-Chorus, Stop Pickup, Chorus, Tom Break, Solo, Final Chorus, Half-Time Outro*) without replacing your session. Double-click or click **Apply**, then set your DAW tempo to **120 BPM** (songs do not override host tempo).
 2. **Step through the arrangement.** Press Play in your DAW. In the **Song bar**, click **Verse**, then **Chorus**, then **Final Chorus** (or use `Cmd+Up` / `Cmd+Down`). The white outline and `▶` show the playing part; a dashed `next` badge shows the queued part waiting for the next bar line. Notice the subtitle inside each block: **Sequencer** parts are hand-programmed steps (*Count-In, Stop Pickup, Tom Break, Half-Time Outro*), while **Drummer** parts show their style name (*Verse, Pre-Chorus, Chorus, Solo, Final Chorus*).
 3. **Sculpt a part with Drummer.** Select **Chorus**, switch the top bar from **Sequencer** to **Drummer**, and drag the **XY pad** while playback runs. Left-to-right moves from *Simple* to *Complex*; bottom-to-top moves from *Soft* to *Hard* (shifting the pulse from hi-hat to ride and bringing in crash hits). Every gesture writes directly to the grid and undoes in one `Cmd+Z`.
 4. **Inspect the generated steps.** Switch back to **Sequencer** and click the small triangle on the **CH** track strip to open its **Velocity** sub-row. Drummer does not write flat velocities — every hit is an ordinary editable cell with musical dynamics.
 5. **Edit by hand and lock a guide.** Toggle an extra **BD** step on the grid. A small black dot appears in the bottom-right corner (**cell lock**), protecting that hit from Drummer and Generate. To keep the whole kick, switch to **Drummer** and lock the **Kick** card: Drummer plays around it instead of overwriting it.
-6. **Add micro-timing feel.** Click **Tracks** in the grid bar and drag **SD → Offset** up to **+12 ms** for a laid-back snare. Double-click any Tracks value to reset it.
+6. **Add micro-timing feel.** Click **Tracks** in the grid bar and drag **SD → Offset** up to **+12 ms** for a laid-back snare. Double-click the value to reset it.
 7. **Save as your own song.** Open **File (≡) → Song info…** to tag it (genre, use, energy, BPM, feel), then **File (≡) → Save as…** and name the file. Saved in the Songs folder, it appears in **Presets** with `Yours` in the Source column.
 8. **Turn on Song Mode or drag MIDI out.** Open the gear icon (**Settings**) and switch **SONG → Loop | Song** to **Song** to hear all nine parts play end-to-end automatically. When you are ready to print to your DAW timeline, drag **Part** or **Song** from the top bar's export control directly onto your drum track.
 
@@ -151,14 +151,14 @@ This walkthrough loads one of the 34 factory songs so you can hear Song Mode, Dr
 
 | Area | Controls |
 | --- | --- |
-| **Top bar** | **File (≡)** opens song, MIDI, folder, and help commands. **Presets** (or the current song name) opens the song browser; its **◀ ▶** arrows step through songs in the browser's filtered order. **Sequencer / Drummer** switches the bottom panel; a new instance opens in **Drummer**, then in whichever view you chose last. **↶ / ↷** undo and redo. **Part \| Song** (`.mid` handle) drags or exports MIDI. **Sync** locks to the host transport and shows its tempo. The **gear icon** opens Settings. |
+| **Top bar** | **File (≡)** opens song, MIDI, folder, and help commands. **Presets** (or the current song name) opens the song browser; its **◀ ▶** arrows step through songs in the browser's filtered order. **Sequencer / Drummer** switches between the step grid and the Drummer workspace; a new instance opens in **Drummer**, then in whichever view you chose last. **↶ / ↷** undo and redo. **Part \| Song** (`.mid` handle) drags or exports MIDI. **Sync** locks to the host transport and shows its tempo. The **gear icon** opens Settings, where **Zoom** enlarges the window to 125 or 150 %. |
 | **Song bar** | One block per part showing name, bar count, hit histogram, and Drummer style (or *Sequencer*). The amber outline marks the part you are editing, **▶** marks the part currently playing, and a dashed **next** badge marks the queued part. Click **+ Part** to insert a new section or **⤢** to open the Expanded Song View. |
 | **Grid controls** | **Step**, **Velocity**, **Repeat**, **Chance**, and **Condition** switch the grid's edit mode (clicking the active mode returns to **Step**). **Tracks** opens per-track parameters and **CC** opens MIDI controller lanes. When a part has more than 16 steps, page tabs (`1–16`, `17–32`…) appear and **Follow** tracks playback across pages. |
-| **Pattern controls** | **Steps**, **Rate**, and **Groove** apply to the selected part. The two small **MIDI** and **blocks** indicator lights on the far right show outgoing MIDI activity and host audio-block processing. |
-| **Track strip** | Left of each row: **triangle** opens sub-rows; **drum icon** auditions that row's MIDI note (and blinks when triggered); **name + piece role**; editable **MIDI note** (`C1`, `F#1`, or `0–127`); and **M** (mute) / **S** (solo). Right-click any strip for **Rename…**, **Icon**, **Piece**, **Copy/Paste/Clear track**, and row insert/delete. Use **+ Add row** below the grid for extra pads (up to 32). |
-| **Bottom panel** | Shows **Generate** in Sequencer view or **Drummer** in Drummer view. **Basic / Advanced** switches control depth, and the chevron folds the panel while keeping the status/help line visible. Hover any control to read its live hint in the panel header. |
+| **Pattern controls** | **Steps**, **Rate**, and **Groove** apply to the selected part. The two small lights on the far right show that the DAW is running Trado (**blocks**) and that Trado is sending notes (**MIDI**). |
+| **Track strip** | Left of each row: **triangle** opens sub-rows; **drum icon** auditions that row's MIDI note (and blinks when triggered); **name + piece role**; editable **MIDI note** (`C1`, `F#1`, or `0–127`); and **M** (mute) / **S** (solo). Right-click any strip for **Rename…**, **Icon**, **Piece**, **Copy/Paste/Clear track**, and row insert/delete. If the song plays an instrument your kit has no row for, the same menu offers **Add row for song instrument**. Use **+ Add row** below the grid for extra pads (up to 32). |
+| **Bottom panel** | **Generate**, in Sequencer view. **Basic / Advanced** shows fewer or more controls, and the chevron folds the panel while keeping its header visible. Hover any control to read its hint in the panel header. |
 
-You can also **drag and drop files** straight onto the Trado window: dropping a `.tradosong` loads the song, and dropping a `.mid` file imports it into the selected part.
+You can also **drag and drop files** straight onto the Trado window: dropping a `.tradosong` loads the song, and dropping a `.mid` or `.midi` file imports it into the selected part.
 
 ### Cell marks at a glance
 
@@ -174,10 +174,10 @@ Every active step shows subtle corner and edge marks in all edit modes so you ca
 | **White triangle** | Top-right | **Chance** < 100% — probabilistic hit. | **Chance** mode or sub-row |
 | **White diamond** | Bottom-right | **Repeat** > 1 — subdivides the step into 2–4 hits. | **Repeat** mode or sub-row |
 | **Light-blue wedge** | Bottom-left | **Condition** — plays only on matching loop laps. | **Condition** mode |
-| **Two vertical bars** | Left edge | **Flam** — quiet grace note right before the hit. | `Cmd+Shift`-click a step |
+| **Two vertical bars** | Left edge | **Flam** — quiet grace note right before the hit. | `Cmd+Shift`-click an active step |
 | **Dark dot** | Bottom-right | **Cell lock** — protected from Drummer & Generate. | Automatic on manual edits |
 
-**File (≡) → User manual…** opens this guide in your default browser.
+**File (≡) → User manual…** opens this guide in your default browser. **File (≡) → Open folder → Logs** holds the log file to attach if you report a problem.
 
 ## Edit steps
 
@@ -185,22 +185,22 @@ Select **Step** for ordinary on/off editing. A white outline traces the playing 
 
 | Gesture | Result |
 | --- | --- |
-| Click a cell | Toggle a step. In **Condition** mode, click to pick a condition. |
+| Click a cell | Toggle a step. In **Condition** mode, click an active step to pick a condition. |
 | Drag horizontally | Paint or erase steps based on the first cell's state. |
 | Drag vertically in a value mode or sub-row | Adjust the step value. Hold **Shift** for finer changes. |
 | `Shift`-click another step on the same track in a value mode | Draw a linear ramp from the last clicked step. |
-| `Option`-click in a value mode or sub-row | Reset the step value to its default. |
+| `Option`-click in a value mode or sub-row | Reset the step value to its default. In **Condition** mode, back to **Always**. |
 | `Cmd`-click an active step | Toggle **Accent**. |
-| `Cmd+Shift`-click a step | Toggle **Flam**. |
+| `Cmd+Shift`-click an active step | Toggle **Flam**. |
 | Right-click the grid | Open the **Edit** and **Range** context menu. |
-| Click a track icon | Audition that row's MIDI note (200 ms). |
+| Click a track icon | Audition that row's MIDI note. |
 
 ### Step attributes
 
 | Attribute | Effect |
 | --- | --- |
 | **Velocity** | MIDI hit strength, `1–127` (default `100`). |
-| **Chance** | Playback probability, `0–100%` (default `100%`). Evaluated per repeat hit and per cycle. Deterministic from the same DAW timeline position. |
+| **Chance** | Playback probability, `0–100%` (default `100%`). Each repeat hit rolls on its own, and the same place in the DAW timeline always gives the same result. |
 | **Repeat** | Splits one step into `1–4` evenly spaced hits (rolls, trap hi-hat ratchets). Default `1`. |
 | **Accent** | Uses the part's **Accent velocity** instead of the step's own velocity, so one slider moves every accent in the part together. Track Level and Groove still shape the output. |
 | **Flam** | Fires a quieter grace note (60% velocity) ahead of the main hit. **Groove → Flam time** (`5–50 ms`) sets the spacing. |
@@ -224,7 +224,7 @@ Select **Step** for ordinary on/off editing. A white outline traces the playing 
 - Use **Edit** or right-click the grid for copy, cut, paste, duplicate, clear, accent, flam, and condition commands. With no selection, copy, cut, and clear apply to the whole track.
 - Paste starts at the selection or the first step of the visible page. The system clipboard transfers on/off, velocity, chance, and repeat between open Trado instances.
 - With a range selected in a value mode or sub-row, right-click → **Range** for **Ramp up**, **Ramp down**, **Flat**, **Random**, **Invert**, step nudges (`±10%` or `±6 ms` for Offset), and **Reset value (default)**.
-- **Undo / Redo (`↶ / ↷`, `Cmd+Z` / `Cmd+Shift+Z`)**: each part keeps up to 100 edits, with an entire drag counted as one step. Step edits, most Tracks and CC edits, Generate/Drummer gestures, note-map changes, MIDI imports, and single-part loads are undoable. Mute, solo, channel, hide, Groove, part length, and full-song loads are outside undo history.
+- **Undo / Redo (`↶ / ↷`, `Cmd+Z` / `Cmd+Shift+Z`)**: each part keeps up to 100 edits, with an entire drag counted as one step. Step edits, most Tracks and CC edits, Generate/Drummer gestures, note-map changes, MIDI imports, and single-part loads are undoable. Mute, solo, **Lock**, **Hide**, Groove, Settings, and full-song loads are outside undo history. When you lengthen a part, one undo removes the steps copied into the new space but keeps the new length.
 
 ## Feel, dynamics and classic drum patterns
 
@@ -287,7 +287,7 @@ Click **Tracks** in the grid bar to view and edit per-track parameters for every
 | **Level** | Velocity scale (`0–150%`). Lower a loud hi-hat to `70%` while preserving your velocity curve. Use **M** for silence. |
 | **Steps** | Independent track cycle length (`1–64`; `—` follows the part). Set percussion to `5` or `7` steps against a 16-step beat for evolving polyrhythms. |
 | **Rate** | Independent track subdivision (`—` follows each part). Put hats on `1/8T` over a `1/16` kick/snare for a 12/8 cross-rhythm. |
-| **Direction** | Click to cycle **Forward**, **Reverse**, **Ping-pong**, or repeatable **Random** playback order. |
+| **Direction** | Click to cycle **Forward**, **Backward**, **Ping-pong**, or repeatable **Random** playback order. |
 | **Rotate** | Shift the playback start within the cycle (`−32` to `+32` steps) without moving cells — ideal for auditioning Euclidean shifts. |
 | **Choke** | Tracks in the same group (`1–8`) send note-offs to cut each other. `CH` and `OH` share group 1 by default. |
 | **Note len** | `10–100%` of a step, or **Auto** to follow the part's Groove. |
@@ -295,9 +295,9 @@ Click **Tracks** in the grid bar to view and edit per-track parameters for every
 | **Offset** | Shift all hits on the row by `−63` to `+63 ms`. Adds to each step's own Offset sub-row. |
 | **Chan** | **Global** (`—`) uses the instance's MIDI output channel, or pick a dedicated channel `1–16`. |
 | **Lock** | Protect the track globally from Generate and Drummer. Manual editing stays available. |
-| **Hide** | Hide the row in the grid while keeping its MIDI playing. |
+| **Hide** | Hide the row in the grid while keeping its MIDI playing. At least one row stays visible. |
 
-Click any value to open its picker, drag numeric columns vertically for fine adjustment (`Shift` for finer), or double-click to reset to default.
+Drag **Level**, **Steps**, **Rotate**, **Swing** and **Offset** to change them (`Shift` for finer steps) and double-click to reset. **Rate**, **Choke**, **Note len** and **Chan** open a menu.
 
 ### CC page
 
@@ -314,7 +314,7 @@ Click **CC** to sequence up to four lanes of MIDI Control Change alongside your 
 
 ## Per-part Rate and Groove
 
-**Steps** sets the selected part's length (`1–64`), and **Rate** sets its step subdivision (`1/4`, `1/8`, `1/16`, `1/32`, `1/8T`, `1/16T`, `1/32T`). Track overrides on the **Tracks** page take precedence. Click **Groove** to open the selected part's seven timing, velocity, and articulation controls:
+**Steps** sets the selected part's length: `8`, `12`, `16`, `20`, `24`, `28`, `32`, `48` or `64` steps. Lengthening a part repeats what it already plays into the new steps. **Rate** sets its step subdivision (`1/4`, `1/8`, `1/16`, `1/32`, `1/8T`, `1/16T`, `1/32T`). Track overrides on the **Tracks** page take precedence. Click **Groove** to open the selected part's seven timing, velocity, and articulation controls:
 
 ![Trado Groove overlay showing Timing, Velocity, and Notes sliders with Apply to all parts](img/trado-groove.png)
 
@@ -330,30 +330,29 @@ Click **CC** to sequence up to four lanes of MIDI Control Change alongside your 
 | **Note length** | Default MIDI note gate (`10–100%` of a step). |
 | **Flam time** | Lead time (`5–50 ms`) between a flam's grace note and main hit. |
 
-Double-click any slider to reset it. **Apply to all parts** copies the selected part's seven Groove settings and its **Rate** to every existing part in the song.
+Each Groove slider drag is one undo step in that part, as are text edits, resets, Rate choices, and one continuous scroll of the mouse wheel or trackpad. Host automation adds no undo steps. Double-click any slider to reset it. **Apply to all parts** copies the selected part's seven Groove settings and its **Rate** to every existing part in the song, with one undo step in each part that changes.
 
 ## Drummer
 
 A new instance starts with the factory **Synth-Pop · Horizon Drive** style written into its first part, so pressing Play makes sound at once. Pick another style, move the pad, or use **New song** for an empty grid.
 
-Switch the top bar to **Drummer** and choose a style. Drummer writes ordinary, fully editable steps straight into the selected part while remembering its **recipe** (style, XY position, seed, active pieces, Ways, and Fills). Switching parts recalls each part's own recipe and steps.
+Switch the top bar to **Drummer**, check that **Kit** at the top left names the note map of your drum instrument, and choose a style. Drummer writes ordinary, fully editable steps straight into the selected part while remembering its **recipe** (style, XY position, take, active pieces, Ways, and Fills). Switching parts recalls each part's own recipe and steps.
 
 ![Trado Drummer view showing the style selector, XY pad, kit piece cards, Fills, Reroll, the Groove strip and the live pattern preview](img/trado-drummer.png)
 
 *Drummer view: pick a style, drag the XY pad from Simple/Soft to Complex/Hard, shape each kit piece on its card, choose Fills, or click Reroll.*
 
-- **Style** opens the style browser with **81 built-in factory styles** plus your own (`Yours`) and any styles embedded in the active song (`Song`). Filter by search text, **Genre**, **Tempo**, **Character**, or the drum pieces a style uses. The detail panel shows an example groove generated at the style's starting XY position; the actual part can differ with its seed, pad position and locks. Clicking a style writes it immediately for instant auditioning; **Done** commits it as one undoable edit, while **Cancel** or **Esc** restores what you had. The **◀ ▶** arrows step through the filtered list.
-- **Explore filters** opens a panel with searchable **Genre**, **Character**, **Pieces** and **Tempo** lists while keeping the results in view; the button counts active filters, and **+N more** in the compact bar opens the same panel. **Pieces** finds styles that have material for *every* drum piece you tick (Kick and Snare together returns only styles with both). Multiple choices in the other groups are alternatives, and different groups combine. The sidebar appears only when a legacy selected tag needs to be removed.
+- **Style** opens the style browser with **81 built-in factory styles** plus your own (`Yours`) and any styles embedded in the active song (`Song`); **All**, **Factory**, **Yours** and **Song** choose which ones are listed. Click a column header to sort. Filter by search text, **Genre**, **Tempo**, **Character**, or the drum pieces a style uses. The detail panel shows an example groove; your part can differ with its pad position and locks. Clicking a style (or moving with the up and down arrow keys) writes it immediately for instant auditioning, along with the swing, humanization and choke groups the style asks for; **Done** commits it as one undoable edit, while **Cancel** or **Esc** restores what you had. **Save to Yours** copies a style that came with the song into your own styles, to use it in other projects. The **◀ ▶** arrows beside the style name step through the filtered list.
+- **Explore filters** opens a panel with searchable **Genre**, **Character**, **Pieces** and **Tempo** lists while keeping the results in view; the button counts active filters, and **+N more** in the compact bar opens the same panel. **Pieces** finds styles that have material for *every* drum piece you tick (Kick and Snare together returns only styles with both). Multiple choices in the other groups are alternatives, and different groups combine.
 - **XY pad**: drag horizontally from **Simple** to **Complex** and vertically from **Soft** to **Hard**. Styles can shift instrumentation as well as velocity (for example, moving from closed hats to ride and crash near the top).
 - **Kit pieces**: each card has an **ON / OFF** switch, a part lock, its own **dice** and a **Way** slider. Click a card to turn that piece on or off; hover it to see highlighted zones on the XY pad where the piece has material.
 - **Fills**: choose **None**, **Beat**, **Half**, or **Bar** to add a turnaround fill at the end of 32- or 64-step parts.
-- **Reroll (dice)**: searches for another take using the same style, pad position, and pieces, preferring changes in hit positions. If no different figure is found, it may change only dynamics or timing, or report that it found no variation. Locked tracks stay untouched.
+- **Reroll**: searches for another take using the same style, pad position, and pieces, preferring changes in hit positions. If no different figure is found, it may change only dynamics or timing, or report that it found no variation. Locked tracks stay untouched.
 
 - **Your own styles** are `.style` or `.json` files in `Valongo Audio/Trado/Styles/` in your user data folder: macOS `~/Library/Application Support`, Windows `%APPDATA%`, Linux `~/.local/share` (**File (≡) → Open folder → Styles**), in sub-folders if you like. The style browser reads the folder each time you open it; press **Reload** if you add one while it is open. The factory styles are built into Trado; the installer also leaves a copy to look at or copy from: in `/Library/Application Support/Valongo Audio/Trado/Styles/` (macOS), `C:\ProgramData\Valongo Audio\Trado\Styles\` (Windows) or `~/.local/share/Valongo Audio/Factory/Trado/Styles/` (Linux).
-- The saved recipe retains the internal seed used to reproduce a generated variation.
 - **Way** nudges each piece simpler or richer independently, and its individual **dice** button rerolls just that piece while keeping the rest of the kit in place. The slider changes the figure at its notches. Unavailable controls are dimmed; hover over them for the reason. A piece can still have no alternate figure at the current position even when its dice is enabled.
-- **Groove · this part**: adjust **Swing**, **Humanize**, **Steps** and **Rate** directly, or open **Groove…** for the full panel. **Apply style groove** copies the style's recommended swing and timing/velocity humanization into the part.
-- **Live pattern preview**: shows active voices in Sequencer order, with beat numbers and a live playhead. With more than seven active voices, closed and open hats and the toms are grouped where possible; grouped hits show the highest velocity and any accent. The voice count remains the actual count. For larger custom maps, scroll over the preview to see the remaining rows. **Edit … tracks in Sequencer** opens the full grid.
+- **Groove · this part**: adjust **Swing**, **Humanize timing**, **Steps** and **Rate** directly, or open **Groove…** for the full panel. **Apply style groove** copies the style's recommended swing and timing/velocity humanization into the part as one undo step. Groove has three rows: title and Rate, Swing and Humanize timing, then Steps and the two actions.
+- **Live pattern**: shows active voices in Sequencer order, with beat numbers and a live playhead. With many active voices, the hats and the toms share a line; scroll over the preview if some rows do not fit. **Edit in Sequencer →** opens the full grid.
 
 ### Drummer parts, locks and guides
 
@@ -371,7 +370,7 @@ In **Sequencer** view, select a track and open the **Generate** bottom panel. Mo
 | **Euclid** | **Hits** distributes hits as evenly as possible across the cycle; **Rot** rotates them. In **Advanced**, set **Steps** (`1–64`) and **Feel** to vary velocities on newly generated hits. |
 | **Random** | **Density** controls the percentage of active steps. In **Advanced**, choose which attributes Random touches (**On**, **Vel**, **Chance**, **Repeat**, **Cond**). |
 | **Vary** | Mutates a percentage of existing steps on the track. |
-| **Dice** | Rerolls the last Generate mode with a new random seed. |
+| **Dice** | Another take of **Random**, or of **Vary** if that was the last slider you moved. |
 | **Lock track** | Excludes the selected track from both Generate and Drummer. |
 
 ## Songs and parts
@@ -390,11 +389,11 @@ Open **File (≡) → New song** to build a multi-part arrangement with the wiza
 
 1. **Genre and tempo:** pick one of 20 genres and set the feel (**Straight**, **Swing**, or **Shuffle**). Tempo always follows your DAW host.
 2. **Structure:** choose **Verse / Chorus** (7 parts), **Loop A / B** (2 parts), or **Build and drop** (6 parts), tweak the **Intensity per part** bars if desired, and keep **Fill at the end of each part, a transition before each Chorus** checked for automatic turnarounds. (Click **Start from a factory song…** to browse the 34 factory songs instead, or **Start empty** for a single blank part.)
-3. **Kit:** confirm your note map and click **Create song**. Using Casal too? Tick **Also make the Casal song (same parts)** and pick a key: Trado writes a matching `.casalsong` with the same parts, order and bar counts, so chords and bass line up with your drums.
+3. **Kit:** confirm your note map (**All note maps…** and **Your note maps…** list the rest) and click **Create song**.
 
 Trado creates all parts in the Song bar ready to play. Open **Settings → SONG → Loop | Song → Song** to hear the arrangement play through automatically.
 
-> **Tip:** With Casal in the same session, **Settings → SONG → Send to Casal** (on by default) sends every part change — including the ones Song mode makes — to the Casal instances that follow Trado, so the band changes section with the drummer. Turn it off to stop sending Trado’s changes. Trado still follows part selections made in linked Casal instances, including a return to part 1; during playback they switch together at the bar line. A request for a part that Trado does not have is ignored.
+> **Tip:** With Casal in the same session, **Settings → SONG → Pazo Link** (on by default) sends every part change — including the ones Song mode makes — to the Casal instances that follow Trado, so the band changes section with the drummer. Turned off, Trado stops sending its changes and Pazo can no longer edit this instance live. Trado still follows part selections made in linked Casal instances, including a return to part 1; during playback they switch together at the bar line. A request for a part that Trado does not have is ignored.
 
 ### Way 2: Build part by part in the Song bar and Expanded Song View
 
@@ -405,10 +404,10 @@ Trado creates all parts in the Song bar ready to play. Open **Settings → SONG 
 1. **Name and organize sections:** click any block in the Song bar to edit it, **double-click** its title to rename it (*Intro, Verse, Pre-Chorus, Chorus, Bridge, Outro*), and **drag** blocks left or right to reorder the song. Right-click a block for **Duplicate**, **Repeat ▸**, **Move earlier / later**, **Clear**, and **Delete…**.
 2. **Add musical sections with `+ Part`:** clicking **+ Part** inserts a new block right after the selected part with smart presets:
    - **Empty part** — same kit and rows, blank grid.
-   - **Variation of…** — a higher-energy Drummer variation of the selected Drummer part.
-   - **Fill from…** — a 1-bar turnaround using the current style's fill vocabulary.
-   - **Break / Stop** — a clean rhythmic break.
-   - **Transition ▸** — *Clap roll*, *Tom break*, *Build*, or *Rim roll*.
+   - **Variation of…** — the same style, busier. Needs a selected part with a Drummer style.
+   - **Fill from…** — a 1-bar fill in the same style. Needs a selected part with a Drummer style.
+   - **Break / Stop** — one bar: hits on beat 1, silence, and a crash to come back in.
+   - **Transition ▸** — one bar of *Clap roll*, *Tom break*, *Build*, or *Rim roll*. Those your kit has no pieces for are dimmed.
 3. **Set how many bars each part lasts in Song mode:** right-click a part → **Repeat ▸** and choose `×1` (its natural loop length), a multiplier (`×2`, `×4`, `×8`, `×16`, `×32`), or **Bars…** (`1–64` bars). A `×N` badge appears on the block whenever the bar count is an exact multiple of the pattern length.
 4. **Zoom out with Expanded Song View (`⤢`):** click **⤢** at the right end of the Song bar to inspect your entire song across drum families (*Kick, Snare, Hats, Toms, Cymbals, Perc*) and the **Style** row:
 
@@ -422,12 +421,12 @@ Click any family cell to return to the grid on that part, click a Style cell to 
 
 Click **Presets** in the top bar to browse the **34 factory songs** alongside your own saved songs:
 
-![Trado Presets browser with left filter sidebar, sortable song table, and right-hand part breakdown](img/trado-presets.png)
+![Trado Presets browser with search, filter chips, sortable song table, and right-hand part breakdown](img/trado-presets.png)
 
 *Presets browser: search, tick **Favorites**, or filter by Use and Tempo; open **Explore filters** for Genre and Energy. Click a row to inspect its parts before clicking Apply.*
 
 - Click a song once to read its description, BPM, styles, and part list without touching your current project. **Double-click** or click **Apply** to load it. (Loading a multi-part song replaces the part bank and is not undoable — save first if needed.)
-- Star rows to mark **Favorites** and show them with the **Favorites** chip, or right-click a row to add it to a custom **List**. **Clear all** empties the search and every filter.
+- Star rows to mark **Favorites** and show them with the **Favorites** chip, or right-click a row to put it in a list of your own (**New list with this song…**, **Manage lists**). **Delete** removes a song you saved; factory songs cannot be deleted. **Clear all** empties the search and every filter.
 - If your current song has unsaved changes and you load a whole song, Trado asks: **Save, then load**, **Discard changes**, or **Cancel**. A song without a file (new, factory or from Pazo) is saved through **Save as…**; cancelling or failing to save leaves your current work in place.
 - **Single-part library:** use **File (≡) → Save part as song…** (or **Save part as song** in Presets) to store a favorite groove or fill as a 1-part `.tradosong`. When you load a 1-part song into a modified project, Trado offers **Replace part N** (loads into the selected part only and **is undoable** with `Cmd+Z`) or **Whole song**.
 
@@ -458,9 +457,9 @@ For more examples, follow the [Pazo guide to full Song Mode arrangements](https:
 
 ### Inside a `.tradosong` file (JSON format)
 
-A `.tradosong` is a UTF-8 JSON file with `schema: 1`, `type: "song"`, a `name`, and an ordered `parts` list of 1–32 sections. Each part describes its pattern length in steps (`length`) and can set how many bars it plays in Song Mode (`bars`). Patterns can use programmed hits (`rows`), a Drummer recipe (`recipe`) that points to an embedded style, or both. The optional `bpm` field labels the preset in the browser. Trado follows the DAW tempo and time signature during synced playback. Set the meter in the DAW and use programmed rows for patterns in meters outside Drummer’s 4/4 grid.
+A `.tradosong` is a JSON text file you can write or edit yourself: a `name` and an ordered `parts` list of 1–32 sections. Each part sets its length in steps (`length`), how many bars it plays in Song Mode (`bars`), and its hits (`rows`), a Drummer `recipe`, or both. `bpm` is only a label in the browser: Trado follows the tempo and time signature of the DAW. For meters other than 4/4, use `rows`.
 
-For scripting and validation, see the [song schema](https://github.com/valongo-audio/trado-casal/blob/main/docs/song.schema.json), the [Drummer style schema](https://github.com/valongo-audio/trado-casal/blob/main/docs/style.schema.json), and the [Pazo CLI reference](https://valongoaudio.com/docs/pazo/#mcp-tools-and-cli-reference).
+For every field, see the [song schema](https://github.com/valongo-audio/trado-casal/blob/main/docs/song.schema.json), the [Drummer style schema](https://github.com/valongo-audio/trado-casal/blob/main/docs/style.schema.json), and the [Pazo CLI reference](https://valongoaudio.com/docs/pazo/#mcp-tools-and-cli-reference).
 
 ## Note maps
 
@@ -470,7 +469,7 @@ Open **Settings (gear) → MIDI OUT → Note map** to match Trado's rows, MIDI n
 | --- | --- |
 | **General MIDI** | Default 14-row GM layout; works with standard GM kits. |
 | **Reza** | Valongo Audio Reza, one row per voice (16 rows). |
-| **Logic Drum Kit Designer** | Apple Logic Pro Drum Kit Designer keymap. |
+| **Logic Drum Kit Designer** | Apple Logic Pro Drum Kit Designer, with its **Input Mapping** set to **GM**. |
 | **BFD (BFD Player)** | BFD Player default keymap. |
 | **Groove Agent** | Steinberg Groove Agent / Groove Agent SE (24 rows with extra articulations). |
 | **MODO DRUM** | IK Multimedia MODO DRUM (18 rows covering all 21 Drummer roles). |
@@ -482,14 +481,14 @@ Open **Settings (gear) → MIDI OUT → Note map** to match Trado's rows, MIDI n
 - **Channel:** defaults to MIDI channel `1` (many GM kits listen on channel `10`). Set it under **MIDI OUT → Channel**, or override per row with **Chan** on the **Tracks** page.
 - **Roles (`Piece`):** right-click any row strip → **Piece** to assign its Drummer role. Some maps assign multiple roles to one row so a smaller kit covers all song parts.
 - **Custom kits (Drum Rack, Bitwig Drum Machine, Impact XT, Battery, Kontakt):** edit the MIDI notes on each row strip, then choose **Note map → Save the current notes and channel as a note map…** so it appears under **Your note maps**. To add an existing XML map, open **File (≡) → Open folder → Note maps**, drop it in, and select it. You can also let Pazo build and verify an XML map from a screenshot of your pads — see [Pazo User Guide — Custom XML note maps](https://valongoaudio.com/docs/pazo/#custom-xml-note-maps).
-- Applying a note map is undoable with `Cmd+Z`. Every new Trado instance opens with the last note map you selected.
+- You can also switch maps from **Kit** in the Drummer view. Applying a note map is undoable with `Cmd+Z`. Every new Trado instance opens with the last note map you selected.
 
 ## Import and export MIDI
 
 - **Drag out to DAW:** drag **Part** (selected part) or **Song** (full arrangement in sequence) from the top bar's export control directly onto your drum track's DAW timeline.
-- **Save `.mid` files:** click **Part** or **Song**, or open the dropdown / **File (≡) → Export .mid** for **Active part**, **Whole song**, **All parts to folder…**, and **Custom…**. Toggle **Include muted tracks** if you want muted/non-soloed rows included.
-- **What gets exported** is a rendered note performance (Format 0, 960 PPQ) with swing, humanization, chance, conditions, repeats, flams, offsets, track levels, note lengths, choke, and per-track timing. Export uses the last host tempo (120 BPM fallback) unless you specify a tempo in **Custom…**. CC lanes stay in the DAW project. **Whole song** is rendered as **Song** mode plays it from bar 1, so humanization, chance, conditions and tracks with their own length follow the position in the song; a single part starts from its own bar 1. Turn **Sync** off in Trado when auditioning the exported clip on its own.
-- **Import `.mid`:** use **File (≡) → Import a .mid into this part…** or drop a `.mid` file onto Trado. Notes match the current note map first, then General MIDI roles, quantize to the nearest sixteenth, and fill up to 4 bars (stronger velocity wins if two hits share a cell). `Cmd+Z` restores the previous cells.
+- **Save `.mid` files:** click **Part** or **Song**, or open the dropdown / **File (≡) → Export .mid** for **Active part**, **Whole song**, **All parts to folder…**, and **Custom…**. **Custom…** sets the bars per part and the tempo. Toggle **Include muted tracks** if you want muted/non-soloed rows included.
+- **What gets exported** is the performance with its swing, humanization, chance, conditions, repeats, flams, offsets, track levels, note lengths, choke, and per-track timing. Export uses the last host tempo (120 BPM fallback) unless you specify a tempo in **Custom…**. CC lanes stay in the DAW project. **Whole song** is rendered as **Song** mode plays it from bar 1, so humanization, chance, conditions and tracks with their own length follow the position in the song; a single part starts from its own bar 1. Turn **Sync** off in Trado when auditioning the exported clip on its own.
+- **Import `.mid`:** use **File (≡) → Import a .mid into this part…** or drop a `.mid` or `.midi` file onto Trado. Notes match the current note map first, then General MIDI roles, quantize to the nearest sixteenth, and fill up to 4 bars (stronger velocity wins if two hits share a cell). `Cmd+Z` restores the previous cells.
 
 ## Sync, MIDI input and automation
 
@@ -511,7 +510,7 @@ Open **Settings → MIDI IN**. **Enabled** is on by default. Choose **Omni** or 
 | `Base + 15–46` | Select parts `1–32` using the part switch mode. |
 | `Base + 47` / `+ 48` | Transpose output down or up a semitone (within `±24`). |
 
-Live transpose resets when reopening a project. Pads, auditions, and exported MIDI always use untransposed notes. **Host events received** (bottom-right of Settings when MIDI IN is focused) confirms whether your DAW is forwarding MIDI to Trado.
+Live transpose resets when reopening a project. Pads, auditions, and exported MIDI always use untransposed notes. To confirm that your DAW is sending MIDI to Trado, point at a **MIDI IN** control and watch **Host events** on the right of Settings: the count goes up with every message.
 
 ### Host automation
 
@@ -522,7 +521,7 @@ Trado exposes **37 automatable parameters** to your DAW:
 | **Global** | **Sync**, **Active Part** (`1–32`), **Generate Density** (`0–100%`). |
 | **Selected part** | **Swing**, **Humanize Velocity**, **Humanize Timing**, **Accent Velocity**. |
 | **Rows 1–14** | **Mute 1–14** and **Solo 1–14**. |
-| **Playing Drummer part** | **Drummer Complexity** and **Drummer Intensity** (`0–100%`). Regenerate unlocked steps live (rate-limited to `≤ 30 Hz`), even with the editor closed, without touching cell/row locks, manual parts, or Undo history. |
+| **Playing Drummer part** | **Drummer Complexity** and **Drummer Intensity** (`0–100%`). Rewrite the unlocked steps as the song plays, even with Trado's window closed. Locked cells and rows, and manual parts, stay as they are. These changes are not in the undo history. |
 
 #### Use cases
 
@@ -602,13 +601,13 @@ To get started, follow the [Pazo installation guide](https://valongoaudio.com/do
 
 1. Switch to **Drummer** view and pick a style.
 2. In **Sequencer**, click your custom kick pattern on the `BD` row; then return to **Drummer** and lock the **Kick** card (padlock).
-3. Drag the **XY pad** or hit **Reroll**. Drummer keeps your `BD` untouched and adapts snare, hats, and fills around it (watch the header confirm *"keeps BD"*).
+3. Drag the **XY pad** or click **Reroll**. Drummer keeps your `BD` untouched and adapts snare, hats, and fills around it. The box beside **Reroll** shows how many rows are locked; hover it to see which ones.
 
 ## Troubleshooting
 
 ### No sound
 
-Check the two small diagnostic lights at the far right of the grid bar (**blocks** and **MIDI**):
+In **Sequencer** view, check the two small lights at the far right of the grid bar (**blocks** and **MIDI**):
 
 | `blocks` | `MIDI` | Likely cause & fix |
 | --- | --- | --- |
@@ -619,17 +618,18 @@ Check the two small diagnostic lights at the far right of the grid bar (**blocks
 - **Only some hits are missing:** check track **Steps** length, **Chance**, **Condition**, and **Piece** role mapping. If Drummer skips a row, check its track lock, Drummer part lock, cell locks, and whether the chosen style uses that piece at the current XY position.
 - **Choke or Note length has no audible effect:** verify that your drum instrument responds to MIDI Note-Off. One-shot pads play the entire sample regardless of note length or choke note-offs.
 
+Drummer warnings use kit card names, such as **Kick**. A repair button appears only when there is one clear correction. Clicking it changes only that cause and adds one undo step. Showing a warning changes nothing. Unsupported lengths, missing styles, and ambiguous hat choke groups need your choice and have no repair button.
+
 ### What gets saved
 
 - **DAW project** saves the entire part bank, selection, rows and routing, mute/solo, CC lanes, per-part Groove and Rate, recipes, Sync, MIDI input, switch mode, and Song/Loop state.
 - **`.tradosong` file** saves all parts, embedded recipe styles, step data, Groove/Rate/bar counts, and musical track settings. Keep your DAW project for kit routing and CC lanes.
-- Undo history, visible grid page, unfolded sub-rows, selection range, and Generate slider positions are session editing aids.
+- Undo history, the visible grid page, unfolded sub-rows, the selection, and Generate slider positions are not saved.
 
 ### Limits
 
 - Up to **32 tracks**, **32 parts**, **64 steps per part**, and **4 CC lanes**. Drummer writes 16, 32, or 64 steps in 4/4 at sixteenth-note resolution.
-- Up to **1,024 outgoing sequencer events** per host audio block. Very dense repeats at fast rates with huge host buffers can drop events.
-- Row audition lasts `200 ms`. MIDI import accepts beat-timed files up to `4 MB`, quantized to sixteenth notes up to 4 bars.
+- MIDI import accepts beat-timed files up to `4 MB`, quantized to sixteenth notes up to 4 bars.
 
 ## Keyboard shortcuts
 
@@ -643,8 +643,8 @@ Click the grid to give Trado keyboard focus. Your DAW may intercept some shortcu
 | `Cmd+A` | Select all steps on the current track |
 | `Delete` / `Backspace` | Clear the selection or track |
 | `Esc` | Clear the selection or close the open view |
-| `M` / `S` | Toggle mute / solo on the selected track |
+| `M` / `S` | Toggle mute / solo on the selected track, in Sequencer view |
 | `Cmd+Up` / `Cmd+Down` | Select the previous / next part |
 | `Cmd+Left` / `Cmd+Right` | Load the previous / next filtered style in Drummer view |
 
-The **Tracks** page also supports undo/redo, mute/solo, and part navigation.
+On the **Tracks** and **CC** pages, undo/redo, mute/solo and part navigation work too; the copy, selection and clear shortcuts belong to the step grid.

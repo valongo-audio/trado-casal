@@ -1,6 +1,7 @@
 #pragma once
 
 // Casal colours and a small dark look for the stock widgets.
+#include "../../common/MenuLook.h"
 #include <juce_gui_basics/juce_gui_basics.h>
 
 namespace casal::ui
@@ -9,19 +10,18 @@ inline const juce::Colour bg { 0xff14161b }, panel { 0xff1b1e25 }, cell { 0xff23
                           line { 0xff2c313c }, ink { 0xffe6e8ee }, dim { 0xff8b93a3 },
                           rhythm { 0xff7aa2f7 }, melodyA { 0xff4fd1c0 }, melodyB { 0xffb794f6 }, accent { 0xff7aa2f7 }; // one blue for everything active: the same as the rhythm colour; no amber in Casal
 
-class Look : public juce::LookAndFeel_V4
+/** The colours of Casal's menus and dialog lists. */
+inline const trado::ui::menus::Palette menuColours { panel, juce::Colour (0xff3a4150), line, juce::Colour (0xff363b47), ink, dim, accent, bg };
+
+class Look : public trado::ui::menus::Look
 {
 public:
-    Look()
+    Look() : trado::ui::menus::Look (menuColours)
     {
         setColour (juce::ComboBox::backgroundColourId, cell);
         setColour (juce::ComboBox::textColourId, ink);
         setColour (juce::ComboBox::outlineColourId, line);
         setColour (juce::ComboBox::arrowColourId, dim);
-        setColour (juce::PopupMenu::backgroundColourId, panel);
-        setColour (juce::PopupMenu::textColourId, ink);
-        setColour (juce::PopupMenu::highlightedBackgroundColourId, rhythm);
-        setColour (juce::PopupMenu::highlightedTextColourId, bg);
         setColour (juce::Slider::backgroundColourId, cell);
         setColour (juce::Slider::trackColourId, rhythm.withAlpha (0.55f));
         setColour (juce::Slider::textBoxTextColourId, ink);
@@ -92,7 +92,7 @@ public:
         const auto onCol = button.findColour (juce::TextButton::buttonOnColourId);
         const auto b = button.getLocalBounds().toFloat();
         const auto text = button.getButtonText();
-        const auto font = juce::Font (juce::FontOptions (11.5f, on ? juce::Font::bold : juce::Font::plain));
+        const auto font = juce::Font (juce::FontOptions (button.getProperties().contains ("compactLaneChip") ? 10.5f : 11.5f, on ? juce::Font::bold : juce::Font::plain));
         const float textW = juce::GlyphArrangement::getStringWidth (font, text);
         const float dotD = 5.0f, gap = 5.0f;
         const float totalW = dotD + gap + textW;

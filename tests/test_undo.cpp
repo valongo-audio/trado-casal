@@ -1,6 +1,8 @@
 #include "check.h"
 
 #include "Undo.h"
+#include "GrooveUndo.h"
+#include "Parts.h"
 
 using namespace trado;
 using namespace trado::undo;
@@ -387,4 +389,135 @@ TEST (undo_section_gesture_with_the_drummer_state_records_the_recipe_when_it_cha
     g.begin (p, 1);
     state.recipe (1).seed = 5;
     CHECK (! g.end (p, stacks, rows, &state));
+}
+
+TEST (groove_undo_drag_is_one_step_pinned_to_its_part_and_only_its_field)
+{
+    Pattern p;
+    SectionStacks stacks;
+    GrooveGesture g;
+    g.begin (1);
+    for (int v = 51; v <= 68; ++v)
+        CHECK (g.set (p, GrooveField::swing, v));
+    p.setHumanizeTimingAt (1, 12); // simultaneous host automation: excluded
+    p.setSelectedPattern (2);
+    CHECK (g.end (stacks));
+    CHECK (stacks[1].size() == 1 && stacks[2].size() == 0);
+    CHECK (undoSection (p, stacks, 1));
+    CHECK (p.getSwingAt (1) == 50 && p.getHumanizeTimingAt (1) == 12);
+    CHECK (redoSection (p, stacks, 1));
+    CHECK (p.getSwingAt (1) == 68 && p.getSwingAt (2) == 50);
+}
+
+TEST (groove_undo_every_field_and_apply_to_all_restore_only_explicit_writes)
+{
+    Pattern p;
+    SectionStacks stacks;
+    GrooveGesture g;
+    const auto original = p.getGrooveAt (0);
+    const int values[] = { 66, 8, 4, 110, 9, 75, 35, 0 };
+    g.begin (0);
+    for (int f = 0; f < 8; ++f)
+        CHECK (g.set (p, static_cast<GrooveField> (f), values[f]));
+    CHECK (g.end (stacks));
+    const auto changed = p.getGrooveAt (0);
+    CHECK (undoSection (p, stacks, 0) && p.getGrooveAt (0) == original);
+    CHECK (redoSection (p, stacks, 0) && p.getGrooveAt (0) == changed);
+    for (int target : { 1, 2 })
+    {
+        g.begin (target);
+        g.setAll (p, changed);
+        CHECK (g.end (stacks) && stacks[target].size() == 1);
+        CHECK (undoSection (p, stacks, target));
+        CHECK (p.getGrooveAt (target) == original && p.getGrooveAt (0) == changed);
+        CHECK (redoSection (p, stacks, target));
+        CHECK (p.getGrooveAt (target) == changed);
+    }
+}
+
+TEST (groove_automation_and_untouched_or_cancelled_gestures_create_no_steps)
+{
+    Pattern p;
+    SectionStacks stacks;
+    GrooveGesture g;
+    g.begin (0);
+    p.setSwing (61); // host writes with a gesture open but no UI write
+    CHECK (! g.end (stacks) && stacks[0].size() == 0);
+    g.begin (0);
+    CHECK (! g.set (p, GrooveField::swing, 61));
+    CHECK (! g.set (p, GrooveField::swing, 100));
+    CHECK (! g.end (stacks));
+    g.begin (0);
+    g.set (p, GrooveField::swing, 70);
+    g.set (p, GrooveField::swing, 61);
+    CHECK (! g.end (stacks));
+    SectionGesture cellGesture;
+    cellGesture.begin (p);
+    p.setSwing (73);
+    CHECK (! cellGesture.end (p, stacks));
+    g.begin (0);
+    g.set (p, GrooveField::swing, 65);
+    g.cancel();
+    CHECK (! g.end (stacks));
+}
+
+TEST (groove_undo_history_follows_a_part_when_an_earlier_part_is_inserted_or_moved)
+{
+    Pattern p;
+    drummer::DrummerState state;
+    SectionStacks stacks;
+    GrooveGesture g;
+    g.begin (1);
+    g.set (p, GrooveField::swing, 66);
+    CHECK (g.end (stacks));
+    CHECK (parts::insertBlankAfter (p, state, stacks, 0) == 1);
+    CHECK (p.getSwingAt (2) == 66 && stacks[2].size() == 1);
+    CHECK (undoSection (p, stacks, 2) && p.getSwingAt (2) == 50);
+    CHECK (redoSection (p, stacks, 2) && p.getSwingAt (2) == 66);
+    CHECK (parts::swap (p, state, stacks, 2, 3));
+    CHECK (undoSection (p, stacks, 3) && p.getSwingAt (3) == 50 && p.getSwingAt (2) == 50);
+}
+
+TEST (groove_style_writes_share_the_cell_gesture_without_capturing_automation)
+{
+    Pattern p;
+    SectionStacks stacks;
+    SectionGesture edit;
+    edit.begin (p, 0);
+    edit.setGroove (p, GrooveField::swing, 61);
+    edit.setGroove (p, GrooveField::swing, 66);
+    p.setHumanizeTiming (15); // unrelated host parameter
+    p.set (0, 0, true);
+    CHECK (edit.end (p, stacks) && stacks[0].size() == 1);
+    CHECK (undoSection (p, stacks, 0));
+    CHECK (p.getSwing() == 50 && ! p.get (0, 0) && p.getHumanizeTiming() == 15);
+    CHECK (redoSection (p, stacks, 0));
+    CHECK (p.getSwing() == 66 && p.get (0, 0));
+}
+
+TEST (groove_undo_one_scroll_is_one_step_and_only_joins_its_own_field)
+{
+    Pattern p;
+    SectionStacks stacks;
+    GrooveGesture g;
+    const auto event = [&] (GrooveField field, int value, bool continues)
+    {
+        g.begin (0);
+        g.set (p, field, value);
+        g.end (stacks, continues);
+    };
+    event (GrooveField::swing, 51, false);
+    for (int v = 52; v <= 60; ++v)
+        event (GrooveField::swing, v, true);
+    CHECK (stacks[0].size() == 1);
+    CHECK (undoSection (p, stacks, 0) && p.getSwing() == 50);
+    event (GrooveField::swing, 55, true); // after an Undo there is nothing to continue
+    CHECK (stacks[0].size() == 1 && undoSection (p, stacks, 0) && p.getSwing() == 50);
+    CHECK (redoSection (p, stacks, 0) && p.getSwing() == 55);
+    event (GrooveField::humanizeTiming, 9, true); // another field: its own step
+    CHECK (stacks[0].size() == 2);
+    event (GrooveField::swing, 57, false); // a later scroll: its own step
+    CHECK (stacks[0].size() == 3);
+    event (GrooveField::swing, 55, true); // scrolled back to where it started
+    CHECK (stacks[0].size() == 2 && p.getSwing() == 55);
 }

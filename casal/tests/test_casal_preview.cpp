@@ -113,3 +113,42 @@ TEST (casal_preview_a_progression_changes_the_chords_of_the_copy)
     const auto d = ui::buildPreview (copy, lib.shapes);
     CHECK (d.valid && ! d.notes.empty());
 }
+
+TEST (casal_live_phrase_names_each_chord_at_the_step_it_enters)
+{
+    const auto entries = [] (std::initializer_list<int> degrees, std::initializer_list<int> durations, int stepsPerChord, int steps)
+    {
+        auto s = Pattern::emptySnapshot();
+        s.stepsPerChord = stepsPerChord;
+        s.chordLength = (int) degrees.size();
+        s.chordQuality.fill (0);
+        s.chordSteps.fill (0);
+        std::copy (degrees.begin(), degrees.end(), s.chordDegree.begin());
+        std::copy (durations.begin(), durations.end(), s.chordSteps.begin());
+        std::vector<std::pair<int, int>> out;
+        for (const auto& e : ui::chordEntries (s, steps))
+            out.push_back ({ e.step, e.cell });
+        return out;
+    };
+    using Want = std::vector<std::pair<int, int>>;
+    CHECK ((entries ({ 0, 5, 2, 6 }, {}, 16, 16) == Want { { 0, 0 } }));                               // a bar each: only the first is in sight
+    CHECK ((entries ({ 0, 5, 2, 6 }, {}, 16, 32) == Want { { 0, 0 }, { 16, 1 } }));
+    CHECK ((entries ({ 0, 5, 2, 6 }, { 6, 0, 3, 5 }, 4, 18) == Want { { 0, 0 }, { 6, 1 }, { 10, 2 }, { 13, 3 } })); // unequal, 0 = the default length
+    CHECK ((entries ({ 0, 5 }, { 3, 5 }, 4, 16) == Want { { 0, 0 }, { 3, 1 }, { 8, 0 }, { 11, 1 } }));  // the lane starts again
+    CHECK ((entries ({ 0, 0, 4 }, {}, 4, 16) == Want { { 0, 0 }, { 8, 2 }, { 12, 0 } }));               // the same chord goes on
+    CHECK ((entries ({ 3 }, {}, 1, 16) == Want { { 0, 0 } }));
+}
+
+TEST (casal_preview_type_and_length_go_to_the_lane_or_to_one_chord)
+{
+    auto s = chordPart();
+    s.chordLength = 3;
+    const auto before = s;
+    ui::applyPreviewOption (s, ui::PreviewOption::Shape, 4);
+    CHECK (s.harmonize == FixedShape && s.shape == 3 && s.chordQuality == before.chordQuality);
+    ui::applyPreviewOption (s, ui::PreviewOption::Shape, 0);
+    CHECK (s.harmonize == Diatonic);
+    ui::applyPreviewOption (s, ui::PreviewOption::ChordType, 4, nullptr, 1);
+    ui::applyPreviewOption (s, ui::PreviewOption::ChordLength, 8, nullptr, 2);
+    CHECK (s.chordQuality[1] == 4 && s.chordQuality[0] == before.chordQuality[0] && s.chordSteps[2] == 8 && s.stepsPerChord == before.stepsPerChord);
+}

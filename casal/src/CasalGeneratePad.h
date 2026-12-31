@@ -17,21 +17,25 @@ class RerollButton : public juce::Button
 public:
     RerollButton() : juce::Button ("Reroll") {}
 
+    void setFilled (bool on) { filled = on; repaint(); }
+
 protected:
     void paintButton (juce::Graphics& g, bool over, bool down) override
     {
         const auto& pal = trado::ui::palette();
         const auto r = getLocalBounds().toFloat();
-        g.setColour (pal.panelRaised.brighter (down ? 0.12f : over ? 0.07f : 0.0f));
+        g.setColour ((filled ? pal.accent : pal.panelRaised).brighter (down ? 0.12f : over ? 0.07f : 0.0f));
         g.fillRoundedRectangle (r, 5.0f);
 
-        icons->draw (g, shared_icons::Id::dice, juce::Rectangle<float> (r.getX() + 8.0f, r.getCentreY() - 9.0f, 18.0f, 18.0f), pal.text); // Trado's dice
-        g.setColour (pal.text);
+        const auto textColour = filled ? pal.background : pal.text;
+        icons->draw (g, shared_icons::Id::dice, juce::Rectangle<float> (r.getX() + 8.0f, r.getCentreY() - 9.0f, 18.0f, 18.0f), textColour); // Trado's dice
+        g.setColour (textColour);
         g.setFont (juce::FontOptions (13.0f, juce::Font::bold));
         g.drawText ("Reroll", getLocalBounds().withTrimmedLeft (32), juce::Justification::centredLeft);
     }
 
 private:
+    bool filled = false;
     juce::SharedResourcePointer<shared_icons::IconStore> icons;
 };
 

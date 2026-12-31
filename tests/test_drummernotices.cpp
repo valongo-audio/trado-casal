@@ -119,7 +119,7 @@ TEST (drummernotices_track_settings_of_rows_the_drummer_writes)
     p.setRotation (kick, 3);
     auto list = noticesOf (p, s);
     CHECK (has (list, notices::Kind::trackSetting, TrackSetting::rotation, kick));
-    CHECK (notices::text (list.back()) == "BD rotated 3: what the Drummer writes will sound shifted");
+    CHECK (notices::text (list.back()) == "Kick rotated 3: what the Drummer writes will sound shifted");
 
     // Corrected: the notice goes away.
     p.setRotation (kick, 0);
@@ -224,7 +224,7 @@ TEST (drummernotices_a_row_the_drummer_writes_with_its_own_swing)
     auto list = noticesOf (p, s);
     const auto* n = swingNotice (list, ch);
     CHECK (n != nullptr && n->isWarning() && n->value == 62);
-    CHECK (n != nullptr && notices::text (*n) == "CH swing 62 %: its own, the Drummer's Swing does not reach it");
+    CHECK (n != nullptr && notices::text (*n) == "Hat swing 62 %: its own, the Drummer's Swing does not reach it");
 
     // The global swing does not matter: only a track's own one.
     p.setTrackSwing (ch, groove::kFollowGlobalSwing);
@@ -281,4 +281,84 @@ TEST (drummernotices_pattern_rate_warning_leaves_detail_empty_bug24)
     CHECK (list[0].kind == notices::Kind::trackSetting && list[0].track.setting == TrackSetting::patternRate);
     CHECK (list[0].track.row == -1 && list[0].detail.empty());
     CHECK (notices::text (list[0]) == "This part runs at 1/8: the Drummer assumes 1/16");
+}
+
+TEST (drummernotices_repairs_are_read_only_until_clicked_and_each_is_one_undo)
+{
+    const TrackSetting settings[] = { TrackSetting::rotation, TrackSetting::direction, TrackSetting::length, TrackSetting::rate, TrackSetting::patternRate };
+    for (const auto setting : settings)
+    {
+        Pattern p;
+        auto state = rockState();
+        p.setRotation (kick, 3);
+        p.setDirection (kick, direction::kBackward);
+        p.setTrackLength (kick, 7);
+        p.setTrackRate (kick, 1);
+        p.setPatternRate (1);
+        const auto before = p.getGroove();
+        for (const auto& notice : noticesOf (p, state))
+        {
+            if (notice.kind != notices::Kind::trackSetting || notice.track.setting != setting) continue;
+            const auto fix = notices::repair (p, 0, notice);
+            CHECK (! fix.label.empty() && fix.edit.size() == 1);
+            CHECK (p.getRotation (kick) == 3 && p.getGroove() == before); // proposing never writes
+            undo::SectionStacks stacks;
+            undo::apply (p, fix.edit, false); // explicit button only
+            CHECK (stacks[0].push (fix.edit) && stacks[0].size() == 1);
+            CHECK (! has (noticesOf (p, state), notices::Kind::trackSetting, setting));
+            CHECK (undo::undoSection (p, stacks, 0));
+            CHECK (has (noticesOf (p, state), notices::Kind::trackSetting, setting));
+            CHECK (undo::redoSection (p, stacks, 0));
+            CHECK (! has (noticesOf (p, state), notices::Kind::trackSetting, setting));
+        }
+    }
+    Pattern p;
+    auto state = rockState();
+    p.setTrackSwing (kick, 64);
+    const auto list = noticesOf (p, state);
+    CHECK (list.size() == 1 && list[0].kind == notices::Kind::trackSwing);
+    auto fix = notices::repair (p, 0, list[0]);
+    CHECK (fix.edit.size() == 1 && p.getTrackSwing (kick) == 64);
+    undo::apply (p, fix.edit, false);
+    CHECK (p.getTrackSwing (kick) == groove::kFollowGlobalSwing);
+    undo::apply (p, fix.edit, true);
+    CHECK (p.getTrackSwing (kick) == 64);
+}
+
+TEST (drummernotices_ambiguous_causes_never_offer_a_repair)
+{
+    Pattern p;
+    for (const auto kind : { notices::Kind::noStyle, notices::Kind::manualPart, notices::Kind::styleUnavailable,
+                             notices::Kind::unsupportedLength, notices::Kind::noMaterial, notices::Kind::noRow,
+                             notices::Kind::unmappedInstruments })
+        CHECK (notices::repair (p, 0, { kind, {}, {}, 0 }).edit.empty());
+    const notices::PanelNotice notice { notices::Kind::chokeNotShared, {}, {}, 0 };
+    p.setChoke (ch, 0);
+    p.setChoke (oh, 0);
+    CHECK (notices::repair (p, 0, notice).edit.empty()); // several free groups
+    p.setChoke (ch, 2);
+    p.setChoke (oh, 3);
+    CHECK (notices::repair (p, 0, notice).edit.empty()); // two existing groups
+    p.setChoke (oh, 0);
+    const auto fix = notices::repair (p, 0, notice);
+    CHECK (fix.edit.size() == 1 && p.getChoke (ch) == 2 && p.getChoke (oh) == 0);
+    undo::apply (p, fix.edit, false);
+    CHECK (p.getChoke (ch) == 2 && p.getChoke (oh) == 2);
+    undo::apply (p, fix.edit, true);
+    CHECK (p.getChoke (ch) == 2 && p.getChoke (oh) == 0);
+    // Exactly one unused group: sharing it changes both hats in one edit.
+    p.setChoke (ch, 0);
+    for (int group = 1; group < kMaxChokeGroup; ++group)
+    {
+        const int row = group <= 4 ? group - 1 : group + 1;
+        p.setChoke (row, group);
+    }
+    const auto unique = notices::repair (p, 0, notice);
+    CHECK (unique.edit.size() == 2);
+    undo::SectionStacks stacks;
+    undo::apply (p, unique.edit, false);
+    stacks[0].push (unique.edit);
+    CHECK (stacks[0].size() == 1 && p.getChoke (ch) == 8 && p.getChoke (oh) == 8);
+    CHECK (undo::undoSection (p, stacks, 0));
+    CHECK (p.getChoke (ch) == 0 && p.getChoke (oh) == 0);
 }

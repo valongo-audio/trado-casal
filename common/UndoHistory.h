@@ -61,6 +61,20 @@ public:
         }
     }
 
+    /** How many edits are applied: the next Undo takes edit `position() - 1`, the next Redo edit `position()`. */
+    std::size_t position() const noexcept { return cursor; }
+
+    /** An edit by its place, for an owner that keeps several histories in step (Casal's edits of the whole song). */
+    Edit& at (std::size_t i) noexcept { return edits[i]; }
+    const Edit& at (std::size_t i) const noexcept { return edits[i]; }
+
+    /** Forgets the edits from `first` up to, not including, `last`. */
+    void erase (std::size_t first, std::size_t last)
+    {
+        edits.erase (edits.begin() + static_cast<std::ptrdiff_t> (first), edits.begin() + static_cast<std::ptrdiff_t> (last));
+        cursor = cursor >= last ? cursor - (last - first) : cursor > first ? first : cursor;
+    }
+
     void clear() noexcept { edits.clear(); cursor = 0; }
 
     /** Forgets the edits that were undone (the redo branch), for an edit that was taken back and must not come back with Redo. */

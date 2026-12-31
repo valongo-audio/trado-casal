@@ -279,6 +279,7 @@ public:
         gives back the cells and the recipe). Change the recipe AFTER this call: what changed before it is not part of the gesture. */
     void begin (const Pattern& pattern, const DrummerState& state, int slot = -1) { open (pattern, &state, slot); }
 
+    void setGroove (Pattern& p, undo::GrooveField field, int value) { gesture.setGroove (p, field, value); }
     bool isOpen() const noexcept { return gesture.isOpen(); }
     int slot() const noexcept { return gesture.slot(); }
     bool isPending() const noexcept { return pendingWrite; }

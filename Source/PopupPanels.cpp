@@ -47,7 +47,8 @@ GroovePanel::GroovePanel (trado::Pattern& p, TradoProcessor* proc)
         slider.setTextBoxStyle (juce::Slider::TextBoxRight, false, 66, 24);
         trado::theme::styleSlider (slider);
         slider.setTooltip (rows[i].tip);
-        slider.onDragStart = [this, i] { touch (static_cast<int> (i)); };
+        slider.onDragStart = [this, i] { touch (static_cast<int> (i)); beginEdit(); };
+        slider.onDragEnd = [this, &slider] { endEdit (slider.continuesScroll()); };
         addAndMakeVisible (slider);
 
         rows[i].rangeText = juce::String (juce::roundToInt (specs[i].min)) + " to " + juce::String (juce::roundToInt (specs[i].max)) + specs[i].suffix;
@@ -60,42 +61,31 @@ GroovePanel::GroovePanel (trado::Pattern& p, TradoProcessor* proc)
 
     // Each slider writes the part the window shows (never "whatever is selected now"), so a write can never land on a part it does not show.
     // When it matches the selected part and a processor is attached, notify the host as a gesture.
-    rows[0].slider.onValueChange = [this]
-    {
-        touch (0);
-        const int v = juce::roundToInt (rows[0].slider.getValue());
-        if (processor != nullptr && slot == pattern.getSelectedPattern()) processor->setSwingFromEditor (v);
-        else pattern.setSwingAt (slot, v);
-    };
-    rows[1].slider.onValueChange = [this]
-    {
-        touch (1);
-        const int v = juce::roundToInt (rows[1].slider.getValue());
-        if (processor != nullptr && slot == pattern.getSelectedPattern()) processor->setHumanizeTimingFromEditor (v);
-        else pattern.setHumanizeTimingAt (slot, v);
-    };
-    rows[2].slider.onValueChange = [this]
-    {
-        touch (2);
-        const int v = juce::roundToInt (rows[2].slider.getValue());
-        if (processor != nullptr && slot == pattern.getSelectedPattern()) processor->setHumanizeVelocityFromEditor (v);
-        else pattern.setHumanizeVelocityAt (slot, v);
-    };
-    rows[3].slider.onValueChange = [this] { touch (3); pattern.setBeatEmphasisAt (slot, juce::roundToInt (rows[3].slider.getValue())); };
-    rows[4].slider.onValueChange = [this]
-    {
-        touch (4);
-        const int v = juce::roundToInt (rows[4].slider.getValue());
-        if (processor != nullptr && slot == pattern.getSelectedPattern()) processor->setAccentVelocityFromEditor (v);
-        else pattern.setAccentVelocityAt (slot, v);
-    };
-    rows[5].slider.onValueChange = [this] { touch (5); pattern.setNoteLengthAt (slot, juce::roundToInt (rows[5].slider.getValue())); };
-    rows[6].slider.onValueChange = [this] { touch (6); pattern.setFlamTimeAt (slot, juce::roundToInt (rows[6].slider.getValue())); };
+    static constexpr trado::undo::GrooveField fields[] = {
+        trado::undo::GrooveField::swing, trado::undo::GrooveField::humanizeTiming, trado::undo::GrooveField::humanizeVelocity,
+        trado::undo::GrooveField::beatEmphasis, trado::undo::GrooveField::accentVelocity,
+        trado::undo::GrooveField::noteLength, trado::undo::GrooveField::flamTime };
+    for (size_t i = 0; i < rows.size(); ++i)
+        rows[i].slider.onValueChange = [this, i]
+        {
+            touch (static_cast<int> (i));
+            setValue (fields[i], juce::roundToInt (rows[i].slider.getValue()));
+        };
 
-    applyAllButton.setTooltip ("Give every part this part's groove (the seven values below) and its rate (the Rate box). Not undoable, like the sliders");
+    applyAllButton.setTooltip ("Give every part this part's groove and rate. One undo step in each changed part's history");
     applyAllButton.onClick = [this]
     {
-        trado::parts::applyGrooveToAll (pattern, slot);
+        const auto values = pattern.getGrooveAt (slot);
+        bool changed = false;
+        for (int target = 0; target < pattern.getNumParts(); ++target)
+            if (target != slot)
+            {
+                trado::undo::GrooveGesture copy;
+                copy.begin (target);
+                copy.setAll (pattern, values);
+                if (processor != nullptr) changed = copy.end (processor->editorMemory.undoStacks) || changed;
+            }
+        if (changed && onEdited) onEdited();
         applyAllButton.setEnabled (false);
     };
     closeButton.setTooltip ("Close the window. Esc");
@@ -107,6 +97,35 @@ GroovePanel::GroovePanel (trado::Pattern& p, TradoProcessor* proc)
     sync();
     setCount (partText());
     startTimerHz (10);
+}
+
+void GroovePanel::beginEdit()
+{
+    if (! edit.isOpen()) edit.begin (slot);
+}
+
+void GroovePanel::endEdit (bool joinPrevious)
+{
+    if (processor != nullptr)
+    {
+        if (edit.end (processor->editorMemory.undoStacks, joinPrevious) && onEdited) onEdited();
+    }
+    else edit.cancel();
+}
+
+void GroovePanel::setValue (trado::undo::GrooveField field, int value)
+{
+    const bool single = ! edit.isOpen();
+    beginEdit();
+    if (edit.set (pattern, field, value) && processor != nullptr && edit.slot() == pattern.getSelectedPattern())
+    {
+        using trado::undo::GrooveField;
+        if (field == GrooveField::swing) processor->setSwingFromEditor (value);
+        if (field == GrooveField::humanizeTiming) processor->setHumanizeTimingFromEditor (value);
+        if (field == GrooveField::humanizeVelocity) processor->setHumanizeVelocityFromEditor (value);
+        if (field == GrooveField::accentVelocity) processor->setAccentVelocityFromEditor (value);
+    }
+    if (single) endEdit();
 }
 
 juce::String GroovePanel::partText() const
@@ -139,7 +158,7 @@ void GroovePanel::sync()
 void GroovePanel::timerCallback()
 {
     // The selection moved while the window is open (a control note, the host): show and edit the new part. Otherwise only the button follows.
-    if (const int selected = pattern.getSelectedPattern(); selected != slot)
+    if (const int selected = pattern.getSelectedPattern(); selected != slot && ! edit.isOpen())
     {
         slot = selected;
         sync();
@@ -298,7 +317,7 @@ GearPanel::GearPanel (TradoProcessor& p, std::function<juce::PopupMenu()> noteMa
     noteMapButton.onClick = [this]
     {
         if (buildNoteMapMenu)
-            buildNoteMapMenu().showMenuAsync (juce::PopupMenu::Options().withTargetComponent (noteMapButton));
+            trado::ui::menus::show (buildNoteMapMenu(), *this, juce::PopupMenu::Options().withTargetComponent (noteMapButton));
     };
     trado::ui::styleTextButton (noteMapButton, false);
     addAndMakeVisible (noteMapButton);
@@ -725,7 +744,7 @@ void PresetPicker::cellClicked (int row, int columnId, const juce::MouseEvent& e
     if (e.mods.isPopupMenu())
     {
         if (buildRowMenu)
-            buildRowMenu (entry).showMenuAsync (juce::PopupMenu::Options());
+            trado::ui::menus::show (buildRowMenu (entry), *this, juce::PopupMenu::Options());
 
         return;
     }

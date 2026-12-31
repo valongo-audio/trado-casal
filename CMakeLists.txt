@@ -158,6 +158,7 @@ foreach(plugin IN LISTS TRADO_PLUGINS)
         Source/MidiInput.h
         Source/MidiThru.h
         common/HostParamMath.h
+        common/HostParamWatch.h
         common/DiagLog.h
         Source/HostParameters.h
         Source/PatternState.h
@@ -420,6 +421,9 @@ if(TRADO_BUILD_TESTS)
     target_link_libraries(trado_tests PRIVATE juce::juce_events juce::juce_audio_basics)
 
     add_test(NAME trado_tests COMMAND trado_tests)
+
+    # every menu opens with the suite's style (common/MenuLook.h)
+    add_test(NAME menu_style COMMAND ${CMAKE_COMMAND} -DROOT=${CMAKE_CURRENT_SOURCE_DIR} -P ${CMAKE_CURRENT_SOURCE_DIR}/cmake/CheckMenus.cmake)
 
     # stress test of a part rewritten by the Drummer's live path (DrummerService, D129) while the Scheduler plays it (two threads,
     # 10^6 blocks; its own binary).

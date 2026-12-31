@@ -32,6 +32,7 @@ void TradoEditor::closeLayer()
         return;
 
     presetPicker = nullptr;
+    if (auto* groove = dynamic_cast<GroovePanel*> (layer.get())) groove->finishEdit();
     layer->setVisible (false);
     removeChildComponent (layer.get());
 
@@ -49,6 +50,7 @@ void TradoEditor::openGroovePanel()
 
     auto panel = std::make_unique<GroovePanel> (processorRef.getPattern(), &processorRef);
     panel->onClose = [this] { closeLayer(); };
+    panel->onEdited = [this] { updateUndoButtons(); drummerPanel.sync(); };
     openLayer (std::move (panel));
 }
 

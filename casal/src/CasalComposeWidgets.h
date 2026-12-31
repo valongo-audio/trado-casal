@@ -1,11 +1,6 @@
 #pragma once
 
-// UI components for Casal's Compose "Studio Split" view (C146):
-// - ComposeRoleChips: All / Chords / Arp / Bass / Melody / Pad filter chips wired to styleFilter
-// - ComposeTransportPill: live transport & MIDI Out status pill in the Harmony strip
-// - ComposeInspectorTabs: VOICE / GROOVE & CLOCK (with active dot) / SYNTH · CC tab bar
-// - ComposeCycleCard: clickable cycle readout in GROOVE & CLOCK
-// - ComposeCcRow: CC lane toggle, profile-named controller selector, and interactive step strip in SYNTH · CC
+// Compose tabs, Live phrase readouts and the editable Synth / CC rows (W5.4).
 // Message thread only.
 #include "CasalCcNames.h"
 #include "CasalLookAndFeel.h"
@@ -17,111 +12,7 @@
 
 namespace casal::ui
 {
-enum class ComposeTab { Voice = 0, Groove = 1, Synth = 2 };
-
-class ComposeRoleChips : public juce::Component,
-                         public juce::SettableTooltipClient
-{
-public:
-    static constexpr int kCount = 6;
-    std::function<void (const std::string& role)> onSelect;
-
-    ComposeRoleChips()
-    {
-        setTooltip ("Filter styles by musical role (All, Chords, Arp, Bass, Melody, Pad). Syncs with Style < > stepping and the Style browser.");
-    }
-
-    void setSelectedRole (const std::string& role)
-    {
-        if (selectedRole != role)
-        {
-            selectedRole = role;
-            repaint();
-        }
-    }
-
-    const std::string& getSelectedRole() const noexcept { return selectedRole; }
-
-    void paint (juce::Graphics& g) override
-    {
-        for (int i = 0; i < kCount; ++i)
-        {
-            const auto b = chipBounds (i).toFloat();
-            const bool active = (selectedRole == kIds[i]);
-            const bool over = (hoverIndex == i);
-            g.setColour (active ? rhythm : over ? cell.brighter (0.14f) : cell);
-            g.fillRoundedRectangle (b, 5.0f);
-            if (! active)
-            {
-                g.setColour (line);
-                g.drawRoundedRectangle (b.reduced (0.5f), 5.0f, 1.0f);
-            }
-            g.setColour (active ? bg : over ? ink : dim);
-            g.setFont (juce::FontOptions (11.5f, active ? juce::Font::bold : juce::Font::plain));
-            g.drawText (kLabels[i], b, juce::Justification::centred, false);
-        }
-    }
-
-    void mouseMove (const juce::MouseEvent& e) override
-    {
-        const int idx = indexAt (e.position);
-        if (idx != hoverIndex)
-        {
-            hoverIndex = idx;
-            repaint();
-        }
-    }
-
-    void mouseExit (const juce::MouseEvent&) override
-    {
-        if (hoverIndex >= 0)
-        {
-            hoverIndex = -1;
-            repaint();
-        }
-    }
-
-    void mouseDown (const juce::MouseEvent& e) override
-    {
-        const int idx = indexAt (e.position);
-        if (idx < 0)
-            return;
-        const std::string next = kIds[idx];
-        if (selectedRole != next)
-        {
-            selectedRole = next;
-            repaint();
-            if (onSelect)
-                onSelect (selectedRole);
-        }
-    }
-
-private:
-    static inline constexpr const char* kLabels[kCount] = { "All", "Chords", "Arp", "Bass", "Melody", "Pad" };
-    static inline constexpr const char* kIds[kCount]    = { "", "chords", "arpeggio", "bass", "melody", "pad" };
-    static inline constexpr int kWidths[kCount]         = { 42, 62, 46, 50, 62, 44 };
-    static constexpr int kGap = 5;
-
-    juce::Rectangle<int> chipBounds (int index) const
-    {
-        int x = 0;
-        for (int i = 0; i < index; ++i)
-            x += kWidths[i] + kGap;
-        const int avail = std::max (0, getWidth() - x);
-        return { x, 0, std::min (kWidths[index], avail), getHeight() };
-    }
-
-    int indexAt (juce::Point<float> p) const
-    {
-        for (int i = 0; i < kCount; ++i)
-            if (chipBounds (i).toFloat().contains (p))
-                return i;
-        return -1;
-    }
-
-    std::string selectedRole;
-    int hoverIndex = -1;
-};
+enum class ComposeTab { Voice = 0, Synth = 1 };
 
 class ComposeTransportPill : public juce::Component,
                              public juce::SettableTooltipClient
@@ -138,12 +29,11 @@ public:
         if (playingNow)
         {
             nextText = (chordText.isNotEmpty() ? chordText + juce::String::fromUTF8 (" \xc2\xb7 ") : juce::String())
-                     + "Step " + juce::String (stepOneBased) + "/" + juce::String (totalSteps)
-                     + juce::String::fromUTF8 (" \xc2\xb7 MIDI Out");
+                     + "Step " + juce::String (stepOneBased) + "/" + juce::String (totalSteps);
         }
         else
         {
-            nextText = juce::String::fromUTF8 ("Press Play in DAW \xc2\xb7 MIDI Out");
+            nextText = "Press Play in DAW";
         }
         const juce::String nextSub = synthName.isNotEmpty()
             ? synthName + " (Ch " + juce::String (channel) + ")"
@@ -161,12 +51,7 @@ public:
     void paint (juce::Graphics& g) override
     {
         const auto r = getLocalBounds().toFloat().reduced (0.5f);
-        g.setColour (cellOff);
-        g.fillRoundedRectangle (r, 6.0f);
-        g.setColour (playing ? melodyA.withAlpha (0.55f) : line);
-        g.drawRoundedRectangle (r, 6.0f, 1.0f);
-
-        auto in = r.reduced (8.0f, 0.0f);
+        auto in = r.reduced (0.0f, 0.0f);
         const auto dot = in.removeFromLeft (7.0f).withSizeKeepingCentre (7.0f, 7.0f);
         g.setColour (playing ? melodyA : juce::Colour (0xffd6a656));
         g.fillEllipse (dot);
@@ -174,12 +59,12 @@ public:
 
         g.setColour (playing ? ink : dim);
         g.setFont (juce::FontOptions (11.5f, playing ? juce::Font::bold : juce::Font::plain));
-        g.drawText (text, in, juce::Justification::centredLeft, true);
+        g.drawText (text + juce::String::fromUTF8 (" \xc2\xb7 ") + subText, in, juce::Justification::centredLeft, true);
     }
 
 private:
     bool playing = false;
-    juce::String text { juce::String::fromUTF8 ("Press Play in DAW \xc2\xb7 MIDI Out") };
+    juce::String text { "Press Play in DAW" };
     juce::String subText { "MIDI Ch 1" };
 };
 
@@ -199,14 +84,7 @@ public:
 
     ComposeTab activeTab() const noexcept { return tab; }
 
-    void setGrooveModified (bool on)
-    {
-        if (grooveModified != on)
-        {
-            grooveModified = on;
-            repaint();
-        }
-    }
+    void setCcCount (int n) { if (ccCount != n) { ccCount = n; repaint(); } }
 
     void paint (juce::Graphics& g) override
     {
@@ -216,18 +94,16 @@ public:
         g.setColour (line);
         g.drawRoundedRectangle (r.reduced (0.5f), 6.0f, 1.0f);
 
-        const char* const labels[3] = { "VOICE", "GROOVE & CLOCK", "SYNTH \xc2\xb7 CC" };
-        for (int i = 0; i < 3; ++i)
+        const juce::String labels[2] = { "VOICE", juce::String::fromUTF8 ("SYNTH \xc2\xb7 CC") + (ccCount > 0 ? juce::String::fromUTF8 (" \xc2\xb7 ") + juce::String (ccCount) : juce::String()) };
+        for (int i = 0; i < 2; ++i)
         {
             const auto b = tabBounds (i).toFloat().reduced (2.0f);
             const bool active = ((int) tab == i);
             const bool over = (hoverIndex == i);
             if (active)
             {
-                g.setColour (cell);
-                g.fillRoundedRectangle (b, 4.5f);
                 g.setColour (rhythm);
-                g.fillRect (b.getX() + 6.0f, b.getBottom() - 2.0f, std::max (0.0f, b.getWidth() - 12.0f), 2.0f);
+                g.fillRoundedRectangle (b, 4.5f);
             }
             else if (over)
             {
@@ -235,21 +111,9 @@ public:
                 g.fillRoundedRectangle (b, 4.5f);
             }
 
-            const auto label = juce::String::fromUTF8 (labels[i]);
-            g.setColour (active ? ink : over ? ink.withAlpha (0.85f) : dim);
+            g.setColour (active ? bg : over ? ink : dim);
             g.setFont (juce::FontOptions (10.5f, juce::Font::bold));
-            if (i == 1 && grooveModified)
-            {
-                const float textW = juce::GlyphArrangement::getStringWidth (juce::Font (juce::FontOptions (10.5f, juce::Font::bold)), label);
-                const float cx = b.getCentreX() + textW * 0.5f + 5.0f;
-                g.drawText (label, b.translated (-4.0f, 0.0f), juce::Justification::centred, false);
-                g.setColour (melodyA);
-                g.fillEllipse (cx - 2.5f, b.getCentreY() - 2.5f, 5.0f, 5.0f);
-            }
-            else
-            {
-                g.drawText (label, b, juce::Justification::centred, false);
-            }
+            g.drawText (labels[i], b, juce::Justification::centred, false);
         }
     }
 
@@ -291,21 +155,21 @@ private:
     juce::Rectangle<int> tabBounds (int i) const
     {
         const int w = getWidth();
-        const int x0 = (w * i) / 3;
-        const int x1 = (w * (i + 1)) / 3;
+        const int x0 = (w * i) / 2;
+        const int x1 = (w * (i + 1)) / 2;
         return { x0, 0, x1 - x0, getHeight() };
     }
 
     int indexAt (juce::Point<float> p) const
     {
-        for (int i = 0; i < 3; ++i)
+        for (int i = 0; i < 2; ++i)
             if (tabBounds (i).toFloat().contains (p))
                 return i;
         return -1;
     }
 
     ComposeTab tab = ComposeTab::Voice;
-    bool grooveModified = false;
+    int ccCount = 0;
     int hoverIndex = -1;
 };
 
@@ -323,6 +187,7 @@ public:
         {
             main = mainText;
             detail = detailText;
+            setTooltip ("Cycle " + main + ". " + detail + ". Click for full per-lane alignment details.");
             repaint();
         }
     }
@@ -336,13 +201,10 @@ protected:
         g.setColour (over ? rhythm.withAlpha (0.6f) : line);
         g.drawRoundedRectangle (r, 5.0f, 1.0f);
 
-        auto in = getLocalBounds().reduced (9, 0);
-        g.setColour (accent);
-        g.setFont (juce::FontOptions (12.0f, juce::Font::bold));
-        g.drawText (main, in.removeFromLeft (in.getWidth() / 2), juce::Justification::centredLeft, true);
-        g.setColour (dim);
-        g.setFont (juce::FontOptions (11.0f));
-        g.drawText (detail, in, juce::Justification::centredRight, true);
+        g.setColour (rhythm);
+        g.setFont (juce::FontOptions (9.5f));
+        g.drawText ((getWidth() < 100 ? main : detail + juce::String::fromUTF8 (" \xe2\x86\x92 cycle ") + main) + juce::String::fromUTF8 (" \xe2\x80\xba"),
+                    getLocalBounds().reduced (6, 0), juce::Justification::centredLeft, true);
     }
 
 private:

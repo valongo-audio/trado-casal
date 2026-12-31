@@ -34,7 +34,8 @@ void TradoEditor::undo()
 {
     auto& stack = undoStack();
 
-    if (undoDepth == 0 && ! drummerPanel.isGestureOpen())
+    if (undoDepth == 0 && ! drummerPanel.isGestureOpen()
+        && ! (dynamic_cast<GroovePanel*> (layer.get()) != nullptr && static_cast<GroovePanel*> (layer.get())->isEditing()))
         if (const auto* edit = stack.undo())
         {
             trado::undo::apply (processorRef.getPattern(), *edit, true, &processorRef.getDrummerState());
@@ -55,6 +56,7 @@ void TradoEditor::undo()
     if (drummerView)
         drummerPanel.sync(); // a Drummer gesture's edit also gives the part its recipe back: the pad and the style show it at once
 
+    if (auto* groove = dynamic_cast<GroovePanel*> (layer.get())) groove->sync();
     updateUndoButtons();
 }
 
@@ -62,7 +64,8 @@ void TradoEditor::redo()
 {
     auto& stack = undoStack();
 
-    if (undoDepth == 0 && ! drummerPanel.isGestureOpen())
+    if (undoDepth == 0 && ! drummerPanel.isGestureOpen()
+        && ! (dynamic_cast<GroovePanel*> (layer.get()) != nullptr && static_cast<GroovePanel*> (layer.get())->isEditing()))
         if (const auto* edit = stack.redo())
         {
             trado::undo::apply (processorRef.getPattern(), *edit, false, &processorRef.getDrummerState());
@@ -83,6 +86,7 @@ void TradoEditor::redo()
     if (drummerView)
         drummerPanel.sync(); // a Drummer gesture's edit also gives the part its recipe back: the pad and the style show it at once
 
+    if (auto* groove = dynamic_cast<GroovePanel*> (layer.get())) groove->sync();
     updateUndoButtons();
 }
 
@@ -104,6 +108,7 @@ bool TradoEditor::clearUndoHistoryIfStateChanged()
 
     processorRef.editorMemory.undoClearedAt = loads; // the old history describes another pattern
     drummerPanel.cancelGesture();
+    if (auto* groove = dynamic_cast<GroovePanel*> (layer.get())) groove->cancelEdit();
 
     for (auto& stack : processorRef.editorMemory.undoStacks)
         stack.clear();

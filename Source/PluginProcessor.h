@@ -1,6 +1,7 @@
 #pragma once
 
 #include "AudioProcessors.h"
+#include "HostParamWatch.h"
 
 #include "Activity.h"
 #include "ActivePartParam.h"
@@ -176,7 +177,8 @@ public:
     void enableDiagLog (const juce::File& logFile, bool lastNoteMapRestoreFailed = false);
     void logDiag (diaglog::Level level, const juce::String& category, const juce::String& message) const noexcept;
     /** Tests only: one Link step of the timer, and what it publishes in the bus. */
-    void runLinkTimerStep() { flushDiagnostics(); publishLinkIfChanged(); }
+    void markHostParametersTold() { partParameters.markAllTold(); }
+    void runLinkTimerStep() { flushDiagnostics(); publishLinkIfChanged(); tellHostPartParameters(); }
     const std::string& getLinkId() const noexcept { return linkPublisher.selfId(); }
 
     /** Pazo's live Pull/Push (E78.5, D144; message thread). The counter that goes up with every change of the state (published in the bus),
@@ -333,6 +335,9 @@ private:
     unsigned seenPadGeneration = 0; // message thread: last Pattern::padGeneration processed or sent by the editor
     int lastPadSyncSlot = -1;       // message thread: last target part synced into Pad XY atomics
     bool padHostGestureOpen = false;
+    // Swing, Humanize, Accent, Density and every mute and solo. Not Sync, Part or the pad: a host echoing the pad back would regenerate.
+    valongo::HostParamWatch<5 + 2 * trado::kDefaultRows> partParameters;
+    void tellHostPartParameters() { partParameters.tell (! hostPlaying()); }
     bool padEditorSending = false;  // message thread: the editor is notifying the host of its own pad change
     std::atomic<unsigned> drummerWriteCount { 0 }; // bumped whenever DrummerService writes cells (editor repaints grid)
     trado::Scheduler scheduler;

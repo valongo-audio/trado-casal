@@ -289,7 +289,7 @@ juce::PopupMenu TradoEditor::songRowMenu (const PresetPicker::Entry& e)
                     return;
 
                 const auto label = juce::String::fromUTF8 (name.c_str());
-                auto* alert = new juce::AlertWindow ("Delete list \"" + label + "\"", "The list goes away; the songs in it do not.", juce::MessageBoxIconType::QuestionIcon, self);
+                auto* alert = new trado::ui::menus::Dialog (trado::theme::menuColours, "Delete list \"" + label + "\"", "The list goes away; the songs in it do not.", juce::MessageBoxIconType::QuestionIcon, self);
                 alert->addButton ("Delete", 1);
                 alert->addButton ("Cancel", 0, juce::KeyPress (juce::KeyPress::escapeKey));
                 alert->enterModalState (true, juce::ModalCallbackFunction::create ([self, name] (int result)
@@ -324,7 +324,7 @@ void TradoEditor::deletePresetEntryAsk (const PresetPicker::Entry& e)
 
     const auto self = juce::Component::SafePointer<TradoEditor> (this);
     const auto file = e.file;
-    auto* alert = new juce::AlertWindow ("Delete song", "Delete the song \"" + e.name + "\"? This cannot be undone.", juce::MessageBoxIconType::WarningIcon, this);
+    auto* alert = new trado::ui::menus::Dialog (trado::theme::menuColours, "Delete song", "Delete the song \"" + e.name + "\"? This cannot be undone.", juce::MessageBoxIconType::WarningIcon, this);
     alert->addButton ("Delete", 1, juce::KeyPress (juce::KeyPress::returnKey));
     alert->addButton ("Cancel", 0, juce::KeyPress (juce::KeyPress::escapeKey));
     alert->enterModalState (true, juce::ModalCallbackFunction::create ([self, file] (int result)
@@ -342,7 +342,7 @@ void TradoEditor::deletePresetEntryAsk (const PresetPicker::Entry& e)
 
 void TradoEditor::askText (const juce::String& title, const juce::String& message, const juce::String& initial, std::function<void (juce::String)> onOk)
 {
-    auto* alert = new juce::AlertWindow (title, message, juce::MessageBoxIconType::NoIcon, this);
+    auto* alert = new trado::ui::menus::Dialog (trado::theme::menuColours, title, message, juce::MessageBoxIconType::NoIcon, this);
     alert->addTextEditor ("text", initial);
     alert->addButton ("OK", 1, juce::KeyPress (juce::KeyPress::returnKey));
     alert->addButton ("Cancel", 0, juce::KeyPress (juce::KeyPress::escapeKey));
@@ -557,8 +557,8 @@ void TradoEditor::songInfoDialog()
 
     juce::StringArray energyItems { "(none)", "1 calm", "2 easy", "3 medium", "4 driving", "5 intense" };
 
-    auto* alert = new juce::AlertWindow ("Song info", "What the Presets window shows and filters by; every field is optional. Save writes it to the file.",
-                                         juce::MessageBoxIconType::NoIcon, this);
+    auto* alert = new trado::ui::menus::Dialog (trado::theme::menuColours, "Song info", "What the Presets window shows and filters by; every field is optional. Save writes it to the file.",
+                                                                           juce::MessageBoxIconType::NoIcon, this);
     alert->addTextEditor ("description", juce::String::fromUTF8 (start.description.c_str()), "Description");
     alert->addTextEditor ("genre", start.tags.empty() ? juce::String() : juce::String (start.tags.front()), "Genre (one word: rock, house...)");
     alert->addComboBox ("use", useItems, "Use");
@@ -757,11 +757,11 @@ void TradoEditor::loadSongFile (const juce::File& file, const juce::String& labe
 
 std::unique_ptr<juce::AlertWindow> TradoEditor::createSongChoiceWindow (const juce::String& label, int partNumber)
 {
-    auto alert = std::make_unique<juce::AlertWindow> ("Load song \"" + label + "\"",
-                                                      "This song has 1 part. Replace part " + juce::String (partNumber) + " with it (its steps, length, groove, "
-                                                      "rate and Drummer recipe; Cmd+Z brings the steps and the recipe back), or make it the whole song "
-                                                      "(every part is replaced; it cannot be undone).",
-                                                      juce::MessageBoxIconType::QuestionIcon, this);
+    auto alert = std::make_unique<trado::ui::menus::Dialog> (trado::theme::menuColours, "Load song \"" + label + "\"",
+                                                                                        "This song has 1 part. Replace part " + juce::String (partNumber) + " with it (its steps, length, groove, "
+                                                                                        "rate and Drummer recipe; Cmd+Z brings the steps and the recipe back), or make it the whole song "
+                                                                                        "(every part is replaced; it cannot be undone).",
+                                                                                        juce::MessageBoxIconType::QuestionIcon, this);
     alert->addButton ("Replace part " + juce::String (partNumber), 1, juce::KeyPress (juce::KeyPress::returnKey));
     alert->addButton ("Whole song", 2);
     alert->addButton ("Cancel", 0, juce::KeyPress (juce::KeyPress::escapeKey));
@@ -876,8 +876,8 @@ void TradoEditor::askNewSong()
     }
 
     const auto self = juce::Component::SafePointer<TradoEditor> (this);
-    auto* alert = new juce::AlertWindow ("New song", "Every part is replaced by one empty part, with the default groove and track settings. It cannot be undone.",
-                                         juce::MessageBoxIconType::WarningIcon, this);
+    auto* alert = new trado::ui::menus::Dialog (trado::theme::menuColours, "New song", "Every part is replaced by one empty part, with the default groove and track settings. It cannot be undone.",
+                                                                           juce::MessageBoxIconType::WarningIcon, this);
     alert->addButton ("New song", 1, juce::KeyPress (juce::KeyPress::returnKey));
     alert->addButton ("Cancel", 0, juce::KeyPress (juce::KeyPress::escapeKey));
     alert->enterModalState (true, juce::ModalCallbackFunction::create ([self] (int result)

@@ -228,9 +228,9 @@ void TradoEditor::saveSongMidiDialog (int barsPerPart, double bpm)
 
 void TradoEditor::customExportDialog()
 {
-    auto* window = new juce::AlertWindow ("Custom MIDI export",
-                                          "Override bar length and tempo. Bars = 0 uses each part's real Song Mode bars.",
-                                          juce::MessageBoxIconType::NoIcon);
+    auto* window = new trado::ui::menus::Dialog (trado::theme::menuColours, "Custom MIDI export",
+                                                                            "Override bar length and tempo. Bars = 0 uses each part's real Song Mode bars.",
+                                                                            juce::MessageBoxIconType::NoIcon);
     window->addTextEditor ("bars", "0", "Bars per part (0 = auto, 1-64)");
     window->addTextEditor ("tempo", juce::String (processorRef.getLastBpm(), 1), "Tempo in BPM (20-400)");
     window->addButton ("Active part...", 1, juce::KeyPress (juce::KeyPress::returnKey));

@@ -131,32 +131,32 @@ void StepGrid::showSubRowMenu (int voice, int sub)
     menu.addItem (11, "Remove this sub-row");
 
     juce::Component::SafePointer<StepGrid> safe (this);
-    menu.showMenuAsync (juce::PopupMenu::Options().withTargetScreenArea (localAreaToGlobal (subBounds (voice, sub).withWidth (kHeaderWidth))),
-                        [safe, voice, sub] (int result)
-                        {
-                            if (safe == nullptr || result == 0)
-                                return;
+    trado::ui::menus::show (menu, *this, juce::PopupMenu::Options().withTargetScreenArea (localAreaToGlobal (subBounds (voice, sub).withWidth (kHeaderWidth))),
+                                         [safe, voice, sub] (int result)
+                                         {
+                                             if (safe == nullptr || result == 0)
+                                                 return;
 
-                            auto& v = safe->views[static_cast<size_t> (voice)];
+                                             auto& v = safe->views[static_cast<size_t> (voice)];
 
-                            if (sub >= v.count)
-                                return;
+                                             if (sub >= v.count)
+                                                 return;
 
-                            if (result >= 1 && result <= trado::draw::kNumParams)
-                                v.sub[static_cast<size_t> (sub)].param = static_cast<Param> (result - 1);
-                            else if (result == 10)
-                                v.sub[static_cast<size_t> (sub)].tall = ! v.sub[static_cast<size_t> (sub)].tall;
-                            else if (result == 11)
-                            {
-                                safe->removeSubRow (voice, sub);
-                                return;
-                            }
+                                             if (result >= 1 && result <= trado::draw::kNumParams)
+                                                 v.sub[static_cast<size_t> (sub)].param = static_cast<Param> (result - 1);
+                                             else if (result == 10)
+                                                 v.sub[static_cast<size_t> (sub)].tall = ! v.sub[static_cast<size_t> (sub)].tall;
+                                             else if (result == 11)
+                                             {
+                                                 safe->removeSubRow (voice, sub);
+                                                 return;
+                                             }
 
-                            safe->saveView (voice);
-                            safe->cancelGesture();
-                            safe->layoutRows();
-                            safe->repaint();
-                        });
+                                             safe->saveView (voice);
+                                             safe->cancelGesture();
+                                             safe->layoutRows();
+                                             safe->repaint();
+                                         });
 }
 
 bool StepGrid::subHeaderMouseDown (const juce::MouseEvent& e, int voice, int sub)

@@ -246,18 +246,29 @@ TEST (casal_song_a_key_is_written_when_this_instance_changed_it_and_only_for_par
     CHECK (won.has_value() && won->partKeys[0]->root == 4);
 }
 
-TEST (casal_song_transpose_moves_every_root_and_wraps)
+TEST (casal_song_a_new_key_reaches_the_parts_that_share_it_and_moves_the_ones_that_modulate)
 {
-    casal::BankSnapshot b;
-    for (auto& p : b.patterns)
-        p = casal::Pattern::emptySnapshot();
-    b.patterns[0].root = 10; b.patterns[1].root = 0;
-    casal::transposeSong (b, 3);
-    CHECK (b.patterns[0].root == 1 && b.patterns[1].root == 3 && b.patterns[2].root == 3);
-    casal::transposeSong (b, -5);
-    CHECK (b.patterns[0].root == 8 && b.patterns[1].root == 10);
-    casal::transposeSong (b, 24);
-    CHECK (b.patterns[1].root == 10 && b.valid());
+    using casal::SongKey;
+    casal::SongKeys keys;
+    keys.fill ({ 0, 1 });                                              // C minor
+    keys[2] = { 7, 1 };                                                // the chorus in G minor
+    keys[3] = { 0, 0 };                                                // the bridge in C major
+    const auto up = casal::songInKey (keys, 0, casal::steppedKey (keys[0], 1));
+    CHECK (up[0] == (SongKey { 1, 1 }) && up[1] == (SongKey { 1, 1 }) && up[31] == (SongKey { 1, 1 }));
+    CHECK (up[2] == (SongKey { 8, 1 }) && up[3] == (SongKey { 1, 0 })); // the same distance, their scale
+    // Another scale too: only the parts that shared the key take it.
+    const auto dorian = casal::songInKey (keys, 0, { 10, 4 });
+    CHECK (dorian[1] == (SongKey { 10, 4 }) && dorian[2] == (SongKey { 5, 1 }) && dorian[3] == (SongKey { 10, 0 }));
+    // From the part that modulates, the others are the ones that move.
+    const auto fromChorus = casal::songInKey (keys, 2, { 9, 1 });
+    CHECK (fromChorus[2] == (SongKey { 9, 1 }) && fromChorus[0] == (SongKey { 2, 1 }) && fromChorus[3] == (SongKey { 2, 0 }));
+    // Twelve steps up, or one up and one down, come back; the scale never changes.
+    auto round = keys;
+    for (int i = 0; i < 12; ++i)
+        round = casal::songInKey (round, 0, casal::steppedKey (round[0], 1));
+    CHECK (round == keys);
+    CHECK (casal::steppedKey ({ 0, 5 }, -1) == (SongKey { 11, 5 }));
+    CHECK (casal::songInKey (up, 0, casal::steppedKey (up[0], -1)) == keys);
 }
 
 #if 0 // off since the legacy factory content was replaced with new progressions

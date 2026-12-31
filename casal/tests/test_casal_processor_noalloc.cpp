@@ -1163,6 +1163,42 @@ TEST (casal_octave_editor_change_notifies_host_with_a_gesture)
     param->removeListener (&listener);
 }
 
+// A style, Pazo, undo or a part change writes the part without going through a host parameter: the timer tells the host.
+TEST (casal_part_parameters_changed_in_the_bank_reach_the_host)
+{
+    CasalHostSimulator sim (48000.0);
+    auto* slide = sim.findParam ("laneSlide");
+    auto* swing = sim.findParam ("swing");
+    struct Listener : juce::AudioProcessorParameter::Listener
+    {
+        int begins = 0, ends = 0, changes = 0;
+        float last = -1.0f;
+        void parameterValueChanged (int, float v) override { ++changes; last = v; }
+        void parameterGestureChanged (int, bool starting) override { starting ? ++begins : ++ends; }
+    } lane, amount;
+    slide->addListener (&lane);
+    swing->addListener (&amount);
+
+    sim.processor.runLinkTimerStep();
+    CHECK (lane.changes == 0 && amount.changes == 0); // nothing moved
+
+    sim.processor.getBank().current().setLaneOn (casal::Slide, true);
+    sim.processor.getBank().current().setSwing (60);
+    sim.processor.runLinkTimerStep();
+    sim.processor.runLinkTimerStep();
+    CHECK (lane.changes == 1 && lane.last == 1.0f && lane.begins == 1 && lane.ends == 1);
+    CHECK (amount.changes == 1 && amount.last == swing->getValue() && amount.begins == 1 && amount.ends == 1);
+
+    // What the host sets itself is not sent back to it.
+    slide->setValue (0.0f);
+    slide->sendValueChangedMessageToListeners (0.0f);
+    sim.processor.runLinkTimerStep();
+    CHECK (lane.changes == 2 && lane.begins == 1);
+
+    slide->removeListener (&lane);
+    swing->removeListener (&amount);
+}
+
 TEST (casal_track_name_follows_daw_when_default_and_accepts_link_rename)
 {
     LiveRig rig;

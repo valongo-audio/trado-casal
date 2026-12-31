@@ -46,6 +46,14 @@ public:
         }
     }
 
+    /** For a narrow button: the name in this size with less margin at both sides. */
+    void setCompact (float newFontHeight)
+    {
+        fontHeight = newFontHeight;
+        margin = 7;
+        repaint();
+    }
+
 protected:
     void paintButton (juce::Graphics& g, bool isMouseOver, bool isButtonDown) override
     {
@@ -54,19 +62,21 @@ protected:
         g.setColour (pal.panelRaised.brighter (isButtonDown ? 0.12f : isMouseOver ? 0.07f : 0.0f));
         g.fillRoundedRectangle (r, 5.0f);
 
-        const float cx = r.getRight() - 16.0f, cy = r.getCentreY() - 1.0f;
+        const float cx = r.getRight() - (float) (margin + 6), cy = r.getCentreY() - 1.0f;
         g.setColour (pal.textDim);
         g.drawEllipse (cx - 5.0f, cy - 5.0f, 9.0f, 9.0f, 1.6f);
         g.drawLine (cx + 2.5f, cy + 2.5f, cx + 6.0f, cy + 6.0f, 1.6f);
 
         g.setColour (isKnown ? pal.text : pal.textDim);
-        g.setFont (juce::FontOptions (13.0f, isKnown ? juce::Font::bold : juce::Font::plain));
-        g.drawFittedText (text, getLocalBounds().reduced (10, 3).withTrimmedRight (22), juce::Justification::centredLeft, 2, 1.0f);
+        g.setFont (juce::FontOptions (fontHeight, isKnown ? juce::Font::bold : juce::Font::plain));
+        g.drawFittedText (text, getLocalBounds().reduced (margin, 3).withTrimmedRight (margin == 10 ? 22 : 15), juce::Justification::centredLeft, margin == 10 ? 2 : 1, margin == 10 ? 1.0f : 0.8f);
     }
 
 private:
     juce::String text;
     bool isKnown = false;
+    float fontHeight = 13.0f;
+    int margin = 10;
 };
 
 /** The < and > beside the style button: a triangle on the raised colour, dimmed when there is nowhere to go. */
@@ -155,6 +165,16 @@ public:
         for (const float t : { 0.25f, 0.5f, 0.75f })
             g.drawVerticalLine (juce::roundToInt (r.getX() + r.getWidth() * t), r.getY() + 1.0f, r.getBottom() - 1.0f);
         g.drawHorizontalLine (juce::roundToInt (r.getCentreY()), r.getX() + 1.0f, r.getRight() - 1.0f);
+
+        // A soft glow behind the point, where the pad is tall enough for it to read as light and not as a tint.
+        if (r.getHeight() > 110.0f)
+        {
+            const float px = r.getX() + (float) pos.x * r.getWidth(), py = r.getY() + (float) (1.0 - pos.y) * r.getHeight();
+            const float radius = juce::jmax (r.getWidth(), r.getHeight()) * 0.55f;
+            g.setGradientFill (juce::ColourGradient (pal.accent.withAlpha (0.14f * alpha), px, py,
+                                                     pal.accent.withAlpha (0.0f), px + radius, py + radius, true));
+            g.fillRoundedRectangle (r, 5.0f);
+        }
 
         paintUnder (g, r, alpha);
 

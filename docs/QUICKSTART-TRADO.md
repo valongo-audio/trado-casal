@@ -74,6 +74,6 @@ Trado is a complete, independent sequencer on its own. Pair it with [Pazo](https
 
 1. Install Trado with the installer for your system (it installs the plug-in and the local Pazo bridge).
 2. Install Pazo and run `pazo setup`, then verify with `pazo doctor`.
-3. Enable **Settings → SONG → Pazo Link** in Trado for live DAW editing, or load generated songs with **≡ (File) → Open...** / **Import song from clipboard**.
+3. Keep **Settings → SONG → Pazo Link** on in Trado (the default) for live DAW editing, or load generated songs with **≡ (File) → Open...** / **Import song from clipboard**.
 
 [Trado user guide](https://valongoaudio.com/docs/trado/) · [Pazo user guide](https://valongoaudio.com/docs/pazo/) · [Reza user guide](https://valongoaudio.com/docs/reza/)

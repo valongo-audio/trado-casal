@@ -37,15 +37,15 @@ void ViewSwitch::paint (juce::Graphics& g)
 
     const auto left = r.withWidth (r.getWidth() / 2), right = r.withTrimmedLeft (r.getWidth() / 2);
     g.setColour (theme::accent);
-    g.fillRoundedRectangle ((drummer ? right : left).reduced (1).toFloat(), 3.5f);
+    g.fillRoundedRectangle ((drummer ? left : right).reduced (1).toFloat(), 3.5f);
 
-    drawText (g, left, "Sequencer", drummer ? theme::textDim : juce::Colours::black, 14.0f, juce::Justification::centred, ! drummer);
-    drawText (g, right, "Drummer", drummer ? juce::Colours::black : theme::textDim, 14.0f, juce::Justification::centred, drummer);
+    drawText (g, left, "Drummer", drummer ? juce::Colours::black : theme::textDim, 14.0f, juce::Justification::centred, drummer);
+    drawText (g, right, "Sequencer", drummer ? theme::textDim : juce::Colours::black, 14.0f, juce::Justification::centred, ! drummer);
 }
 
 void ViewSwitch::mouseDown (const juce::MouseEvent& e)
 {
-    const bool wantDrummer = e.x >= getWidth() / 2;
+    const bool wantDrummer = e.x < getWidth() / 2;
 
     if (wantDrummer != drummer)
     {
@@ -121,23 +121,6 @@ bool XYPad::paintOff (juce::Graphics& g, juce::Rectangle<float> r)
 
 void XYPad::paintUnder (juce::Graphics& g, juce::Rectangle<float> r, float alpha)
 {
-    // Subtle warm radial glow behind the active pad position when spacious.
-    if (r.getHeight() > 110.0f)
-    {
-        const float px = r.getX() + (float) getPos().x * r.getWidth();
-        const float py = r.getY() + (float) (1.0 - getPos().y) * r.getHeight();
-        const float radius = juce::jmax (r.getWidth(), r.getHeight()) * 0.55f;
-        juce::ColourGradient glow (theme::accent.withAlpha (0.14f * alpha), px, py,
-                                   theme::accent.withAlpha (0.0f), px + radius, py + radius, true);
-        g.setGradientFill (glow);
-        g.fillRoundedRectangle (r, 5.0f);
-
-        const auto coordText = "X " + juce::String (getPos().x, 2) + "  " + juce::String::charToString (0x00b7) + "  Y " + juce::String (getPos().y, 2);
-        g.setColour (theme::accent.withAlpha (0.85f * alpha));
-        g.setFont (juce::FontOptions (10.5f, juce::Font::bold));
-        g.drawText (coordText, r.toNearestInt().reduced (8, 5).removeFromTop (14), juce::Justification::centredRight, false);
-    }
-
     // Where the piece under the mouse sounds: the cells of the zone, striped in its colour.
     if (zoneCols > 0 && zoneRows > 0 && zoneCells.size() == static_cast<std::size_t> (zoneCols * zoneRows))
     {
@@ -750,7 +733,8 @@ juce::Rectangle<int> PieceCardsGrid::sliderBounds (int piece) const
     const int top = r.getY() + 22;
     const int bottom = r.getBottom() - 15;
     const int cy = (top + bottom) / 2;
-    return { r.getX(), cy - 9, r.getWidth(), 18 };
+    const int height = std::min (18, std::max (1, bottom - top));
+    return { r.getX(), cy - height / 2, r.getWidth(), height };
 }
 
 int PieceCardsGrid::cardAt (juce::Point<int> p) const

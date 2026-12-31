@@ -230,6 +230,7 @@ public:
 
     /** Opens the Groove panel as the button does (used by the snapshot tool, which draws it inside the editor). */
     void openGroovePanelForSnapshot() { openGroovePanel(); }
+    GroovePanel* groovePanelForSnapshot() { return dynamic_cast<GroovePanel*> (layer.get()); }
 
     /** Opens the settings panel as the gear button does (used by the snapshot tool). */
     void openGearPanelForSnapshot() { openGearPanel(); }
@@ -365,7 +366,7 @@ private:
     void loadSongFileDialog();                    // File > "Open..." and "Open..." in Presets, any .tradosong
     bool saveSongToFile (const juce::File& file); // writes it there and makes it the song's file; says where it went in the status line
     juce::PopupMenu buildFileMenu();   // Save song, Import, Export, and the actions of this part
-    void showFileMenu() { buildFileMenu().showMenuAsync (juce::PopupMenu::Options().withTargetComponent (fileButton)); }
+    void showFileMenu() { trado::ui::menus::show (buildFileMenu(), *this, juce::PopupMenu::Options().withTargetComponent (fileButton)); }
     void renamePattern (int slot);
     void setPartBars (int slot, int bars);   // Repeat: the part's bars in Song mode, 0 = natural
     void askPartBars (int slot);             // "Bars..." of the Repeat menu

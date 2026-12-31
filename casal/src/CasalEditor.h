@@ -3,8 +3,7 @@
 #include "PartMenuItem.h"
 #include "CasalTrackRoles.h"
 #include "CasalBrowser.h"
-#include "CasalChordLane.h"
-#include "CasalPaletteView.h"
+#include "CasalHarmonyBlock.h"
 #include "CasalPreviewData.h"
 #include "CasalFavorites.h"
 #include "CasalCapture.h"
@@ -41,9 +40,8 @@
 #include <optional>
 #include <random>
 
-// Mock-up A: the Chord lane on top of a stack of lanes (Gate, Pitch A, Prob A/B, Pitch B), a row of chips that turns the seven
-// optional lanes (Hold ... Velocity) on and off (the shown ones are compact rows below it; the window grows), and a bottom panel
-// with Clock, Scale, Harmony and Pattern.
+// The shared Harmony and Style / Voice / Groove panels frame Compose or the scrollable Lanes stack.
+// Lanes keeps its transport, optional switches and chord ruler fixed above the rows (W5.4).
 class CasalEditor : public juce::AudioProcessorEditor,
                     public juce::FileDragAndDropTarget,
                     private juce::Timer
@@ -62,46 +60,67 @@ public:
         if (built)
             loadGuidedSong (*built, choice, false);
     }
-    void setPaletteOpenForSnapshot (bool open) { setPaletteOpen (open); }
-    void setPaletteTabForSnapshot (casal::palette::Tab tab)
-    {
-        if (paletteView != nullptr)
-            paletteView->setTabForSnapshot (tab);
-        shownPaletteSig = 0;
-        refreshPalette();
-    }
-    void selectChordForSnapshot (int idx)
-    {
-        if (chordLane != nullptr)
-        {
-            chordLane->setSelectedBlock (idx);
-            shownPaletteSig = 0;
-            refreshPalette();
-        }
-    }
-    void openChordMenuForSnapshot (int idx)
-    {
-        if (chordLane != nullptr)
-            chordLane->openMenuForSnapshot (idx);
-    }
-    void setChordHoverForSnapshot (int block, int menuBlock)
-    {
-        if (chordLane != nullptr)
-            chordLane->setHoverForSnapshot (block, menuBlock);
-    }
-    void setPaletteHoverForSnapshot (int cardIdx, bool pressed = false, bool onPlus = false)
-    {
-        if (paletteView != nullptr)
-            paletteView->setHoverForSnapshot (cardIdx, pressed, onPlus);
-    }
+    casal::ui::HarmonyBlock& harmonyForSnapshot() { return *harmony; }
+    void setPaletteOpenForSnapshot (bool open) { harmony->setPaletteOpen (open); }
+    void setEditOpenForSnapshot (bool open) { harmony->setEditOpen (open); }
+    void setPaletteTabForSnapshot (casal::palette::Tab tab) { harmony->paletteForSnapshot().setTabForSnapshot (tab); }
+    void setComposeViewForSnapshot (bool on) { setComposeView (on, false); } // without writing the preference of the user
+    void selectChordForSnapshot (int idx) { harmony->select (idx); }
+    void setPaletteHoverForSnapshot (int cardIdx, bool pressed = false) { harmony->paletteForSnapshot().setHoverForSnapshot (cardIdx, pressed); }
     void refreshAfterChordEditForSnapshot()
     {
-        shownPaletteSig = 0;
-        if (chordLane != nullptr)
-            chordLane->repaint();
-        refreshPalette();
+        harmony->refresh();
         updateProgressionButton();
         repaint();
+    }
+    void chooseStyleForSnapshot (const std::string& id) { styleBox.setSelectedId (library->styles.names.indexOf (id) + 1, juce::sendNotificationSync); }
+    juce::String styleFilterTextForSnapshot() const { return styleFilterSummary; }
+    bool useFreeForSnapshot()
+    {
+        if (! loopWarnButton.isVisible()) return false;
+        loopWarnButton.onClick();
+        return bank.getClockMode() == casal::ClockFree && ! loopWarnButton.isVisible();
+    }
+    bool composeFitsForSnapshot() const { return composeView && studioFitsForSnapshot(); }
+    bool lanesFitForSnapshot (bool five = false);
+    casal::ui::LaneView& laneForSnapshot (int lane) { return *lanes[(size_t) lane]; }
+    void foldLanesForSnapshot (std::optional<bool> fold) { lanesFolded = fold; resized(); repaint(); }
+    juce::Rectangle<int> rulerForSnapshot() const { return laneRulerBox; }
+    juce::Rectangle<int> headerForSnapshot() const { return lanesHeaderBox; }
+    void scrollLanesForSnapshot (int y) { laneViewport.setViewPosition (0, y); }
+    bool studioFitsForSnapshot() const
+    {
+        if (composeView && (composePreviewBox.getWidth() != getWidth() - 20 || composePreviewBox.getHeight() < 70))
+            return false;
+        std::vector<const juce::Component*> controls {
+            &pad, &styleBrowse, &stylePrev, &styleNext, &saveStyleButton, &genDice,
+            &inspectorTabs, &voiceLockButton, &registerStrip, &voicingSel, &strumSel, &passingSel,
+            &octaveDown, &octaveValue, &octaveUp, &voiceLeading, &swing, &velocity, &velocityLaneButton,
+            &humanTime, &humanVelocity, &composeSynthProfileBox, &transportPill, &composeCycleCard, &openLanesButton, &loopWarnButton, &foldPanels, &foldedVoice, &foldedGroove
+        };
+        for (const auto& chip : playAsChips) controls.push_back (&chip);
+        for (const auto& chip : rateChips) controls.push_back (&chip);
+        for (const auto& row : ccRows) controls.push_back (row.get());
+        for (size_t i = 0; i < controls.size(); ++i)
+        {
+            const auto* c = controls[i];
+            if (! c->isVisible()) continue;
+            const auto b = c->getBounds();
+            if (b.isEmpty() || ! getLocalBounds().contains (b))
+            {
+                std::printf ("Compose %d px, palette %d, tab %d: control %d (%s) at %s\n", getHeight(), harmony->isPaletteOpen(), (int) activeComposeTab, (int) i, c->getName().toRawUTF8(), b.toString().toRawUTF8());
+                return false;
+            }
+            for (size_t j = i + 1; j < controls.size(); ++j)
+                if (controls[j]->isVisible() && b.intersects (controls[j]->getBounds()))
+                {
+                    std::printf ("Compose: controls overlap: %s / %s\n", c->getName().toRawUTF8(), controls[j]->getName().toRawUTF8());
+                    return false;
+                }
+        }
+        if (! composeView) return true;
+        return generateBox.getBottom() < composePreviewBox.getY() && inspectorBox.getBottom() < composePreviewBox.getY()
+               && grooveBox.getBottom() < composePreviewBox.getY();
     }
     void setPadVisualPointForSnapshot (double x01, double y01)
     {
@@ -124,13 +143,15 @@ public:
         };
         return getLocalPoint (&pad, local);
     }
-    juce::Point<float> targetPointForSnapshot (const juce::String& target) const
+    juce::Point<float> targetPointForSnapshot (const juce::String& target)
     {
         const auto centreOf = [this] (const juce::Component& c) -> juce::Point<float>
         {
             return getLocalPoint (&c, c.getLocalBounds().getCentre().toFloat());
         };
-        if (target == "palette_btn")   return centreOf (paletteToggle);
+        auto& lane = harmony->laneForSnapshot();
+        auto& cards = harmony->paletteForSnapshot();
+        if (target == "palette_btn")   return centreOf (*harmony->buttonForSnapshot ("Palette"));
         if (target == "style_btn")     return centreOf (styleBrowse);
         if (target == "style_prev")    return centreOf (stylePrev);
         if (target == "style_next")    return centreOf (styleNext);
@@ -149,33 +170,18 @@ public:
             const double y = rest.fromFirstOccurrenceOf (",", false, false).getDoubleValue() / 100.0;
             return padPointForSnapshot (x, y);
         }
-        if (target.startsWith ("chord:") && chordLane != nullptr)
-        {
-            const int idx = target.fromFirstOccurrenceOf ("chord:", false, false).getIntValue();
-            return getLocalPoint (chordLane.get(), chordLane->blockBoundsForSnapshot (idx).getCentre());
-        }
-        if (target.startsWith ("chord_menu:") && chordLane != nullptr)
-        {
-            const int idx = target.fromFirstOccurrenceOf ("chord_menu:", false, false).getIntValue();
-            return getLocalPoint (chordLane.get(), chordLane->menuIconBoundsForSnapshot (idx).getCentre());
-        }
-        if (target.startsWith ("palette_tab:") && paletteView != nullptr)
-        {
-            const int idx = target.fromFirstOccurrenceOf ("palette_tab:", false, false).getIntValue();
-            return getLocalPoint (paletteView.get(), paletteView->tabBoundsForSnapshot (idx).getCentre().toFloat());
-        }
-        if (target.startsWith ("palette_card:") && paletteView != nullptr)
-        {
-            const int idx = target.fromFirstOccurrenceOf ("palette_card:", false, false).getIntValue();
-            return getLocalPoint (paletteView.get(), paletteView->cardBoundsForSnapshot (idx).getCentre());
-        }
+        const auto index = [&target] { return target.fromFirstOccurrenceOf (":", false, false).getIntValue(); };
+        if (target.startsWith ("chord:"))        return getLocalPoint (&lane, lane.blockBoundsForSnapshot (index()).getCentre());
+        if (target.startsWith ("chord_edit:"))   return getLocalPoint (&lane, lane.editBoundsForSnapshot (index()).getCentre());
+        if (target.startsWith ("palette_tab:"))  return getLocalPoint (&cards, cards.tabBoundsForSnapshot (index()).getCentre().toFloat());
+        if (target.startsWith ("palette_card:")) return getLocalPoint (&cards, cards.cardBoundsForSnapshot (index()).getCentre());
         return getLocalBounds().getCentre().toFloat();
     }
-    const casal::ui::PaletteView* paletteViewForSnapshot() const { return paletteView.get(); }
 #endif
     ~CasalEditor() override;
 
     void paint (juce::Graphics&) override;
+    void paintOverChildren (juce::Graphics&) override;
     bool keyPressed (const juce::KeyPress&) override;
     void resized() override;
     // A.casalsong dropped on the window loads as "Load file..." does.
@@ -210,7 +216,6 @@ private:
     void askDeleteTrack();
     juce::var ensureWorkingSong();
     std::string currentTrackName() const;
-    void transposeSongDialog();
     void applySong (casal::LoadedSong song, int track, const juce::File& file, bool keepWorking = false, const std::string& factoryId = {});
     void askNewSong();
     void openNewSongSheet();                  // File > New song: the guided sheet; Start empty is askNewSong
@@ -239,7 +244,7 @@ private:
     void exportTrackSongMidiDialog (int trackIndex);
     void customExportDialog();
     void importMidiDialog();
-    void detectChordsDialog();   // File > Detect chords from.mid: the key and the chord lane a MIDI file implies
+    void detectChordsDialog();   // From .mid... of the Harmony block: the key and the chord lane a MIDI file implies
     void renamePartDialog (int slot);
     void setPartBarsInSong (int slot, int bars); // Repeat: the part's bars in Song mode, 0 = natural
     void askPartBarsDialog (int slot);           // "Bars..." of the Repeat menu
@@ -251,8 +256,8 @@ private:
     void fileMenu();
     void importSongFromClipboard();
     void openUserDataFolder();
-    enum class BrowserKind { Progression, Style, Song, Key, Length, Shape, Voicing, Strum, Passing }; // the last six: the lists of the selectors
-    void openBrowser (BrowserKind kind);
+    enum class BrowserKind { Progression, Style, Song, Key, Length, Shape, Voicing, Strum, Passing, ChordType, ChordLength }; // from Key on: the lists of the selectors, as fieldlist::Field
+    void openBrowser (BrowserKind kind, int cell = 0);  // `cell`: the chord whose type or length it lists
     void closeLayer();
     void absorbReceivedHarmony();                     // names, keys and chords another instance sent: shown, and not undoable
     void takeInLoadedSong();                          // a song or a state replaced the bank while the window was open
@@ -269,6 +274,7 @@ private:
     std::vector<casal::SongTemplate> songItems; // what the Presets window listed when it opened (factory, then yours)
     void applyProgression (int index);
     void undoPart();
+    void loadFromHistory (const casal::PartState* state);
     void redoPart();
     void settleUndo();
     void resetUndo();
@@ -287,9 +293,8 @@ private:
     void refreshLibrary();
     void adoptLibrary (std::shared_ptr<const casal::Library> extended);
     void fillLibraryControls();
+    juce::String styleFilterSummary;
     void updateStyleButton(); // the style button shows the name of the style the (hidden) styleBox holds
-    void paintCycle (juce::Graphics&);
-    void paintRecipe (juce::Graphics&);
     // Where the voice of the part now differs from what the style of its recipe wrote: the "edited" marks over Spread, Strum and Passing chord.
     struct VoiceEdits
     {
@@ -297,25 +302,18 @@ private:
         juce::String styleName, voicingName, strumName, passingName; // what the style brings, for the tooltips
     };
     VoiceEdits voiceEdits();
-    void mouseDown (const juce::MouseEvent&) override;
-    void mouseUp (const juce::MouseEvent&) override;
-    void setPaletteOpen (bool open);
+    void layoutAfterHarmony();
+    void toggleOwnChords();
     void setComposeView (bool on, bool persist = true);
     void updateComposeVisibility();
+    void updateVelocityControl();
     void selectComposeTab (casal::ui::ComposeTab tab);
-    void syncRoleChipsFromFilter();
-    void applyComposeRoleFilter (const std::string& role);
-    void showHarmonyMoreMenu();
     void showComposeCcMenu (int lane, juce::Component& target);
     void updateComposeStatus();
     void paintComposeStudioSplit (juce::Graphics& g);
     void paintComposePreview (juce::Graphics& g);
     void paintPatternRows (juce::Graphics& g, juce::Rectangle<int> area, const casal::Snapshot& pat, const std::vector<int>& marks, int gatePlay, int pitchPlay,
                            const casal::ui::PreviewData* notes);
-    void refreshPalette();
-    void appendChordFromPalette (const casal::palette::Card& card);
-    void replaceSelectedChordFromPalette (const casal::palette::Card& card);
-    void rotateChordLane (int direction);
     void saveProgressionDialog();
     void saveUserEntry (const juce::String& table, const juce::var& entry, const juce::String& name, bool replace); // E66.1, C126
     void showAddPartMenu (juce::Rectangle<int> screenArea = {});                            // "+ Part": Empty, Variation of, Breakdown of, Bridge and Copy of (absorbs Derive part, C120)
@@ -325,7 +323,6 @@ private:
     void saveStyleDialog();
     void openCycleWindow();
     void openSettingsWindow();
-    juce::Rectangle<int> keysArea() const;
     void styleSlider (juce::Slider&, juce::String prefix, juce::String suffix, double lo, double hi);
 
     CasalProcessor& casalProcessor;
@@ -354,29 +351,17 @@ private:
     bool composeView = false;
     long long shownComposeStep = -2;
     juce::Rectangle<int> composePreviewBox;
-    std::unique_ptr<casal::ui::ChordLaneView> chordLane;
-    std::unique_ptr<casal::ui::PaletteView> paletteView;
-    juce::TextButton paletteToggle { "Palette" };
-    juce::TextButton midiBindToggle { "MIDI Bind" };
-    juce::TextButton rotateChordsButton { "Rotate" };
-    juce::TextButton saveProgButton { "Save prog..." };
+    std::unique_ptr<casal::ui::HarmonyBlock> harmony; // one instance, placed by both views
     juce::TextButton saveStyleButton { "Save as style..." };
-    bool paletteOpen = false;
-    uint64_t shownPaletteSig = 0;
-    int auditionKeyPc = -1;
-    // The lane stack and its chip row scroll inside the window; the key, the chord lane, the voice row and the footer stay in view.
-    struct LaneHolder : juce::Component
-    {
-        std::function<void (juce::Graphics&)> onPaint;
-        void paint (juce::Graphics& g) override { if (onPaint) onPaint (g); }
-    };
-    LaneHolder laneHolder;
+    // Only the lane rows scroll; Harmony, the header, switches, ruler and shared footer stay fixed.
+    juce::Component laneHolder;
+    uint64_t shownRulerSig = 0;
     juce::Viewport laneViewport;
     int lastAutoWidth = 0;                            // the width the editor opened with by default; another width is the user's
     int lastAutoHeight = 0;                           // the height the editor gave itself; another height is the user's
     int laneContentHeight() const;
     std::array<std::unique_ptr<casal::ui::LaneView>, casal::kLanes> lanes;
-    std::array<juce::TextButton, casal::kLanes> chips; // [Hold ... Velocity] are used
+    std::array<juce::TextButton, casal::kLanes> chips; // the 13 optional lanes
     trado::ui::SongBarView songBar;                   // the song as a row of parts with the track label and "+ Part" (common/SongBarView.h, C120, E61.2)
     std::string shownBarSig;                          // what the bar's parts were last built from
     int shownActive = -1;
@@ -390,7 +375,7 @@ private:
     void updateLoopWarning();
     unsigned lastBlockCount = 0;                      // blocks the host has called, to know whether it is calling now
     int ticksSinceBlock = 1000;
-    juce::ComboBox root, mode, harmonize, shape, recallMode, recallNote, transposeLow, transposeHigh, channelBox;
+    juce::ComboBox root, mode, recallMode, recallNote, transposeLow, transposeHigh, channelBox;
     std::array<juce::TextButton, casal::kNumRates> rateChips; // the rate as one chip each, a radio group
     casal::ui::GearButton settingsButton;                // opens the Settings window: MIDI output, recall and input notes
     juce::ComboBox advance; // what moves the steps: the clock, each input note, or the clock with a note that resets
@@ -398,20 +383,22 @@ private:
     // The voice strip under the chord lane: how the part plays (three buttons), voicing, register (a keyboard with a band), smooth chords, strum and passing chord.
     std::array<juce::TextButton, 3> playAsChips;       // Chords / Arpeggio / Notes, a radio group
     juce::ComboBox voicing, strum, passing; // the hidden models of the selectors below: the state and the engine read and write these
-    // The selectors that show them: ◀ name 🔍 ▶ as Style and Progression have it. The combos of Key (tonic and scale in one), Spread, Strum, Passing
-    // chord and the chord shape became these, In key | Same shape a segmented switch and Default length a selector of values.
-    casal::ui::FieldSelector keySel, lengthSel, shapeSel, voicingSel, strumSel, passingSel;
-    casal::ui::SegmentedToggle harmonizeToggle { "In key", "Same shape" };
+    // The selectors that show them: ◀ name 🔍 ▶ as Style and Progression have it. Those of the key and the chords are in the Harmony block.
+    casal::ui::FieldSelector voicingSel, strumSel, passingSel;
     void updateSelectors();                          // names and state of the selectors, from their models
     void bindSelector (casal::ui::FieldSelector& sel, juce::ComboBox& model, BrowserKind kind);
     void setKey (int tonic, int scale);
+    void changeKey (casal::SongKey key);                    // ◀ ▶: with the scope chosen, one step of Undo
+    void writeSongKeys (const casal::SongKeys& keys);
+    void setKeyScope (bool wholeSong);
+    void settleEveryPart();                                 // what is being edited becomes its own edit now
     casal::ui::RangeStrip registerStrip;
     juce::TextButton octaveDown { "-" }, octaveUp { "+" };
     juce::Label octaveValue;
     void updateOctaveControl();
     casal::ui::LockButton voiceLockButton; // in the Voice header: one voice for every part of the track
     juce::ToggleButton voiceLeading { "Smooth" };
-    juce::Slider swing, velocity, stepsPerChord, humanTime, humanVelocity, trackOffset;
+    juce::Slider swing, velocity, humanTime, humanVelocity, trackOffset;
     casal::ui::SegmentedToggle songModeToggle { "Loop", "Song" };      // Loop | Song: lives in Settings
     casal::ui::SegmentedToggle followTradoToggle { "Off", "On" };        // follow the part changes of Trado: lives in Settings
     juce::ComboBox zoomBox;                            // the interface zoom: 100, 125 or 150 % (lives in Settings)
@@ -420,15 +407,20 @@ private:
     std::string synthMissingShown;                     // the profile id of the state that the table does not have (shown as "(missing)"); "" = none
     void fillSynthProfileBox();                        // the items of synthProfileBox (and its "(missing)" row); relabels the CC lane headers' source
     casal::ui::ComposeTab activeComposeTab = casal::ui::ComposeTab::Voice;
-    casal::ui::ComposeRoleChips roleChips;
     casal::ui::ComposeTransportPill transportPill;
     casal::ui::ComposeInspectorTabs inspectorTabs;
     casal::ui::ComposeCycleCard composeCycleCard;
-    casal::ui::SegmentedToggle composeClockToggle { "Host", "Free" };
     juce::ComboBox composeSynthProfileBox;
     std::array<std::unique_ptr<casal::ui::ComposeCcRow>, casal::kCcLanes> ccRows;
-    juce::TextButton moreHarmonyButton { "..." };
-    bool hasLoopWarning = false;
+    bool hasLoopWarning = false, compactCompose = false;
+    std::optional<bool> lanesFolded;
+    bool lanesPanelIsFolded() const;
+    void layoutStudioPanels (juce::Rectangle<int> area, bool compact);
+    void paintLaneRuler (juce::Graphics&);
+    juce::TextButton foldPanels, foldedVoice, foldedGroove;
+    juce::Rectangle<int> lanesHeaderBox, laneRulerBox, foldedPanelBox;
+    juce::String loopWarningText;
+    juce::TextButton velocityLaneButton { juce::String::fromUTF8 ("lane \xe2\x86\x92") };
     juce::ComboBox slideMode;                          // how Slide glides: pitch bend or the synth's portamento; lives in Settings
     juce::Slider portaTime;                            // the portamento time sent with it
     juce::ComboBox bendRange;                          // the pitch bend range of the synth, for Slide; lives in Settings
@@ -492,8 +484,6 @@ private:
     juce::Label genSeedLabel;
     uint32_t genSeed = 1;
     int lastStyle = 0; // the last style a part's recipe showed: what the pad or Reroll use on a part without a recipe
-    trado::ui::StyleButton progressionButton;         // names the progression the chord lane holds, as the style button does
-    trado::ui::StepArrowButton progressionPrev { false }, progressionNext { true };
     trado::ui::StepArrowButton songPrev { false }, songNext { true };
     int loadedSongIndex() const;                      // the loaded song in `songItems`, -1 = none: the arrows and the window start there
     trado::ui::StyleButton songsButton;                // the song loaded in this instance (or "Presets"); a click opens the Presets window
@@ -504,19 +494,18 @@ private:
     int liveVisitStrum = 0;
     casal::PartState liveVisitBefore;                // the part as it was when the visit began
     int liveVisitSlot = 0;
+    std::optional<casal::SongKeys> liveVisitKeys;    // the keys of the song when the list of keys was opened with Whole song
     std::unique_ptr<trado::ui::WindowLayer> layer;      // the browser window over the editor, if open
     browser::Filter &progressionFilter, &styleFilter, &songFilter; // what each browser was left with (the processor's, C94)
     int lastBrowserKind = -1;
     casal::Recipe shownRecipe;                          // the recipe "what the recipe did" was last drawn for
     int lastProgression = -1;                           // the one chosen last: ◀ ▶ walk the filtered list from it
     std::array<std::vector<std::string>, casal::kPatterns> partAlternatives; // what the song proposes for each part (progression ids)
-    // // menu of well-known progressions by category
-    juce::TextButton captureButton { "Capture" };    // writes the chords played on the input into the chord lane, one after another
     casal::CaptureSession captureSession;
     std::vector<casal::DetectedChord> captured;
     long long shownCycle = -1;                        // the cycle last drawn, to repaint the Cycle panel when it changes
-    juce::Rectangle<int> chordBarBox, voiceBox, playAsLabelBox, voicingLabelBox, registerLabelBox, octaveLabelBox, strumLabelBox, passingLabelBox, smoothLabelBox, chipsLabelBox, clockBox, keyBox, generateBox, recipeBox, cycleTitleBox, harmonyLabelBox, rateLabelBox, swingLabelBox, velocityLabelBox, humanTimeLabelBox, humanVelocityLabelBox, humanizeCaptionBox, stepsLabelBox;
-    juce::Rectangle<int> harmonyCardBox, composeKeysBox, roleLabelBox, padCaptionBox, inspectorBox, inspectorBodyBox, quickFeelBox, quickFeelSummaryBox, cycleLabelBox, clockModeLabelBox, clockLoopStatusBox, synthProfileLabelBox, synthInfoLabelBox, synthInfoValueBox, ccLanesLabelBox;
+    juce::Rectangle<int> playAsLabelBox, voicingLabelBox, registerLabelBox, octaveLabelBox, strumLabelBox, passingLabelBox, smoothLabelBox, generateBox, rateLabelBox, swingLabelBox, velocityLabelBox, humanTimeLabelBox, humanVelocityLabelBox;
+    juce::Rectangle<int> velocityControlBox, styleCaptionBox, styleDescriptionBox, variantBox, grooveBox, loopWarningBox, inspectorBox, inspectorBodyBox, synthProfileLabelBox, synthInfoLabelBox, synthInfoValueBox, ccLanesLabelBox;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (CasalEditor)
 };

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Icons.h"
+#include "../common/MenuLook.h"
 
 #include <functional>
 
@@ -19,8 +20,12 @@ inline const juce::Colour soloOn { 0xff5cb85c };
 /** Colours a horizontal slider with its value box on the right in the plugin's theme (accent track, raised value box). */
 void styleSlider (juce::Slider&);
 
-/** Dark theme for the stock widgets (combo box, labels, text buttons). */
-class LookAndFeel : public juce::LookAndFeel_V4
+/** The colours of Trado's menus and dialog lists. */
+inline const trado::ui::menus::Palette menuColours { juce::Colour (0xff1e1e24), juce::Colour (0xff474752), panelRaised, juce::Colour (0xff3a3a45),
+                                                     text, textDim, accent, background };
+
+/** Dark theme for the stock widgets (menus, combo box, labels, text buttons). */
+class LookAndFeel : public trado::ui::menus::Look
 {
 public:
     LookAndFeel();

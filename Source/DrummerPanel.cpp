@@ -123,7 +123,7 @@ void DrummerPanel::RerollActionButton::paintButton (juce::Graphics& g, bool isMo
     g.setColour (fill.withMultipliedAlpha (alpha));
     g.fillRoundedRectangle (r, 6.0f);
 
-    const juce::String text ("Reroll Groove");
+    const juce::String text ("Reroll");
     g.setFont (juce::FontOptions (13.0f, juce::Font::bold));
     const int textW = juce::GlyphArrangement::getStringWidthInt (g.getCurrentFont(), text);
     const int iconSize = 16;
@@ -143,20 +143,21 @@ DrummerPanel::DrummerPanel (TradoProcessor& p, icons::Cache& c)
     : processorRef (p), icons (c),
       library (p.getDrummerService().getLibrary (p.getDrummerState().songStyles)),
       pieceCards (c),
-      rateBox (p.getPattern())
+      rateBox (p.getPattern(), p.editorMemory.undoStacks)
 {
     kitButton.setTooltip ("Active kit / note map: click to switch drum maps (sets the tracks and MIDI notes)");
     kitButton.onClick = [this]
     {
         if (buildKitMenu)
-            buildKitMenu().showMenuAsync (juce::PopupMenu::Options().withTargetComponent (kitButton));
+            trado::ui::menus::show (buildKitMenu(), *this, juce::PopupMenu::Options().withTargetComponent (kitButton));
     };
     addAndMakeVisible (kitButton);
 
     transientTimer.onTimeout = [this]
     {
         transientText.clear();
-        repaint (statusArea);
+        layoutNotice();
+        repaint (headerBar);
     };
 
     styleButton.setTooltip ("Style: click to browse the styles. The list shows the whole description before anything is written; "
@@ -262,16 +263,14 @@ DrummerPanel::DrummerPanel (TradoProcessor& p, icons::Cache& c)
     swingSlider.setTextValueSuffix (" %");
     swingSlider.setDoubleClickReturnValue (true, groove::kDefaultSwing);
     theme::styleSlider (swingSlider);
-    swingSlider.setTooltip ("Swing of this part, matching the Groove panel (every part has its own), not undoable. "
+    swingSlider.setTooltip ("Swing of this part, matching the Groove panel (every part has its own), one undo step per drag. "
                             "The green mark is what the style suggests. Double-click: straight (50 %)");
-    swingSlider.onValueChange = [this]
-    {
-        processorRef.setSwingFromEditor (juce::roundToInt (swingSlider.getValue()));
-        refreshGroove();
-    };
+    swingSlider.onDragStart = [this] { beginGrooveEdit(); };
+    swingSlider.onDragEnd = [this] { endGrooveEdit (swingSlider.continuesScroll()); };
+    swingSlider.onValueChange = [this] { setGrooveValue (undo::GrooveField::swing, juce::roundToInt (swingSlider.getValue())); };
     addAndMakeVisible (swingSlider);
 
-    humanizeSlider.setName ("Humanize");
+    humanizeSlider.setName ("Humanize timing");
     humanizeSlider.setSliderStyle (juce::Slider::LinearHorizontal);
     humanizeSlider.setTextBoxStyle (juce::Slider::TextBoxRight, false, 46, 20);
     humanizeSlider.setRange (0, groove::kMaxHumanizeTiming, 1.0);
@@ -279,11 +278,9 @@ DrummerPanel::DrummerPanel (TradoProcessor& p, icons::Cache& c)
     humanizeSlider.setDoubleClickReturnValue (true, groove::kDefaultHumanizeTiming);
     theme::styleSlider (humanizeSlider);
     humanizeSlider.setTooltip ("Timing humanize of this part in ms (0-20 ms), matching the Groove panel. Double-click: 0 ms");
-    humanizeSlider.onValueChange = [this]
-    {
-        processorRef.setHumanizeTimingFromEditor (juce::roundToInt (humanizeSlider.getValue()));
-        refreshGroove();
-    };
+    humanizeSlider.onDragStart = [this] { beginGrooveEdit(); };
+    humanizeSlider.onDragEnd = [this] { endGrooveEdit (humanizeSlider.continuesScroll()); };
+    humanizeSlider.onValueChange = [this] { setGrooveValue (undo::GrooveField::humanizeTiming, juce::roundToInt (humanizeSlider.getValue())); };
     addAndMakeVisible (humanizeSlider);
 
     stepsBox.setTooltip ("Steps of this part: 16, 32 and 64 are 1, 2 and 4 bars of 4/4 at 1/16 (the Drummer writes only those). "
@@ -297,6 +294,7 @@ DrummerPanel::DrummerPanel (TradoProcessor& p, icons::Cache& c)
     };
     addAndMakeVisible (stepsBox);
 
+    rateBox.onEdited = [this] { if (onGestureEnded) onGestureEnded(); updateHeader(); };
     addAndMakeVisible (rateBox);
 
     applyButton.setColour (juce::TextButton::buttonColourId, theme::panelRaised);
@@ -306,7 +304,12 @@ DrummerPanel::DrummerPanel (TradoProcessor& p, icons::Cache& c)
     {
         if (const auto* st = currentStyle())
         {
-            drummer::stylegroove::apply (processorRef.getPattern(), drummer::stylegroove::suggested (*st));
+            const auto values = drummer::stylegroove::suggested (*st);
+            beginGrooveEdit();
+            setGrooveValue (undo::GrooveField::swing, values.swing);
+            setGrooveValue (undo::GrooveField::humanizeTiming, values.humanizeTiming);
+            setGrooveValue (undo::GrooveField::humanizeVelocity, values.humanizeVelocity);
+            endGrooveEdit();
             refreshGroove();
         }
     };
@@ -321,18 +324,23 @@ DrummerPanel::DrummerPanel (TradoProcessor& p, icons::Cache& c)
     // Bottom live pattern preview & switch to Sequencer.
     addAndMakeVisible (livePreview);
 
-    editSequencerButton.setButtonText ("Edit 14 tracks in Sequencer " + juce::String::charToString (0x2192));
+    editSequencerButton.setButtonText ("Edit in Sequencer " + juce::String::charToString (0x2192));
     editSequencerButton.setColour (juce::TextButton::buttonColourId, theme::accent.withAlpha (0.14f));
     editSequencerButton.setColour (juce::TextButton::textColourOffId, theme::accent);
     editSequencerButton.setTooltip ("Switch to the 14-track Sequencer view to edit individual steps, sub-rows, Tracks settings, and CC lanes");
     editSequencerButton.onClick = [this] { if (onOpenSequencer) onOpenSequencer(); };
     addAndMakeVisible (editSequencerButton);
 
+    repairButton.setColour (juce::TextButton::buttonColourId, theme::accent.withAlpha (0.14f));
+    repairButton.setColour (juce::TextButton::textColourOffId, theme::accent);
+    repairButton.onClick = [this] { repairNotice(); };
+    addChildComponent (repairButton);
     refresh();
 }
 
 DrummerPanel::~DrummerPanel()
 {
+    endGrooveEdit();
     stopTimer();
     transientTimer.cancel();
     processorRef.endPadHostGesture();
@@ -438,6 +446,17 @@ void DrummerPanel::oneShotGesture (std::uint32_t extraProtectedRows)
     endGesture (extraProtectedRows);
 }
 
+void DrummerPanel::applyStyleGroove (const style::Style& st, bool preview)
+{
+    auto& p = processorRef.getPattern();
+    if (preview || st.suggested.swing)
+        gesture.setGroove (p, undo::GrooveField::swing, st.suggested.swing.value_or (grooveSaved.swing));
+    if (preview || st.suggested.humanizeVelocity)
+        gesture.setGroove (p, undo::GrooveField::humanizeVelocity, st.suggested.humanizeVelocity.value_or (grooveSaved.humanizeVelocity));
+    if (preview || st.suggested.humanizeTiming)
+        gesture.setGroove (p, undo::GrooveField::humanizeTiming, st.suggested.humanizeTiming.value_or (grooveSaved.humanizeTiming));
+}
+
 void DrummerPanel::applyStyleChosen (const style::LibraryEntry& entry)
 {
     const style::Style st = entry.style;
@@ -446,7 +465,7 @@ void DrummerPanel::applyStyleChosen (const style::LibraryEntry& entry)
     drummer::live::chooseStyle (recipe(), st);
     recipe().style = key;
     drummer::live::applyStyleChoke (processorRef.getPattern(), st);
-    drummer::stylegroove::applyGiven (processorRef.getPattern(), st);
+    applyStyleGroove (st, false);
     endGesture();
     processorRef.syncPadToRecipe();
     refreshGroove();
@@ -466,12 +485,14 @@ std::string DrummerPanel::copyToSong (const style::LibraryEntry& entry)
 
 void DrummerPanel::finishGesture()
 {
+    endGrooveEdit();
     endGesture();
     processorRef.endPadHostGesture();
 }
 
 void DrummerPanel::cancelGesture()
 {
+    grooveGesture.cancel();
     stopTimer();
     gesture.cancel();
     processorRef.endPadHostGesture();
@@ -700,15 +721,16 @@ void DrummerPanel::setHelp (const juce::String& text)
     if (text != helpText)
     {
         helpText = text;
-
+        layoutNotice();
         if (transientText.isEmpty())
-            repaint (statusArea);
+            repaint (headerBar);
     }
 }
 
 void DrummerPanel::showTransient (const juce::String& text)
 {
     transientText = text;
+    layoutNotice();
 
     if (text.isNotEmpty())
         transientTimer.trigger (4000);
@@ -953,7 +975,7 @@ void DrummerPanel::updateLivePreview()
     const bool grouped = LiveGroovePreview::compactRows (rows);
     livePreview.setPreview (numSteps, std::move (rows));
 
-    const auto nextTitle = "LIVE PATTERN PREVIEW  " + juce::String::charToString (0x00b7) + "  "
+    const auto nextTitle = "LIVE PATTERN  " + juce::String::charToString (0x00b7) + "  "
                          + juce::String (activeVoices) + "/" + juce::String (numRows)
                          + (activeVoices == 1 ? " VOICE" : " VOICES") + (grouped ? " (grouped)" : "");
     if (nextTitle != previewTitleText)
@@ -962,8 +984,7 @@ void DrummerPanel::updateLivePreview()
         repaint (previewHeaderArea);
     }
 
-    const auto editLabel = "Edit " + juce::String (numRows) + (numRows == 1 ? " track" : " tracks")
-                         + " in Sequencer " + juce::String::charToString (0x2192);
+    const auto editLabel = juce::String ("Edit in Sequencer ") + juce::String::charToString (0x2192);
     if (editSequencerButton.getButtonText() != editLabel)
         editSequencerButton.setButtonText (editLabel);
 }
@@ -1009,6 +1030,7 @@ void DrummerPanel::sync()
 
 void DrummerPanel::updateHeader()
 {
+    layoutNotice();
     bool warning = false;
     const auto keep = keepText();
     const auto notices = noticeList (warning);
@@ -1170,8 +1192,7 @@ void DrummerPanel::previewStyle (const std::string& id)
     const auto key = copyToSong (*entry);
     drummer::live::previewStyle (processorRef.getPattern(), recipe(), st);
     recipe().style = key;
-    drummer::stylegroove::apply (processorRef.getPattern(), grooveSaved);
-    drummer::stylegroove::applyGiven (processorRef.getPattern(), st);
+    applyStyleGroove (st, true);
     refreshGroove();
     gestureChanged();
     refreshStyleButton();
@@ -1287,6 +1308,48 @@ void DrummerPanel::syncStepsBox()
 
     if (stepsBox.getSelectedId() != current)
         stepsBox.setSelectedId (current, juce::dontSendNotification);
+}
+
+void DrummerPanel::beginGrooveEdit()
+{
+    if (! grooveGesture.isOpen())
+        grooveGesture.begin (processorRef.getPattern().getSelectedPattern());
+}
+
+void DrummerPanel::endGrooveEdit (bool joinPrevious)
+{
+    if (grooveGesture.end (processorRef.editorMemory.undoStacks, joinPrevious) && onGestureEnded)
+        onGestureEnded();
+}
+
+void DrummerPanel::setGrooveValue (undo::GrooveField field, int value)
+{
+    const bool single = ! grooveGesture.isOpen();
+    beginGrooveEdit();
+    auto& p = processorRef.getPattern();
+    if (grooveGesture.set (p, field, value) && grooveGesture.slot() == p.getSelectedPattern())
+    {
+        if (field == undo::GrooveField::swing) processorRef.setSwingFromEditor (value);
+        if (field == undo::GrooveField::humanizeTiming) processorRef.setHumanizeTimingFromEditor (value);
+        if (field == undo::GrooveField::humanizeVelocity) processorRef.setHumanizeVelocityFromEditor (value);
+    }
+    if (single) endGrooveEdit();
+    refreshGroove();
+}
+
+void DrummerPanel::repairNotice()
+{
+    // Re-read the cause at click time: a stale button must never repair a different part or notice.
+    const auto list = currentNotices();
+    if (list.empty() || shownNotices.isEmpty() || drummer::notices::text (list.front()) != shownNotices[0].toStdString()) return;
+    if (! repairButton.isVisible() || helpText.isNotEmpty() || transientText.isNotEmpty()) return;
+    auto& p = processorRef.getPattern();
+    auto repair = drummer::notices::repair (p, p.getSelectedPattern(), list.front());
+    if (repair.label != repairButton.getButtonText().toStdString() || isGestureOpen()) return;
+    undo::apply (p, repair.edit, false);
+    if (processorRef.editorMemory.undoStacks[static_cast<std::size_t> (p.getSelectedPattern())].push (std::move (repair.edit)) && onGestureEnded)
+        onGestureEnded();
+    sync();
 }
 
 void DrummerPanel::refreshGroove()
@@ -1430,18 +1493,6 @@ void DrummerPanel::paint (juce::Graphics& g)
     drawText (g, styleCaption, "STYLE", theme::accent, 10.5f, juce::Justification::centredLeft, true);
 
     {
-        const auto badge = styleBadgeArea.toFloat();
-        g.setColour (theme::background.brighter (0.04f));
-        g.fillRoundedRectangle (badge, 4.0f);
-        g.setColour (theme::accent.withAlpha (0.45f));
-        g.drawRoundedRectangle (badge.reduced (0.5f), 4.0f, 1.0f);
-        const int sw = pattern.getSwing();
-        const auto badgeText = juce::String (pattern.getNumStepsAt (slot)) + " steps  " + juce::String::charToString (0x00b7) + "  "
-                             + (sw > groove::kDefaultSwing ? "Swing " + juce::String (sw) + "%" : juce::String ("Straight"));
-        drawText (g, styleBadgeArea.reduced (6, 0), badgeText, theme::textDim, 10.5f, juce::Justification::centred);
-    }
-
-    {
         const auto* entry = library.find (r.style);
         const auto& filter = processorRef.editorMemory.styleFilter;
         juce::String line1, line2;
@@ -1527,7 +1578,7 @@ void DrummerPanel::paint (juce::Graphics& g)
     // 4. Right card content: Kit Pieces header, Groove divider + header + labels.
     {
         auto hdr = piecesHeaderArea;
-        drawText (g, hdr.removeFromLeft (280), "KIT PIECES  " + juce::String::charToString (0x00b7) + "  TOGGLE, LOCK & REROLL",
+        drawText (g, hdr.removeFromLeft (280), "KIT PIECES",
                   theme::accent, 10.5f, juce::Justification::centredLeft, true);
         const auto pill = hdr.removeFromRight (102).toFloat();
         g.setColour (theme::background.brighter (0.04f));
@@ -1543,7 +1594,7 @@ void DrummerPanel::paint (juce::Graphics& g)
     drawText (g, grooveHeaderArea, "GROOVE  " + juce::String::charToString (0x00b7) + "  THIS PART",
               theme::textDim, 10.5f, juce::Justification::centredLeft, true);
     drawText (g, swingLabelArea, "Swing", theme::text, 11.5f, juce::Justification::centredLeft);
-    drawText (g, humanizeLabelArea, "Humanize", theme::text, 11.5f, juce::Justification::centredLeft);
+    drawText (g, humanizeLabelArea, "Humanize timing", theme::text, 11.5f, juce::Justification::centredLeft);
     drawText (g, stepsLabelArea, "Steps", theme::textDim, 11.0f, juce::Justification::centredRight);
     drawText (g, rateLabelArea, "Rate", theme::textDim, 11.0f, juce::Justification::centredRight);
 
@@ -1572,7 +1623,7 @@ void DrummerPanel::mouseDown (const juce::MouseEvent& e)
     for (const auto& n : shownNotices)
         menu.addItem (n, false, false, nullptr);
 
-    menu.showMenuAsync (juce::PopupMenu::Options().withTargetComponent (this).withMinimumWidth (statusArea.getWidth()));
+    trado::ui::menus::show (menu, *this, juce::PopupMenu::Options().withTargetComponent (this).withMinimumWidth (statusArea.getWidth()));
 }
 
 juce::String DrummerPanel::getTooltip()
@@ -1587,6 +1638,61 @@ juce::String DrummerPanel::getTooltip()
         return keepTooltip();
 
     return {};
+}
+
+#if TRADO_UI_SNAPSHOT
+bool DrummerPanel::grooveFitsForSnapshot() const
+{
+    const auto second = swingSlider.getBounds();
+    const auto third = stepsBox.getBounds();
+    if (! rightCard.contains (rateBox.getBounds()) || ! rightCard.contains (humanizeSlider.getBounds())
+        || ! rightCard.contains (third) || ! rightCard.contains (applyButton.getBounds())
+        || ! rightCard.contains (grooveMoreButton.getBounds()) || grooveHeaderArea.getWidth() < 150
+        || second.getY() < rateBox.getBottom() || third.getY() < second.getBottom()
+        || swingSlider.getWidth() < 120 || humanizeSlider.getWidth() < 120)
+        return false;
+    for (int piece = 0; piece < style::kNumPieces; ++piece)
+    {
+        const auto card = pieceCards.cardBoundsForSnapshot (piece);
+        const auto slider = pieceCards.mannerBoundsForSnapshot (piece);
+        const auto toggle = pieceCards.toggleBoundsForSnapshot (piece);
+        const auto footer = card.reduced (8, 5).removeFromBottom (14);
+        if (! pieceCards.getLocalBounds().contains (card) || card.getHeight() < 55
+            || slider.getY() < toggle.getBottom() || slider.getBottom() > footer.getY()
+            || pieceCards.getBottom() >= rateBox.getY()) return false;
+    }
+    return true;
+}
+#endif
+
+// The status line and, right after a notice with a single possible fix, its button (mockup 5-trado).
+void DrummerPanel::layoutNotice()
+{
+    statusArea = noticeArea;
+
+    const auto list = currentNotices();
+    const auto repair = list.empty() ? drummer::notices::Repair {}
+                                     : drummer::notices::repair (processorRef.getPattern(), processorRef.getPattern().getSelectedPattern(), list.front());
+    const bool showRepair = ! repair.edit.empty() && transientText.isEmpty() && helpText.isEmpty();
+    repairButton.setVisible (showRepair);
+
+    if (! showRepair)
+        return;
+
+    repairButton.setButtonText (juce::String::fromUTF8 (repair.label.c_str()));
+
+    // As wide as what paint() draws before the button: warning triangle, notice and "+N".
+    const juce::Font font { juce::FontOptions (11.5f) };
+    int textWidth = (list.front().isWarning() ? 18 : 0)
+                  + juce::GlyphArrangement::getStringWidthInt (font, juce::String::fromUTF8 (drummer::notices::text (list.front()).c_str())) + 6;
+
+    if (list.size() > 1)
+        textWidth += juce::GlyphArrangement::getStringWidthInt (font, juce::String::charToString (0x00b7) + " +" + juce::String (static_cast<int> (list.size()) - 1)) + 8;
+
+    const int width = 24 + juce::GlyphArrangement::getStringWidthInt (juce::FontOptions (12.0f), repairButton.getButtonText());
+    const int x = juce::jmin (noticeArea.getX() + textWidth + 8, noticeArea.getRight() - width);
+    repairButton.setBounds (noticeArea.withX (x).withWidth (width));
+    statusArea.setRight (x - 8);
 }
 
 void DrummerPanel::resized()
@@ -1604,7 +1710,8 @@ void DrummerPanel::resized()
         transportPillArea = h.removeFromLeft (162);
         h.removeFromLeft (10);
         keepArea = {};
-        statusArea = h;
+        noticeArea = h;
+        layoutNotice();
     }
 
     area.removeFromTop (8);
@@ -1635,7 +1742,7 @@ void DrummerPanel::resized()
     {
         auto l = leftCard.reduced (12, 10);
         auto styleTop = l.removeFromTop (16);
-        styleBadgeArea = styleTop.removeFromRight (136);
+        styleBadgeArea = {};
         styleTop.removeFromRight (8);
         styleCaption = styleTop;
 
@@ -1668,41 +1775,37 @@ void DrummerPanel::resized()
         piecesHeaderArea = rc.removeFromTop (16);
         rc.removeFromTop (8);
 
-        auto grooveArea = rc.removeFromBottom (66);
+        auto grooveArea = rc.removeFromBottom (88);
         rc.removeFromBottom (8);
         grooveDividerArea = rc.removeFromBottom (1);
         rc.removeFromBottom (8);
 
         pieceCards.setBounds (rc);
 
+        // Three rows, matching 5-trado: title + Rate; Swing + timing; Steps + actions.
         auto gTop = grooveArea.removeFromTop (24);
-        grooveMoreButton.setBounds (gTop.removeFromRight (84));
-        gTop.removeFromRight (6);
-        applyButton.setBounds (gTop.removeFromRight (126));
-        gTop.removeFromRight (8);
+        rateBox.setBounds (gTop.removeFromRight (juce::jmin (364, gTop.getWidth() - 166)));
+        gTop.removeFromRight (4);
+        rateLabelArea = gTop.removeFromRight (28);
         grooveHeaderArea = gTop;
 
         grooveArea.removeFromTop (8);
         auto gRow = grooveArea.removeFromTop (24);
-
-        // Right-align Steps and Rate boxes cleanly; Swing and Humanize share remaining width.
-        rateBox.setBounds (gRow.removeFromRight (64));
-        gRow.removeFromRight (4);
-        rateLabelArea = gRow.removeFromRight (28);
-        gRow.removeFromRight (8);
-        stepsBox.setBounds (gRow.removeFromRight (54));
-        gRow.removeFromRight (4);
-        stepsLabelArea = gRow.removeFromRight (34);
-        gRow.removeFromRight (10);
-
-        const int half = (gRow.getWidth() - 10) / 2;
-        auto swingBox = gRow.removeFromLeft (half);
-        swingLabelArea = swingBox.removeFromLeft (38);
+        auto swingBox = gRow.removeFromLeft ((gRow.getWidth() - 18) / 2);
+        swingLabelArea = swingBox.removeFromLeft (42);
         swingSlider.setBounds (swingBox);
-
-        gRow.removeFromLeft (10);
-        humanizeLabelArea = gRow.removeFromLeft (58);
+        gRow.removeFromLeft (18);
+        humanizeLabelArea = gRow.removeFromLeft (98);
         humanizeSlider.setBounds (gRow);
+
+        grooveArea.removeFromTop (8);
+        auto last = grooveArea.removeFromTop (24);
+        stepsLabelArea = last.removeFromLeft (34);
+        last.removeFromLeft (4);
+        stepsBox.setBounds (last.removeFromLeft (54));
+        grooveMoreButton.setBounds (last.removeFromRight (84));
+        last.removeFromRight (6);
+        applyButton.setBounds (last.removeFromRight (126));
     }
 }
 

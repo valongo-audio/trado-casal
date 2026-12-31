@@ -110,6 +110,7 @@ foreach(plugin IN LISTS CASAL_PLUGINS)
         ${CMAKE_SOURCE_DIR}/common/PartRepeat.h
         ${CMAKE_SOURCE_DIR}/common/BrowserFilter.h
         ${CMAKE_SOURCE_DIR}/common/HostParamMath.h
+        ${CMAKE_SOURCE_DIR}/common/HostParamWatch.h
     )
 
     # src for its own headers; common/ for the code shared with Trado. Never Trado's Source/.
@@ -177,6 +178,8 @@ if(TRADO_BUILD_TESTS)
         tests/test_casal_borrowed_chords.cpp
         tests/test_casal_audition.cpp
         tests/test_casal_palette.cpp
+        tests/test_casal_compose.cpp
+        tests/test_casal_chord_edit.cpp
         tests/test_casal_peers.cpp
         tests/test_casal_track_roles.cpp
         tests/test_casal_new_song.cpp
@@ -260,7 +263,7 @@ if(TRADO_BUILD_UI_SNAPSHOT AND EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/tools/ui_snap
     target_include_directories(casal_ui_snapshot PRIVATE src ${CMAKE_SOURCE_DIR}/common ${CASAL_GENERATED_DIR})
     target_compile_definitions(casal_ui_snapshot PRIVATE
         JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0
-        CASAL_UI_SNAPSHOT=1
+        CASAL_UI_SNAPSHOT=1 JUCE_MODAL_LOOPS_PERMITTED=1 # a bounded message loop, for the answer of a menu
         JucePlugin_Name="Casal" JucePlugin_IsMidiEffect=0 JucePlugin_WantsMidiInput=1 JucePlugin_ProducesMidiOutput=1 JucePlugin_IsSynth=0)
     target_link_libraries(casal_ui_snapshot PRIVATE juce::juce_audio_processors juce::juce_gui_basics
                           juce::juce_recommended_config_flags juce::juce_recommended_warning_flags)

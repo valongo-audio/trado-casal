@@ -86,3 +86,45 @@ TEST (casal_scale_table_keeps_the_saved_indices_and_spells_the_added_scales)
     CHECK (casal::prefersFlats (0, mode ("Harmonic major")));        // Ab
     CHECK (! casal::prefersFlats (9, mode ("Harmonic major")));      // C#, G#
 }
+
+TEST (casal_chord_numerals_count_from_the_major_scale_in_every_scale)
+{
+    const auto mode = [] (const char* scale)
+    {
+        for (int m = 0; m < casal::kNumModes; ++m)
+            if (std::string (casal::scaleDef (m).name) == scale)
+                return m;
+        return -1;
+    };
+    const auto numerals = [&] (const char* scale)
+    {
+        std::string out;
+        for (int d = 0; d < casal::scaleDef (mode (scale)).size; ++d)
+            out += (d > 0 ? " " : "") + casal::chordLabel (table(), 0, mode (scale), d, table().indexOf ("maj") + 1, casal::Diatonic, 0).roman;
+        return out;
+    };
+    CHECK (numerals ("Major") == "I II III IV V VI VII");
+    CHECK (numerals ("Natural minor") == "I II bIII IV V bVI bVII");
+    CHECK (numerals ("Harmonic minor") == "I II bIII IV V bVI VII");
+    CHECK (numerals ("Dorian") == "I II bIII IV V VI bVII");
+    CHECK (numerals ("Phrygian") == "I bII bIII IV V bVI bVII");
+    CHECK (numerals ("Lydian") == "I II III #IV V VI VII");
+    CHECK (numerals ("Mixolydian") == "I II III IV V VI bVII");
+    CHECK (numerals ("Minor pentatonic") == "I bIII IV V bVII");
+    // As they are in the key, with the minor ones in lower case.
+    const auto own = [&] (int d) { return casal::chordLabel (table(), 0, mode ("Natural minor"), d, 0, casal::Diatonic, 0).roman; };
+    CHECK (own (0) == "i" && own (1) == "ii\xC2\xB0" && own (2) == "bIII" && own (3) == "iv" && own (4) == "v" && own (5) == "bVI" && own (6) == "bVII");
+}
+
+TEST (casal_spelling_writes_eb_minor_with_its_flats_and_keeps_g_sharp_minor)
+{
+    CHECK (std::string (casal::tonicName (3, 1)) == "Eb" && std::string (casal::tonicName (8, 1)) == "G#");
+    for (const int m : { 1, 2, 3, 4, 10, 11 })                          // the minor scales, the pentatonic and the blues
+        CHECK (std::string (casal::tonicName (3, m)) == "Eb");
+    CHECK (std::string (casal::tonicName (3, 5)) == "D#" && std::string (casal::tonicName (3, 8)) == "D#"); // Phrygian and Locrian: a signature of sharps
+    const auto chord = [] (int root, int mode, int degree) { return casal::chordLabel (table(), root, mode, degree, 0, casal::Diatonic, 0, casal::prefersFlats (root, mode)).name; };
+    CHECK (chord (3, 1, 0) == "Ebm" && chord (3, 1, 2) == "Gb" && chord (3, 1, 6) == "Db");
+    CHECK (chord (10, 1, 5) == "Gb" && chord (1, 0, 3) == "Gb");        // Bb minor and Db major have Gb, not F#
+    CHECK (chord (6, 0, 0) == "F#" && chord (8, 1, 0) == "G#m");
+    CHECK (casal::chordLabel (table(), 0, 1, casal::chromaticDegree (6), 0, casal::Diatonic, 0, true).name.rfind ("F#", 0) == 0); // #IV in C minor
+}

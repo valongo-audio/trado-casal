@@ -114,7 +114,7 @@ protected:
     void paintButton (juce::Graphics& g, bool over, bool down) override
     {
         const auto r = getLocalBounds().toFloat().reduced (0.5f);
-        const auto col = resolved ? melodyA : melodyB;
+        const auto col = resolved ? melodyA : juce::Colour (0xffe9b653);
         const float alpha = down ? 0.28f : over ? 0.24f : (resolved ? 0.12f : 0.18f);
         g.setColour (col.withAlpha (alpha));
         g.fillRoundedRectangle (r, 6.0f);

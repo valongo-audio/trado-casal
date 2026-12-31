@@ -31,6 +31,15 @@ public:
     /** `known` = false dims the name (nothing chosen yet). */
     void setName (const juce::String& name, bool known = true) { field.setStyleName (name, known); }
 
+    /** The narrow version, for the Harmony block: smaller arrows and name. */
+    void setCompact (int arrowWidth, int gapWidth, float fontHeight)
+    {
+        arrow = arrowWidth;
+        gap = gapWidth;
+        field.setCompact (fontHeight);
+        resized();
+    }
+
     void setHelp (const juce::String& what, const juce::String& prevTip = "The previous one of the list",
                   const juce::String& nextTip = "The next one of the list")
     {
@@ -42,9 +51,9 @@ public:
     void resized() override
     {
         auto r = getLocalBounds();
-        prev.setBounds (r.removeFromLeft (kArrow));
-        next.setBounds (r.removeFromRight (kArrow));
-        r.reduce (kGap, 0);
+        prev.setBounds (r.removeFromLeft (arrow));
+        next.setBounds (r.removeFromRight (arrow));
+        r.reduce (gap, 0);
         field.setBounds (r);
     }
 
@@ -61,6 +70,7 @@ public:
 private:
     trado::ui::StepArrowButton prev { false }, next { true };
     trado::ui::StyleButton field;
+    int arrow = kArrow, gap = kGap;
 };
 
 } // namespace casal::ui

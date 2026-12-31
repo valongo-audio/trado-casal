@@ -182,7 +182,8 @@ TEST (trado_part_rate_survives_selection_and_save)
     juce::ScopedJuceInitialiser_GUI gui;
     TradoProcessor processor;
     auto& pattern = processor.getPattern();
-    trado::ui::PartRateBox box (pattern);
+    trado::undo::SectionStacks history;
+    trado::ui::PartRateBox box (pattern, history);
     CHECK (loadRateSong (processor, rateSong (true)));
 
     RateParts expected;
@@ -259,7 +260,8 @@ TEST (trado_part_rate_live_pull_serializes_all_five_parts)
     // Save nothing to disk. Pull must see the edited part's live rate and the four untouched rates.
     constexpr int edited = 1;
     processor.setSelectedPatternFromEditor (edited);
-    trado::ui::PartRateBox box (pattern);
+    trado::undo::SectionStacks history;
+    trado::ui::PartRateBox box (pattern, history);
     box.setSelectedId (trado::rate::kDefault + 1);
     expected[edited].groove.patternRate = trado::rate::kDefault;
     processor.setSelectedPatternFromEditor (kRateParts - 1);

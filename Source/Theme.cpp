@@ -13,7 +13,7 @@ void styleSlider (juce::Slider& slider)
     slider.setColour (juce::Slider::textBoxOutlineColourId, juce::Colours::transparentBlack);
 }
 
-LookAndFeel::LookAndFeel()
+LookAndFeel::LookAndFeel() : trado::ui::menus::Look (menuColours)
 {
     setColour (juce::ResizableWindow::backgroundColourId, background);
     setColour (juce::Label::textColourId, text);
@@ -32,10 +32,6 @@ LookAndFeel::LookAndFeel()
     setColour (juce::ComboBox::textColourId, text);
     setColour (juce::ComboBox::outlineColourId, panelRaised);
     setColour (juce::ComboBox::arrowColourId, textDim);
-    setColour (juce::PopupMenu::backgroundColourId, panel);
-    setColour (juce::PopupMenu::textColourId, text);
-    setColour (juce::PopupMenu::highlightedBackgroundColourId, accent.withAlpha (0.35f));
-    setColour (juce::PopupMenu::highlightedTextColourId, juce::Colours::white);
 }
 
 IconButton::IconButton (icons::Cache& c, IconId i, juce::String l)

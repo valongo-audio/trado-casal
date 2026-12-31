@@ -8,6 +8,8 @@
 // edit in that section's history. Nothing is written when the panel appears or a project loads: only a gesture writes.
 
 #include "DrummerGroove.h"
+#include "GrooveUndo.h"
+#include "GrooveSlider.h"
 #include "DrummerLive.h"
 #include "DrummerNotices.h"
 #include "DrummerPreview.h"
@@ -61,7 +63,7 @@ public:
     std::function<juce::String()> currentNoteMapName;
 
     /** While a gesture is open the editor must not undo, redo or select another pattern from the UI. */
-    bool isGestureOpen() const noexcept { return gesture.isOpen(); }
+    bool isGestureOpen() const noexcept { return gesture.isOpen() || grooveGesture.isOpen(); }
 
     /** Ends an open gesture as if the mouse had been released (records it). */
     void finishGesture();
@@ -116,6 +118,11 @@ public:
     void setEntropyForSnapshot (std::uint64_t first) noexcept { snapshotEntropy = first; }
     void moveMannerForSnapshot (int piece, double manner);
     void setPlayingStepForSnapshot (int step);
+    juce::Slider& getSwingForSnapshot() noexcept { return swingSlider; }
+    juce::Slider& getHumanizeForSnapshot() noexcept { return humanizeSlider; }
+    juce::Button& getApplyGrooveForSnapshot() noexcept { return applyButton; }
+    juce::Button& getRepairForSnapshot() noexcept { return repairButton; }
+    bool grooveFitsForSnapshot() const;
     PieceCardsGrid& getCardsForSnapshot() noexcept { return pieceCards; }
     FillsButtons& getFillsForSnapshot() noexcept { return fills; }
     juce::Button& getKitButtonForSnapshot() noexcept { return kitButton; }
@@ -144,7 +151,7 @@ private:
     class RerollActionButton : public juce::Button
     {
     public:
-        explicit RerollActionButton (icons::Cache& c) : juce::Button ("Reroll Groove"), icons (c) {}
+        explicit RerollActionButton (icons::Cache& c) : juce::Button ("Reroll"), icons (c) {}
         void paintButton (juce::Graphics&, bool isMouseOver, bool isButtonDown) override;
 
     private:
@@ -175,6 +182,7 @@ private:
     void gestureChanged();
     void endGesture (std::uint32_t extraProtectedRows = 0);
     void oneShotGesture (std::uint32_t extraProtectedRows = 0);
+    void applyStyleGroove (const style::Style&, bool preview);
     void applyStyleChosen (const style::LibraryEntry& entry);
     std::string copyToSong (const style::LibraryEntry& entry);
     void afterWrite (int written);
@@ -182,6 +190,13 @@ private:
     std::vector<drummer::notices::PanelNotice> currentNotices() const;
     void refresh();
     void refreshGroove();
+    void beginGrooveEdit();
+    void endGrooveEdit (bool joinPrevious = false);
+    void setGrooveValue (undo::GrooveField, int);
+    void repairNotice();
+    void layoutNotice();
+    juce::Rectangle<int> noticeArea; // the header space left for the status line and its button
+    undo::GrooveGesture grooveGesture;
     void syncStepsBox();
     void updatePreview();
     void updateLivePreview();
@@ -219,6 +234,7 @@ private:
     int snapshotPlayingStep = -1;
     juce::String shownKitName, shownKeep, helpText, transientText;
     juce::StringArray shownNotices;
+    juce::TextButton repairButton;
     bool noticeWarning = false;
     TransientTimer transientTimer;
 
@@ -254,10 +270,10 @@ private:
     juce::Rectangle<int> piecesHeaderArea, grooveHeaderArea, grooveDividerArea;
     juce::Rectangle<int> swingLabelArea, humanizeLabelArea, stepsLabelArea, rateLabelArea;
     PieceCardsGrid pieceCards;
-    juce::Slider swingSlider;
-    juce::Slider humanizeSlider;
+    trado::ui::GrooveSlider swingSlider;
+    trado::ui::GrooveSlider humanizeSlider;
     juce::ComboBox stepsBox;
-    trado::ui::PartRateBox rateBox;
+    trado::ui::PartRateButtons rateBox;
     int swingSuggestion = 0;
     juce::TextButton applyButton { "Apply style groove" };
     juce::TextButton grooveMoreButton { "Groove..." };

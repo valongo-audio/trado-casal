@@ -248,7 +248,7 @@ private:
         juce::PopupMenu m;
         for (int r = 0; r < 12; ++r)
             m.addItem (r + 1, tonicName (r, mode), true, r == root);
-        m.showMenuAsync (juce::PopupMenu::Options().withTargetComponent (&tonic), [safe = juce::Component::SafePointer<NewSongSheet> (this)] (int id)
+        trado::ui::menus::show (m, *this, juce::PopupMenu::Options().withTargetComponent (&tonic), [safe = juce::Component::SafePointer<NewSongSheet> (this)] (int id)
         {
             if (safe != nullptr && id > 0)
             {
@@ -262,7 +262,7 @@ private:
         juce::PopupMenu m;
         for (int i = 0; i < kNumModes; ++i)
             m.addItem (i + 1, scaleDef (i).name, true, i == mode);
-        m.showMenuAsync (juce::PopupMenu::Options().withTargetComponent (&scale), [safe = juce::Component::SafePointer<NewSongSheet> (this)] (int id)
+        trado::ui::menus::show (m, *this, juce::PopupMenu::Options().withTargetComponent (&scale), [safe = juce::Component::SafePointer<NewSongSheet> (this)] (int id)
         {
             if (safe != nullptr && id > 0)
             {
@@ -288,7 +288,7 @@ private:
             }
             m.addItem (si + 1, juce::String::fromUTF8 (lib.styles.names.name[(size_t) si].c_str()), true, lib.styles.names.id[(size_t) si] == pick.styleId);
         }
-        m.showMenuAsync (juce::PopupMenu::Options().withTargetScreenArea (area), [safe = juce::Component::SafePointer<NewSongSheet> (this), row, this] (int id)
+        trado::ui::menus::show (m, *this, juce::PopupMenu::Options().withTargetScreenArea (area), [safe = juce::Component::SafePointer<NewSongSheet> (this), row, this] (int id)
         {
             if (safe != nullptr && id > 0 && id <= lib.styles.size())
                 safe->band.setStyle (row, lib.styles.names.id[(size_t) (id - 1)]);

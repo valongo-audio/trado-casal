@@ -103,8 +103,8 @@ public:
 private:
     enum Drag { None, Low, High, Both };
 
-    // The keyboard takes the width the component has, less the label (never narrower than kStripWidth).
-    int stripWidth() const { return std::max (kStripWidth, getWidth() - kLabelWidth); }
+    // Keep the range label visible in the compact Compose panel as well as in a full row.
+    int stripWidth() const { return std::max (48, getWidth() - kLabelWidth); }
     float pixelsPerNote() const { return (float) stripWidth() / (float) (kLastNote - kFirstNote + 1); }
     juce::Rectangle<int> stripBounds() const { return { 0, 2, stripWidth(), getHeight() - 4 }; }
     float xOf (int note) const { return (float) (std::clamp (note, kFirstNote, kLastNote) - kFirstNote) * pixelsPerNote(); }

@@ -75,6 +75,13 @@ TradoProcessor::TradoProcessor()
     // Drummer Pad XY (Complexity / Intensity) over lock-free Pattern atomics.
     addParameter (padXParameter = new trado::PadAxisParameter (pattern, "padX", "Drummer Complexity", false));
     addParameter (padYParameter = new trado::PadAxisParameter (pattern, "padY", "Drummer Intensity", true));
+
+    for (auto* p : { swingParameter, humanizeVelParameter, humanizeTimeParameter, accentParameter, generateDensityParameter })
+        partParameters.add (p);
+    for (auto* p : muteParameters)
+        partParameters.add (p);
+    for (auto* p : soloParameters)
+        partParameters.add (p);
 }
 
 TradoProcessor::~TradoProcessor()
@@ -914,6 +921,7 @@ void TradoProcessor::timerCallback()
     flushDiagnostics();
     processPadAutomation (juce::Time::getMillisecondCounterHiRes() * 0.001);
     publishLinkIfChanged();
+    tellHostPartParameters(); // after everything above that may have written the part
 }
 
 void TradoProcessor::prepareToPlay (double sampleRate, int)
@@ -1238,6 +1246,7 @@ void TradoProcessor::setStateInformation (const void* data, int sizeInBytes)
         editorMemory.starter = false; // restored content is someone's work: replacing it asks first
         drummerService.resetAutomation();
         syncPadToRecipe();
+        partParameters.markAllTold(); // the host re-reads every value after loading a state
     }
     else if (onMessageThread)
     {
@@ -1279,6 +1288,7 @@ juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter()
     {
         processor->editorMemory.starter = true;
         processor->syncPadToRecipe();
+        processor->markHostParametersTold(); // the host has not read any value yet
     }
 
     processor->startLink (linkbox::defaultMailbox()); // publish active part changes for Casal instances with Link on

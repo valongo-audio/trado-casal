@@ -22,6 +22,7 @@
 #include "CasalUserData.h"
 
 #include "AudioProcessors.h"
+#include "HostParamWatch.h"
 
 #ifndef JucePlugin_IsMidiEffect
  #define JucePlugin_IsMidiEffect 0
@@ -286,7 +287,7 @@ public:
     std::atomic<int> editorHeight { 0 };
     // The window width the user chose (0 = the default for the screen, E65.1); kept like the height, outside the state.
     std::atomic<int> editorWidth { 0 };
-    std::atomic<bool> editorPaletteOpen { false };
+    std::atomic<bool> editorKeyWholeSong { true }; // what a change of key reaches: the whole song or this part (C153); not saved
     std::atomic<int> editorViewMode { -1 }; // -1 = load View.xml preference, 0 = Compose, 1 = Lanes
     // One Link timer step (message thread). The timer calls it; the idle-cost bench test calls it directly.
     void runLinkTimerStep() { timerCallback(); }
@@ -372,6 +373,7 @@ private:
     casal::PadAxisParameter* padXParameter = nullptr;
     casal::PadAxisParameter* padYParameter = nullptr;
     std::array<casal::LaneToggleParameter*, casal::kLanes> laneToggleParameters {};
+    valongo::HostParamWatch<5 + casal::kLanes> partParameters; // the five values and every lane that has a toggle
     casal::GeneratorService generatorService; // message thread only (<= 30 Hz pad automation, C112)
     unsigned seenPadGeneration = 0;           // message thread: last PatternBank::padGen processed or sent by editor
     int lastPadSyncSlot = -1;                 // message thread: last active slot synced into Pad XY atomics

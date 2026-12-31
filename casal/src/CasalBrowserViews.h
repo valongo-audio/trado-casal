@@ -10,7 +10,7 @@
 
 namespace casal::browserviews
 {
-// The last six are the lists of the selectors: the key, the default length, the chord type, the spread, the strum and the passing chord.
+// The last six are the lists of the selectors: the key, the length and the type of the chords, the spread, the strum and the passing chord.
 enum Kind { progressions = 0, styles, songs, key, length, shape, voicing, strum, passing, kNumKinds };
 using Views = std::array<browser::Filter, kNumKinds>;
 inline constexpr const char* kKindNames[kNumKinds] = { "progressions", "styles", "songs", "keys", "lengths", "shapes", "voicings", "strums", "passings" };
@@ -62,6 +62,9 @@ inline Views load (const juce::File& file = defaultFile())
             for (const auto& p : facets->getProperties())
                 if (auto ticked = detail::setOf (p.value); ! ticked.empty())
                     f.facets[p.name.toString().toStdString()] = std::move (ticked);
+        // Role was a second, hidden style filter. Type is the visible replacement (W5.4).
+        if (k == styles)
+            f.facets.erase ("Role");
         f.sortColumn = std::clamp ((int) v["sortColumn"], 0, 16);
         f.forward = (bool) v.getProperty ("forward", true);
     }

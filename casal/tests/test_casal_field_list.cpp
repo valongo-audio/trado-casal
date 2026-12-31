@@ -64,18 +64,20 @@ TEST (casal_field_list_named_tables_keep_the_model_index_and_mark_what_the_song_
 TEST (casal_field_list_chord_types_group_by_size)
 {
     const auto& lib = *factoryLibrary();
-    const auto shapes = fieldlist::shapeEntries (lib.qualities, lib.qualities);
-    CHECK ((int) shapes.size() == lib.qualities.size);
+    const auto shapes = fieldlist::shapeEntries (lib.qualities, lib.qualities, "In key");
+    CHECK ((int) shapes.size() == lib.qualities.size + 1 && shapes[0].name == "In key"); // the natural chord of each degree leads
     for (int q = 0; q < lib.qualities.size; ++q)
     {
         const int n = lib.qualities.items[(size_t) q].count;
-        CHECK (shapes[(size_t) q].group == (n <= 3 ? "Three notes" : n == 4 ? "Four notes" : "Five or more notes"));
+        CHECK (shapes[(size_t) q + 1].id == lib.qualities.items[(size_t) q].id);
+        CHECK (shapes[(size_t) q + 1].group == (n <= 3 ? "Three notes" : n == 4 ? "Four notes" : "Five or more notes"));
     }
 }
 
 TEST (casal_field_list_every_field_has_a_saved_view)
 {
-    CHECK (casal::browserviews::key + (int) fieldlist::Field::kCount - 1 < casal::browserviews::kNumKinds);
+    for (int f = 0; f < (int) fieldlist::Field::kCount; ++f)
+        CHECK (casal::browserviews::key + (int) fieldlist::viewOf ((fieldlist::Field) f) < casal::browserviews::kNumKinds);
     const auto file = juce::File::getSpecialLocation (juce::File::tempDirectory).getChildFile ("casal-fields-views.json");
     casal::browserviews::Views views;
     views[casal::browserviews::strum].search = "harp";
@@ -84,4 +86,12 @@ TEST (casal_field_list_every_field_has_a_saved_view)
     const auto back = casal::browserviews::load (file);
     file.deleteFile();
     CHECK (back[casal::browserviews::strum].search == "harp" && back[casal::browserviews::length].groups.count ("Triplet") == 1);
+}
+
+TEST (casal_field_list_length_of_one_chord_has_default_first)
+{
+    const auto all = fieldlist::lengthEntries();
+    const auto one = fieldlist::lengthEntries ("Default");
+    CHECK ((int) all.size() == kMaxStepsPerChord && all[7].id == "8");
+    CHECK ((int) one.size() == kMaxStepsPerChord + 1 && one[0].name == "Default" && one[8].id == "8"); // the index is what the cell holds
 }

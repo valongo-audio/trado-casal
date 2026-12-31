@@ -69,38 +69,37 @@ public:
     void mouseMove (const juce::MouseEvent& e) override { pointAt (e.eventComponent); }
 
 protected:
-    static constexpr int kRowHeight = 34, kHeadingHeight = 28, kLabelWidth = 170; // compact since two rows more must still fit the default height
+    static constexpr int kRowHeight = 34, kHeadingHeight = 28, kLabelWidth = 170, kColumnGap = 24;
 
     void layoutBody() override
     {
-        auto r = bodyArea.reduced (28, 12);
-        for (auto& i : items)
+        const auto placed = place();
+        for (size_t k = 0; k < items.size(); ++k)
         {
-            if (i.heading.isNotEmpty())
-                r.removeFromTop (kHeadingHeight);
-            auto row = r.removeFromTop (kRowHeight);
+            auto row = placed[k].row;
             row.removeFromLeft (kLabelWidth);
-            const bool slider = dynamic_cast<juce::Slider*> (i.control) != nullptr;
-            i.control->setBounds (row.removeFromLeft (slider ? 300 : 190).reduced (0, 5));
+            const bool slider = dynamic_cast<juce::Slider*> (items[k].control) != nullptr;
+            items[k].control->setBounds (row.removeFromLeft (juce::jmin (slider ? 300 : 190, row.getWidth())).reduced (0, 5));
         }
     }
 
     void paintBody (juce::Graphics& g) override
     {
         const auto& pal = trado::ui::palette();
-        auto r = bodyArea.reduced (28, 12);
+        const auto placed = place();
         juce::String group;
-        for (auto& i : items)
+        for (size_t k = 0; k < items.size(); ++k)
         {
+            const auto& i = items[k];
             if (i.heading.isNotEmpty())
             {
                 group = i.heading;
-                auto head = r.removeFromTop (kHeadingHeight);
+                auto head = placed[k].heading;
                 g.setColour (pal.textDim);
                 g.setFont (juce::FontOptions (10.5f, juce::Font::bold));
                 g.drawText (i.heading, head.removeFromBottom (20), juce::Justification::bottomLeft);
             }
-            auto row = r.removeFromTop (kRowHeight);
+            auto row = placed[k].row;
             g.setColour (pal.text);
             g.setFont (juce::FontOptions (13.5f));
             g.drawText (i.label, row.removeFromLeft (kLabelWidth), juce::Justification::centredLeft);
@@ -134,6 +133,44 @@ protected:
     }
 
 private:
+    struct Placed
+    {
+        juce::Rectangle<int> heading, row; // the heading is empty for a row with no group title above it
+    };
+
+    // One column while every row fits; in a low window, two, broken before a group title so a group is never split.
+    std::vector<Placed> place() const
+    {
+        const auto body = bodyArea.reduced (28, 12);
+        const auto heightOf = [] (const Item& i) { return (i.heading.isNotEmpty() ? kHeadingHeight : 0) + kRowHeight; };
+        int total = 0;
+        for (const auto& i : items)
+            total += heightOf (i);
+        const bool two = total > body.getHeight();
+        auto column = body;
+        if (two)
+            column.setWidth ((body.getWidth() - kColumnGap) / 2);
+
+        std::vector<Placed> placed;
+        bool second = false;
+        int used = 0;
+        for (const auto& i : items)
+        {
+            if (two && ! second && i.heading.isNotEmpty() && used >= total / 2)
+            {
+                second = true;
+                column = body.withTrimmedLeft (column.getWidth() + kColumnGap);
+            }
+            used += heightOf (i);
+            Placed p;
+            if (i.heading.isNotEmpty())
+                p.heading = column.removeFromTop (kHeadingHeight);
+            p.row = column.removeFromTop (kRowHeight);
+            placed.push_back (p);
+        }
+        return placed;
+    }
+
     // The heading a row is under: the last one at or before it.
     juce::String groupOf (const Item& item) const
     {

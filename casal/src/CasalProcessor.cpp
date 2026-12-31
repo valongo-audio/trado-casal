@@ -87,6 +87,12 @@ CasalProcessor::CasalProcessor()
 
     bank.slot (0).load (casal::Pattern::newSongSnapshot());
     syncPadToRecipe();
+    for (auto* p : std::initializer_list<juce::AudioProcessorParameter*> { swingParameter, humanizeVelParameter, humanizeTimeParameter,
+                                                                          rateParameter, strumParameter })
+        partParameters.add (p);
+    for (auto* p : laneToggleParameters)
+        if (p != nullptr)
+            partParameters.add (p);
     // The embedded tables plus the user's data folder, parsed now (allocates), so the audio thread only reads them. A state loaded later
     // brings its own library (with those entries inside), so after this the folder only adds: opening the style or progression browser appends the files that are new.
     auto user = casal::userdata::load (casal::userdata::defaultDirectory());
@@ -736,6 +742,7 @@ void CasalProcessor::loadState (const void* data, int sizeInBytes)
     syncPadToRecipe();
     resetHarmonyReference();
     stateLoads.fetch_add (1, std::memory_order_relaxed);
+    partParameters.markAllTold(); // the host re-reads every value after loading a state
     *syncParameter = snapshot->sync; // the host re-reads the parameter
 }
 
@@ -996,6 +1003,7 @@ void CasalProcessor::timerCallback()
     pollPeers();
     followLive();
     joinLiveSong();
+    partParameters.tell (! hostPlaying()); // after everything above that may have written the part
     flushTransportDiag();
 }
 

@@ -162,3 +162,155 @@ TEST (casal_undo_slot_insert_remove_and_swap_keep_histories_aligned)
     CHECK (h.canUndo (1) && ! h.canUndo (2));
 }
 
+// ---- The key of the whole song: one edit that every part has.
+namespace
+{
+void settleAll (casal::PartHistory& h)
+{
+    for (int i = 0; i < casal::kPatterns; ++i)
+        tick (h, i), tick (h, i);
+}
+
+void songKey (casal::PartHistory& h, int slot, casal::SongKey key)
+{
+    settleAll (h);
+    const auto keys = casal::songInKey (casal::songKeysOf (bank), slot, key);
+    for (int i = 0; i < casal::kPatterns; ++i)
+        bank.slot (i).setRoot (keys[(size_t) i].root), bank.slot (i).setMode (keys[(size_t) i].mode);
+    h.recordSong (keys);
+}
+
+// As the editor: the part whole, and the key of the others.
+bool load (const casal::PartHistory& h, int slot, const casal::PartState* s)
+{
+    if (s == nullptr)
+        return false;
+    bank.slot (slot).load (s->snap);
+    bank.setRecipe (slot, s->recipe);
+    for (const int i : h.otherParts())
+        bank.slot (i).setRoot (h.state (i).snap.root), bank.slot (i).setMode (h.state (i).snap.mode);
+    return true;
+}
+bool undo (casal::PartHistory& h, int slot) { settleAll (h); return load (h, slot, h.undo (slot, stateOf (slot))); }
+bool redo (casal::PartHistory& h, int slot) { settleAll (h); return load (h, slot, h.redo (slot)); }
+int root (int slot) { return bank.slot (slot).getRoot(); }
+int gate (int slot, int step) { return bank.slot (slot).step (casal::Gate, step); }
+} // namespace
+
+TEST (casal_undo_a_key_of_the_whole_song_is_one_step_from_any_part)
+{
+    resetBank();
+    bank.slot (2).setRoot (7);
+    casal::PartHistory h;
+    h.reset (all());
+    const auto before = all();
+    songKey (h, 0, { 2, 1 });
+    CHECK (root (0) == 2 && bank.slot (0).getMode() == 1 && root (2) == 9 && root (31) == 2);
+    CHECK (h.size (0) == 1 && h.canUndo (5));
+    CHECK (undo (h, 5) && all() == before);                           // from a part that is not the one it was changed in
+    CHECK (! h.canUndo (0) && ! h.canUndo (5) && h.canRedo (0) && h.canRedo (2));
+    CHECK (redo (h, 2) && root (0) == 2 && root (2) == 9 && root (31) == 2);
+    CHECK (! h.canRedo (0) && h.canUndo (0));
+    songKey (h, 0, { 2, 1 });                                        // the same key: no edit
+    CHECK (h.size (0) == 1);
+}
+
+TEST (casal_undo_the_key_of_the_song_leaves_what_was_done_later_in_other_parts)
+{
+    resetBank();
+    casal::PartHistory h;
+    h.reset (all());
+    const int was = gate (1, 3);
+    songKey (h, 0, { 2, 0 });
+    bank.slot (1).setStep (casal::Gate, 3, 1 - was); settleAll (h);     // later, in part 2
+    CHECK (undo (h, 0));                                             // in part 1 the last thing was the key
+    CHECK (root (0) == 0 && root (1) == 0 && gate (1, 3) == 1 - was);
+    CHECK (h.canUndo (1) && undo (h, 1) && gate (1, 3) == was && root (1) == 0); // its own edit still has its Undo, in the old key
+    CHECK (redo (h, 0) && root (0) == 2 && root (1) == 2 && gate (1, 3) == was);
+    CHECK (redo (h, 1) && gate (1, 3) == 1 - was && root (1) == 2);
+
+    // A key that a part chose for itself after the song's stays, and the song's Redo respects it.
+    bank.slot (4).setRoot (9); settleAll (h);
+    CHECK (undo (h, 0) && root (0) == 0 && root (4) == 9);
+    CHECK (redo (h, 0) && root (0) == 2 && root (4) == 9);
+    CHECK (undo (h, 0) && undo (h, 4) && root (4) == 0);              // and before that choice it was in the song's
+    CHECK (redo (h, 0) && root (4) == 2);
+}
+
+TEST (casal_undo_a_new_edit_in_any_part_drops_the_redo_of_the_song_in_all)
+{
+    resetBank();
+    casal::PartHistory h;
+    h.reset (all());
+    songKey (h, 0, { 2, 0 });
+    CHECK (undo (h, 0));
+    bank.slot (6).setStep (casal::Gate, 1, 1 - gate (6, 1)); settleAll (h);
+    CHECK (! h.canRedo (6) && ! h.canRedo (0) && root (0) == 0 && h.canUndo (6) && ! h.canUndo (0));
+
+    // Beyond the depth of one part the song edit goes in all: it is never undone in half of the song.
+    songKey (h, 0, { 5, 0 });
+    for (int i = 0; i < (int) casal::PartHistory::kDepth; ++i)
+        bank.slot (6).setVelocity (1 + i), settleAll (h);
+    CHECK (h.size (6) == casal::PartHistory::kDepth && ! h.canUndo (0) && root (0) == 5);
+}
+
+TEST (casal_undo_a_key_that_came_by_link_ends_the_song_edit_it_replaced)
+{
+    resetBank();
+    casal::PartHistory h;
+    h.reset (all());
+    std::array<bool, casal::kPatterns> used {};
+    used[0] = used[1] = true;
+    songKey (h, 0, { 2, 0 });
+    const auto arrives = [&] (int slot, int newRoot)
+    {
+        bank.slot (slot).setRoot (newRoot), bank.slot (slot).setMode (0);
+        h.rewrite (slot, [&] (casal::PartState& s) { casal::setKeyOf (s.snap, { newRoot, 0 }); }); // the key arrives whole: tonic and scale
+        h.dropSpentSongEdits (used);
+    };
+    arrives (1, 9);
+    CHECK (h.canUndo (0) && undo (h, 0) && root (0) == 0 && root (1) == 9); // the part that received another key keeps it
+    CHECK (redo (h, 0) && root (0) == 2 && root (1) == 9);
+    arrives (0, 9);
+    CHECK (! h.canUndo (0) && ! h.canUndo (1));                       // nothing left to undo in the parts in use: not an empty step
+}
+
+// Any mix of edits of a part, keys of a part and keys of the song: going back to the start of every history gives the song it began with.
+TEST (casal_undo_any_mix_of_part_and_song_edits_goes_back_to_the_start)
+{
+    unsigned state = 12345;
+    const auto random = [&] (int n) { state = state * 1103515245u + 12345u; return (int) ((state >> 16) % (unsigned) n); };
+    for (int run = 0; run < 40; ++run)
+    {
+        resetBank();
+        bank.slot (2).setRoot (7);
+        casal::PartHistory h;
+        h.reset (all());
+        const auto start = all();
+        for (int k = 0; k < 40; ++k)
+        {
+            const int slot = random (4);
+            switch (random (6))
+            {
+                case 0: songKey (h, slot, { random (12), random (3) }); break;
+                case 1: bank.slot (slot).setRoot (random (12)); break;
+                case 2:
+                case 3: bank.slot (slot).setStep (casal::Gate, random (16), random (2)); break;
+                case 4: undo (h, slot); break;
+                default:
+                    if (undo (h, slot))                                   // Undo and Redo leave everything as it was
+                    {
+                        redo (h, slot);
+                    }
+                    break;
+            }
+            settleAll (h);
+            for (int i = 0; i < casal::kPatterns; ++i)
+                CHECK (h.state (i) == stateOf (i));
+        }
+        for (int i = 0; i < casal::kPatterns; ++i)
+            while (undo (h, i)) {}
+        CHECK (all() == start);
+    }
+}
+

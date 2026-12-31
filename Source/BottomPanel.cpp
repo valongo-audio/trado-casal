@@ -316,7 +316,7 @@ void BottomPanel::mouseDown (const juce::MouseEvent& e)
     for (const auto& n : notices)
         menu.addItem (n, false, false, nullptr);
 
-    menu.showMenuAsync (juce::PopupMenu::Options().withTargetComponent (this).withMinimumWidth (statusArea.getWidth()));
+    trado::ui::menus::show (menu, *this, juce::PopupMenu::Options().withTargetComponent (this).withMinimumWidth (statusArea.getWidth()));
 }
 
 juce::String BottomPanel::getTooltip()

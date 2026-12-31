@@ -17,7 +17,7 @@
 namespace trado::drummerui
 {
 
-/** Sequencer | Drummer, the view selector of the pattern row. Only UI state: the view is not saved in the project. */
+/** Drummer | Sequencer, the view selector of the pattern row. Only UI state: the view is not saved in the project. */
 class ViewSwitch : public juce::Component,
                    public juce::SettableTooltipClient
 {

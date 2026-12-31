@@ -16,6 +16,7 @@
 //   the part's swing only, so they do not reach it. Read from the pattern here: the generator does not know about it.
 
 #include "DrummerLive.h"
+#include "GrooveUndo.h"
 
 #include <array>
 #include <cstdint>
@@ -209,10 +210,82 @@ inline Input inputFrom (const Pattern& pattern, int slot, const DrummerState& st
     for (int row = 0, numRows = pattern.getNumRows(); row < numRows; ++row)
     {
         in.trackSwings[static_cast<std::size_t> (row)] = pattern.getTrackSwing (row);
+        const auto& roles = pattern.getRoles (row);
+        static constexpr const char* names[] = { "Kick", "Snare", "Clap", "Rim", "Hat", "Ride", "Crash", "Toms", "Perc" };
         in.rowLabels[static_cast<std::size_t> (row)] = pattern.getRowLabel (row);
+        if (! roles.empty())
+            in.rowLabels[static_cast<std::size_t> (row)] = names[static_cast<int> (style::pieceOfRole (static_cast<style::Role> (roles.primary())))];
     }
 
     return in;
+}
+
+/** A proposed repair, computed without changing anything. Empty means the cause needs a choice. */
+struct Repair
+{
+    std::string label;
+    undo::Edit edit;
+};
+
+inline Repair repair (const Pattern& p, int slot, const PanelNotice& n)
+{
+    Repair out;
+    auto add = [&] (undo::Kind kind, int row, int before, int after)
+    {
+        if (before != after)
+            out.edit.push_back ({ kind, row, 0, static_cast<std::uint32_t> (before), static_cast<std::uint32_t> (after) });
+    };
+    const int row = n.track.row;
+    if (n.kind == Kind::trackSwing && row >= 0 && row < p.getNumRows())
+    {
+        out.label = "Follow part swing";
+        add (undo::Kind::swing, row, p.getTrackSwing (row), groove::kFollowGlobalSwing);
+    }
+    else if (n.kind == Kind::trackSetting)
+    {
+        if (n.track.setting == TrackSetting::patternRate)
+        {
+            out.label = "Reset part rate";
+            if (isValidPatternSlot (slot) && p.getPatternRateAt (slot) != rate::kDefault)
+                out.edit.push_back ({ undo::Kind::partGroove, static_cast<int> (undo::GrooveField::patternRate), 0,
+                                     static_cast<std::uint32_t> (p.getPatternRateAt (slot)), rate::kDefault });
+        }
+        else if (row >= 0 && row < p.getNumRows())
+            switch (n.track.setting)
+            {
+                case TrackSetting::rotation: out.label = "Reset rotation"; add (undo::Kind::rotation, row, p.getRotation (row), 0); break;
+                case TrackSetting::direction: out.label = "Play forwards"; add (undo::Kind::direction, row, p.getDirection (row), direction::kForward); break;
+                case TrackSetting::length: out.label = "Follow part length"; add (undo::Kind::trackLength, row, p.getTrackLength (row), 0); break;
+                case TrackSetting::rate: out.label = "Follow part rate"; add (undo::Kind::rate, row, p.getTrackRate (row), rate::kFollowPattern); break;
+                case TrackSetting::patternRate: break;
+            }
+    }
+    else if (n.kind == Kind::chokeNotShared)
+    {
+        const int ch = p.getRowOfRole (static_cast<int> (style::Role::hat));
+        const int oh = p.getRowOfRole (static_cast<int> (style::Role::hatOpen));
+        if (ch < 0 || oh < 0 || ch == oh) return {};
+        const int a = p.getChoke (ch), b = p.getChoke (oh);
+        int group = 0;
+        if ((a == 0) != (b == 0)) group = std::max (a, b);
+        else if (a == 0 && b == 0)
+        {
+            int free = 0;
+            for (int candidate = 1; candidate <= kMaxChokeGroup; ++candidate)
+            {
+                bool used = false;
+                for (int r = 0; r < p.getNumRows(); ++r) used = used || p.getChoke (r) == candidate;
+                if (! used) { group = candidate; ++free; }
+            }
+            if (free != 1) return {};
+        }
+        if (group == 0) return {};
+        out.label = "Share hat choke";
+        add (undo::Kind::choke, ch, a, group);
+        add (undo::Kind::choke, oh, b, group);
+    }
+    if (out.edit.empty()) return {};
+    return out;
 }
 
 inline const char* directionName (int d) noexcept

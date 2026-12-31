@@ -488,20 +488,20 @@ void TradoEditor::showAddPartMenu (juce::Rectangle<int> anchor)
     transition.subMenu.reset (new juce::PopupMenu (transitions));
     menu.addItem (std::move (transition));
 
-    menu.showMenuAsync (juce::PopupMenu::Options().withTargetScreenArea (anchor.isEmpty() ? songBar.localAreaToGlobal (songBar.addBounds()) : anchor).withMinimumWidth (330),
-                        [safe = juce::Component::SafePointer<TradoEditor> (this)] (int result)
-                        {
-                            if (safe == nullptr || result == 0)
-                                return;
+    trado::ui::menus::show (menu, *this, juce::PopupMenu::Options().withTargetScreenArea (anchor.isEmpty() ? songBar.localAreaToGlobal (songBar.addBounds()) : anchor).withMinimumWidth (330),
+                                         [safe = juce::Component::SafePointer<TradoEditor> (this)] (int result)
+                                         {
+                                             if (safe == nullptr || result == 0)
+                                                 return;
 
-                            static constexpr AddPart kOf[] = { AddPart::empty, AddPart::variation, AddPart::fill, AddPart::breakStop };
-                            static constexpr AddPart kTransitions[] = { AddPart::clapRoll, AddPart::tomBreak, AddPart::build, AddPart::rimRoll };
+                                             static constexpr AddPart kOf[] = { AddPart::empty, AddPart::variation, AddPart::fill, AddPart::breakStop };
+                                             static constexpr AddPart kTransitions[] = { AddPart::clapRoll, AddPart::tomBreak, AddPart::build, AddPart::rimRoll };
 
-                            if (result >= 1 && result <= 4)
-                                safe->addPart (kOf[result - 1]);
-                            else if (result >= 10 && result <= 13)
-                                safe->addPart (kTransitions[result - 10]);
-                        });
+                                             if (result >= 1 && result <= 4)
+                                                 safe->addPart (kOf[result - 1]);
+                                             else if (result >= 10 && result <= 13)
+                                                 safe->addPart (kTransitions[result - 10]);
+                                         });
 }
 
 // Right click on a block: the operations of that part, whichever part is chosen. Clear is an edit of the part, so it chooses it first.
@@ -533,7 +533,7 @@ void TradoEditor::showPartContextMenu (int slot, juce::Rectangle<int> anchor)
         self->clearPattern();
     });
     menu.addItem ("Delete...", trado::parts::canRemove (pattern), false, [self, slot] { if (self != nullptr) self->deletePart (slot); });
-    menu.showMenuAsync (juce::PopupMenu::Options().withTargetScreenArea (anchor.isEmpty() ? songBar.localAreaToGlobal (songBar.blockBounds (slot).toNearestInt()) : anchor));
+    trado::ui::menus::show (menu, *this, juce::PopupMenu::Options().withTargetScreenArea (anchor.isEmpty() ? songBar.localAreaToGlobal (songBar.blockBounds (slot).toNearestInt()) : anchor));
 }
 
 // --- The expanded song bar  ---------------------------------------------------------------------------------------

@@ -2,6 +2,7 @@
 #include "TestPlatform.h"
 
 #include "PluginProcessor.h"
+#include "GrooveUndo.h"
 #include "HostSim.h"
 
 #include <algorithm>
@@ -512,6 +513,42 @@ TEST (processor_simulator_midi_transpose_notes_move_the_sequencer_output_and_lea
     sim.midi.addEvent (down, 3, 1);
     sim.processBlock (64);
     CHECK (pat.getTranspose() == 0);
+}
+
+// A style, Pazo, undo or a part change writes the part without going through a host parameter: the timer tells the host.
+TEST (trado_part_parameters_changed_in_the_pattern_reach_the_host)
+{
+    HostSimulator sim (48000.0);
+    auto* swing = sim.findParam ("swing");
+    auto* mute = sim.findParam ("mute1");
+    struct Listener : juce::AudioProcessorParameter::Listener
+    {
+        int begins = 0, ends = 0, changes = 0;
+        float last = -1.0f;
+        void parameterValueChanged (int, float v) override { ++changes; last = v; }
+        void parameterGestureChanged (int, bool starting) override { starting ? ++begins : ++ends; }
+    } amount, muted;
+    swing->addListener (&amount);
+    mute->addListener (&muted);
+
+    sim.processor.runLinkTimerStep();
+    CHECK (amount.changes == 0 && muted.changes == 0); // nothing moved
+
+    sim.processor.getPattern().setSwing (60);
+    sim.processor.getPattern().setMute (0, true);
+    sim.processor.runLinkTimerStep();
+    sim.processor.runLinkTimerStep();
+    CHECK (amount.changes == 1 && amount.last == swing->getValue() && amount.begins == 1 && amount.ends == 1);
+    CHECK (muted.changes == 1 && muted.last == 1.0f && muted.begins == 1 && muted.ends == 1);
+
+    // What the host sets itself is not sent back to it.
+    mute->setValue (0.0f);
+    mute->sendValueChangedMessageToListeners (0.0f);
+    sim.processor.runLinkTimerStep();
+    CHECK (muted.changes == 2 && muted.begins == 1);
+
+    swing->removeListener (&amount);
+    mute->removeListener (&muted);
 }
 
 TEST (processor_e12_4_host_parameters_zero_copy_range_text_and_state)
@@ -1394,4 +1431,25 @@ TEST (trado_live_patch_changes_note_map_and_song_mode_and_rejects_unknown_map)
     CHECK (! rig.pattern().getSongMode());
 
     emptyKitDir.deleteRecursively();
+}
+
+TEST (processor_groove_host_automation_never_enters_ui_history)
+{
+    HostSimulator sim (48000.0);
+    auto& p = sim.processor.getPattern();
+    auto& history = sim.processor.editorMemory.undoStacks;
+    for (const auto* id : { "swing", "humanizeVel", "humanizeTime", "accent" })
+    {
+        auto* param = sim.findParam (id);
+        CHECK (param != nullptr);
+        param->setValue (0.4f);
+        CHECK (history[0].size() == 0);
+    }
+    trado::undo::GrooveGesture edit;
+    edit.begin (0);
+    edit.set (p, trado::undo::GrooveField::swing, 70);
+    sim.findParam ("humanizeTime")->setValue (0.8f);
+    CHECK (edit.end (history) && history[0].size() == 1);
+    CHECK (trado::undo::undoSection (p, history, 0));
+    CHECK (p.getHumanizeTiming() == 16 && p.getSwing() == 60);
 }

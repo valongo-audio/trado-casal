@@ -421,6 +421,7 @@ TEST (casal_host_loop_atomic_publishes_and_clears_loop_points)
     CHECK (info.valid());
     CHECK (info.looping);
     CHECK (std::abs (info.loopBeats - 16.0) < 1e-9);
+    CHECK (std::abs (info.endPpq - 32.0) < 1e-9);
     CHECK (std::abs (info.loopBars() - 4.0) < 1e-9);
 
     // 3/4 time signature: 12 beats = 4 bars.

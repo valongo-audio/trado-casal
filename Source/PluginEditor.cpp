@@ -13,7 +13,7 @@ namespace theme = trado::theme;
 // --- TradoEditor ------------------------------------------------------------
 
 TradoEditor::TradoEditor (TradoProcessor& p)
-    : AudioProcessorEditor (&p), processorRef (p), rateBox (p.getPattern()),
+    : AudioProcessorEditor (&p), processorRef (p), rateBox (p.getPattern(), p.editorMemory.undoStacks),
       grid (p, icons), ccLanesView (p), ruler (grid), generatePanel (p, icons), drummerPanel (p, icons)
 {
     pageStrip.leftInset = 0; // the strip starts after the view selector (see resized)
@@ -134,6 +134,7 @@ TradoEditor::TradoEditor (TradoProcessor& p)
     rateLabel.setJustificationType (juce::Justification::centredRight);
     addAndMakeVisible (rateLabel);
 
+    rateBox.onEdited = [this] { updateUndoButtons(); };
     addAndMakeVisible (rateBox);
 
     addAndMakeVisible (pageStrip);
@@ -187,7 +188,7 @@ TradoEditor::TradoEditor (TradoProcessor& p)
     exportHandle.onDragPart = [this] { dragMidiToHost(); };
     exportHandle.onClickSong = [this] { saveSongMidiDialog(); };
     exportHandle.onDragSong = [this] { dragSongMidiToHost(); };
-    exportHandle.onMenu = [this] { buildExportMenu().showMenuAsync (juce::PopupMenu::Options().withTargetComponent (exportHandle)); };
+    exportHandle.onMenu = [this] { trado::ui::menus::show (buildExportMenu(), *this, juce::PopupMenu::Options().withTargetComponent (exportHandle)); };
     addAndMakeVisible (exportHandle);
     exportDirectory = juce::File::getSpecialLocation (juce::File::userDocumentsDirectory);
     songFileDirectory = songDirectory;
@@ -218,7 +219,7 @@ TradoEditor::TradoEditor (TradoProcessor& p)
     generatePanel.onPatternChanged = [this] { grid.repaint(); };
 
     undoButton.setTooltip ("Undo the last edit of the part (cells, values, notes, rotation, rate, direction, choke, note length, level, track length). "
-                           "Mute, solo and visibility are not undoable");
+                           "Part groove and Rate are included; one drag is one step. Mute, solo and visibility are not undoable");
     redoButton.setTooltip ("Redo");
     undoButton.onClick = [this] { undo(); };
     redoButton.onClick = [this] { redo(); };
@@ -341,6 +342,7 @@ TradoEditor::~TradoEditor()
     if (processorRef.editorMemory.keepWindowSize) // for the next instance and the next run of the host; a failure only loses it
         trado::presets::saveWindowSize (trado::presets::defaultWindowSizeFile(), { getWidth(), getHeight() + (panelOpen ? 0 : kFoldDelta) });
 
+    drummerPanel.finishGesture();
     layer.reset(); // its callbacks point at this editor
     unsavedWindow.deleteAndZero();
 

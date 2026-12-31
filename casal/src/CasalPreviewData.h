@@ -3,6 +3,7 @@
 // The live preview of the browsers of Casal: a copy of the part with the highlighted option applied, and what that copy plays over its
 // first steps, taken from the real engine run offline (as CasalExport.h does). Pure, no JUCE; the editor builds it on the message thread, after 80 ms
 // without the pointed row changing, and draws it in the LIVE PATTERN format. It never touches the part: the copy is a `Snapshot` by value.
+#include "CasalChordEdit.h"
 #include "CasalEngine.h"
 #include "CasalProgressions.h"
 
@@ -14,11 +15,13 @@
 namespace casal::ui
 {
 /** What a browser option changes in the copy of the part. */
-enum class PreviewOption { Progression, Key, Length, Shape, Voicing, Strum, Passing };
+enum class PreviewOption { Progression, Key, Length, Shape, Voicing, Strum, Passing, ChordType, ChordLength };
 
-/** Puts option `index` of the list (the row of the browser: the id of the hidden model minus one) into the copy `s`, as the editor would write it. */
-inline void applyPreviewOption (Snapshot& s, PreviewOption option, int index, const ProgressionTable* progressions = nullptr)
+/** Puts option `index` of the list (the row of the browser) into the copy `s`, as the editor writes it. `cell`: the chord of the lane that Type and Length of one chord
+    change. */
+inline void applyPreviewOption (Snapshot& s, PreviewOption option, int index, const ProgressionTable* progressions = nullptr, int cell = 0)
 {
+    const auto at = (size_t) std::clamp (cell, 0, kMaxChords - 1);
     switch (option)
     {
         case PreviewOption::Progression:
@@ -27,10 +30,12 @@ inline void applyPreviewOption (Snapshot& s, PreviewOption option, int index, co
             break;
         case PreviewOption::Key:    s.root = std::clamp (index / kNumModes, 0, 11); s.mode = std::clamp (index % kNumModes, 0, kNumModes - 1); break;
         case PreviewOption::Length: s.stepsPerChord = std::clamp (index + 1, 1, kMaxStepsPerChord); break;
-        case PreviewOption::Shape:  s.shape = std::clamp (index, 0, kMaxQualities - 1); break;
+        case PreviewOption::Shape:  chordedit::setDefaultType (s, index); break;
         case PreviewOption::Voicing: s.voicing = std::max (index, 0); break;
         case PreviewOption::Strum:  s.strum = std::max (index, 0); break;
         case PreviewOption::Passing: s.passing = std::max (index, 0); break;
+        case PreviewOption::ChordType:   s.chordQuality[at] = (uint8_t) std::clamp (index, 0, kMaxQualities); break;
+        case PreviewOption::ChordLength: s.chordSteps[at] = (uint8_t) std::clamp (index, 0, kMaxStepsPerChord); break;
     }
 }
 
@@ -48,6 +53,31 @@ inline std::vector<int> chordMarks (const Snapshot& s, int steps)
             marks.push_back (pos);
     }
     return marks;
+}
+
+struct ChordEntry
+{
+    int step = 0; // where it enters, in steps from the start of the phrase
+    int cell = 0; // its block in the chord lane
+};
+
+/** The chords that enter in the first `steps` of the phrase, each at the step its block begins (the durations of the blocks before it added up).
+    The lane starts again after its last block; a block with the same chord as the one sounding does not enter again. */
+inline std::vector<ChordEntry> chordEntries (const Snapshot& s, int steps)
+{
+    std::vector<ChordEntry> entries;
+    const int length = std::max (s.chordLength, 1);
+    for (int i = 0, pos = 0; pos < steps; ++i)
+    {
+        const int cell = i % length;
+        const bool sounding = ! entries.empty() && s.chordDegree[(size_t) entries.back().cell] == s.chordDegree[(size_t) cell]
+                              && s.chordQuality[(size_t) entries.back().cell] == s.chordQuality[(size_t) cell];
+        if (! sounding)
+            entries.push_back ({ pos, cell });
+        const int n = s.chordSteps[(size_t) cell];
+        pos += n > 0 ? n : std::max (s.stepsPerChord, 1);
+    }
+    return entries;
 }
 
 struct PreviewNote

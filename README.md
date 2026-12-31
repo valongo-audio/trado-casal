@@ -38,7 +38,7 @@ Trado emits MIDI only; it has no built-in sound engine. Your drum plug-in makes 
 
 **One XY pad. 142 styles. Polyrhythms that play your synths.** Chords, arpeggios and bass that play any instrument.
 
-Chords and bass for the instruments you already own. Pick one of 105 progressions or play your own, choose a voicing and a strum, and let polyrhythmic lanes turn it into a living chord part, arpeggio or bass line. Casal sends real MIDI to any instrument plug-in in your DAW — a synth, sampler, piano or pad. Vital and Surge XT have ready-made profiles; nothing is limited to them. Your instrument makes the sound.
+Chords and bass for the instruments you already own. Pick one of 105 progressions or play your own, choose a voicing and a strum, and let polyrhythmic lanes turn it into a living chord part, arpeggio or bass line. Casal sends real MIDI to any instrument plug-in in your DAW — a synth, sampler, piano or pad. Vital, Surge XT and Arturia have ready-made profiles; nothing is limited to them. Your instrument makes the sound.
 
 Casal emits MIDI only; it has no built-in sound engine. Your instrument makes the sound.
 
@@ -47,7 +47,7 @@ Casal emits MIDI only; it has no built-in sound engine. Your instrument makes th
 - **A chord row you can draw or play:** Pick from 105 progressions or click blocks to write your own. Capture chords from a MIDI keyboard, and Casal names whatever you hold.
 - **Polyrhythmic lanes:** Gate, two melodies, chance, ratchets, slides, tie, velocity, offsets and CC — each lane with its own length, so a short loop takes bars to repeat.
 - **142 styles & an XY pad:** Bass lines, chord comping, arpeggios, melodies and pads in 17 genres. Move the pad from simple to complex and soft to hard, then Reroll for another take. Drag any part into your DAW as `.mid`.
-- **Songs with several tracks:** 42 starter songs split chords, bass and lead across Casal instances that share the same chords and parts.
+- **Songs with several tracks:** 43 starter songs split chords, bass and lead across Casal instances that share the same chords and parts.
 
 ## The XY pad
 

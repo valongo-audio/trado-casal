@@ -3,8 +3,7 @@
 // The Drummer's Swing wheel and "Apply style groove". No JUCE; message thread only.
 //
 // Both write the Groove panel's values of the SELECTED part (Pattern::setSwing, setHumanizeVelocity, setHumanizeTiming; per part since D84),
-// the same atomics the Groove panel edits, so moving the wheel is seen in the Groove panel and the other way round. Like the Groove panel,
-// they are not part of undo and they never write cells. The audio thread reads these atomics once per block, as before.
+// the same atomics the Groove panel edits, so moving the wheel is seen in the Groove panel and the other way round. The UI records their explicit writes in GrooveUndo.h (D173); these pure helpers never create history or write cells. The audio thread reads these atomics once per block, as before.
 
 #include "Pattern.h"
 #include "Style.h"

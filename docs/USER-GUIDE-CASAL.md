@@ -7,7 +7,7 @@ Casal is a polyrhythmic chord, arpeggio and bass sequencer for macOS, Windows an
 You need a DAW on macOS, Windows or Linux, Casal (VST3, or AU MIDI FX on macOS) and a MIDI instrument such as a piano or synth.
 
 1. Route Casal to the instrument using [DAW setup](#macos-and-daw-setup), turn **Sync** on and start the DAW transport.
-2. Choose a key and a progression in **Chords**. In **Voice**, try **Chords**, then **Arpeggio**; edit **Gate** and **Pitch A** to shape the phrase.
+2. Choose a key and a progression in the **Harmony** card. In **Voice**, try **Chords**, then **Arpeggio**; switch to **Lanes** and edit **Gate** and **Pitch A** to shape the phrase.
 3. Try a style and the XY pad to vary the part. Save a `.casalsong` or export MIDI to your DAW.
 
 For chords and bass together, use a separate Casal instance and instrument for each line. If you hear nothing, check routing, instrument and transport. See [Getting started](#getting-started) for a guided example.
@@ -64,8 +64,6 @@ Casal comes in the same installer as Trado, one per system, from the [releases p
 | Windows, 64-bit | `.exe`, unsigned | VST3 | `C:\Program Files\Common Files\VST3` |
 | Linux x86_64 (glibc 2.35+) | `.tar.gz` with `install-linux.sh`, unsigned | VST3 | `~/.vst3` |
 
-For a manual build from source, copy the bundles into your user plug-in folders.
-
 > **Windows and Linux:** press `Ctrl` wherever this guide and the plug-in's tooltips say `Cmd`.
 
 Casal routes exactly like Trado: it must sit **before** your instrument so its MIDI reaches it. Where Trado drives a drum instrument, Casal drives any melodic instrument plug-in: a synth, sampler, piano or pad, yours to choose.
@@ -118,7 +116,7 @@ The AU MIDI FX route of Logic Pro and UA LUNA is macOS only. The VST3 steps of t
 
 Once routed, turn **Sync** on in Casal, start your DAW transport and you should hear the demo part. If the notes sound wrong or the glide is off, open the gear icon: if you use Vital, Surge XT or an Arturia instrument, pick it under **Settings → Synth profile**; with any other instrument, leave *Generic* and set **Slide mode** and **Pitch bend range** to what your instrument expects.
 
-> **Tip:** Want Casal to come in only for the chorus? Automate **Sync** in your DAW: off in the verse, on in the chorus. With Sync off, Casal stays silent and only lets the MIDI already on the track through.
+> **Tip:** Want Casal to come in only for the chorus? Automate **Sync** in your DAW: off in the verse, on in the chorus. With Sync off, Casal plays nothing of its own and lets the MIDI already on the track through.
 
 ## Getting started
 
@@ -127,22 +125,22 @@ Once routed, turn **Sync** on in Casal, start your DAW transport and you should 
 ![Casal Compose view with a chord progression, style, XY pad and Voice controls](img/casal-compose.png)
 
 1. **Route Casal** in front of your instrument (see above) and press play.
-2. In the **Key** bar, pick a key, for example **C · Natural minor**.
-3. In the **Chords** bar, click the progression button and pick one with **Apply** (try *i–bVI–bIII–bVII*). The chord row fills with blocks: a Roman numeral on top, the real chord underneath.
-4. In **Voice**, choose **Play as → Chords**, **Spread → Open** and switch **Smooth** on. Each chord now plays whole and glides to the next.
+2. In the **Harmony** card, click the key and pick one, for example **C · Natural minor**.
+3. In the same card, click the progression button and choose one (try *i–bVI–bIII–bVII*). You hear it at once; **Done** keeps it. The chord row fills with blocks: a Roman numeral on top, the real chord underneath.
+4. In the **Voice** tab, choose **Play as → Chords**, **Spread → Open** and switch **Smooth** on. Each chord now plays whole and glides to the next.
 5. Switch to **Arpeggio** instead: the same chords are now broken into one note per step.
-6. Click steps in the **Gate** lane to make a rhythm, and drag **Pitch A** bars to change which chord note each step plays.
+6. Switch to **Lanes** (title bar). Click steps in the **Gate** lane to make a rhythm, and drag **Pitch A** bars to change which chord note each step plays.
 7. No sound? Check [Troubleshooting](#troubleshooting).
 
 ### Guided tour: ten minutes with a factory song
 
 This walkthrough loads a factory song so you hear parts, chords and tracks working together. You need two instrument tracks: a piano or pad, and a bass.
 
-1. **Load a song.** On the first track, with Casal in front of the piano, click **Presets** (title bar). Search for **Sunny verse**, select it and press **Use**. It is in G Major, has five parts (*Intro, Verse, Chorus, Bridge, Last chorus*) and three tracks (*Chords*, *Bass* and *Guitar*). Press play: the *Chords* track sounds.
+1. **Load a song.** On the first track, with Casal in front of the piano, click **Presets** (title bar). Search for **Sunny verse**, select it and press **Apply**. It is in G Major, has five parts (*Intro, Verse, Chorus, Bridge, Last chorus*) and three tracks (*Chords*, *Bass* and *Guitar*). Press play: the *Chords* track sounds.
 2. **Read the chords.** The *Intro* row shows `I V vi IV` with `G D Em C` underneath. The numeral is the chord's **degree** in the scale; the letters are what actually sounds. Writing progressions in numerals is why they follow your key (see [Music theory](#music-theory-in-two-minutes)).
 3. **Change part.** Click **Chorus** in the song bar. Chords become `IV I V vi` and the figure changes: every part keeps its own chords and its own way of playing.
 4. **Add the bass.** On the bass track, load a second Casal. With **Link** lit (the default) it joins the song that is playing and takes the first free track, **Bass**. Both instances now play together on the same chords. (With Link off: save the song from the first instance with **File → Save as…**, import it in the second with **File → Open…** and choose **Bass** in the track selector.)
-5. **Hear what Play as does.** On the piano track, try the three options over the `Em` chord with Pitch A = 0, 1, 2, 3:
+5. **Hear what Play as does.** On the piano track, set **Spread → Triad**, switch **Smooth** off and try the three options over the `Em` chord with Pitch A = 0, 1, 2, 3 (Pitch A on **Chord** for the first two, on **Scale** for *Notes*):
 
    | Play as | What you hear |
    | --- | --- |
@@ -150,31 +148,52 @@ This walkthrough loads a factory song so you hear parts, chords and tracks worki
    | **Arpeggio** | One chord note per step: E, G, B, then E an octave up. When the chord changes to C, the same cells play C, E, G, C. |
    | **Notes** | One note per step from the G major scale: G, A, B, C. They **don't change with the chord**. |
 
-6. **Make it yours.** In the *Chorus*, click the `vi` block and choose `ii`: the chorus becomes C G D Am. Or drag the XY pad in **Generate**: right adds more notes, up adds intensity. **Undo** reverts anything.
-7. **Save.** **File → Save** writes your changes. Songs saved in your songs folder (**File → Open folder → Songs**) show up under **Yours** in Presets.
+6. **Make it yours.** In the *Chorus*, click the `vi` block, open **Palette ▾**, click the `ii` card and press **Replace Em with Am**: the chorus becomes C G D Am. Or drag the XY pad in **Style**: right adds more notes, up adds intensity. **Undo** reverts anything.
+7. **Save.** **File → Save** writes your changes. Songs saved in your songs folder (**File → Open folder → Songs**) show up in Presets with *Yours* in the **Source** column.
 
 ## Interface
 
-From top to bottom:
+The title bar and the song bar are the same in both views:
 
 | Area | What it is |
 | --- | --- |
 | **≡ and CASAL** | The **File** menu and the name. |
 | **Presets ◀ ▶** | The loaded song (or *Presets*), with arrows to step through songs; a click opens the song browser. |
-| **Compose \| Lanes** | **Compose** is a two-column workspace with Voice, Clock, a big XY pad and a preview. **Lanes** shows the full stack of polyrhythmic lanes. A new instance opens in **Compose**, then in whichever view you chose last. |
-| **↶ ↷** | Undo and redo for the part you are viewing. |
-| **.mid** | The handle that brings the part into your DAW as a MIDI clip: click to export, drag to drop it on a track. |
+| **Compose \| Lanes** | Switches the view. A new instance opens in **Compose**, then in whichever view you chose last. |
+| **↶ ↷** | Undo and redo for the part you are viewing. A key change for the whole song undoes in every part at once. |
+| **.mid ▾** | Brings the part or the whole song into your DAW as MIDI: drag it to a track, click it to save a file, or open **▾** for more options (see [Export and drag as MIDI](#export-and-drag-as-midi)). |
 | **Link · N** | When lit, instances share the song, part and chords (see [Link](#link-keep-several-instances-together)). |
 | **Host \| Free** | Follow the DAW loop (*Host*) or run on Casal's own counter (*Free*). |
 | **Sync** | Casal plays when the host plays. Next to it you see the host tempo. |
 | **Gear** | Opens **Settings**. |
-| **Song bar** | One block per part, in order, with bars and chords; **+ Part** adds one, **⤢** opens the expanded song view. |
-| **Key** | Tonic and scale in one selector, a clickable mini keyboard, the chord **Palette**, **MIDI Bind** and **cycle N bars**. |
-| **Chords** | The progression browser, *In key \| Same shape*, *Default length*, **Rotate** and **Save prog…**. |
-| **Chord row** | Your harmony, with **Capture**. |
-| **Voice** | *Play as*, *Spread*, *Strum*, *Passing chord*, *Range*, *Octave* and *Smooth*. |
-| **Lanes** | Gate, Pitch A, Prob A/B, Pitch B, plus the optional lanes you switch on. |
-| **Clock & Generate** | Rate, swing, velocity, humanize, the XY pad, the style button and Reroll. |
+| **Song bar** | The track this instance plays, then one block per part, in order, with bars and chords; **+ Part** adds one, **⤢** opens the [expanded song view](#expanded-song-view). |
+
+### Compose view
+
+Compose is where you choose harmony, style and feel without editing single steps.
+
+| Area | What it is |
+| --- | --- |
+| **Harmony** | The key, the progression and the chords of the part (see [Chords](#chords)). It is the same block in both views. |
+| **Style** | The style with **◀ ▶**, tags, description, the full-width XY pad, **Reroll** with its **Variant**, and **Save as style…** (see [Generate](#generate)). Filter styles by **Type** in the browser; an active filter is shown in the tag line as **Filter 3 / 36 · Arpeggio**. |
+| **Live phrase** | The full-width Gate and Pitch A preview, transport, current chord and step, MIDI output and lane cycle. Click the cycle for details; **Edit in Lanes →** opens the steps. This preview always stays visible. |
+| **Voice** tab | *Play as*, *Octave*, *Range*, *Spread*, *Smooth*, *Strum* and *Passing chord* (see [Voice](#voice)). |
+| **Groove · This part** | **Rate**, **Swing**, **Velocity**, **Humanize timing** and **Humanize velocity**, always visible below Voice / Synth · CC. The green mark on Swing is the style's suggestion. While the Velocity lane is on, the slider is dimmed and **lane →** opens that lane. |
+| **Synth · CC** tab | The synth profile and the three CC lanes: switch each one on, choose its controller and draw its steps. |
+
+
+At the minimum height of **620 px**, opening the palette puts Style, Voice and Groove side by side in compact panels. Closing it restores the large pad. **Host | Free** stays in the top bar.
+
+### Lanes view
+
+Lanes shows every step of the part. From top to bottom:
+
+| Area | What it is |
+| --- | --- |
+| **Harmony** | The key, the progression and the chords, as in Compose. |
+| **Fixed header and ruler** | Current step, MIDI output, cycle and all thirteen optional lane switches, including the CC numbers. Chord names sit at the step where each chord starts. A DAW loop warning appears in its own row when needed. |
+| **Lanes** | Gate, Pitch A, Prob A/B, Pitch B, plus the optional lanes you switch on. Only these rows scroll; the scrollbar stays visible. Five whole lanes fit at 1260 × 800 with Harmony closed and the lower panel open. |
+| **Style, Voice / Synth · CC and Groove** | The same compact panels as Compose. The handle on their common top edge folds them into one row with the style, Reroll and voice/groove summaries. Click a summary to reopen. At 620 px, or when Harmony needs more room, they start folded. |
 
 You can resize the window by dragging its bottom-right corner. Casal remembers the size.
 
@@ -182,22 +201,27 @@ You can resize the window by dragging its bottom-right corner. Casal remembers t
 
 Any control with a list of five or more choices is a **selector**: the current name between **◀ ▶**, plus a magnifier.
 
-- **◀ ▶** step through options without opening anything. Each press is one undoable edit.
+- **◀ ▶** step through options without opening anything (in *Key*, they move a semitone and keep the scale). Each press is one undoable edit.
 - **Click the name** to open the browser: type to filter (in *Key*, "c dor" finds C Dorian), use the groups on the left, and star your favourites.
-- **Apply**, double-click or `Enter` writes the choice. `Esc` or **Cancel** changes nothing.
-- On the right you see **the part now** and **the part with this one**: a silent preview of what the part would look like with the highlighted option, before you commit.
+- **Click a row**, or move with `↑` `↓`, to hear it in the part straight away. **Done**, double-click or `Enter` keeps it; **Cancel** or `Esc` puts everything back. The whole visit is one undo.
+- On the right you see **the part now** and **the part with this one**: the notes of the part as it was and with the highlighted option.
 
 > **Tip:** Press play and use ◀ ▶ on *Style*, *Progression* or *Strum* to audition options one after another. Undo takes you back.
 
 ## Key and scale
 
-The **Key** selector holds tonic and scale in one place (`C · Natural minor`). ◀ ▶ walk through all 408 combinations. The 34 scales are major, natural minor, harmonic minor, melodic minor, Dorian, Phrygian, Lydian, Mixolydian, Locrian, major pentatonic, minor pentatonic, blues, whole tone, chromatic, harmonic major, double harmonic major, Hungarian minor, Neapolitan minor, Neapolitan major, Phrygian dominant, Dorian ♭2, Dorian ♯4, Lydian augmented, Lydian dominant, Mixolydian ♭6, Locrian ♯2, altered, whole-half diminished, half-whole diminished, augmented, major blues, Hirajoshi, In-sen and Iwato. The mini keyboard lights up the notes of the scale.
+The **Key** selector holds tonic and scale in one place (`C · Natural minor`). **◀ ▶ move the key a semitone** and keep the scale; click the name to choose another scale. The 34 scales are major, natural minor, harmonic minor, melodic minor, Dorian, Phrygian, Lydian, Mixolydian, Locrian, major pentatonic, minor pentatonic, blues, whole tone, chromatic, harmonic major, double harmonic major, Hungarian minor, Neapolitan minor, Neapolitan major, Phrygian dominant, Dorian ♭2, Dorian ♯4, Lydian augmented, Lydian dominant, Mixolydian ♭6, Locrian ♯2, altered, whole-half diminished, half-whole diminished, augmented, major blues, Hirajoshi, In-sen and Iwato. The mini keyboard lights up the notes of the scale.
 
 Because Casal stores degrees, **changing the key moves your melody and chords with it**. A line written as `0-2-4-7` plays C-E-G-C in C major, C-E♭-G-C in C minor and D-F♯-A-D in D major.
 
-- **Key belongs to the song.** A part can have its own key: that is a **modulation**, for example the last chorus a whole step up, and it applies to every track.
-- **File → Transpose song…** moves the key of all 32 parts at once (a singer asks for it a tone lower).
-- Generate and Randomize never touch your key or your chords. You decide those.
+The switch next to the selector says what a change of key reaches, whether you use the arrows or the browser:
+
+- **Whole song** (the default): every part in the same key takes the new one, scale included. Parts in another key move by the same distance and keep their own scale, so your modulations stay in place. A singer asks for it a tone lower? Press ◀ twice.
+- **This part:** only the part you are viewing changes. That is a **modulation**, for example the last chorus a whole step up, and it applies to every track.
+
+**Undo** takes a whole-song change back in one step, from any part, and keeps whatever else you edited in the other parts since.
+
+Generate and Randomize never touch your key or your chords. You decide those.
 
 > **Tip:** For a lead that can't go wrong, choose **Minor pentatonic**, set Pitch A to **Scale** and draw whatever you like.
 
@@ -205,54 +229,81 @@ Because Casal stores degrees, **changing the key moves your melody and chords wi
 
 ![Six chords with Play as Chords, Drop 2 voicing, a slow strum and a secondary-dominant passing chord](img/casal-chords.png)
 
-The **Chord** row sits above Gate. Each block is one chord: its Roman numeral on top (lower-case when the third is minor) and the chord as it sounds underneath. Blocks are as wide as they last, and the playing chord has a white outline.
+The **Harmony** block holds everything about chords, in Compose and in Lanes. Its top line has the key, the progression with **Save…** (keeps your chords as a progression of your own), **Capture**, **From .mid…**, **Palette ▾**, **MIDI Bind** and **Shared chords**.
 
-**Click a block** for its menu: pick another **degree**, a **Quality** (maj7, m7, sus2, power, add9…), **Borrowed / Secondary** chords (`bVII`, `iv`, `V7/x`, tritone substitutions), **Length**, **Suggest** (substitutions) and **Block** actions (insert, duplicate, move, delete). **Drag the right edge** of a block to change how long it lasts (hold `Shift` to snap to multiples of four steps); double-click the edge to go back to the default.
+Below it is the chord row. Each block is one chord: its Roman numeral on top (lower-case when the third is minor; counted from the major scale, so minor keys show `bIII`, `bVI` and `bVII`) and the chord as it sounds underneath. Blocks are as wide as they last, and the playing chord has a white outline. At the right, **−** and **+** remove or add a chord at the end, **×2** repeats the whole progression after itself and **↺ ↻** rotate it.
+
+**Click a block** to choose it and, with the transport stopped, hear it. **Drag its right edge** to change how long it lasts (hold `Shift` to snap to multiples of four steps); double-click the edge to go back to the default.
+
+### Edit one chord
+
+The chosen block shows an **Edit** button (**✎** when the block is narrow). Press it, double-click the block or right-click it to open the row of that chord:
+
+- **Type:** *Auto* follows the default type. Next to it are the usual types for that chord, such as *m7*, *m9* or *sus4* for a minor one, and **All…** lists every type.
+- **Length:** *Default*, or 1 to 64 steps.
+- **+ Cm before** and **+ Cm after** insert the tonic chord of your key, ready to be changed.
+- **Duplicate**, **←** **→** to move it, and **Delete**.
+
+To put a different chord in its place, use the [Palette](#palette-and-midi-bind).
 
 ### Progression browser
 
 ![The progression browser with a progression selected and its chords shown in the part's key](img/casal-progressions.png)
 
-Click the progression button in the **Chords** bar. There are 105 factory progressions, with the well-known songs that use them. Filter by category and tags, tick **Fits the key** to hide anything that doesn't fit your scale, and `Apply` to write it. Choosing a progression rewrites the chord row but never your key. Chords marked with an asterisk are deliberately borrowed from another key: that's colour, not a mistake.
+Click the progression button. There are 105 factory progressions, with the well-known songs that use them. Filter by category and tags, tick **Fits the key** to hide anything that doesn't fit your scale, and click one to hear it in the part; **Done** keeps it. Choosing a progression rewrites the chord row but never your key. Chords marked with an asterisk are deliberately borrowed from another key: that's colour, not a mistake.
 
-### In key vs Same shape
+### Chord defaults: type and length
+
+At the left of the blocks, **Chord defaults** sets what every chord does unless you gave it something of its own in **Edit**.
+
+**Type** decides the sound of the progression:
 
 - **In key** gives a *song* sound: each chord is the natural one for its degree (some major, some minor).
-- **Same shape** gives a *texture*: every chord has the same type and only the root moves. Pick the shape beside it (*Minor seventh*, *Power*, *Suspended 2nd*…).
+- **Any other type** (*Minor seventh*, *Power*, *Suspended 2nd*…) gives a *texture*: every chord has the same type and only the root moves.
 
-| In C minor with i, iv, VI, v | Result |
+| In C minor with i, iv, bVI, v | Result |
 | --- | --- |
 | **In key** | Cm, Fm, A♭, Gm |
-| **Same shape → Minor seventh** | Cm7, Fm7, A♭m7, Gm7 — dub techno and deep house |
-| **Same shape → Major seventh** | Cmaj7, Fmaj7, A♭maj7, Gmaj7 — soft lo-fi |
-| **Same shape → Power** | C5, F5, A♭5, G5 — rock and metal riffs |
+| **Minor seventh** | Cm7, Fm7, A♭m7, Gm7 — dub techno and deep house |
+| **Major seventh** | Cmaj7, Fmaj7, A♭maj7, Gmaj7 — soft lo-fi |
+| **Power** | C5, F5, A♭5, G5 — rock and metal riffs |
 
-> **Tip:** Load a progression in *In key*, press play, then switch to *Same shape → Minor seventh* without stopping. Same progression, new genre. If you don't like it, Undo.
+> **Tip:** Load a progression with *In key*, press play, then switch **Type** to *Minor seventh* without stopping. Same progression, new genre. If you don't like it, Undo.
 
-Blocks keep their own quality if you gave them one. To make a block follow the mode again, set **Quality → Follow the mode**.
+**Length** (1–64 steps; at 1/16 a bar is 16 steps) is how long each chord lasts.
 
-### Default length
-
-**Default length** (1–64 steps; at 1/16 a bar is 16 steps) is the length for blocks left on *Default*. A block with its own **Length** ignores the selector, so judge by the block's width, or open the **Cycle** window.
+A chord with its own type or length keeps it when you change the defaults. To make it follow them again, open **Edit** and choose *Auto* or *Default*.
 
 ### Capture: write chords by playing them
 
-Press **Capture** (left of the chord row), play a chord on your MIDI keyboard and release it completely: it becomes the next block. Play the next one, and press Capture again to finish (it stops at 64).
+Press **Capture**, play a chord on your MIDI keyboard and release it completely: it becomes the next block. Play the next one, and press Capture again to finish (it stops at 64).
 
-- Set the **key** and **Default length** first: Capture writes scale degrees.
+- Set the **key** and the default **Length** first: Capture writes scale degrees.
 - It recognises any quality in the chord table, in any inversion.
 - It skips single notes, unnamed note clusters and chords whose root isn't in the scale. Switch the scale to **Chromatic** to capture anything.
-- While Capture is on, set the MIDI input to *Input off* in Settings so the notes aren't also used to transpose.
+- Keep **Settings → MIDI IN** on *Input off* (the default) so the notes aren't also used to transpose.
 
-While you hold two or more notes, the chord row header **names what you play** (`♪ Dm7/F`): a handy chord detector.
+While you hold a chord with Capture, *Chord follow* or *MIDI Bind* on, Harmony **names what you play** above *Chord defaults* (`♪ Dm7/F`): a handy chord detector.
 
 ### Palette and MIDI Bind
 
-**Palette ▾** in the Key bar opens touch pads of chords: *In key*, *Color*, *Borrowed* and *Next*. **MIDI Bind** lets the white keys from C2 up trigger those pads with one finger. In stop they audition the chord; while playing they steer the harmony live; with Capture on they record the chords.
+**Palette ▾** opens the chord cards, in three tabs:
+
+| Tab | What it offers |
+| --- | --- |
+| **Degrees** | The chords of the key, one per degree. |
+| **Borrowed** | *Modal* chords from a parallel scale (`bVII`, `iv`…) and *Secondary* dominants (`V7/x`, tritone substitutions). The ones that lead to your next chord say *to next*. |
+| **Ideas** | *Instead of…* offers substitutions for the chosen chord; *After…*, chords that usually follow it. |
+
+**Click a card** to choose it and, with the transport stopped, hear it. The buttons above say what they will do: **Add Bb after Eb** puts it after the chosen chord, and **Replace Eb with Bb** puts it in its place and keeps the length. Double-clicking a card adds it and `Alt`-click replaces. The chord you add becomes the chosen one, so you can build a progression card by card.
+
+The Palette and the *Edit* row take turns: opening one closes the other.
+
+**MIDI Bind** lets the white keys from C2 up trigger those cards with one finger; each card shows its key. In stop they audition the chord; while playing they steer the harmony live; with Capture on they record the chords.
 
 ### Passing chords
 
-**Passing chord** (Voice strip) plays, in the last steps of each chord, a chord built from the next one to push toward it. From C to F:
+**Passing chord** (in **Voice**) plays, in the last steps of each chord, a chord built from the next one to push toward it. There are 14; from C to F, for example:
 
 | Option | Plays before F |
 | --- | --- |
@@ -266,17 +317,21 @@ While you hold two or more notes, the chord row header **names what you play** (
 
 ## Voice
 
-The **Voice** strip sits between the chord row and Gate.
+**Voice** decides how the part plays its chords. It is a tab in the lower panel of both Compose and Lanes.
 
 | Control | What it does |
 | --- | --- |
 | **Play as** | **Chords** plays the whole chord (up to 8 notes). **Arpeggio** plays one note per step and **follows the chords**. **Notes** plays one note per step from the scale and **ignores the chords**. |
-| **Spread** | How the chord is spread: Closed, Triad, Drop 2, Drop 2 and 4, Drop 3, Open, Spread, Bass and triad, Root and fifth, Shell, Guitar barre. |
-| **Range** | The band of keys where the part plays (default C2–C4). Drag an end or the middle. Narrow ranges give compact chords. |
+| **Spread** | The selector shows the number of voices, such as **Triad · 3 voices**. How the chord is spread, 17 ways: Triad, Closed, Second inversion, Drop 2, Drop 3, Drop 2 and 4, Open, Open triad, Spread, Root and fifth, Power, Shell, Bass and triad, Guitar barre, rootless voicings… |
+| **Range** | The band of keys where the part plays (default C2–C4). Drag an end or the middle. Narrow ranges give compact chords. At the default, single notes play as written. |
 | **Octave** | Shift this instance up or down by octaves after Range, from −2 to +2 octaves. |
-| **Smooth** | Each chord takes the inversion closest to the previous one, like a pianist would. |
+| **Smooth** | Each chord takes the inversion closest to the previous one, like a pianist would. With it off, Pitch A picks the inversion. |
 | **Strum** | Staggers the notes: guitar down/up/alternate, piano roll, harp, human, lo-fi lazy, crescendo, pad bloom… 34 options. |
 | **Passing chord** | See above. |
+
+The padlock menu selects **Per part**, **All parts** (one voice throughout this track's song), or **Pinned** (also keeps that voice when another song loads). It is only shown in Voice. The status beside **Play as** counts both Pitch A and Pitch B when saying whether the part follows the chords.
+
+A selector marked **edited** no longer has the value its style wrote.
 
 Casal greys out controls that don't apply in the current mode: *Spread*, *Smooth* and *Strum* are for whole chords; *Range* and *Octave* work in all three modes.
 
@@ -294,17 +349,17 @@ Casal greys out controls that don't apply in the current mode: *Spread*, *Smooth
 > - Short strums (*Rake*, *Fast*) suit fast rhythms; *Slow* and *Ballad* suit one chord per bar. A strum never outlasts its note.
 > - Casal doesn't hear the chord row unless something reads it: with **Notes** and both pitch lanes on **Scale**, changing chords changes nothing. Casal tells you ("not heard") and one click on the warning makes Pitch A follow the chords.
 
-**Octave** adjusts the host’s *Transpose* parameter for this instance, independent of the Octave lane and Voice lock. It stays when you load another song and is saved with the DAW project; exported MIDI includes it. If host automation sets an intermediate semitone value, the display shows the octave and remaining semitones (for example, `+1 oct +3 st`); each button changes the value by 12 without losing those semitones. A button is unavailable when its next step would exceed −24 or +24 semitones.
+**Octave** stays when you load another song, is saved with the DAW project and is included in exported MIDI. It moves the same *Transpose* value your DAW can automate, so after automation the display may show octaves plus semitones (`+1 oct +3 st`).
 
 ### Lock the voice across the song
 
-Each part has its own Voice settings. The **lock** beside *Voice* has three states: **open** (voice changes per part), **locked in the song** (all 32 parts use the voice you were viewing) and **pinned** (also survives loading another song). Use it when a track should sound the same in every part.
+Each part has its own Voice settings. The **lock** menu beside *Voice* has three choices: **Per part** (the voice changes with the part), **All parts** (all 32 parts use the voice you were viewing) and **Pinned** (also survives loading another song). Use it when a track should sound the same in every part.
 
 ## Lanes
 
-![The Lanes view with the chord row, the Voice strip and every optional lane switched on](img/casal-lanes.png)
+![The Lanes view with Harmony, the fixed header and optional lanes switched on](img/casal-lanes.png)
 
-Each lane has its **length** on the right (with − and +), a **dice** that randomises only that lane, a **⋯ menu** and a **reset**. **Click or drag** on steps to edit. **Right-click** or `Alt`-click a cell to **lock** it (an amber dot): locked cells survive dice, reset and Generate.
+Each lane has its **length** on the right (with − and +), a **dice** that randomises only that lane, a **⋯ playback panel** and an **eraser** that resets unlocked cells to their neutral values. **Click or drag** on steps to edit; the lane header shows the step and value while you drag. **Right-click** or `Alt`-click a cell to **lock** it (a white dot): locked cells survive dice, reset and Generate.
 
 ### The four fixed lanes
 
@@ -315,7 +370,9 @@ Each lane has its **length** on the right (with − and +), a **dice** that rand
 | **Prob A/B** | The chance that a step plays B instead of A. |
 | **Pitch B** | Melody B, with its own length. |
 
-Pitch A and B each have a **Scale \| Chord** switch. The numbers you drew don't change: their meaning does. In **Scale**, a number is a scale degree and ignores the chords. In **Chord**, a number is a note of whichever chord is sounding (0 = root, 1 = next chord note…), so the line **never clashes with the harmony**. A small line under the lane name says "ignores chords" or "follows chords", and letters above the bars show the notes.
+Pitch A and B each have a **Scale \| Chord** switch. The numbers you drew don't change: their meaning does. In **Scale**, a number is a scale degree and ignores the chords. In **Chord**, a number is a note of whichever chord is sounding (0 = root, 1 = next chord note…), so the line **never clashes with the harmony**. A small line under the lane name says **ignores the chords** or **follows the chords**, and letters above the bars show the notes when the part plays single notes.
+
+With **Chords** and **Smooth** on, Pitch A, Prob A/B and Pitch B are dimmed and say **Auto · Smooth**: Casal chooses the inversion automatically. Their values, lengths and locks stay intact, and you can still edit them for later. Switch Smooth off and the pitch lanes say **inversion**; their saved values act again.
 
 Pitch A = 0, 1, 2, 3, 4 in C major:
 
@@ -331,15 +388,15 @@ Pitch A = 0, 1, 2, 3, 4 in C major:
 > - **Lock the notes you like, hit the dice**: only the rest changes.
 > - A Pitch B of 12 steps against a Pitch A of 16 takes 48 steps to repeat.
 
-### The ⋯ menu: direction, rotation and speed
+### The ⋯ playback panel: direction, rotation and speed
 
-Each lane can play **Forward**, **Reverse**, **Ping-pong** or **Random** (repeatable: the same bar always sounds the same) and can be **rotated** by up to ±24 steps. Lanes that modulate (Pitch A and B, Prob A/B, Octave, Transpose, Velocity, Offset and CC) also have **Speed**, from *Divided by 4* to *Times 4*. An amber dot warns that a lane isn't running normally; **Back to normal** resets it.
+Each lane can play **Forward**, **Reverse**, **Ping-pong** or **Random** (repeatable: the same bar always sounds the same) and can be **rotated** by up to ±31 steps in the same panel. Lanes that modulate (Pitch A and B, Prob A/B, Octave, Transpose, Velocity, Offset and CC) also have **Speed**, from *Divided by 4* to *Times 4*. A short status beside its name, such as **Rev ÷2**, shows its playback settings, including in CC lanes. **Back to normal** restores forward direction, zero rotation and normal speed, keeping the steps.
 
 > **Tip:** Set Pitch A to **Reverse** against a normal Gate for a retrograde melody you never had to write.
 
-### Optional lanes (LANES row)
+### Optional lanes (fixed LANES header)
 
-Switch on the lanes you need. A lane that is off plays its neutral value and keeps what you wrote.
+Switch on the lanes you need in the fixed header above the ruler. CC switches show their assigned controller numbers. A lane that is off plays its neutral value and keeps its values, length and locks.
 
 | Lane | Per step | Neutral |
 | --- | --- | --- |
@@ -350,7 +407,7 @@ Switch on the lanes you need. A lane that is off plays its neutral value and kee
 | **Chance** | 0–100 % probability the step plays | 100 % |
 | **Octave** | −2 to +2 octaves | 0 |
 | **Transpose** | −24 to +24 semitones | 0 |
-| **Velocity** | 1–127 | the Clock velocity |
+| **Velocity** | 1–127 | the Groove velocity |
 | **Offset** | −63 to +63 ms | 0 |
 | **Pitch bend** | A free bend per step | centre |
 | **CC 1–3** | A controller value 0–127 | Off |
@@ -359,15 +416,15 @@ Switch on the lanes you need. A lane that is off plays its neutral value and kee
 - **CC lanes** start at **Off** and send nothing until you choose a controller number, so switching one on never silences your instrument by accident. Draw the values first, pick the number after.
 - **Offset** nudges whole steps, including ratchets and strummed notes, and never lets two hits cross.
 
-### Clock
+### Groove
 
 | Control | What it does |
 | --- | --- |
-| **Step length** | 1/4, 1/8, 1/16 (default), 1/32, 1/8T and 1/16T. |
+| **Rate** | 1/4, 1/8, 1/16 (default), 1/32, 1/8T and 1/16T. |
 | **Swing** | 50 % (straight) to 75 %. |
 | **Velocity** | Note strength while the Velocity lane is off. |
-| **Humanize · Time** | Late-only random timing, 0–20 ms, identical on every pass. |
-| **Humanize · Velocity** | ±0 to ±30, also repeatable. |
+| **Humanize timing** | Late-only random timing, 0–20 ms, identical on every pass. |
+| **Humanize velocity** | ±0 to ±30, also repeatable. |
 
 > **Tips**
 > - Swing of 56–62 % is a soft hip-hop or funk sway; 66 % approaches a shuffle.
@@ -376,26 +433,26 @@ Switch on the lanes you need. A lane that is off plays its neutral value and kee
 
 ### Cycle: when everything lines up again
 
-Because every lane has its own length, **cycle N bars** (Key bar) tells you when all visible lanes and the chord row start together again. Click it to open the **Cycle** window with each lane's length. If the DAW loop is not a multiple of the chord cycle, a warning appears; click it to switch to **Free** mode, where Casal keeps its own counter and the progression plays in full.
+Because every lane has its own length, **cycle N bars** (in **Live phrase** in Compose, in the fixed header in Lanes) tells you when all visible lanes and the chord row start together again. Click it to open the **Cycle** window with each lane's length. If Host clock cuts the chord cycle, both views show the same warning, for example **DAW loop ends before Ab (step 17)**, with **Use Free**. Free keeps its own counter across DAW loops.
 
 > **Tip:** Want a pattern that takes seven bars to repeat? A 16-step Gate against a 7-step Pitch A repeats after 112 steps.
 
 ## Generate
 
-The **Generate** panel writes a part's pattern and voice from a **style**.
+The **Style** panel, in Compose and in Lanes, writes a part's pattern and voice from a **style**.
 
 - **XY pad.** **X** runs Simple → Complex (more notes sound to the right). **Y** runs Soft → Hard (notes get stronger and more neighbour notes, B melody and passing chords appear toward the top). Releasing the pad writes the part.
-- **Style** button and **◀ ▶** (or `Cmd+←` / `Cmd+→`): the browser holds **142 factory styles in 17 genres**, including *Acid bassline*, *Walking bass*, *House offbeat chords* and *Travis picking*. Filter with the quick **Type** and **Character** chips, or open **Explore filters** to search their full lists and **Genre** while the results remain visible. The button counts active Explore filters. **+N more** opens the same panel. Choices in one group are alternatives; choices in different groups combine. The original tags and additional filters remain in the left sidebar, and the main search also finds type and character. Click a row to hear it instantly; **Done** keeps it and the whole visit is one undo, **Cancel** puts everything back.
-- **Reroll** writes another variation of the same style with a new seed.
-- **The recipe of this part** (beside the pad) tells you which pattern, intensity and passing chord the recipe wrote.
-- **File → Randomize all lanes** fills every visible lane with musical rules (strong beats on chord notes, accents on strong steps, ties stay a single note). It never touches key, chords or locked cells.
+- **Style** button and **◀ ▶** (or `Cmd+←` / `Cmd+→`): the browser holds **142 factory styles in 17 genres**, including *Acid line*, *Blues walk*, *House stabs* and *Travis picking*. Filter with the quick **Type** and **Character** chips, or open **Explore filters** to search their full lists and **Genre** while the results remain visible. The button counts active Explore filters. **+N more** opens the same panel. Choices in one group are alternatives; choices in different groups combine. The left sidebar filters by energy, variants, voicing, strum, passing chord and tags, and the main search also finds type and character. Click a row to hear it instantly; **Done** keeps it and the whole visit is one undo, **Cancel** puts everything back.
+- **Reroll** writes another variation of the same style. On a part without a style it keeps what you drew and only changes which steps Prob A/B and Chance pick.
+- Beside **Reroll**, **Variant** tells you which variation of the style the part is playing. A style may also set swing, humanize and range when you choose it.
+- **File → Randomize all lanes** fills every visible lane with musical rules (strong beats on chord notes, accents on strong steps, ties stay a single note). It never touches key, chords or locked cells. The part then has no style.
 
-Everything is deterministic: the same seed and pad position always give the same part.
+The same style, variation and pad position always give the same part.
 
 > **Tips**
-> - A new part in one minute: choose *Pop arpeggios*, push the pad right and up, **Reroll** until you like a variant. All of it is one undo.
+> - A new part in one minute: choose *Pop picked arpeggio*, push the pad right and up, **Reroll** until you like a variant. **Undo** steps back through them.
 > - Hand-edit after Generate: the recipe stays, and moving the pad again rewrites everything except your locks.
-> - Save a part you love with **Save as style…**, and a chord row with **Save prog…**, to find them again in the browsers under **Yours**.
+> - Save a part you love with **Save as style…**, and the chords with **Save…** beside the progression, to find them again in the browsers under **Yours**.
 
 ### Arpeggio styles
 
@@ -405,11 +462,11 @@ An arpeggio style plays one chord note per step (**Voice → Play as → Arpeggi
 
 ### Parts
 
-The **song bar** shows one block per part. **Click** to choose a part, **double-click** to rename it, **drag** to reorder, and **right-click** for *Duplicate*, *Repeat ▸*, *Move*, *Clear* and *Delete*. `Cmd+↑` / `Cmd+↓` step through parts. **+ Part** adds *Empty part*, *Variation of…* (same chords, new rhythm), *Breakdown of…* (fewer notes, lower), *Bridge* (rotated chords) or *Copy of…*.
+The **song bar** shows one block per part. **Click** to choose a part, **double-click** to rename it, **drag** to reorder, and **right-click** for *Rename*, *Duplicate*, *Repeat ▸*, *Move earlier / later*, *Clear* (its key and chords stay) and *Delete*. `Cmd+↑` / `Cmd+↓` step through parts. **+ Part** adds *Empty part*, *Variation of…* (same chords, more complex or more intense), *Breakdown of…* (fewer notes, lower), *Bridge* (rotated chords, with the Palette open) or *Copy of…*. A part in another key shows that key on its block.
 
 Every part keeps its own lanes, key, rate, swing, chords, voice, seed and recipe.
 
-By default (**Loop**) the chosen part repeats. Set **Settings → SONG → Song** and Casal moves to the next part at the end of each one, using the bar count of its chord row (*Repeat ▸* sets how many times a part's cycle plays).
+By default (**Loop**) the chosen part repeats. Set **Settings → SONG → Song** and Casal moves to the next part at the end of each one, using the bar count of its chord row (*Repeat ▸* sets how many times a part's cycle plays, or its exact number of bars). After the last part it starts again.
 
 When you switch part during playback, the new part enters on the next bar line: the block shows a dashed border and `next` until then.
 
@@ -419,32 +476,44 @@ When you switch part during playback, the new part enters on the next bar line: 
 
 ### Songs and tracks
 
-A **song** (`.casalsong`) has up to 32 parts shared by all tracks and up to 16 **tracks**. A track is what one instance plays (*Chords*, *Bass*, *Lead*…), with one pattern per part. **Chords belong to the part, not to the track**: every track plays the same chords, so changing a chord in one instance changes it for all (with Link right away; without it, after saving and reloading). A track with **Own harmony** (File menu) keeps its own chords instead, useful for a bridge.
+A **song** (`.casalsong`) has up to 32 parts shared by all tracks and up to 16 **tracks**. A track is what one instance plays (*Chords*, *Bass*, *Lead*…), with one pattern per part. **Chords belong to the part, not to the track**: every track plays the same chords, so changing a chord in one instance changes it for all (with Link right away; without it, after saving and reloading). A track can keep its own chords instead, useful for a bridge: click **Shared chords** in Harmony to switch it to **Own chords**, and click again to go back.
+
+Click the **track name** in the song bar for the track menu. It lists the tracks (● played by an instance, ○ nobody plays it yet): choose one to play it here. The same menu adds a track (*Chords*, *Bass*, *Arp*, *Lead*, *Pad*, empty or with your own name), renames, duplicates, moves and deletes it, and switches **Own chords**.
 
 **Presets** opens the song browser with **43 factory songs** in 17 genres (*Sunny verse*, *Back porch blues*, *Rainy window*, *Calle de noche*, *Chug machine*…). They are structures, not finished melodies: named parts, chords from a factory progression, alternative progressions that fit the key and a track per role.
 
 ![The Presets window with factory songs and details of one song](img/casal-presets.png)
 
-Search by name, genre, use or style, tick **Favorites** to see only the songs you starred, and filter by **Use** (live, dance, background…) and **Tempo**. **Explore filters** adds **Genre** and **Energy**, and **Clear all** empties the search and every filter. Choices in one group are alternatives; different groups combine. **Use** gives this instance one track of the song (the one named like the track it already played), and the other tracks wait in the track menu for other instances. The BPM is information only: Casal follows your host tempo.
+Search by name, genre, use or style, tick **Favorites** to see only the songs you starred, and filter by **Use** (live, dance, background…) and **Tempo**. **Explore filters** adds **Genre** and **Energy**, and **Clear all** empties the search and every filter. Choices in one group are alternatives; different groups combine. Click a column header to sort. **Load file…** opens a song from any folder. **Apply**, double-click or `Enter` loads the song and gives this instance one track of it (the one named like the track it already played); the other tracks wait in the track menu for other instances. The BPM is information only: Casal follows your host tempo.
+
+### Expanded song view
+
+**⤢** in the song bar opens the whole song as a grid: the harmony on top, one row per track and one column per part. Each row says who plays the track: this instance, another one or nobody yet.
+
+- **Click a cell** to go to that part.
+- Hover over a cell for **Style ▾**, **Reroll**, **Copy from ▾** and **Clear**. An empty cell offers **+ Generate…**.
+- **+ Track** adds a bass, arp, lead, pad or empty track.
+- **Double-click** a part name to rename it, and right-click a part to set its repeats.
+- Drag the grip of a track to drop its whole song into the DAW, or **All tracks** for a multitrack file; click a grip to save it instead.
+
+`Esc` closes the view.
 
 ### New song
 
-**File → New song** creates a complete song in one sheet: **key and style** (tonic, scale, genre and energy), **structure** (*Verse / Chorus*, *Loop A / B*, *Build and drop*, *One part*, or *Start from a factory song…*) and **band** (a track per player). Tick **Also make the drum song in Trado (same parts)** to write a matching `.tradosong` with the same parts, order and bar counts.
+**File → New song** creates a complete song in one sheet: **key and feel** (tonic, scale, genre and energy), **structure** (*Verse / Chorus*, *Loop A / B*, *Build and drop*, *One part*, or *Start from a factory song…*) and **band** (chords, bass, lead, arp and pad, one track each). **Create song** writes it; **Start empty** gives you a blank one. Tick **Also make the drum song in Trado (same parts)** to write a matching `.tradosong` with the same parts, order and bar counts.
 
 ### Sharing a song between instances
 
 1. Load one Casal per line (chords, bass, lead) on different DAW tracks.
 2. In the first, choose a song and **File → Save as…**.
-3. In the others, **File → Open…** (or drop the file onto the window) and choose another **track** in the selector.
+3. In the others, **File → Open…** (or drop the file onto the window) and choose another **track** in the track menu.
 
-Each instance plays its track and all of them share parts and chords. When another instance saves the song, a **Reload** button appears beside the track label.
+Each instance plays its track and all of them share parts and chords. When another instance saves the song, a **Reload** button appears in the title bar.
 
 | File | What it does |
 | --- | --- |
-| **Save** | Writes to the song's file: it re-reads it, rewrites **only this instance's track** plus the chords, names and keys you changed, and saves. The last one to save wins. Without a file (a new, factory or Pazo song) it is **Save as…**. |
-| **Save as…** | Writes the song to another file, which becomes the current one. If that file is a song with other tracks, it asks whether to replace it or add this track to it. |
-| **Own harmony** | This track uses its own chords. |
-| **Transpose song…** | Moves the key of all parts. |
+| **Save** | Writes to the song's file: it re-reads it, rewrites **only this instance's track** plus the chords, names and keys you changed, and saves. The last one to save wins. If another instance or program changed the file while you had unsaved work, it asks first. Without a file (a new, factory or Pazo song) it is **Save as…**. |
+| **Save as…** | Writes the song to another file, which becomes the current one. If that file is a song with other tracks, it asks whether to **Replace** it or **Add track**. |
 | **Song info…** | Name, description, genre, use, energy, tempo and tags, so you can find the song later in Presets. |
 | **Import song from clipboard** | Imports a song written as JSON in your clipboard. |
 
@@ -454,9 +523,9 @@ An asterisk `*` next to the song name means unsaved changes. Before replacing ed
 
 With **Link** lit (the default) the Casal instances in your session follow each other:
 
-- Loading a song in one loads it in the others, each picking its own track.
+- Loading a song in one loads it in the others, each picking its own track. It replaces the song they had, including changes you haven't saved: save them first.
 - Changing part in one changes it in all, on the next bar line while playing.
-- Part names, keys, chord rows (progression, each chord and its length, *In key* / *Same shape*, *Default length*) travel live. Lanes, styles, voice and clock stay per track.
+- Part names, keys, chord rows (progression, each chord and its length, and the chord defaults) travel live. Lanes, styles, voice and clock stay per track.
 - A new Casal dropped on a track joins the song played by the most live Casal instances, taking the first track nobody plays and the part selected by most of those instances.
 
 Turn Link off on an instance to let it go its own way. With Trado, **Link** also keeps parts in step: selecting a part in Casal moves Trado and the other linked Casal instances to that part, even when their songs differ. Select part 1 to return to the first section without opening Trado. While playing, the change takes effect at the shared bar line; stopped, it is immediate. An instance without that part stays where it is. Trado can also lead Casal (switch off **Follow Trado** in Settings to opt out of Trado’s changes).
@@ -465,21 +534,32 @@ Turn Link off on an instance to let it go its own way. With Trado, **Link** also
 
 ### The ≡ File menu
 
-**New song**, **Open…**, **Save**, **Save as…**, **Song info…**, **Import .mid…**, **Detect chords from .mid…**, **Save chord lane as progression…**, **Save part as style…**, **Randomize all lanes**, **Open folder** shortcuts (songs and user data), **Settings…**.
+- **Song:** *New song*, *Open…*, *Save*, *Save as…*, *Song info…*, *Import song from clipboard* and *Browse presets…*.
+- **MIDI:** *Import a .mid into this part…* and *Export .mid ▸*.
+- **This part or track:** *Randomize all lanes*. To save a style, use **Save as style…** in Style.
+- **Your files:** *Open folder ▸* (songs and user data), and *User data: N file(s) discarded…* when a file could not be read.
+- **Settings…**
 
 ### Export and drag as MIDI
 
-The **.mid** handle exports the current part. Click for the export dialog or **drag it onto a DAW track** to drop the clip. Exports play the real engine from bar one, with transpose (including the one you set from the keyboard), offsets and pitch bends. Songs export as a multi-track MIDI file.
+**Drag the .mid handle onto a DAW track** to drop the current part as a clip, or click it to save a file. In a wide window the handle has two halves, **Part** and **Song**. The **▾** menu, also in **File → Export .mid**, offers:
+
+- **Active part**.
+- **Whole song**: this track, all parts in order.
+- **Whole song (All tracks)**: one multitrack file with every track of the song.
+- **Custom…**: bars per part and tempo.
+
+Exports use each part's real number of bars and the tempo and time signature of the host, and include transposition (also the one you set from the keyboard), offsets and pitch bends.
 
 ### Import a MIDI file
 
-**File → Import .mid…** turns a MIDI clip into Gate, Pitch A, Length and Velocity in the scale of the part, with a report of anything that didn't fit. **Detect chords from .mid…** reads the key and chords of a file and writes the chord row.
+**File → Import a .mid into this part…** turns a MIDI clip into Gate, Pitch A, Length and Velocity in the scale of the part. It shows a report, with anything that didn't fit, before it writes. **From .mid…**, in Harmony, reads the key and chords of a file, shows them and, if you accept, writes the key and the chord row of the part.
 
-> **Tip:** Drag a chord clip from your DAW, detect the chords, then press the dice on Pitch A and play with arpeggio styles over it.
+> **Tip:** Export a chord clip from your DAW as `.mid`, open it with **From .mid…**, then press the dice on Pitch A and play with arpeggio styles over it.
 
 ### Your own data
 
-Progressions, styles, voicings, strums, passing chords and instrument profiles are plain JSON files. **File → Open folder → User data** opens `Valongo Audio/Casal/` in your user data folder (macOS `~/Library/Application Support`, Windows `%APPDATA%`, Linux `~/.local/share`); drop yours into `Styles/`, `Progressions/`, `Voicings/`, `Strums/`, `Passing/`, `Qualities/` or `Synths/`. Sub-folders become categories (`Styles/techno/`), except in `Synths/`. New styles and progressions appear the next time you open their browser, also in instances already open; the other files are read by new instances. A style or progression the instance already has keeps its version, so your project does not change. The factory styles are built into Casal; the installer also leaves a read-only copy in `/Library/Application Support/Valongo Audio/Casal/Styles/` to look at or copy from. If a file is rejected, **File → User data: N file(s) discarded…** tells you which one and why.
+Progressions, styles, voicings, strums, passing chords and instrument profiles are plain JSON files. **File → Open folder → User data** opens `Valongo Audio/Casal/` in your user data folder (macOS `~/Library/Application Support`, Windows `%APPDATA%`, Linux `~/.local/share`); drop yours into `Styles/`, `Progressions/`, `Voicings/`, `Strums/`, `Passing/`, `Qualities/` or `Synths/`. Sub-folders become categories (`Styles/techno/`), except in `Synths/`. New styles and progressions appear the next time you open their browser, also in instances already open; the other files are read by new instances. To start from a factory style, copy its file from `Casal/Styles/` in the installer's folder: `/Library/Application Support/Valongo Audio/` on macOS, `C:\ProgramData\Valongo Audio\` on Windows, `~/.local/share/Valongo Audio/Factory/` on Linux. If a file is rejected, **File → User data: N file(s) discarded…** tells you which one and why.
 
 ## Sync, MIDI input and automation
 
@@ -489,11 +569,11 @@ With **Sync** lit, Casal plays when the host plays. **Host** (default) follows t
 
 ### Host automation
 
-Casal exposes **24 automatable parameters**: *Sync*, *Active Part* (1–32), *Mute*, *Transpose* (±24 semitones), *Swing*, *Humanize Velocity*, *Humanize Timing*, *Rate*, *Strum*, *Generate Complexity* and *Generate Intensity* (which rewrite the active part from its recipe at `≤ 30 Hz`, even with the editor closed, while preserving cell locks, leaving manual parts untouched, and keeping Undo history clean), plus thirteen on/off switches for the optional lanes. Moving a control records automation, and the automation lane moves the control.
+Casal exposes **24 automatable parameters**: *Sync*, *Active Part* (1–32), *Mute*, *Transpose* (±24 semitones), *Swing*, *Humanize Velocity*, *Humanize Timing*, *Rate*, *Strum*, *Generate Complexity* and *Generate Intensity* (which rewrite the active part from its style; locked cells stay, and parts without a style don't change), plus thirteen on/off switches for the optional lanes. Moving a control records automation, and the automation lane moves the control.
 
 #### Use cases
 
-- **Staggered build-ups across instruments:** Pazo Link keeps songs, chords, and active parts aligned across Casal and Trado, while **Generate Complexity** and **Generate Intensity** stay independent per track. Automating them from your DAW lets you sweep *Generate Intensity* from 30% to 90% on a bass or arp two bars before the drums lift, or keep chords simple while a lead grows denser.
+- **Staggered build-ups across instruments:** **Link** keeps songs, chords and active parts aligned across your Casal instances, and parts in step with Trado, while **Generate Complexity** and **Generate Intensity** stay independent per track. Automating them from your DAW lets you sweep *Generate Intensity* from 30% to 90% on a bass or arp two bars before the drums lift, or keep chords simple while a lead grows denser.
 - **Protect key notes while automating:** Lock specific cells (`Right-click` or `Alt`-click) and automate **Generate Complexity** / **Generate Intensity**; Casal regenerates unlocked steps around your locked anchor notes.
 - **Instant fills and ear candy:** Automate the optional lane switches — for example, turning *Lane: Ratchet* or *Lane: Octave* on for the final bar of a section, or sweeping **Strum** wider on a chorus.
 - **Bring Casal in only where needed:** Automate **Sync** off in the verse (letting existing MIDI on the track pass through) and on for the chorus.
@@ -520,18 +600,18 @@ Casal exposes **24 automatable parameters**: *Sync*, *Active Part* (1–32), *Mu
 
 ### MIDI input
 
-In **Settings → MIDI IN** choose what incoming notes do (range C1–C3 by default):
+In **Settings → MIDI IN** choose what incoming notes do. *Transpose* and *Chord follow* listen to a range of keys, C1–C3 by default:
 
 | Option | What it does |
 | --- | --- |
 | **Input off** | Incoming notes don't transpose or change chords (default). Choosing it also removes a transposition left over from the keyboard. |
-| **Transpose** | The last note transposes the sequence live; C2 is zero. It stays after stopping, and `.mid` exports include it. |
+| **Transpose** | The last note transposes the sequence live; the middle of the range (C2) is zero. It stays after stopping, and `.mid` exports include it. |
 | **Chord follow** | One held note transposes; two or more notes **are** the current chord while you hold them, replacing the chord row. |
 | **MIDI Bind** | White keys from C2 trigger the chord palette (see above). |
 
-Notes that Casal uses (part recall, transpose range) are consumed and don't reach the instrument. Controllers and pitch bend pass through. `CC 123` and `CC 120` release all notes.
+Notes that Casal uses (part recall, the input range, MIDI Bind and Advance) are consumed and don't reach the instrument. Controllers and pitch bend pass through. `CC 123` and `CC 120` release the notes you hold.
 
-**Advance** changes what moves the steps: *Clock* (normal), *MIDI notes* (each note you play triggers the next step: you play the rhythm, the lanes provide everything else) or *Reset notes* (a note jumps the sequence back to step 0).
+**What advances the steps** (Settings → MIDI OUT) has three options: *Clock* (normal), *MIDI notes* (with the transport running, each note you play triggers the next step: you play the rhythm, the lanes provide everything else) or *Reset notes* (a note sends the sequence back to its first step).
 
 ## Settings and instrument profiles
 
@@ -544,22 +624,26 @@ Open **Settings** with the gear. Settings belong to the instance (saved with you
 | **Channel** | MIDI output channel 1–16 (a multitimbral instrument can receive one Casal per channel). |
 | **Synth profile** | *Generic* (the default, right for any instrument) or a ready-made profile for a specific instrument; **Vital**, **Surge XT** and **Arturia** come included, and you can add profiles for others as JSON files. Choosing one sets *Slide mode* and *Pitch bend range* to what that instrument expects and names the CC lanes after its controllers. It never sends or assigns anything by itself. The last profile you pick is also the one new instances start with; a saved project keeps its own. |
 | **Slide mode** | *Pitch bend* (any instrument) or *Portamento (CC 65 and CC 5)*. |
-| **Portamento time** | Value sent with CC 5 in portamento mode. |
-| **Pitch bend range** | ±1 to ±24 semitones; must match your instrument for Slide to reach the next note. |
-| **Track offset** | Shifts everything this instance plays, −63 to +63 ms, to line a bass up with the drums. |
-| **Recall** | When part changes by note take effect: off, now, next step or next bar (default). |
-| **Loop \| Song**, **Follow Trado** | See [Parts](#songs-and-parts). |
+| **Portamento time** | Value sent with CC 5 in portamento mode (default 40). |
+| **Pitch bend range** | ±1 to ±24 semitones (default ±2); must match your instrument for Slide to reach the next note. |
+| **Track offset** | Shifts everything this instance plays, −63 to +63 ms, to line a bass up with the drums. Not included in songs or exported MIDI. |
+| **What advances the steps** | See [MIDI input](#midi-input). |
+| **Recall of parts by MIDI** | When part changes by note take effect (off, now, next step or next bar), and the first of the 32 notes. |
+| **MIDI IN** | What incoming notes do and their range. See [MIDI input](#midi-input). |
+| **Loop \| Song**, **Follow Trado** | See [Parts](#parts) and [Link](#link-keep-several-instances-together). |
+| **Zoom** | Size of the whole interface: 100, 125 or 150 %. |
 
 > **Tips**
 > - With Vital, Surge XT or an Arturia instrument, choose its profile once and the glide and the CC names are ready. With any other instrument, stay on *Generic* and set the pitch bend range by hand.
 > - Track offset of +10 ms gives a relaxed bass behind the kick.
-> - Zoom the interface in Settings → DISPLAY on large or high-resolution screens.
+
+The installer also leaves eleven sounds made for Casal, nine for Vital and two for Surge XT, in `Casal/Presets/` inside its folder (see [Your own data](#your-own-data) for where that is). Open them in the synth. In the Vital ones, **CC 1** opens the filter.
 
 ## Recipes
 
 ### 1. A dub-techno chord stab in two minutes
 
-Load a progression, choose **Same shape → Minor seventh**, **Play as → Chords**, **Spread → Open**, **Smooth** on and **Strum → Rake up**. Set the **Gate** to a short offbeat pattern, put **Length** at 30 % and add a touch of **Swing**. Send your instrument through a delay.
+Load a progression, set **Type → Minor seventh** in *Chord defaults*, **Play as → Chords**, **Spread → Open**, **Smooth** on and **Strum → Rake up**. Set the **Gate** to a short offbeat pattern, put **Length** at 30 % and add a touch of **Swing**. Send your instrument through a delay.
 
 ### 2. A bass line that follows any progression
 
@@ -571,7 +655,7 @@ Switch on **Hold** and **Slide**, set the **Pitch bend range** of your instrumen
 
 ### 4. Acoustic-guitar strum
 
-**Chords**, **Spread → Guitar barre**, **Strum → Guitar down-stroke, natural**, **Humanize Time** 4 ms, **Velocity** accents on beats 1 and 3.
+**Chords**, **Spread → Guitar barre**, **Strum → Guitar down-stroke, natural**, **Humanize timing** 4 ms, **Velocity** accents on beats 1 and 3.
 
 ### 5. A melody that never repeats
 
@@ -605,7 +689,7 @@ Connect your AI app (Claude, Codex, LM Studio…) to **Pazo**, our free local MC
 - **A Casal song from a brief.** *"A 4-part neo-soul song in D♭ major: open voicings, slow rake strums, passing chords into each turnaround, a counter-melody only in the last part."* Pazo writes the `.casalsong` with its progression, voicings, strums and styles, ready to open from **Presets**.
 - **A bass line for your drums.** With a Trado song in the same session, Pazo writes Casal parts with the same sections and bar counts, so the bass locks to the kick in the verse and walks in the chorus.
 - **Your own styles.** *"A 1990s trance arp style: 16th-note gates that get busier towards the top of the XY pad, octave jumps."* It appears in the style browser with its XY behaviour, and **Reroll** gives you new takes.
-- **Presets for Vital and Surge XT.** Casal plays any instrument you own; Pazo's preset design covers these two free synths. It designs original presets from scratch: from a description (*"a round, rubbery deep-house bass, short decay"*), from a reference WAV (it measures how close it gets without copying), or one per track of your Casal song. Every preset is built for Casal: **CC 1** adds intensity and **CC 74** opens the character or the space, so Casal's CC lanes move the sound with no MIDI Learn, and velocity does what the part needs. On macOS Pazo renders each preset offline and checks its level before handing it to you.
+- **Presets for Vital and Surge XT.** Casal plays any instrument you own; Pazo designs original presets for these two free synths and, on macOS and Windows, for [20 Arturia instruments](https://valongoaudio.com/docs/pazo/#arturia-tools). It works from scratch: from a description (*"a round, rubbery deep-house bass, short decay"*), from a reference WAV (it measures how close it gets without copying), or one per track of your Casal song. Every Vital and Surge XT preset is built for Casal: **CC 1** adds intensity and **CC 74** opens the character or the space, so Casal's CC lanes move the sound with no MIDI Learn, and velocity does what the part needs. On macOS Pazo renders each preset offline and checks its level before handing it to you.
 - **Changes while you listen.** With **Link** lit in Casal (the default), ask for *"push the bass up an octave in the drop"* or *"make the chorus arp busier"*. Pazo edits the open instance at the next part boundary, never overwrites your manual tweaks, and you undo with **Cmd-Z**.
 
 Start with the [Pazo installation guide](https://valongoaudio.com/docs/pazo/#requirements-and-install) (`pazo setup`), try the [example prompts](https://valongoaudio.com/docs/pazo/#example-prompts), then see [Harmony and lines with Casal](https://valongoaudio.com/docs/pazo/#harmony-and-lines-with-casal) and [Vital and Surge XT presets](https://valongoaudio.com/docs/pazo/#vital-and-surge-xt-presets).
@@ -625,12 +709,12 @@ Start with the [Pazo installation guide](https://valongoaudio.com/docs/pazo/#req
 | Symptom | What to check |
 | --- | --- |
 | I change the chords and the melody is identical | With **Play as → Notes** and both pitch lanes on **Scale**, the chord row has no effect. Set Pitch A to **Chord** or use **Arpeggio**. |
-| Default length does nothing | Blocks with their own **Length** ignore it. Judge by block width or the Cycle window. |
+| The default length does nothing | Chords with their own **Length** ignore it. Judge by block width or the Cycle window. |
 | The scale changed but nothing sounds different | With Pitch A on **Chord**, the line reads the chord's notes, not the scale. |
 | A CC lane silences or darkens the sound | The controller receives its value as soon as a step plays; 0 on CC 7, 11 or 74 closes the sound. CC lanes start **Off**: draw values first, then pick the number, or start from mid values. |
-| Generate doesn't change a cell | It is locked (amber dot). Right-click or `Alt`-click to unlock. |
-| The XY pad is greyed out | The part has no recipe. Move the pad, pick a style or press Reroll to give it one. |
-| Chords differ between instances | Check Link is lit on both, both have the same song, and no track uses **Own harmony**. Otherwise save in one and press **Reload** in the other. |
+| Generate doesn't change a cell | It is locked (white dot). Right-click or `Alt`-click to unlock. |
+| The XY pad is dimmed | The part has no style (you drew or imported it). Pick a style or move the pad to give it one: that rewrites its steps, except locked cells. |
+| Chords differ between instances | Check Link is lit on both, both have the same song, and no track uses **Own chords**. Otherwise save in one and press **Reload** in the other. |
 | My file doesn't appear | **File → User data: N file(s) discarded…** says which one and why. |
 | A part-recall note makes no sound | Expected: notes Casal uses are consumed. |
 | Slide doesn't reach the next note | Match **Pitch bend range** to your instrument, or use portamento mode. |
@@ -638,28 +722,33 @@ Start with the [Pazo installation guide](https://valongoaudio.com/docs/pazo/#req
 
 ### What gets saved
 
-Everything a part contains is saved in your DAW project (lanes, chords, voice, key, recipes, up to 32 parts), plus the settings of the instance. Songs are saved in `.casalsong` files. Projects saved with an earlier version of Casal open in later ones. A project saved with a newer version than yours is refused rather than half-loaded, and the plug-in stays as it was: update Casal to open it.
+Everything a part contains is saved in your DAW project (lanes, chords, voice, key, recipes, up to 32 parts), plus the settings of the instance. Songs are saved in `.casalsong` files. If a project was saved with a newer version of Casal, update yours to open it.
 
 ### Limits
 
-Casal plays one voice per instance (a note, or one chord per step). It doesn't create audio, doesn't listen to audio, and has no internet access, accounts or telemetry. Bug reports are best-effort on [GitHub Issues](https://github.com/valongo-audio/trado-casal/issues).
+Casal plays one voice per instance (a note, or one chord per step). It doesn't create audio, doesn't listen to audio, and has no internet access, accounts or telemetry. Report bugs on [GitHub Issues](https://github.com/valongo-audio/trado-casal/issues).
 
 ## Keyboard shortcuts
 
 | Shortcut | Action |
 | --- | --- |
-| `Cmd+Z` / `Shift+Cmd+Z` | Undo / redo (per part, up to 100 edits). On Windows and Linux, `Ctrl` in place of `Cmd` |
+| `Cmd+Z` / `Shift+Cmd+Z` | Undo / redo (per part, up to 100 edits; a whole-song key change undoes in every part). On Windows and Linux, `Ctrl` in place of `Cmd` |
 | `Cmd+↑` / `Cmd+↓` | Previous / next part |
 | `Cmd+←` / `Cmd+→` | Previous / next style |
 | Right-click or `Alt`-click a cell | Lock or unlock the cell |
 | Double-click a part | Rename it |
-| `Enter` / `Esc` in a browser | Apply / cancel |
+| `↑` / `↓` in a browser | Previous / next row |
+| `Enter` / `Esc` in a browser | Keep the choice / cancel |
+| Double-click or right-click a chord | Edit it |
+| Double-click a Palette card | Add it after the chosen chord |
+| `Alt`-click a Palette card | Replace the chosen chord |
+| `Esc` | Close the expanded song view |
 
 ## Music theory in two minutes
 
 - **Degrees.** In C major (C D E F G A B) degree 0 is C, 1 is D, 2 is E, and 7 is C an octave up. Pentatonic scales reach the octave sooner; chromatic makes every degree a semitone.
 - **Chords from degrees.** *In key* stacks thirds inside the scale: I C, ii Dm, iii Em, IV F, V G, vi Am, vii° B°. Upper-case numerals are major, lower-case minor, `°` diminished.
 - **Why numerals.** I–V–vi–IV is C G Am F in C major and G D Em C in G major. Change the key and the progression moves with it.
-- **Inversions.** C-E-G, E-G-C and G-C-E are the same chord with a different note on the bottom. In **Chords** mode, Pitch A picks the inversion.
+- **Inversions.** C-E-G, E-G-C and G-C-E are the same chord with a different note on the bottom. In **Chords** mode with **Smooth** off, Pitch A picks the inversion.
 - **Borrowed chords** come from a neighbouring key on purpose (for example `bVII` in a major key). They add colour.
 - **Triplets and swing.** `1/8T` and `1/16T` divide the beat in three; swing delays every second step.

@@ -12,6 +12,7 @@
 // top-level `patterns` and no `tracks` is a song of one track called "Track 1" (the shorthand a chat or a hand-written file may use).
 // Every instance of Casal is one track: Save re-reads the file, rewrites only its own track and the common part it changed, and writes the
 // file atomically (the last instance to save wins). Message thread only (allocates).
+#include "CasalSongKey.h"
 #include "CasalPreset.h"
 
 #include <functional>
@@ -22,12 +23,6 @@ namespace casal
 {
 inline constexpr int kMaxTracks = 16;
 inline constexpr int kMaxSongUse = 24; // the length of the `use` tag of a song
-
-struct SongKey
-{
-    int root = 0, mode = 0;
-    bool operator== (const SongKey& o) const { return root == o.root && mode == o.mode; }
-};
 
 struct SongTrack
 {
@@ -638,14 +633,6 @@ inline juce::String writeSongFile (const juce::var& base, const std::string& tra
 
     obj->removeProperty ("data"); // gone: the song carries what it uses, per track and in the root
     return juce::JSON::toString (root, false);
-}
-
-// Transposes the whole song of this instance by `semitones` (the one control of the song, C39): the root of every part moves, the scales and
-// the degrees stay, so every note moves by the same interval. Returns the new roots in the bank; the live Transpose by MIDI is a different thing.
-inline void transposeSong (BankSnapshot& bank, int semitones)
-{
-    for (auto& p : bank.patterns)
-        p.root = (((p.root + semitones) % 12) + 12) % 12;
 }
 
 // A track name that is not taken: `wanted`, or `wanted 2`, `wanted 3`...
