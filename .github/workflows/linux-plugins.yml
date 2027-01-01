@@ -4,6 +4,9 @@ name: Linux plugins (beta)
   # Called by suite-pre-release.yml, which publishes what this builds.
   workflow_call:
     inputs:
+      release_tag:
+        type: string
+        default: ''
       reza_ref:
         type: string
         default: ''
@@ -52,6 +55,7 @@ jobs:
     runs-on: ubuntu-22.04
     timeout-minutes: 120
     env:
+      VALONGO_RELEASE_TAG: ${{ inputs.release_tag || '' }}
       REZA_REPO: ${{ inputs.reza_repo || 'valongo-audio/reza' }}
       # Empty: the commit that tools/suite-release.env pins (step "Pick the Reza commit").
       REZA_REF_ASKED: ${{ inputs.reza_ref || (inputs.reza_repo != '' && inputs.reza_repo != 'valongo-audio/reza' && 'main') || '' }}

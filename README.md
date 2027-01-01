@@ -166,6 +166,9 @@ See the [Trado User Guide](https://valongoaudio.com/docs/trado/) ([Quick Start](
 
 ## Build and test from source (developers)
 
+Plugin builds default to version `0.9.0` for development. Release builds set `VALONGO_RELEASE_TAG` before configuring CMake: for example `v1.0.0-beta.25` produces plugin version `0.9.25`. Beta numbers are limited to 1–255 for Audio Unit compatibility. This version alone does not identify a development commit.
+
+
 CMake fetches JUCE (`8.0.16-security`) automatically on first configuration. Releases also package [Reza](https://github.com/valongo-audio/reza): check it out next to this repository (folder `reza` or `drum-synth`).
 
 **macOS.** Requires Xcode (with license accepted), CMake and Ninja (`brew install cmake ninja`).

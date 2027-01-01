@@ -69,6 +69,7 @@ if [ -z "${SUITE_TESTS_PASSED:-}" ]; then
   make -C "$root" test
   make -C "$reza" test
 fi
+export VALONGO_RELEASE_TAG="$VERSION"
 make -C "$root" build-universal
 make -C "$reza" build-universal
 # Validate exactly what gets packaged: put these bundles where macOS looks, over any other local build.

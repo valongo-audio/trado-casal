@@ -56,6 +56,7 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 150
     env:
+      VALONGO_RELEASE_TAG: ${{ inputs.release_tag || '' }}
       REZA_REPO: ${{ inputs.reza_repo || 'valongo-audio/reza' }}
       # Empty: the commit that tools/suite-release.env pins (step "Pick the Reza commit").
       REZA_REF_ASKED: ${{ inputs.reza_ref || (inputs.reza_repo != '' && inputs.reza_repo != 'valongo-audio/reza' && 'main') || '' }}

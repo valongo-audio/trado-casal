@@ -168,6 +168,7 @@ jobs:
     uses: ./.github/workflows/linux-plugins.yml
     with:
       reza_ref: ${{ inputs.reza_commit }}
+      release_tag: ${{ inputs.tag }}
       package_name: ${{ needs.check.outputs.linux }}
       pazo_artifact: pazo-dist
 
